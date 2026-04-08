@@ -67,6 +67,51 @@ type NwbpacrgavhjryiphParams struct {
     CurrCommitteeId string `query:"CURR_COMMITTEE_ID" db:"curr_committee_id"`
 }
 
+func (p *NwbpacrgavhjryiphParams) Next()               { p.Index += 1 }
+func (p *NwbpacrgavhjryiphParams) PageIndex(index int) { p.Index = index }
+func (p *NwbpacrgavhjryiphParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NwbpacrgavhjryiphParams as URL query parameters.
+func (p *NwbpacrgavhjryiphParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Age != "" {
+        params.Add("AGE", p.Age)
+    }
+    if p.BillNo != "" {
+        params.Add("BILL_NO", p.BillNo)
+    }
+    if p.BillNm != "" {
+        params.Add("BILL_NM", p.BillNm)
+    }
+    if p.Proposer != "" {
+        params.Add("PROPOSER", p.Proposer)
+    }
+    if p.CommitteeNm != "" {
+        params.Add("COMMITTEE_NM", p.CommitteeNm)
+    }
+    if p.ProcResultCd != "" {
+        params.Add("PROC_RESULT_CD", p.ProcResultCd)
+    }
+    if p.ProposeDt != "" {
+        params.Add("PROPOSE_DT", p.ProposeDt)
+    }
+    if p.RgsProcDt != "" {
+        params.Add("RGS_PROC_DT", p.RgsProcDt)
+    }
+    if p.CurrTransDt != "" {
+        params.Add("CURR_TRANS_DT", p.CurrTransDt)
+    }
+    if p.AnnounceDt != "" {
+        params.Add("ANNOUNCE_DT", p.AnnounceDt)
+    }
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+    if p.CurrCommitteeId != "" {
+        params.Add("CURR_COMMITTEE_ID", p.CurrCommitteeId)
+    }
+}
+
 // Nwbpacrgavhjryiph is a result struct for 본회의 처리안건_법률안.
 // API : 본회의 안건처리 결과 중 기타 법률안에 대한 처리 결과 정보를 제공합니다. 
 type Nwbpacrgavhjryiph struct {
@@ -122,76 +167,251 @@ type Nwbpacrgavhjryiph struct {
     CurrCommitteeId string `json:"CURR_COMMITTEE_ID" db:"curr_committee_id"`
 }
 
-// Encode encodes NwbpacrgavhjryiphParams as URL query parameters.
-func (p *NwbpacrgavhjryiphParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Age != "" {
-        params.Add("AGE", p.Age)
-    }
-    if p.BillNo != "" {
-        params.Add("BILL_NO", p.BillNo)
-    }
-    if p.BillNm != "" {
-        params.Add("BILL_NM", p.BillNm)
-    }
-    if p.Proposer != "" {
-        params.Add("PROPOSER", p.Proposer)
-    }
-    if p.CommitteeNm != "" {
-        params.Add("COMMITTEE_NM", p.CommitteeNm)
-    }
-    if p.ProcResultCd != "" {
-        params.Add("PROC_RESULT_CD", p.ProcResultCd)
-    }
-    if p.ProposeDt != "" {
-        params.Add("PROPOSE_DT", p.ProposeDt)
-    }
-    if p.RgsProcDt != "" {
-        params.Add("RGS_PROC_DT", p.RgsProcDt)
-    }
-    if p.CurrTransDt != "" {
-        params.Add("CURR_TRANS_DT", p.CurrTransDt)
-    }
-    if p.AnnounceDt != "" {
-        params.Add("ANNOUNCE_DT", p.AnnounceDt)
-    }
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
-    if p.CurrCommitteeId != "" {
-        params.Add("CURR_COMMITTEE_ID", p.CurrCommitteeId)
-    }
+// GetAge returns the "대수" value.
+func (r *Nwbpacrgavhjryiph) GetAge() string {
+    return r.Age
 }
 
-// FetchNwbpacrgavhjryiph calls the 본회의 처리안건_법률안 API.
-func (c *KAssembly) FetchNwbpacrgavhjryiph(
-    ctx context.Context,
-    params *NwbpacrgavhjryiphParams,
-) (Response[Nwbpacrgavhjryiph], error) {
-    return fetchApi[Nwbpacrgavhjryiph](ctx, c, "nwbpacrgavhjryiph", params)
+// GetBillNo returns the "의안번호" value.
+func (r *Nwbpacrgavhjryiph) GetBillNo() string {
+    return r.BillNo
 }
 
-// IsValid checks the validity of NwbpacrgavhjryiphParams.
-func (p *NwbpacrgavhjryiphParams) IsValid() bool {
-    if p.Age == "" {
-        return false
-    }
-    return true
+// GetBillNm returns the "의안명" value.
+func (r *Nwbpacrgavhjryiph) GetBillNm() string {
+    return r.BillNm
 }
 
-// FetchNwbpacrgavhjryiphBulkJson fetches data from the 본회의 처리안건_법률안 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBillKind returns the "의안활동구분" value.
+func (r *Nwbpacrgavhjryiph) GetBillKind() string {
+    return r.BillKind
+}
+
+// GetProposer returns the "제안자" value.
+func (r *Nwbpacrgavhjryiph) GetProposer() string {
+    return r.Proposer
+}
+
+// GetCommitteeNm returns the "소관위원회" value.
+func (r *Nwbpacrgavhjryiph) GetCommitteeNm() string {
+    return r.CommitteeNm
+}
+
+// GetProcResultCd returns the "의결결과" value.
+func (r *Nwbpacrgavhjryiph) GetProcResultCd() string {
+    return r.ProcResultCd
+}
+
+// GetVoteTcnt returns the "총투표수" value.
+func (r *Nwbpacrgavhjryiph) GetVoteTcnt() string {
+    return r.VoteTcnt
+}
+
+// GetYesTcnt returns the "찬성" value.
+func (r *Nwbpacrgavhjryiph) GetYesTcnt() string {
+    return r.YesTcnt
+}
+
+// GetNoTcnt returns the "반대" value.
+func (r *Nwbpacrgavhjryiph) GetNoTcnt() string {
+    return r.NoTcnt
+}
+
+// GetBlankTcnt returns the "기권" value.
+func (r *Nwbpacrgavhjryiph) GetBlankTcnt() string {
+    return r.BlankTcnt
+}
+
+// GetProposeDt returns the "제안일" value.
+func (r *Nwbpacrgavhjryiph) GetProposeDt() string {
+    return r.ProposeDt
+}
+
+// GetCommitteeSubmitDt returns the "위원회심사_회부일" value.
+func (r *Nwbpacrgavhjryiph) GetCommitteeSubmitDt() string {
+    return r.CommitteeSubmitDt
+}
+
+// GetCommitteePresentDt returns the "위원회심사_상정일" value.
+func (r *Nwbpacrgavhjryiph) GetCommitteePresentDt() string {
+    return r.CommitteePresentDt
+}
+
+// GetCommitteeProcDt returns the "위원회심사_의결일" value.
+func (r *Nwbpacrgavhjryiph) GetCommitteeProcDt() string {
+    return r.CommitteeProcDt
+}
+
+// GetLawSubmitDt returns the "법사위체계자구심사_회부일" value.
+func (r *Nwbpacrgavhjryiph) GetLawSubmitDt() string {
+    return r.LawSubmitDt
+}
+
+// GetLawPresentDt returns the "법사위체계자구심사_상정일" value.
+func (r *Nwbpacrgavhjryiph) GetLawPresentDt() string {
+    return r.LawPresentDt
+}
+
+// GetLawProcDt returns the "법사위체계자구심사_의결일" value.
+func (r *Nwbpacrgavhjryiph) GetLawProcDt() string {
+    return r.LawProcDt
+}
+
+// GetRgsPresentDt returns the "본회의심의_상정일" value.
+func (r *Nwbpacrgavhjryiph) GetRgsPresentDt() string {
+    return r.RgsPresentDt
+}
+
+// GetRgsProcDt returns the "본회의심의_의결일" value.
+func (r *Nwbpacrgavhjryiph) GetRgsProcDt() string {
+    return r.RgsProcDt
+}
+
+// GetCurrTransDt returns the "정부이송일" value.
+func (r *Nwbpacrgavhjryiph) GetCurrTransDt() string {
+    return r.CurrTransDt
+}
+
+// GetAnnounceDt returns the "공포일" value.
+func (r *Nwbpacrgavhjryiph) GetAnnounceDt() string {
+    return r.AnnounceDt
+}
+
+// GetBillId returns the "의안ID" value.
+func (r *Nwbpacrgavhjryiph) GetBillId() string {
+    return r.BillId
+}
+
+// GetLinkUrl returns the "링크URL" value.
+func (r *Nwbpacrgavhjryiph) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// GetCurrCommitteeId returns the "소관위원회ID" value.
+func (r *Nwbpacrgavhjryiph) GetCurrCommitteeId() string {
+    return r.CurrCommitteeId
+}
+
+// NwbpacrgavhjryiphBuilder is a builder for 본회의 처리안건_법률안.
+type NwbpacrgavhjryiphBuilder struct {
+    BaseAPIRequester[*NwbpacrgavhjryiphParams, Nwbpacrgavhjryiph]
+}
+
+// Next increments the page index.
+func (b *NwbpacrgavhjryiphBuilder) Next() *NwbpacrgavhjryiphBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NwbpacrgavhjryiphBuilder) PageIndex(index int) *NwbpacrgavhjryiphBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NwbpacrgavhjryiphBuilder) PageSize(size int) *NwbpacrgavhjryiphBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Age sets the 대수 parameter.
+func (b *NwbpacrgavhjryiphBuilder) Age(value string) *NwbpacrgavhjryiphBuilder {
+    b.params.Age = value
+    return b
+}
+
+// BillNo sets the 의안번호 parameter.
+func (b *NwbpacrgavhjryiphBuilder) BillNo(value string) *NwbpacrgavhjryiphBuilder {
+    b.params.BillNo = value
+    return b
+}
+
+// BillNm sets the 의안명 parameter.
+func (b *NwbpacrgavhjryiphBuilder) BillNm(value string) *NwbpacrgavhjryiphBuilder {
+    b.params.BillNm = value
+    return b
+}
+
+// Proposer sets the 제안자 parameter.
+func (b *NwbpacrgavhjryiphBuilder) Proposer(value string) *NwbpacrgavhjryiphBuilder {
+    b.params.Proposer = value
+    return b
+}
+
+// CommitteeNm sets the 소관위원회 parameter.
+func (b *NwbpacrgavhjryiphBuilder) CommitteeNm(value string) *NwbpacrgavhjryiphBuilder {
+    b.params.CommitteeNm = value
+    return b
+}
+
+// ProcResultCd sets the 의결결과 parameter.
+func (b *NwbpacrgavhjryiphBuilder) ProcResultCd(value string) *NwbpacrgavhjryiphBuilder {
+    b.params.ProcResultCd = value
+    return b
+}
+
+// ProposeDt sets the 제안일 parameter.
+func (b *NwbpacrgavhjryiphBuilder) ProposeDt(value string) *NwbpacrgavhjryiphBuilder {
+    b.params.ProposeDt = value
+    return b
+}
+
+// RgsProcDt sets the 본회의심의_의결일 parameter.
+func (b *NwbpacrgavhjryiphBuilder) RgsProcDt(value string) *NwbpacrgavhjryiphBuilder {
+    b.params.RgsProcDt = value
+    return b
+}
+
+// CurrTransDt sets the 정부이송일 parameter.
+func (b *NwbpacrgavhjryiphBuilder) CurrTransDt(value string) *NwbpacrgavhjryiphBuilder {
+    b.params.CurrTransDt = value
+    return b
+}
+
+// AnnounceDt sets the 공포일 parameter.
+func (b *NwbpacrgavhjryiphBuilder) AnnounceDt(value string) *NwbpacrgavhjryiphBuilder {
+    b.params.AnnounceDt = value
+    return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *NwbpacrgavhjryiphBuilder) BillId(value string) *NwbpacrgavhjryiphBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// CurrCommitteeId sets the 소관위원회ID parameter.
+func (b *NwbpacrgavhjryiphBuilder) CurrCommitteeId(value string) *NwbpacrgavhjryiphBuilder {
+    b.params.CurrCommitteeId = value
+    return b
+}
+
+// Fetch calls the 본회의 처리안건_법률안 API.
+func (b *NwbpacrgavhjryiphBuilder) Fetch(ctx context.Context) (Response[Nwbpacrgavhjryiph], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNwbpacrgavhjryiphBulkJson fetches data from the 본회의 처리안건_법률안 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNwbpacrgavhjryiphBulkJson(
-    ctx context.Context,
-) (Response[Nwbpacrgavhjryiph], error) {
+func (b *NwbpacrgavhjryiphBuilder) FetchBulkJson(ctx context.Context) (Response[Nwbpacrgavhjryiph], error) {
     return fetchBulkJson[Nwbpacrgavhjryiph](
         ctx,
-        c,
+        b.client,
         OQ68B8001071ZB13418InfId,
         "1",
-        NwbpacrgavhjryiphParams{},
+        *b.params,
     )
+}
+
+// NewNwbpacrgavhjryiphBuilder creates a new NwbpacrgavhjryiphBuilder
+func (c *Client) NewNwbpacrgavhjryiphBuilder() *NwbpacrgavhjryiphBuilder {
+    return &NwbpacrgavhjryiphBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NwbpacrgavhjryiphParams, Nwbpacrgavhjryiph]{
+            client: c,
+            params: &NwbpacrgavhjryiphParams{},
+            apiResKey: "nwbpacrgavhjryiph",
+        },
+    }
 }

@@ -37,6 +37,21 @@ type NepjpxkkabqiqpbvkParams struct {
     PolyNm string `query:"POLY_NM" db:"poly_nm"`
 }
 
+func (p *NepjpxkkabqiqpbvkParams) Next()               { p.Index += 1 }
+func (p *NepjpxkkabqiqpbvkParams) PageIndex(index int) { p.Index = index }
+func (p *NepjpxkkabqiqpbvkParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NepjpxkkabqiqpbvkParams as URL query parameters.
+func (p *NepjpxkkabqiqpbvkParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.PolyGroupNm != "" {
+        params.Add("POLY_GROUP_NM", p.PolyGroupNm)
+    }
+    if p.PolyNm != "" {
+        params.Add("POLY_NM", p.PolyNm)
+    }
+}
+
 // Nepjpxkkabqiqpbvk is a result struct for 정당 및 교섭단체 의석수 현황.
 // API : 정당 및 교섭단체 의석수 현황 정보를 제공합니다.
 type Nepjpxkkabqiqpbvk struct {
@@ -55,43 +70,96 @@ type Nepjpxkkabqiqpbvk struct {
     N4 string `json:"N4" db:"n4"`
 }
 
-// Encode encodes NepjpxkkabqiqpbvkParams as URL query parameters.
-func (p *NepjpxkkabqiqpbvkParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.PolyGroupNm != "" {
-        params.Add("POLY_GROUP_NM", p.PolyGroupNm)
-    }
-    if p.PolyNm != "" {
-        params.Add("POLY_NM", p.PolyNm)
-    }
+// GetPolyGroupNm returns the "교섭단체" value.
+func (r *Nepjpxkkabqiqpbvk) GetPolyGroupNm() string {
+    return r.PolyGroupNm
 }
 
-// FetchNepjpxkkabqiqpbvk calls the 정당 및 교섭단체 의석수 현황 API.
-func (c *KAssembly) FetchNepjpxkkabqiqpbvk(
-    ctx context.Context,
-    params *NepjpxkkabqiqpbvkParams,
-) (Response[Nepjpxkkabqiqpbvk], error) {
-    return fetchApi[Nepjpxkkabqiqpbvk](ctx, c, "nepjpxkkabqiqpbvk", params)
+// GetPolyNm returns the "정당명" value.
+func (r *Nepjpxkkabqiqpbvk) GetPolyNm() string {
+    return r.PolyNm
 }
 
-// IsValid checks the validity of NepjpxkkabqiqpbvkParams.
-func (p *NepjpxkkabqiqpbvkParams) IsValid() bool {
-    return true
+// GetN1 returns the "지역구" value.
+func (r *Nepjpxkkabqiqpbvk) GetN1() string {
+    return r.N1
 }
 
-// FetchNepjpxkkabqiqpbvkBulkJson fetches data from the 정당 및 교섭단체 의석수 현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetN2 returns the "비례대표" value.
+func (r *Nepjpxkkabqiqpbvk) GetN2() string {
+    return r.N2
+}
+
+// GetN3 returns the "계" value.
+func (r *Nepjpxkkabqiqpbvk) GetN3() string {
+    return r.N3
+}
+
+// GetN4 returns the "비고" value.
+func (r *Nepjpxkkabqiqpbvk) GetN4() string {
+    return r.N4
+}
+
+// NepjpxkkabqiqpbvkBuilder is a builder for 정당 및 교섭단체 의석수 현황.
+type NepjpxkkabqiqpbvkBuilder struct {
+    BaseAPIRequester[*NepjpxkkabqiqpbvkParams, Nepjpxkkabqiqpbvk]
+}
+
+// Next increments the page index.
+func (b *NepjpxkkabqiqpbvkBuilder) Next() *NepjpxkkabqiqpbvkBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NepjpxkkabqiqpbvkBuilder) PageIndex(index int) *NepjpxkkabqiqpbvkBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NepjpxkkabqiqpbvkBuilder) PageSize(size int) *NepjpxkkabqiqpbvkBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// PolyGroupNm sets the 교섭단체 parameter.
+func (b *NepjpxkkabqiqpbvkBuilder) PolyGroupNm(value string) *NepjpxkkabqiqpbvkBuilder {
+    b.params.PolyGroupNm = value
+    return b
+}
+
+// PolyNm sets the 정당명 parameter.
+func (b *NepjpxkkabqiqpbvkBuilder) PolyNm(value string) *NepjpxkkabqiqpbvkBuilder {
+    b.params.PolyNm = value
+    return b
+}
+
+// Fetch calls the 정당 및 교섭단체 의석수 현황 API.
+func (b *NepjpxkkabqiqpbvkBuilder) Fetch(ctx context.Context) (Response[Nepjpxkkabqiqpbvk], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNepjpxkkabqiqpbvkBulkJson fetches data from the 정당 및 교섭단체 의석수 현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNepjpxkkabqiqpbvkBulkJson(
-    ctx context.Context,
-) (Response[Nepjpxkkabqiqpbvk], error) {
+func (b *NepjpxkkabqiqpbvkBuilder) FetchBulkJson(ctx context.Context) (Response[Nepjpxkkabqiqpbvk], error) {
     return fetchBulkJson[Nepjpxkkabqiqpbvk](
         ctx,
-        c,
+        b.client,
         OJ24FX001003FD16907InfId,
         "1",
-        NepjpxkkabqiqpbvkParams{},
+        *b.params,
     )
+}
+
+// NewNepjpxkkabqiqpbvkBuilder creates a new NepjpxkkabqiqpbvkBuilder
+func (c *Client) NewNepjpxkkabqiqpbvkBuilder() *NepjpxkkabqiqpbvkBuilder {
+    return &NepjpxkkabqiqpbvkBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NepjpxkkabqiqpbvkParams, Nepjpxkkabqiqpbvk]{
+            client: c,
+            params: &NepjpxkkabqiqpbvkParams{},
+            apiResKey: "nepjpxkkabqiqpbvk",
+        },
+    }
 }

@@ -48,28 +48,9 @@ type NumwhtqhavaqssfleParams struct {
     ObjMem string `query:"OBJ_MEM" db:"obj_mem"`
 }
 
-// Numwhtqhavaqssfle is a result struct for 국회의원 연구단체 등록현황.
-// API : 국회의원연구단체 분야별 등록 현황 정보를 제공합니다.
-type Numwhtqhavaqssfle struct {
-    // Regdaesu : 대수
-    Regdaesu string `json:"REGDAESU" db:"regdaesu"`
-    // ReTopicName : 분야별
-    ReTopicName string `json:"RE_TOPIC_NAME" db:"re_topic_name"`
-    // ReName : 연구단체
-    ReName string `json:"RE_NAME" db:"re_name"`
-    // ReObjective : 연구목적
-    ReObjective string `json:"RE_OBJECTIVE" db:"re_objective"`
-    // MainMem : 대표의원
-    MainMem string `json:"MAIN_MEM" db:"main_mem"`
-    // ReMem : 연구책임의원
-    ReMem string `json:"RE_MEM" db:"re_mem"`
-    // ObjMem : 구성의원
-    ObjMem string `json:"OBJ_MEM" db:"obj_mem"`
-    // MemberCnt : 구성인원
-    MemberCnt string `json:"MEMBER_CNT" db:"member_cnt"`
-    // LinkUrl : 링크주소
-    LinkUrl string `json:"LINK_URL" db:"link_url"`
-}
+func (p *NumwhtqhavaqssfleParams) Next()               { p.Index += 1 }
+func (p *NumwhtqhavaqssfleParams) PageIndex(index int) { p.Index = index }
+func (p *NumwhtqhavaqssfleParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NumwhtqhavaqssfleParams as URL query parameters.
 func (p *NumwhtqhavaqssfleParams) Encode(params *url.Values) {
@@ -97,35 +78,164 @@ func (p *NumwhtqhavaqssfleParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNumwhtqhavaqssfle calls the 국회의원 연구단체 등록현황 API.
-func (c *KAssembly) FetchNumwhtqhavaqssfle(
-    ctx context.Context,
-    params *NumwhtqhavaqssfleParams,
-) (Response[Numwhtqhavaqssfle], error) {
-    return fetchApi[Numwhtqhavaqssfle](ctx, c, "numwhtqhavaqssfle", params)
+// Numwhtqhavaqssfle is a result struct for 국회의원 연구단체 등록현황.
+// API : 국회의원연구단체 분야별 등록 현황 정보를 제공합니다.
+type Numwhtqhavaqssfle struct {
+    // Regdaesu : 대수
+    Regdaesu string `json:"REGDAESU" db:"regdaesu"`
+    // ReTopicName : 분야별
+    ReTopicName string `json:"RE_TOPIC_NAME" db:"re_topic_name"`
+    // ReName : 연구단체
+    ReName string `json:"RE_NAME" db:"re_name"`
+    // ReObjective : 연구목적
+    ReObjective string `json:"RE_OBJECTIVE" db:"re_objective"`
+    // MainMem : 대표의원
+    MainMem string `json:"MAIN_MEM" db:"main_mem"`
+    // ReMem : 연구책임의원
+    ReMem string `json:"RE_MEM" db:"re_mem"`
+    // ObjMem : 구성의원
+    ObjMem string `json:"OBJ_MEM" db:"obj_mem"`
+    // MemberCnt : 구성인원
+    MemberCnt string `json:"MEMBER_CNT" db:"member_cnt"`
+    // LinkUrl : 링크주소
+    LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// IsValid checks the validity of NumwhtqhavaqssfleParams.
-func (p *NumwhtqhavaqssfleParams) IsValid() bool {
-    if p.Regdaesu == "" {
-        return false
-    }
-    return true
+// GetRegdaesu returns the "대수" value.
+func (r *Numwhtqhavaqssfle) GetRegdaesu() string {
+    return r.Regdaesu
 }
 
-// FetchNumwhtqhavaqssfleBulkJson fetches data from the 국회의원 연구단체 등록현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetReTopicName returns the "분야별" value.
+func (r *Numwhtqhavaqssfle) GetReTopicName() string {
+    return r.ReTopicName
+}
+
+// GetReName returns the "연구단체" value.
+func (r *Numwhtqhavaqssfle) GetReName() string {
+    return r.ReName
+}
+
+// GetReObjective returns the "연구목적" value.
+func (r *Numwhtqhavaqssfle) GetReObjective() string {
+    return r.ReObjective
+}
+
+// GetMainMem returns the "대표의원" value.
+func (r *Numwhtqhavaqssfle) GetMainMem() string {
+    return r.MainMem
+}
+
+// GetReMem returns the "연구책임의원" value.
+func (r *Numwhtqhavaqssfle) GetReMem() string {
+    return r.ReMem
+}
+
+// GetObjMem returns the "구성의원" value.
+func (r *Numwhtqhavaqssfle) GetObjMem() string {
+    return r.ObjMem
+}
+
+// GetMemberCnt returns the "구성인원" value.
+func (r *Numwhtqhavaqssfle) GetMemberCnt() string {
+    return r.MemberCnt
+}
+
+// GetLinkUrl returns the "링크주소" value.
+func (r *Numwhtqhavaqssfle) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NumwhtqhavaqssfleBuilder is a builder for 국회의원 연구단체 등록현황.
+type NumwhtqhavaqssfleBuilder struct {
+    BaseAPIRequester[*NumwhtqhavaqssfleParams, Numwhtqhavaqssfle]
+}
+
+// Next increments the page index.
+func (b *NumwhtqhavaqssfleBuilder) Next() *NumwhtqhavaqssfleBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NumwhtqhavaqssfleBuilder) PageIndex(index int) *NumwhtqhavaqssfleBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NumwhtqhavaqssfleBuilder) PageSize(size int) *NumwhtqhavaqssfleBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Regdaesu sets the 대수 parameter.
+func (b *NumwhtqhavaqssfleBuilder) Regdaesu(value string) *NumwhtqhavaqssfleBuilder {
+    b.params.Regdaesu = value
+    return b
+}
+
+// ReTopicName sets the 분야별 parameter.
+func (b *NumwhtqhavaqssfleBuilder) ReTopicName(value string) *NumwhtqhavaqssfleBuilder {
+    b.params.ReTopicName = value
+    return b
+}
+
+// ReName sets the 연구단체 parameter.
+func (b *NumwhtqhavaqssfleBuilder) ReName(value string) *NumwhtqhavaqssfleBuilder {
+    b.params.ReName = value
+    return b
+}
+
+// ReObjective sets the 연구목적 parameter.
+func (b *NumwhtqhavaqssfleBuilder) ReObjective(value string) *NumwhtqhavaqssfleBuilder {
+    b.params.ReObjective = value
+    return b
+}
+
+// MainMem sets the 대표의원 parameter.
+func (b *NumwhtqhavaqssfleBuilder) MainMem(value string) *NumwhtqhavaqssfleBuilder {
+    b.params.MainMem = value
+    return b
+}
+
+// ReMem sets the 연구책임의원 parameter.
+func (b *NumwhtqhavaqssfleBuilder) ReMem(value string) *NumwhtqhavaqssfleBuilder {
+    b.params.ReMem = value
+    return b
+}
+
+// ObjMem sets the 구성의원 parameter.
+func (b *NumwhtqhavaqssfleBuilder) ObjMem(value string) *NumwhtqhavaqssfleBuilder {
+    b.params.ObjMem = value
+    return b
+}
+
+// Fetch calls the 국회의원 연구단체 등록현황 API.
+func (b *NumwhtqhavaqssfleBuilder) Fetch(ctx context.Context) (Response[Numwhtqhavaqssfle], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNumwhtqhavaqssfleBulkJson fetches data from the 국회의원 연구단체 등록현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNumwhtqhavaqssfleBulkJson(
-    ctx context.Context,
-) (Response[Numwhtqhavaqssfle], error) {
+func (b *NumwhtqhavaqssfleBuilder) FetchBulkJson(ctx context.Context) (Response[Numwhtqhavaqssfle], error) {
     return fetchBulkJson[Numwhtqhavaqssfle](
         ctx,
-        c,
+        b.client,
         O78HKE0010099W15881InfId,
         "1",
-        NumwhtqhavaqssfleParams{},
+        *b.params,
     )
+}
+
+// NewNumwhtqhavaqssfleBuilder creates a new NumwhtqhavaqssfleBuilder
+func (c *Client) NewNumwhtqhavaqssfleBuilder() *NumwhtqhavaqssfleBuilder {
+    return &NumwhtqhavaqssfleBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NumwhtqhavaqssfleParams, Numwhtqhavaqssfle]{
+            client: c,
+            params: &NumwhtqhavaqssfleParams{},
+            apiResKey: "numwhtqhavaqssfle",
+        },
+    }
 }

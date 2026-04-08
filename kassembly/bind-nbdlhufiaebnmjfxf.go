@@ -48,22 +48,9 @@ type NbdlhufiaebnmjfxfParams struct {
     DeptNmV string `query:"DEPT_NM_V" db:"dept_nm_v"`
 }
 
-// Nbdlhufiaebnmjfxf is a result struct for 국회의원 보좌직원 채용.
-// API : 국회의원 보좌직원 채용 정보를 제공합니다. 
-type Nbdlhufiaebnmjfxf struct {
-    // TitleV : 제목
-    TitleV string `json:"TITLE_V" db:"title_v"`
-    // UseYn : 상태
-    UseYn string `json:"USE_YN" db:"use_yn"`
-    // RegDtD : 작성일
-    RegDtD string `json:"REG_DT_D" db:"reg_dt_d"`
-    // Dt : 기간
-    Dt string `json:"DT" db:"dt"`
-    // ContentL : 내용
-    ContentL string `json:"CONTENT_L" db:"content_l"`
-    // DeptNmV : 의원실
-    DeptNmV string `json:"DEPT_NM_V" db:"dept_nm_v"`
-}
+func (p *NbdlhufiaebnmjfxfParams) Next()               { p.Index += 1 }
+func (p *NbdlhufiaebnmjfxfParams) PageIndex(index int) { p.Index = index }
+func (p *NbdlhufiaebnmjfxfParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NbdlhufiaebnmjfxfParams as URL query parameters.
 func (p *NbdlhufiaebnmjfxfParams) Encode(params *url.Values) {
@@ -88,32 +75,137 @@ func (p *NbdlhufiaebnmjfxfParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNbdlhufiaebnmjfxf calls the 국회의원 보좌직원 채용 API.
-func (c *KAssembly) FetchNbdlhufiaebnmjfxf(
-    ctx context.Context,
-    params *NbdlhufiaebnmjfxfParams,
-) (Response[Nbdlhufiaebnmjfxf], error) {
-    return fetchApi[Nbdlhufiaebnmjfxf](ctx, c, "nbdlhufiaebnmjfxf", params)
+// Nbdlhufiaebnmjfxf is a result struct for 국회의원 보좌직원 채용.
+// API : 국회의원 보좌직원 채용 정보를 제공합니다. 
+type Nbdlhufiaebnmjfxf struct {
+    // TitleV : 제목
+    TitleV string `json:"TITLE_V" db:"title_v"`
+    // UseYn : 상태
+    UseYn string `json:"USE_YN" db:"use_yn"`
+    // RegDtD : 작성일
+    RegDtD string `json:"REG_DT_D" db:"reg_dt_d"`
+    // Dt : 기간
+    Dt string `json:"DT" db:"dt"`
+    // ContentL : 내용
+    ContentL string `json:"CONTENT_L" db:"content_l"`
+    // DeptNmV : 의원실
+    DeptNmV string `json:"DEPT_NM_V" db:"dept_nm_v"`
 }
 
-// IsValid checks the validity of NbdlhufiaebnmjfxfParams.
-func (p *NbdlhufiaebnmjfxfParams) IsValid() bool {
-    return true
+// GetTitleV returns the "제목" value.
+func (r *Nbdlhufiaebnmjfxf) GetTitleV() string {
+    return r.TitleV
 }
 
-// FetchNbdlhufiaebnmjfxfBulkJson fetches data from the 국회의원 보좌직원 채용 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetUseYn returns the "상태" value.
+func (r *Nbdlhufiaebnmjfxf) GetUseYn() string {
+    return r.UseYn
+}
+
+// GetRegDtD returns the "작성일" value.
+func (r *Nbdlhufiaebnmjfxf) GetRegDtD() string {
+    return r.RegDtD
+}
+
+// GetDt returns the "기간" value.
+func (r *Nbdlhufiaebnmjfxf) GetDt() string {
+    return r.Dt
+}
+
+// GetContentL returns the "내용" value.
+func (r *Nbdlhufiaebnmjfxf) GetContentL() string {
+    return r.ContentL
+}
+
+// GetDeptNmV returns the "의원실" value.
+func (r *Nbdlhufiaebnmjfxf) GetDeptNmV() string {
+    return r.DeptNmV
+}
+
+// NbdlhufiaebnmjfxfBuilder is a builder for 국회의원 보좌직원 채용.
+type NbdlhufiaebnmjfxfBuilder struct {
+    BaseAPIRequester[*NbdlhufiaebnmjfxfParams, Nbdlhufiaebnmjfxf]
+}
+
+// Next increments the page index.
+func (b *NbdlhufiaebnmjfxfBuilder) Next() *NbdlhufiaebnmjfxfBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NbdlhufiaebnmjfxfBuilder) PageIndex(index int) *NbdlhufiaebnmjfxfBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NbdlhufiaebnmjfxfBuilder) PageSize(size int) *NbdlhufiaebnmjfxfBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// TitleV sets the 제목 parameter.
+func (b *NbdlhufiaebnmjfxfBuilder) TitleV(value string) *NbdlhufiaebnmjfxfBuilder {
+    b.params.TitleV = value
+    return b
+}
+
+// UseYn sets the 상태 parameter.
+func (b *NbdlhufiaebnmjfxfBuilder) UseYn(value string) *NbdlhufiaebnmjfxfBuilder {
+    b.params.UseYn = value
+    return b
+}
+
+// RegDtD sets the 작성일 parameter.
+func (b *NbdlhufiaebnmjfxfBuilder) RegDtD(value string) *NbdlhufiaebnmjfxfBuilder {
+    b.params.RegDtD = value
+    return b
+}
+
+// Dt sets the 기간 parameter.
+func (b *NbdlhufiaebnmjfxfBuilder) Dt(value string) *NbdlhufiaebnmjfxfBuilder {
+    b.params.Dt = value
+    return b
+}
+
+// ContentL sets the 내용 parameter.
+func (b *NbdlhufiaebnmjfxfBuilder) ContentL(value string) *NbdlhufiaebnmjfxfBuilder {
+    b.params.ContentL = value
+    return b
+}
+
+// DeptNmV sets the 의원실 parameter.
+func (b *NbdlhufiaebnmjfxfBuilder) DeptNmV(value string) *NbdlhufiaebnmjfxfBuilder {
+    b.params.DeptNmV = value
+    return b
+}
+
+// Fetch calls the 국회의원 보좌직원 채용 API.
+func (b *NbdlhufiaebnmjfxfBuilder) Fetch(ctx context.Context) (Response[Nbdlhufiaebnmjfxf], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNbdlhufiaebnmjfxfBulkJson fetches data from the 국회의원 보좌직원 채용 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNbdlhufiaebnmjfxfBulkJson(
-    ctx context.Context,
-) (Response[Nbdlhufiaebnmjfxf], error) {
+func (b *NbdlhufiaebnmjfxfBuilder) FetchBulkJson(ctx context.Context) (Response[Nbdlhufiaebnmjfxf], error) {
     return fetchBulkJson[Nbdlhufiaebnmjfxf](
         ctx,
-        c,
+        b.client,
         O84OO9000939BC16536InfId,
         "1",
-        NbdlhufiaebnmjfxfParams{},
+        *b.params,
     )
+}
+
+// NewNbdlhufiaebnmjfxfBuilder creates a new NbdlhufiaebnmjfxfBuilder
+func (c *Client) NewNbdlhufiaebnmjfxfBuilder() *NbdlhufiaebnmjfxfBuilder {
+    return &NbdlhufiaebnmjfxfBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NbdlhufiaebnmjfxfParams, Nbdlhufiaebnmjfxf]{
+            client: c,
+            params: &NbdlhufiaebnmjfxfParams{},
+            apiResKey: "nbdlhufiaebnmjfxf",
+        },
+    }
 }

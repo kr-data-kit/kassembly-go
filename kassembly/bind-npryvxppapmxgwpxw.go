@@ -54,28 +54,9 @@ type NpryvxppapmxgwpxwParams struct {
     JudRsltMth string `query:"JUD_RSLT_MTH" db:"jud_rslt_mth"`
 }
 
-// Npryvxppapmxgwpxw is a result struct for 정보공개청구 행정심판 결과현황.
-// API : 국회 정보공개 관련 행정심판 청구현황 및 심판결과를 제공합니다.
-type Npryvxppapmxgwpxw struct {
-    // Yr : 년도
-    Yr string `json:"YR" db:"yr"`
-    // InstCd : 기관
-    InstCd string `json:"INST_CD" db:"inst_cd"`
-    // Sn : 일련번호
-    Sn string `json:"SN" db:"sn"`
-    // IndNm : 사건명
-    IndNm string `json:"IND_NM" db:"ind_nm"`
-    // RslnDt : 의결(재결)일
-    RslnDt string `json:"RSLN_DT" db:"rsln_dt"`
-    // OjDemdPn : 피청구인
-    OjDemdPn string `json:"OJ_DEMD_PN" db:"oj_demd_pn"`
-    // OrdgRson : 주문내용
-    OrdgRson string `json:"ORDG_RSON" db:"ordg_rson"`
-    // DemdMean : 청구취지
-    DemdMean string `json:"DEMD_MEAN" db:"demd_mean"`
-    // JudRsltMth : 이유(심판결과요지)
-    JudRsltMth string `json:"JUD_RSLT_MTH" db:"jud_rslt_mth"`
-}
+func (p *NpryvxppapmxgwpxwParams) Next()               { p.Index += 1 }
+func (p *NpryvxppapmxgwpxwParams) PageIndex(index int) { p.Index = index }
+func (p *NpryvxppapmxgwpxwParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NpryvxppapmxgwpxwParams as URL query parameters.
 func (p *NpryvxppapmxgwpxwParams) Encode(params *url.Values) {
@@ -109,32 +90,176 @@ func (p *NpryvxppapmxgwpxwParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNpryvxppapmxgwpxw calls the 정보공개청구 행정심판 결과현황 API.
-func (c *KAssembly) FetchNpryvxppapmxgwpxw(
-    ctx context.Context,
-    params *NpryvxppapmxgwpxwParams,
-) (Response[Npryvxppapmxgwpxw], error) {
-    return fetchApi[Npryvxppapmxgwpxw](ctx, c, "npryvxppapmxgwpxw", params)
+// Npryvxppapmxgwpxw is a result struct for 정보공개청구 행정심판 결과현황.
+// API : 국회 정보공개 관련 행정심판 청구현황 및 심판결과를 제공합니다.
+type Npryvxppapmxgwpxw struct {
+    // Yr : 년도
+    Yr string `json:"YR" db:"yr"`
+    // InstCd : 기관
+    InstCd string `json:"INST_CD" db:"inst_cd"`
+    // Sn : 일련번호
+    Sn string `json:"SN" db:"sn"`
+    // IndNm : 사건명
+    IndNm string `json:"IND_NM" db:"ind_nm"`
+    // RslnDt : 의결(재결)일
+    RslnDt string `json:"RSLN_DT" db:"rsln_dt"`
+    // OjDemdPn : 피청구인
+    OjDemdPn string `json:"OJ_DEMD_PN" db:"oj_demd_pn"`
+    // OrdgRson : 주문내용
+    OrdgRson string `json:"ORDG_RSON" db:"ordg_rson"`
+    // DemdMean : 청구취지
+    DemdMean string `json:"DEMD_MEAN" db:"demd_mean"`
+    // JudRsltMth : 이유(심판결과요지)
+    JudRsltMth string `json:"JUD_RSLT_MTH" db:"jud_rslt_mth"`
 }
 
-// IsValid checks the validity of NpryvxppapmxgwpxwParams.
-func (p *NpryvxppapmxgwpxwParams) IsValid() bool {
-    return true
+// GetYr returns the "년도" value.
+func (r *Npryvxppapmxgwpxw) GetYr() string {
+    return r.Yr
 }
 
-// FetchNpryvxppapmxgwpxwBulkJson fetches data from the 정보공개청구 행정심판 결과현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetInstCd returns the "기관" value.
+func (r *Npryvxppapmxgwpxw) GetInstCd() string {
+    return r.InstCd
+}
+
+// GetSn returns the "일련번호" value.
+func (r *Npryvxppapmxgwpxw) GetSn() string {
+    return r.Sn
+}
+
+// GetIndNm returns the "사건명" value.
+func (r *Npryvxppapmxgwpxw) GetIndNm() string {
+    return r.IndNm
+}
+
+// GetRslnDt returns the "의결(재결)일" value.
+func (r *Npryvxppapmxgwpxw) GetRslnDt() string {
+    return r.RslnDt
+}
+
+// GetOjDemdPn returns the "피청구인" value.
+func (r *Npryvxppapmxgwpxw) GetOjDemdPn() string {
+    return r.OjDemdPn
+}
+
+// GetOrdgRson returns the "주문내용" value.
+func (r *Npryvxppapmxgwpxw) GetOrdgRson() string {
+    return r.OrdgRson
+}
+
+// GetDemdMean returns the "청구취지" value.
+func (r *Npryvxppapmxgwpxw) GetDemdMean() string {
+    return r.DemdMean
+}
+
+// GetJudRsltMth returns the "이유(심판결과요지)" value.
+func (r *Npryvxppapmxgwpxw) GetJudRsltMth() string {
+    return r.JudRsltMth
+}
+
+// NpryvxppapmxgwpxwBuilder is a builder for 정보공개청구 행정심판 결과현황.
+type NpryvxppapmxgwpxwBuilder struct {
+    BaseAPIRequester[*NpryvxppapmxgwpxwParams, Npryvxppapmxgwpxw]
+}
+
+// Next increments the page index.
+func (b *NpryvxppapmxgwpxwBuilder) Next() *NpryvxppapmxgwpxwBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NpryvxppapmxgwpxwBuilder) PageIndex(index int) *NpryvxppapmxgwpxwBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NpryvxppapmxgwpxwBuilder) PageSize(size int) *NpryvxppapmxgwpxwBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Yr sets the 년도 parameter.
+func (b *NpryvxppapmxgwpxwBuilder) Yr(value string) *NpryvxppapmxgwpxwBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// InstCd sets the 기관 parameter.
+func (b *NpryvxppapmxgwpxwBuilder) InstCd(value string) *NpryvxppapmxgwpxwBuilder {
+    b.params.InstCd = value
+    return b
+}
+
+// Sn sets the 일련번호 parameter.
+func (b *NpryvxppapmxgwpxwBuilder) Sn(value string) *NpryvxppapmxgwpxwBuilder {
+    b.params.Sn = value
+    return b
+}
+
+// IndNm sets the 사건명 parameter.
+func (b *NpryvxppapmxgwpxwBuilder) IndNm(value string) *NpryvxppapmxgwpxwBuilder {
+    b.params.IndNm = value
+    return b
+}
+
+// RslnDt sets the 의결(재결)일 parameter.
+func (b *NpryvxppapmxgwpxwBuilder) RslnDt(value string) *NpryvxppapmxgwpxwBuilder {
+    b.params.RslnDt = value
+    return b
+}
+
+// OjDemdPn sets the 피청구인 parameter.
+func (b *NpryvxppapmxgwpxwBuilder) OjDemdPn(value string) *NpryvxppapmxgwpxwBuilder {
+    b.params.OjDemdPn = value
+    return b
+}
+
+// OrdgRson sets the 주문내용 parameter.
+func (b *NpryvxppapmxgwpxwBuilder) OrdgRson(value string) *NpryvxppapmxgwpxwBuilder {
+    b.params.OrdgRson = value
+    return b
+}
+
+// DemdMean sets the 청구취지 parameter.
+func (b *NpryvxppapmxgwpxwBuilder) DemdMean(value string) *NpryvxppapmxgwpxwBuilder {
+    b.params.DemdMean = value
+    return b
+}
+
+// JudRsltMth sets the 이유(심판결과요지) parameter.
+func (b *NpryvxppapmxgwpxwBuilder) JudRsltMth(value string) *NpryvxppapmxgwpxwBuilder {
+    b.params.JudRsltMth = value
+    return b
+}
+
+// Fetch calls the 정보공개청구 행정심판 결과현황 API.
+func (b *NpryvxppapmxgwpxwBuilder) Fetch(ctx context.Context) (Response[Npryvxppapmxgwpxw], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNpryvxppapmxgwpxwBulkJson fetches data from the 정보공개청구 행정심판 결과현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNpryvxppapmxgwpxwBulkJson(
-    ctx context.Context,
-) (Response[Npryvxppapmxgwpxw], error) {
+func (b *NpryvxppapmxgwpxwBuilder) FetchBulkJson(ctx context.Context) (Response[Npryvxppapmxgwpxw], error) {
     return fetchBulkJson[Npryvxppapmxgwpxw](
         ctx,
-        c,
+        b.client,
         ORRHLL000916DN12489InfId,
         "1",
-        NpryvxppapmxgwpxwParams{},
+        *b.params,
     )
+}
+
+// NewNpryvxppapmxgwpxwBuilder creates a new NpryvxppapmxgwpxwBuilder
+func (c *Client) NewNpryvxppapmxgwpxwBuilder() *NpryvxppapmxgwpxwBuilder {
+    return &NpryvxppapmxgwpxwBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NpryvxppapmxgwpxwParams, Npryvxppapmxgwpxw]{
+            client: c,
+            params: &NpryvxppapmxgwpxwParams{},
+            apiResKey: "npryvxppapmxgwpxw",
+        },
+    }
 }

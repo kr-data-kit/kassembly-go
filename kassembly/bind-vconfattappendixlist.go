@@ -33,6 +33,18 @@ type VCONFATTAPPENDIXLISTParams struct {
     ConfId string `query:"CONF_ID" db:"conf_id"`
 }
 
+func (p *VCONFATTAPPENDIXLISTParams) Next()               { p.Index += 1 }
+func (p *VCONFATTAPPENDIXLISTParams) PageIndex(index int) { p.Index = index }
+func (p *VCONFATTAPPENDIXLISTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes VCONFATTAPPENDIXLISTParams as URL query parameters.
+func (p *VCONFATTAPPENDIXLISTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.ConfId != "" {
+        params.Add("CONF_ID", p.ConfId)
+    }
+}
+
 // VCONFATTAPPENDIXLIST is a result struct for 회의록별 부록 정보.
 // API : 회의록별 부록 정보를 제공합니다.
 type VCONFATTAPPENDIXLIST struct {
@@ -58,43 +70,110 @@ type VCONFATTAPPENDIXLIST struct {
     ConferNum string `json:"CONFER_NUM" db:"confer_num"`
 }
 
-// Encode encodes VCONFATTAPPENDIXLISTParams as URL query parameters.
-func (p *VCONFATTAPPENDIXLISTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.ConfId != "" {
-        params.Add("CONF_ID", p.ConfId)
-    }
+// GetConfKnd returns the "회의종류" value.
+func (r *VCONFATTAPPENDIXLIST) GetConfKnd() string {
+    return r.ConfKnd
 }
 
-// FetchVCONFATTAPPENDIXLIST calls the 회의록별 부록 정보 API.
-func (c *KAssembly) FetchVCONFATTAPPENDIXLIST(
-    ctx context.Context,
-    params *VCONFATTAPPENDIXLISTParams,
-) (Response[VCONFATTAPPENDIXLIST], error) {
-    return fetchApi[VCONFATTAPPENDIXLIST](ctx, c, "VCONFATTAPPENDIXLIST", params)
+// GetEraco returns the "대수" value.
+func (r *VCONFATTAPPENDIXLIST) GetEraco() string {
+    return r.Eraco
 }
 
-// IsValid checks the validity of VCONFATTAPPENDIXLISTParams.
-func (p *VCONFATTAPPENDIXLISTParams) IsValid() bool {
-    if p.ConfId == "" {
-        return false
-    }
-    return true
+// GetSess returns the "회기" value.
+func (r *VCONFATTAPPENDIXLIST) GetSess() string {
+    return r.Sess
 }
 
-// FetchVCONFATTAPPENDIXLISTBulkJson fetches data from the 회의록별 부록 정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDgr returns the "차수" value.
+func (r *VCONFATTAPPENDIXLIST) GetDgr() string {
+    return r.Dgr
+}
+
+// GetConfDt returns the "회의일자" value.
+func (r *VCONFATTAPPENDIXLIST) GetConfDt() string {
+    return r.ConfDt
+}
+
+// GetConfId returns the "회의ID" value.
+func (r *VCONFATTAPPENDIXLIST) GetConfId() string {
+    return r.ConfId
+}
+
+// GetFileKnd returns the "파일종류" value.
+func (r *VCONFATTAPPENDIXLIST) GetFileKnd() string {
+    return r.FileKnd
+}
+
+// GetFileCn returns the "파일설명" value.
+func (r *VCONFATTAPPENDIXLIST) GetFileCn() string {
+    return r.FileCn
+}
+
+// GetDownUrl returns the "다운URL" value.
+func (r *VCONFATTAPPENDIXLIST) GetDownUrl() string {
+    return r.DownUrl
+}
+
+// GetConferNum returns the "회의번호" value.
+func (r *VCONFATTAPPENDIXLIST) GetConferNum() string {
+    return r.ConferNum
+}
+
+// VCONFATTAPPENDIXLISTBuilder is a builder for 회의록별 부록 정보.
+type VCONFATTAPPENDIXLISTBuilder struct {
+    BaseAPIRequester[*VCONFATTAPPENDIXLISTParams, VCONFATTAPPENDIXLIST]
+}
+
+// Next increments the page index.
+func (b *VCONFATTAPPENDIXLISTBuilder) Next() *VCONFATTAPPENDIXLISTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *VCONFATTAPPENDIXLISTBuilder) PageIndex(index int) *VCONFATTAPPENDIXLISTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *VCONFATTAPPENDIXLISTBuilder) PageSize(size int) *VCONFATTAPPENDIXLISTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ConfId sets the 회의ID parameter.
+func (b *VCONFATTAPPENDIXLISTBuilder) ConfId(value string) *VCONFATTAPPENDIXLISTBuilder {
+    b.params.ConfId = value
+    return b
+}
+
+// Fetch calls the 회의록별 부록 정보 API.
+func (b *VCONFATTAPPENDIXLISTBuilder) Fetch(ctx context.Context) (Response[VCONFATTAPPENDIXLIST], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchVCONFATTAPPENDIXLISTBulkJson fetches data from the 회의록별 부록 정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchVCONFATTAPPENDIXLISTBulkJson(
-    ctx context.Context,
-) (Response[VCONFATTAPPENDIXLIST], error) {
+func (b *VCONFATTAPPENDIXLISTBuilder) FetchBulkJson(ctx context.Context) (Response[VCONFATTAPPENDIXLIST], error) {
     return fetchBulkJson[VCONFATTAPPENDIXLIST](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11516InfId,
         "1",
-        VCONFATTAPPENDIXLISTParams{},
+        *b.params,
     )
+}
+
+// NewVCONFATTAPPENDIXLISTBuilder creates a new VCONFATTAPPENDIXLISTBuilder
+func (c *Client) NewVCONFATTAPPENDIXLISTBuilder() *VCONFATTAPPENDIXLISTBuilder {
+    return &VCONFATTAPPENDIXLISTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*VCONFATTAPPENDIXLISTParams, VCONFATTAPPENDIXLIST]{
+            client: c,
+            params: &VCONFATTAPPENDIXLISTParams{},
+            apiResKey: "VCONFATTAPPENDIXLIST",
+        },
+    }
 }

@@ -37,6 +37,21 @@ type SPGRPSCHEDULEParams struct {
     ChmDiv string `query:"CHM_DIV" db:"chm_div"`
 }
 
+func (p *SPGRPSCHEDULEParams) Next()               { p.Index += 1 }
+func (p *SPGRPSCHEDULEParams) PageIndex(index int) { p.Index = index }
+func (p *SPGRPSCHEDULEParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes SPGRPSCHEDULEParams as URL query parameters.
+func (p *SPGRPSCHEDULEParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.SchDt != "" {
+        params.Add("SCH_DT", p.SchDt)
+    }
+    if p.ChmDiv != "" {
+        params.Add("CHM_DIV", p.ChmDiv)
+    }
+}
+
 // SPGRPSCHEDULE is a result struct for 의장단 주요일정.
 // API : 의장단 주요일정 정보를 제공합니다.
 type SPGRPSCHEDULE struct {
@@ -50,43 +65,86 @@ type SPGRPSCHEDULE struct {
     SchCn string `json:"SCH_CN" db:"sch_cn"`
 }
 
-// Encode encodes SPGRPSCHEDULEParams as URL query parameters.
-func (p *SPGRPSCHEDULEParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.SchDt != "" {
-        params.Add("SCH_DT", p.SchDt)
-    }
-    if p.ChmDiv != "" {
-        params.Add("CHM_DIV", p.ChmDiv)
-    }
+// GetSchDt returns the "일자" value.
+func (r *SPGRPSCHEDULE) GetSchDt() string {
+    return r.SchDt
 }
 
-// FetchSPGRPSCHEDULE calls the 의장단 주요일정 API.
-func (c *KAssembly) FetchSPGRPSCHEDULE(
-    ctx context.Context,
-    params *SPGRPSCHEDULEParams,
-) (Response[SPGRPSCHEDULE], error) {
-    return fetchApi[SPGRPSCHEDULE](ctx, c, "SPGRPSCHEDULE", params)
+// GetSchTm returns the "시간" value.
+func (r *SPGRPSCHEDULE) GetSchTm() string {
+    return r.SchTm
 }
 
-// IsValid checks the validity of SPGRPSCHEDULEParams.
-func (p *SPGRPSCHEDULEParams) IsValid() bool {
-    return true
+// GetChmDiv returns the "의장단구분(의장, 부의장 구분)" value.
+func (r *SPGRPSCHEDULE) GetChmDiv() string {
+    return r.ChmDiv
 }
 
-// FetchSPGRPSCHEDULEBulkJson fetches data from the 의장단 주요일정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetSchCn returns the "일정내용" value.
+func (r *SPGRPSCHEDULE) GetSchCn() string {
+    return r.SchCn
+}
+
+// SPGRPSCHEDULEBuilder is a builder for 의장단 주요일정.
+type SPGRPSCHEDULEBuilder struct {
+    BaseAPIRequester[*SPGRPSCHEDULEParams, SPGRPSCHEDULE]
+}
+
+// Next increments the page index.
+func (b *SPGRPSCHEDULEBuilder) Next() *SPGRPSCHEDULEBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *SPGRPSCHEDULEBuilder) PageIndex(index int) *SPGRPSCHEDULEBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *SPGRPSCHEDULEBuilder) PageSize(size int) *SPGRPSCHEDULEBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// SchDt sets the 일자 parameter.
+func (b *SPGRPSCHEDULEBuilder) SchDt(value string) *SPGRPSCHEDULEBuilder {
+    b.params.SchDt = value
+    return b
+}
+
+// ChmDiv sets the 의장단구분(의장, 부의장 구분) parameter.
+func (b *SPGRPSCHEDULEBuilder) ChmDiv(value string) *SPGRPSCHEDULEBuilder {
+    b.params.ChmDiv = value
+    return b
+}
+
+// Fetch calls the 의장단 주요일정 API.
+func (b *SPGRPSCHEDULEBuilder) Fetch(ctx context.Context) (Response[SPGRPSCHEDULE], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchSPGRPSCHEDULEBulkJson fetches data from the 의장단 주요일정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchSPGRPSCHEDULEBulkJson(
-    ctx context.Context,
-) (Response[SPGRPSCHEDULE], error) {
+func (b *SPGRPSCHEDULEBuilder) FetchBulkJson(ctx context.Context) (Response[SPGRPSCHEDULE], error) {
     return fetchBulkJson[SPGRPSCHEDULE](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11431InfId,
         "1",
-        SPGRPSCHEDULEParams{},
+        *b.params,
     )
+}
+
+// NewSPGRPSCHEDULEBuilder creates a new SPGRPSCHEDULEBuilder
+func (c *Client) NewSPGRPSCHEDULEBuilder() *SPGRPSCHEDULEBuilder {
+    return &SPGRPSCHEDULEBuilder{
+        BaseAPIRequester: BaseAPIRequester[*SPGRPSCHEDULEParams, SPGRPSCHEDULE]{
+            client: c,
+            params: &SPGRPSCHEDULEParams{},
+            apiResKey: "SPGRPSCHEDULE",
+        },
+    }
 }

@@ -36,6 +36,21 @@ type NcdawwizazvcivannParams struct {
     JbtpNm string `query:"JBTP_NM" db:"jbtp_nm"`
 }
 
+func (p *NcdawwizazvcivannParams) Next()               { p.Index += 1 }
+func (p *NcdawwizazvcivannParams) PageIndex(index int) { p.Index = index }
+func (p *NcdawwizazvcivannParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NcdawwizazvcivannParams as URL query parameters.
+func (p *NcdawwizazvcivannParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Yr != "" {
+        params.Add("YR", p.Yr)
+    }
+    if p.JbtpNm != "" {
+        params.Add("JBTP_NM", p.JbtpNm)
+    }
+}
+
 // Ncdawwizazvcivann is a result struct for 9급 공개경쟁 채용현황.
 // API : 연도별 9급 채용 직류별 채용인원 및 경쟁률 정보를 제공합니다. 
 type Ncdawwizazvcivann struct {
@@ -49,43 +64,86 @@ type Ncdawwizazvcivann struct {
     CmptRt string `json:"CMPT_RT" db:"cmpt_rt"`
 }
 
-// Encode encodes NcdawwizazvcivannParams as URL query parameters.
-func (p *NcdawwizazvcivannParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Yr != "" {
-        params.Add("YR", p.Yr)
-    }
-    if p.JbtpNm != "" {
-        params.Add("JBTP_NM", p.JbtpNm)
-    }
+// GetYr returns the "연도" value.
+func (r *Ncdawwizazvcivann) GetYr() string {
+    return r.Yr
 }
 
-// FetchNcdawwizazvcivann calls the 9급 공개경쟁 채용현황 API.
-func (c *KAssembly) FetchNcdawwizazvcivann(
-    ctx context.Context,
-    params *NcdawwizazvcivannParams,
-) (Response[Ncdawwizazvcivann], error) {
-    return fetchApi[Ncdawwizazvcivann](ctx, c, "ncdawwizazvcivann", params)
+// GetJbtpNm returns the "직류" value.
+func (r *Ncdawwizazvcivann) GetJbtpNm() string {
+    return r.JbtpNm
 }
 
-// IsValid checks the validity of NcdawwizazvcivannParams.
-func (p *NcdawwizazvcivannParams) IsValid() bool {
-    return true
+// GetAdptNop returns the "채용인원" value.
+func (r *Ncdawwizazvcivann) GetAdptNop() string {
+    return r.AdptNop
 }
 
-// FetchNcdawwizazvcivannBulkJson fetches data from the 9급 공개경쟁 채용현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetCmptRt returns the "경쟁률" value.
+func (r *Ncdawwizazvcivann) GetCmptRt() string {
+    return r.CmptRt
+}
+
+// NcdawwizazvcivannBuilder is a builder for 9급 공개경쟁 채용현황.
+type NcdawwizazvcivannBuilder struct {
+    BaseAPIRequester[*NcdawwizazvcivannParams, Ncdawwizazvcivann]
+}
+
+// Next increments the page index.
+func (b *NcdawwizazvcivannBuilder) Next() *NcdawwizazvcivannBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NcdawwizazvcivannBuilder) PageIndex(index int) *NcdawwizazvcivannBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NcdawwizazvcivannBuilder) PageSize(size int) *NcdawwizazvcivannBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Yr sets the 연도 parameter.
+func (b *NcdawwizazvcivannBuilder) Yr(value string) *NcdawwizazvcivannBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// JbtpNm sets the 직류 parameter.
+func (b *NcdawwizazvcivannBuilder) JbtpNm(value string) *NcdawwizazvcivannBuilder {
+    b.params.JbtpNm = value
+    return b
+}
+
+// Fetch calls the 9급 공개경쟁 채용현황 API.
+func (b *NcdawwizazvcivannBuilder) Fetch(ctx context.Context) (Response[Ncdawwizazvcivann], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNcdawwizazvcivannBulkJson fetches data from the 9급 공개경쟁 채용현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNcdawwizazvcivannBulkJson(
-    ctx context.Context,
-) (Response[Ncdawwizazvcivann], error) {
+func (b *NcdawwizazvcivannBuilder) FetchBulkJson(ctx context.Context) (Response[Ncdawwizazvcivann], error) {
     return fetchBulkJson[Ncdawwizazvcivann](
         ctx,
-        c,
+        b.client,
         OTUNFG0008834Q19898InfId,
         "1",
-        NcdawwizazvcivannParams{},
+        *b.params,
     )
+}
+
+// NewNcdawwizazvcivannBuilder creates a new NcdawwizazvcivannBuilder
+func (c *Client) NewNcdawwizazvcivannBuilder() *NcdawwizazvcivannBuilder {
+    return &NcdawwizazvcivannBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NcdawwizazvcivannParams, Ncdawwizazvcivann]{
+            client: c,
+            params: &NcdawwizazvcivannParams{},
+            apiResKey: "ncdawwizazvcivann",
+        },
+    }
 }

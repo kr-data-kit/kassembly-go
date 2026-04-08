@@ -34,6 +34,18 @@ type DIPLOMACYTRENDParams struct {
     DplmTrdTtl string `query:"DPLM_TRD_TTL" db:"dplm_trd_ttl"`
 }
 
+func (p *DIPLOMACYTRENDParams) Next()               { p.Index += 1 }
+func (p *DIPLOMACYTRENDParams) PageIndex(index int) { p.Index = index }
+func (p *DIPLOMACYTRENDParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes DIPLOMACYTRENDParams as URL query parameters.
+func (p *DIPLOMACYTRENDParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.DplmTrdTtl != "" {
+        params.Add("DPLM_TRD_TTL", p.DplmTrdTtl)
+    }
+}
+
 // DIPLOMACYTREND is a result struct for 의회외교 동향.
 // API : 의회외교 동향 정보를 제공합니다.
 type DIPLOMACYTREND struct {
@@ -45,40 +57,75 @@ type DIPLOMACYTREND struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes DIPLOMACYTRENDParams as URL query parameters.
-func (p *DIPLOMACYTRENDParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.DplmTrdTtl != "" {
-        params.Add("DPLM_TRD_TTL", p.DplmTrdTtl)
-    }
+// GetDplmTrdTtl returns the "의회외교 동향 제목" value.
+func (r *DIPLOMACYTREND) GetDplmTrdTtl() string {
+    return r.DplmTrdTtl
 }
 
-// FetchDIPLOMACYTREND calls the 의회외교 동향 API.
-func (c *KAssembly) FetchDIPLOMACYTREND(
-    ctx context.Context,
-    params *DIPLOMACYTRENDParams,
-) (Response[DIPLOMACYTREND], error) {
-    return fetchApi[DIPLOMACYTREND](ctx, c, "DIPLOMACYTREND", params)
+// GetWrtDt returns the "작성일자" value.
+func (r *DIPLOMACYTREND) GetWrtDt() string {
+    return r.WrtDt
 }
 
-// IsValid checks the validity of DIPLOMACYTRENDParams.
-func (p *DIPLOMACYTRENDParams) IsValid() bool {
-    return true
+// GetLinkUrl returns the "링크 URL" value.
+func (r *DIPLOMACYTREND) GetLinkUrl() string {
+    return r.LinkUrl
 }
 
-// FetchDIPLOMACYTRENDBulkJson fetches data from the 의회외교 동향 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// DIPLOMACYTRENDBuilder is a builder for 의회외교 동향.
+type DIPLOMACYTRENDBuilder struct {
+    BaseAPIRequester[*DIPLOMACYTRENDParams, DIPLOMACYTREND]
+}
+
+// Next increments the page index.
+func (b *DIPLOMACYTRENDBuilder) Next() *DIPLOMACYTRENDBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *DIPLOMACYTRENDBuilder) PageIndex(index int) *DIPLOMACYTRENDBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *DIPLOMACYTRENDBuilder) PageSize(size int) *DIPLOMACYTRENDBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// DplmTrdTtl sets the 의회외교 동향 제목 parameter.
+func (b *DIPLOMACYTRENDBuilder) DplmTrdTtl(value string) *DIPLOMACYTRENDBuilder {
+    b.params.DplmTrdTtl = value
+    return b
+}
+
+// Fetch calls the 의회외교 동향 API.
+func (b *DIPLOMACYTRENDBuilder) Fetch(ctx context.Context) (Response[DIPLOMACYTREND], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchDIPLOMACYTRENDBulkJson fetches data from the 의회외교 동향 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchDIPLOMACYTRENDBulkJson(
-    ctx context.Context,
-) (Response[DIPLOMACYTREND], error) {
+func (b *DIPLOMACYTRENDBuilder) FetchBulkJson(ctx context.Context) (Response[DIPLOMACYTREND], error) {
     return fetchBulkJson[DIPLOMACYTREND](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11438InfId,
         "1",
-        DIPLOMACYTRENDParams{},
+        *b.params,
     )
+}
+
+// NewDIPLOMACYTRENDBuilder creates a new DIPLOMACYTRENDBuilder
+func (c *Client) NewDIPLOMACYTRENDBuilder() *DIPLOMACYTRENDBuilder {
+    return &DIPLOMACYTRENDBuilder{
+        BaseAPIRequester: BaseAPIRequester[*DIPLOMACYTRENDParams, DIPLOMACYTREND]{
+            client: c,
+            params: &DIPLOMACYTRENDParams{},
+            apiResKey: "DIPLOMACYTREND",
+        },
+    }
 }

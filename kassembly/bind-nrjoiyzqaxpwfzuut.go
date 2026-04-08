@@ -33,6 +33,18 @@ type NrjoiyzqaxpwfzuutParams struct {
     VTitle string `query:"V_TITLE" db:"v_title"`
 }
 
+func (p *NrjoiyzqaxpwfzuutParams) Next()               { p.Index += 1 }
+func (p *NrjoiyzqaxpwfzuutParams) PageIndex(index int) { p.Index = index }
+func (p *NrjoiyzqaxpwfzuutParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NrjoiyzqaxpwfzuutParams as URL query parameters.
+func (p *NrjoiyzqaxpwfzuutParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.VTitle != "" {
+        params.Add("V_TITLE", p.VTitle)
+    }
+}
+
 // Nrjoiyzqaxpwfzuut is a result struct for 국회뉴스ON_외부기고.
 // API : 바르고 공정한 국회소식인 국회뉴스ON의 "외부기고" 와 관련된 뉴스 정보를 제공합니다. 
 type Nrjoiyzqaxpwfzuut struct {
@@ -48,40 +60,85 @@ type Nrjoiyzqaxpwfzuut struct {
     VBody string `json:"V_BODY" db:"v_body"`
 }
 
-// Encode encodes NrjoiyzqaxpwfzuutParams as URL query parameters.
-func (p *NrjoiyzqaxpwfzuutParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.VTitle != "" {
-        params.Add("V_TITLE", p.VTitle)
-    }
+// GetVTitle returns the "제목" value.
+func (r *Nrjoiyzqaxpwfzuut) GetVTitle() string {
+    return r.VTitle
 }
 
-// FetchNrjoiyzqaxpwfzuut calls the 국회뉴스ON_외부기고 API.
-func (c *KAssembly) FetchNrjoiyzqaxpwfzuut(
-    ctx context.Context,
-    params *NrjoiyzqaxpwfzuutParams,
-) (Response[Nrjoiyzqaxpwfzuut], error) {
-    return fetchApi[Nrjoiyzqaxpwfzuut](ctx, c, "nrjoiyzqaxpwfzuut", params)
+// GetUrlLink returns the "기사 URL" value.
+func (r *Nrjoiyzqaxpwfzuut) GetUrlLink() string {
+    return r.UrlLink
 }
 
-// IsValid checks the validity of NrjoiyzqaxpwfzuutParams.
-func (p *NrjoiyzqaxpwfzuutParams) IsValid() bool {
-    return true
+// GetDateLastmodified returns the "최종수정일" value.
+func (r *Nrjoiyzqaxpwfzuut) GetDateLastmodified() string {
+    return r.DateLastmodified
 }
 
-// FetchNrjoiyzqaxpwfzuutBulkJson fetches data from the 국회뉴스ON_외부기고 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDateReleased returns the "기사작성일" value.
+func (r *Nrjoiyzqaxpwfzuut) GetDateReleased() string {
+    return r.DateReleased
+}
+
+// GetVBody returns the "기사내용" value.
+func (r *Nrjoiyzqaxpwfzuut) GetVBody() string {
+    return r.VBody
+}
+
+// NrjoiyzqaxpwfzuutBuilder is a builder for 국회뉴스ON_외부기고.
+type NrjoiyzqaxpwfzuutBuilder struct {
+    BaseAPIRequester[*NrjoiyzqaxpwfzuutParams, Nrjoiyzqaxpwfzuut]
+}
+
+// Next increments the page index.
+func (b *NrjoiyzqaxpwfzuutBuilder) Next() *NrjoiyzqaxpwfzuutBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NrjoiyzqaxpwfzuutBuilder) PageIndex(index int) *NrjoiyzqaxpwfzuutBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NrjoiyzqaxpwfzuutBuilder) PageSize(size int) *NrjoiyzqaxpwfzuutBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// VTitle sets the 제목 parameter.
+func (b *NrjoiyzqaxpwfzuutBuilder) VTitle(value string) *NrjoiyzqaxpwfzuutBuilder {
+    b.params.VTitle = value
+    return b
+}
+
+// Fetch calls the 국회뉴스ON_외부기고 API.
+func (b *NrjoiyzqaxpwfzuutBuilder) Fetch(ctx context.Context) (Response[Nrjoiyzqaxpwfzuut], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNrjoiyzqaxpwfzuutBulkJson fetches data from the 국회뉴스ON_외부기고 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNrjoiyzqaxpwfzuutBulkJson(
-    ctx context.Context,
-) (Response[Nrjoiyzqaxpwfzuut], error) {
+func (b *NrjoiyzqaxpwfzuutBuilder) FetchBulkJson(ctx context.Context) (Response[Nrjoiyzqaxpwfzuut], error) {
     return fetchBulkJson[Nrjoiyzqaxpwfzuut](
         ctx,
-        c,
+        b.client,
         O4UTN7000934TV19125InfId,
         "1",
-        NrjoiyzqaxpwfzuutParams{},
+        *b.params,
     )
+}
+
+// NewNrjoiyzqaxpwfzuutBuilder creates a new NrjoiyzqaxpwfzuutBuilder
+func (c *Client) NewNrjoiyzqaxpwfzuutBuilder() *NrjoiyzqaxpwfzuutBuilder {
+    return &NrjoiyzqaxpwfzuutBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NrjoiyzqaxpwfzuutParams, Nrjoiyzqaxpwfzuut]{
+            client: c,
+            params: &NrjoiyzqaxpwfzuutParams{},
+            apiResKey: "nrjoiyzqaxpwfzuut",
+        },
+    }
 }

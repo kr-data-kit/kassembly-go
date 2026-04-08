@@ -54,32 +54,9 @@ type NgktubbaavswhlnleParams struct {
     DcsNtcDt string `query:"DCS_NTC_DT" db:"dcs_ntc_dt"`
 }
 
-// Ngktubbaavswhlnle is a result struct for 국회사무처 정보공개청구 처리현황 목록.
-// API : 국회사무처의 정보공개 처리현황을 제공합니다.
-type Ngktubbaavswhlnle struct {
-    // Yr : 년도
-    Yr string `json:"YR" db:"yr"`
-    // Sn : 일련번호
-    Sn string `json:"SN" db:"sn"`
-    // DemdRson : 청구사항>청구내용
-    DemdRson string `json:"DEMD_RSON" db:"demd_rson"`
-    // OpbFomNm : 청구사항>공개형태
-    OpbFomNm string `json:"OPB_FOM_NM" db:"opb_fom_nm"`
-    // ChrgDeptNm : 결정내용>담당부서
-    ChrgDeptNm string `json:"CHRG_DEPT_NM" db:"chrg_dept_nm"`
-    // DcsDiv : 결정내용>결정구분
-    DcsDiv string `json:"DCS_DIV" db:"dcs_div"`
-    // OpbRson : 결정내용>공개내용
-    OpbRson string `json:"OPB_RSON" db:"opb_rson"`
-    // ClsdRson : 결정내용>비공개(부분공개) 내용 및 사유
-    ClsdRson string `json:"CLSD_RSON" db:"clsd_rson"`
-    // DcsNtcDt : 결정내용>결정통지일자
-    DcsNtcDt string `json:"DCS_NTC_DT" db:"dcs_ntc_dt"`
-    // OpbDt : 처리사항>공개일자
-    OpbDt string `json:"OPB_DT" db:"opb_dt"`
-    // OpbMth : 처리사항>공개방법
-    OpbMth string `json:"OPB_MTH" db:"opb_mth"`
-}
+func (p *NgktubbaavswhlnleParams) Next()               { p.Index += 1 }
+func (p *NgktubbaavswhlnleParams) PageIndex(index int) { p.Index = index }
+func (p *NgktubbaavswhlnleParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NgktubbaavswhlnleParams as URL query parameters.
 func (p *NgktubbaavswhlnleParams) Encode(params *url.Values) {
@@ -110,32 +87,184 @@ func (p *NgktubbaavswhlnleParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNgktubbaavswhlnle calls the 국회사무처 정보공개청구 처리현황 목록 API.
-func (c *KAssembly) FetchNgktubbaavswhlnle(
-    ctx context.Context,
-    params *NgktubbaavswhlnleParams,
-) (Response[Ngktubbaavswhlnle], error) {
-    return fetchApi[Ngktubbaavswhlnle](ctx, c, "ngktubbaavswhlnle", params)
+// Ngktubbaavswhlnle is a result struct for 국회사무처 정보공개청구 처리현황 목록.
+// API : 국회사무처의 정보공개 처리현황을 제공합니다.
+type Ngktubbaavswhlnle struct {
+    // Yr : 년도
+    Yr string `json:"YR" db:"yr"`
+    // Sn : 일련번호
+    Sn string `json:"SN" db:"sn"`
+    // DemdRson : 청구사항>청구내용
+    DemdRson string `json:"DEMD_RSON" db:"demd_rson"`
+    // OpbFomNm : 청구사항>공개형태
+    OpbFomNm string `json:"OPB_FOM_NM" db:"opb_fom_nm"`
+    // ChrgDeptNm : 결정내용>담당부서
+    ChrgDeptNm string `json:"CHRG_DEPT_NM" db:"chrg_dept_nm"`
+    // DcsDiv : 결정내용>결정구분
+    DcsDiv string `json:"DCS_DIV" db:"dcs_div"`
+    // OpbRson : 결정내용>공개내용
+    OpbRson string `json:"OPB_RSON" db:"opb_rson"`
+    // ClsdRson : 결정내용>비공개(부분공개) 내용 및 사유
+    ClsdRson string `json:"CLSD_RSON" db:"clsd_rson"`
+    // DcsNtcDt : 결정내용>결정통지일자
+    DcsNtcDt string `json:"DCS_NTC_DT" db:"dcs_ntc_dt"`
+    // OpbDt : 처리사항>공개일자
+    OpbDt string `json:"OPB_DT" db:"opb_dt"`
+    // OpbMth : 처리사항>공개방법
+    OpbMth string `json:"OPB_MTH" db:"opb_mth"`
 }
 
-// IsValid checks the validity of NgktubbaavswhlnleParams.
-func (p *NgktubbaavswhlnleParams) IsValid() bool {
-    return true
+// GetYr returns the "년도" value.
+func (r *Ngktubbaavswhlnle) GetYr() string {
+    return r.Yr
 }
 
-// FetchNgktubbaavswhlnleBulkJson fetches data from the 국회사무처 정보공개청구 처리현황 목록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetSn returns the "일련번호" value.
+func (r *Ngktubbaavswhlnle) GetSn() string {
+    return r.Sn
+}
+
+// GetDemdRson returns the "청구사항>청구내용" value.
+func (r *Ngktubbaavswhlnle) GetDemdRson() string {
+    return r.DemdRson
+}
+
+// GetOpbFomNm returns the "청구사항>공개형태" value.
+func (r *Ngktubbaavswhlnle) GetOpbFomNm() string {
+    return r.OpbFomNm
+}
+
+// GetChrgDeptNm returns the "결정내용>담당부서" value.
+func (r *Ngktubbaavswhlnle) GetChrgDeptNm() string {
+    return r.ChrgDeptNm
+}
+
+// GetDcsDiv returns the "결정내용>결정구분" value.
+func (r *Ngktubbaavswhlnle) GetDcsDiv() string {
+    return r.DcsDiv
+}
+
+// GetOpbRson returns the "결정내용>공개내용" value.
+func (r *Ngktubbaavswhlnle) GetOpbRson() string {
+    return r.OpbRson
+}
+
+// GetClsdRson returns the "결정내용>비공개(부분공개) 내용 및 사유" value.
+func (r *Ngktubbaavswhlnle) GetClsdRson() string {
+    return r.ClsdRson
+}
+
+// GetDcsNtcDt returns the "결정내용>결정통지일자" value.
+func (r *Ngktubbaavswhlnle) GetDcsNtcDt() string {
+    return r.DcsNtcDt
+}
+
+// GetOpbDt returns the "처리사항>공개일자" value.
+func (r *Ngktubbaavswhlnle) GetOpbDt() string {
+    return r.OpbDt
+}
+
+// GetOpbMth returns the "처리사항>공개방법" value.
+func (r *Ngktubbaavswhlnle) GetOpbMth() string {
+    return r.OpbMth
+}
+
+// NgktubbaavswhlnleBuilder is a builder for 국회사무처 정보공개청구 처리현황 목록.
+type NgktubbaavswhlnleBuilder struct {
+    BaseAPIRequester[*NgktubbaavswhlnleParams, Ngktubbaavswhlnle]
+}
+
+// Next increments the page index.
+func (b *NgktubbaavswhlnleBuilder) Next() *NgktubbaavswhlnleBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NgktubbaavswhlnleBuilder) PageIndex(index int) *NgktubbaavswhlnleBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NgktubbaavswhlnleBuilder) PageSize(size int) *NgktubbaavswhlnleBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Yr sets the 년도 parameter.
+func (b *NgktubbaavswhlnleBuilder) Yr(value string) *NgktubbaavswhlnleBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// Sn sets the 일련번호 parameter.
+func (b *NgktubbaavswhlnleBuilder) Sn(value string) *NgktubbaavswhlnleBuilder {
+    b.params.Sn = value
+    return b
+}
+
+// DemdRson sets the 청구사항>청구내용 parameter.
+func (b *NgktubbaavswhlnleBuilder) DemdRson(value string) *NgktubbaavswhlnleBuilder {
+    b.params.DemdRson = value
+    return b
+}
+
+// ChrgDeptNm sets the 결정내용>담당부서 parameter.
+func (b *NgktubbaavswhlnleBuilder) ChrgDeptNm(value string) *NgktubbaavswhlnleBuilder {
+    b.params.ChrgDeptNm = value
+    return b
+}
+
+// DcsDiv sets the 결정내용>결정구분 parameter.
+func (b *NgktubbaavswhlnleBuilder) DcsDiv(value string) *NgktubbaavswhlnleBuilder {
+    b.params.DcsDiv = value
+    return b
+}
+
+// OpbRson sets the 결정내용>공개내용 parameter.
+func (b *NgktubbaavswhlnleBuilder) OpbRson(value string) *NgktubbaavswhlnleBuilder {
+    b.params.OpbRson = value
+    return b
+}
+
+// ClsdRson sets the 결정내용>비공개(부분공개) 내용 및 사유 parameter.
+func (b *NgktubbaavswhlnleBuilder) ClsdRson(value string) *NgktubbaavswhlnleBuilder {
+    b.params.ClsdRson = value
+    return b
+}
+
+// DcsNtcDt sets the 결정내용>결정통지일자 parameter.
+func (b *NgktubbaavswhlnleBuilder) DcsNtcDt(value string) *NgktubbaavswhlnleBuilder {
+    b.params.DcsNtcDt = value
+    return b
+}
+
+// Fetch calls the 국회사무처 정보공개청구 처리현황 목록 API.
+func (b *NgktubbaavswhlnleBuilder) Fetch(ctx context.Context) (Response[Ngktubbaavswhlnle], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNgktubbaavswhlnleBulkJson fetches data from the 국회사무처 정보공개청구 처리현황 목록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNgktubbaavswhlnleBulkJson(
-    ctx context.Context,
-) (Response[Ngktubbaavswhlnle], error) {
+func (b *NgktubbaavswhlnleBuilder) FetchBulkJson(ctx context.Context) (Response[Ngktubbaavswhlnle], error) {
     return fetchBulkJson[Ngktubbaavswhlnle](
         ctx,
-        c,
+        b.client,
         O6MZOL000912ZG15427InfId,
         "1",
-        NgktubbaavswhlnleParams{},
+        *b.params,
     )
+}
+
+// NewNgktubbaavswhlnleBuilder creates a new NgktubbaavswhlnleBuilder
+func (c *Client) NewNgktubbaavswhlnleBuilder() *NgktubbaavswhlnleBuilder {
+    return &NgktubbaavswhlnleBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NgktubbaavswhlnleParams, Ngktubbaavswhlnle]{
+            client: c,
+            params: &NgktubbaavswhlnleParams{},
+            apiResKey: "ngktubbaavswhlnle",
+        },
+    }
 }

@@ -39,20 +39,9 @@ type NpggiwnfaihlruysoParams struct {
     PublishDt string `query:"PUBLISH_DT" db:"publish_dt"`
 }
 
-// Npggiwnfaihlruyso is a result struct for 국회의원 정책자료실.
-// API : 국회도서관에서 제공하는 국회의원 정책자료집 원문 열람 및 파일입니다. 
-type Npggiwnfaihlruyso struct {
-    // Title : 제목
-    Title string `json:"TITLE" db:"title"`
-    // Publisher : 발행처
-    Publisher string `json:"PUBLISHER" db:"publisher"`
-    // DetailViewUrl : 상세보기URL
-    DetailViewUrl string `json:"DETAIL_VIEW_URL" db:"detail_view_url"`
-    // UpdateDt : 수정일
-    UpdateDt string `json:"UPDATE_DT" db:"update_dt"`
-    // PublishDt : 발행년
-    PublishDt string `json:"PUBLISH_DT" db:"publish_dt"`
-}
+func (p *NpggiwnfaihlruysoParams) Next()               { p.Index += 1 }
+func (p *NpggiwnfaihlruysoParams) PageIndex(index int) { p.Index = index }
+func (p *NpggiwnfaihlruysoParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NpggiwnfaihlruysoParams as URL query parameters.
 func (p *NpggiwnfaihlruysoParams) Encode(params *url.Values) {
@@ -68,32 +57,112 @@ func (p *NpggiwnfaihlruysoParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNpggiwnfaihlruyso calls the 국회의원 정책자료실 API.
-func (c *KAssembly) FetchNpggiwnfaihlruyso(
-    ctx context.Context,
-    params *NpggiwnfaihlruysoParams,
-) (Response[Npggiwnfaihlruyso], error) {
-    return fetchApi[Npggiwnfaihlruyso](ctx, c, "npggiwnfaihlruyso", params)
+// Npggiwnfaihlruyso is a result struct for 국회의원 정책자료실.
+// API : 국회도서관에서 제공하는 국회의원 정책자료집 원문 열람 및 파일입니다. 
+type Npggiwnfaihlruyso struct {
+    // Title : 제목
+    Title string `json:"TITLE" db:"title"`
+    // Publisher : 발행처
+    Publisher string `json:"PUBLISHER" db:"publisher"`
+    // DetailViewUrl : 상세보기URL
+    DetailViewUrl string `json:"DETAIL_VIEW_URL" db:"detail_view_url"`
+    // UpdateDt : 수정일
+    UpdateDt string `json:"UPDATE_DT" db:"update_dt"`
+    // PublishDt : 발행년
+    PublishDt string `json:"PUBLISH_DT" db:"publish_dt"`
 }
 
-// IsValid checks the validity of NpggiwnfaihlruysoParams.
-func (p *NpggiwnfaihlruysoParams) IsValid() bool {
-    return true
+// GetTitle returns the "제목" value.
+func (r *Npggiwnfaihlruyso) GetTitle() string {
+    return r.Title
 }
 
-// FetchNpggiwnfaihlruysoBulkJson fetches data from the 국회의원 정책자료실 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetPublisher returns the "발행처" value.
+func (r *Npggiwnfaihlruyso) GetPublisher() string {
+    return r.Publisher
+}
+
+// GetDetailViewUrl returns the "상세보기URL" value.
+func (r *Npggiwnfaihlruyso) GetDetailViewUrl() string {
+    return r.DetailViewUrl
+}
+
+// GetUpdateDt returns the "수정일" value.
+func (r *Npggiwnfaihlruyso) GetUpdateDt() string {
+    return r.UpdateDt
+}
+
+// GetPublishDt returns the "발행년" value.
+func (r *Npggiwnfaihlruyso) GetPublishDt() string {
+    return r.PublishDt
+}
+
+// NpggiwnfaihlruysoBuilder is a builder for 국회의원 정책자료실.
+type NpggiwnfaihlruysoBuilder struct {
+    BaseAPIRequester[*NpggiwnfaihlruysoParams, Npggiwnfaihlruyso]
+}
+
+// Next increments the page index.
+func (b *NpggiwnfaihlruysoBuilder) Next() *NpggiwnfaihlruysoBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NpggiwnfaihlruysoBuilder) PageIndex(index int) *NpggiwnfaihlruysoBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NpggiwnfaihlruysoBuilder) PageSize(size int) *NpggiwnfaihlruysoBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Title sets the 제목 parameter.
+func (b *NpggiwnfaihlruysoBuilder) Title(value string) *NpggiwnfaihlruysoBuilder {
+    b.params.Title = value
+    return b
+}
+
+// Publisher sets the 발행처 parameter.
+func (b *NpggiwnfaihlruysoBuilder) Publisher(value string) *NpggiwnfaihlruysoBuilder {
+    b.params.Publisher = value
+    return b
+}
+
+// PublishDt sets the 발행년 parameter.
+func (b *NpggiwnfaihlruysoBuilder) PublishDt(value string) *NpggiwnfaihlruysoBuilder {
+    b.params.PublishDt = value
+    return b
+}
+
+// Fetch calls the 국회의원 정책자료실 API.
+func (b *NpggiwnfaihlruysoBuilder) Fetch(ctx context.Context) (Response[Npggiwnfaihlruyso], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNpggiwnfaihlruysoBulkJson fetches data from the 국회의원 정책자료실 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNpggiwnfaihlruysoBulkJson(
-    ctx context.Context,
-) (Response[Npggiwnfaihlruyso], error) {
+func (b *NpggiwnfaihlruysoBuilder) FetchBulkJson(ctx context.Context) (Response[Npggiwnfaihlruyso], error) {
     return fetchBulkJson[Npggiwnfaihlruyso](
         ctx,
-        c,
+        b.client,
         OJ2LTJ001101KO19739InfId,
         "1",
-        NpggiwnfaihlruysoParams{},
+        *b.params,
     )
+}
+
+// NewNpggiwnfaihlruysoBuilder creates a new NpggiwnfaihlruysoBuilder
+func (c *Client) NewNpggiwnfaihlruysoBuilder() *NpggiwnfaihlruysoBuilder {
+    return &NpggiwnfaihlruysoBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NpggiwnfaihlruysoParams, Npggiwnfaihlruyso]{
+            client: c,
+            params: &NpggiwnfaihlruysoParams{},
+            apiResKey: "npggiwnfaihlruyso",
+        },
+    }
 }

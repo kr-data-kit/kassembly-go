@@ -43,20 +43,9 @@ type NpfoswpxawimahqltParams struct {
     EtcChar11 string `query:"ETC_CHAR11" db:"etc_char11"`
 }
 
-// Npfoswpxawimahqlt is a result struct for 국회문화극장 공연 일정.
-// API : 국회에서 주최하는 공연 관련 정보를 제공합니다. 
-type Npfoswpxawimahqlt struct {
-    // ArticleTitle : 제목
-    ArticleTitle string `json:"ARTICLE_TITLE" db:"article_title"`
-    // ReDt : 관람예약
-    ReDt string `json:"RE_DT" db:"re_dt"`
-    // Dt : 일시
-    Dt string `json:"DT" db:"dt"`
-    // EtcChar11 : 장소
-    EtcChar11 string `json:"ETC_CHAR11" db:"etc_char11"`
-    // LinkUrl : 링크주소
-    LinkUrl string `json:"LINK_URL" db:"link_url"`
-}
+func (p *NpfoswpxawimahqltParams) Next()               { p.Index += 1 }
+func (p *NpfoswpxawimahqltParams) PageIndex(index int) { p.Index = index }
+func (p *NpfoswpxawimahqltParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NpfoswpxawimahqltParams as URL query parameters.
 func (p *NpfoswpxawimahqltParams) Encode(params *url.Values) {
@@ -75,32 +64,118 @@ func (p *NpfoswpxawimahqltParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNpfoswpxawimahqlt calls the 국회문화극장 공연 일정 API.
-func (c *KAssembly) FetchNpfoswpxawimahqlt(
-    ctx context.Context,
-    params *NpfoswpxawimahqltParams,
-) (Response[Npfoswpxawimahqlt], error) {
-    return fetchApi[Npfoswpxawimahqlt](ctx, c, "npfoswpxawimahqlt", params)
+// Npfoswpxawimahqlt is a result struct for 국회문화극장 공연 일정.
+// API : 국회에서 주최하는 공연 관련 정보를 제공합니다. 
+type Npfoswpxawimahqlt struct {
+    // ArticleTitle : 제목
+    ArticleTitle string `json:"ARTICLE_TITLE" db:"article_title"`
+    // ReDt : 관람예약
+    ReDt string `json:"RE_DT" db:"re_dt"`
+    // Dt : 일시
+    Dt string `json:"DT" db:"dt"`
+    // EtcChar11 : 장소
+    EtcChar11 string `json:"ETC_CHAR11" db:"etc_char11"`
+    // LinkUrl : 링크주소
+    LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// IsValid checks the validity of NpfoswpxawimahqltParams.
-func (p *NpfoswpxawimahqltParams) IsValid() bool {
-    return true
+// GetArticleTitle returns the "제목" value.
+func (r *Npfoswpxawimahqlt) GetArticleTitle() string {
+    return r.ArticleTitle
 }
 
-// FetchNpfoswpxawimahqltBulkJson fetches data from the 국회문화극장 공연 일정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetReDt returns the "관람예약" value.
+func (r *Npfoswpxawimahqlt) GetReDt() string {
+    return r.ReDt
+}
+
+// GetDt returns the "일시" value.
+func (r *Npfoswpxawimahqlt) GetDt() string {
+    return r.Dt
+}
+
+// GetEtcChar11 returns the "장소" value.
+func (r *Npfoswpxawimahqlt) GetEtcChar11() string {
+    return r.EtcChar11
+}
+
+// GetLinkUrl returns the "링크주소" value.
+func (r *Npfoswpxawimahqlt) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NpfoswpxawimahqltBuilder is a builder for 국회문화극장 공연 일정.
+type NpfoswpxawimahqltBuilder struct {
+    BaseAPIRequester[*NpfoswpxawimahqltParams, Npfoswpxawimahqlt]
+}
+
+// Next increments the page index.
+func (b *NpfoswpxawimahqltBuilder) Next() *NpfoswpxawimahqltBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NpfoswpxawimahqltBuilder) PageIndex(index int) *NpfoswpxawimahqltBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NpfoswpxawimahqltBuilder) PageSize(size int) *NpfoswpxawimahqltBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ArticleTitle sets the 제목 parameter.
+func (b *NpfoswpxawimahqltBuilder) ArticleTitle(value string) *NpfoswpxawimahqltBuilder {
+    b.params.ArticleTitle = value
+    return b
+}
+
+// ReDt sets the 관람예약 parameter.
+func (b *NpfoswpxawimahqltBuilder) ReDt(value string) *NpfoswpxawimahqltBuilder {
+    b.params.ReDt = value
+    return b
+}
+
+// Dt sets the 일시 parameter.
+func (b *NpfoswpxawimahqltBuilder) Dt(value string) *NpfoswpxawimahqltBuilder {
+    b.params.Dt = value
+    return b
+}
+
+// EtcChar11 sets the 장소 parameter.
+func (b *NpfoswpxawimahqltBuilder) EtcChar11(value string) *NpfoswpxawimahqltBuilder {
+    b.params.EtcChar11 = value
+    return b
+}
+
+// Fetch calls the 국회문화극장 공연 일정 API.
+func (b *NpfoswpxawimahqltBuilder) Fetch(ctx context.Context) (Response[Npfoswpxawimahqlt], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNpfoswpxawimahqltBulkJson fetches data from the 국회문화극장 공연 일정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNpfoswpxawimahqltBulkJson(
-    ctx context.Context,
-) (Response[Npfoswpxawimahqlt], error) {
+func (b *NpfoswpxawimahqltBuilder) FetchBulkJson(ctx context.Context) (Response[Npfoswpxawimahqlt], error) {
     return fetchBulkJson[Npfoswpxawimahqlt](
         ctx,
-        c,
+        b.client,
         OSKTB0000948E917810InfId,
         "1",
-        NpfoswpxawimahqltParams{},
+        *b.params,
     )
+}
+
+// NewNpfoswpxawimahqltBuilder creates a new NpfoswpxawimahqltBuilder
+func (c *Client) NewNpfoswpxawimahqltBuilder() *NpfoswpxawimahqltBuilder {
+    return &NpfoswpxawimahqltBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NpfoswpxawimahqltParams, Npfoswpxawimahqlt]{
+            client: c,
+            params: &NpfoswpxawimahqltParams{},
+            apiResKey: "npfoswpxawimahqlt",
+        },
+    }
 }

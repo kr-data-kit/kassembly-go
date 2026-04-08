@@ -34,6 +34,18 @@ type PTTINFOPPSRParams struct {
     PttId string `query:"PTT_ID" db:"ptt_id"`
 }
 
+func (p *PTTINFOPPSRParams) Next()               { p.Index += 1 }
+func (p *PTTINFOPPSRParams) PageIndex(index int) { p.Index = index }
+func (p *PTTINFOPPSRParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes PTTINFOPPSRParams as URL query parameters.
+func (p *PTTINFOPPSRParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.PttId != "" {
+        params.Add("PTT_ID", p.PttId)
+    }
+}
+
 // PTTINFOPPSR is a result struct for 청원 소개의원 정보.
 // API : 청원 소개의원의 정보를 제공합니다.
 type PTTINFOPPSR struct {
@@ -49,43 +61,85 @@ type PTTINFOPPSR struct {
     IntdAsblmNm string `json:"INTD_ASBLM_NM" db:"intd_asblm_nm"`
 }
 
-// Encode encodes PTTINFOPPSRParams as URL query parameters.
-func (p *PTTINFOPPSRParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.PttId != "" {
-        params.Add("PTT_ID", p.PttId)
-    }
+// GetPttId returns the "청원ID" value.
+func (r *PTTINFOPPSR) GetPttId() string {
+    return r.PttId
 }
 
-// FetchPTTINFOPPSR calls the 청원 소개의원 정보 API.
-func (c *KAssembly) FetchPTTINFOPPSR(
-    ctx context.Context,
-    params *PTTINFOPPSRParams,
-) (Response[PTTINFOPPSR], error) {
-    return fetchApi[PTTINFOPPSR](ctx, c, "PTTINFOPPSR", params)
+// GetPttNo returns the "청원번호" value.
+func (r *PTTINFOPPSR) GetPttNo() string {
+    return r.PttNo
 }
 
-// IsValid checks the validity of PTTINFOPPSRParams.
-func (p *PTTINFOPPSRParams) IsValid() bool {
-    if p.PttId == "" {
-        return false
-    }
-    return true
+// GetPttrNm returns the "청원자명" value.
+func (r *PTTINFOPPSR) GetPttrNm() string {
+    return r.PttrNm
 }
 
-// FetchPTTINFOPPSRBulkJson fetches data from the 청원 소개의원 정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetRepDiv returns the "대표구분" value.
+func (r *PTTINFOPPSR) GetRepDiv() string {
+    return r.RepDiv
+}
+
+// GetIntdAsblmNm returns the "소개의원명" value.
+func (r *PTTINFOPPSR) GetIntdAsblmNm() string {
+    return r.IntdAsblmNm
+}
+
+// PTTINFOPPSRBuilder is a builder for 청원 소개의원 정보.
+type PTTINFOPPSRBuilder struct {
+    BaseAPIRequester[*PTTINFOPPSRParams, PTTINFOPPSR]
+}
+
+// Next increments the page index.
+func (b *PTTINFOPPSRBuilder) Next() *PTTINFOPPSRBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *PTTINFOPPSRBuilder) PageIndex(index int) *PTTINFOPPSRBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *PTTINFOPPSRBuilder) PageSize(size int) *PTTINFOPPSRBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// PttId sets the 청원ID parameter.
+func (b *PTTINFOPPSRBuilder) PttId(value string) *PTTINFOPPSRBuilder {
+    b.params.PttId = value
+    return b
+}
+
+// Fetch calls the 청원 소개의원 정보 API.
+func (b *PTTINFOPPSRBuilder) Fetch(ctx context.Context) (Response[PTTINFOPPSR], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchPTTINFOPPSRBulkJson fetches data from the 청원 소개의원 정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchPTTINFOPPSRBulkJson(
-    ctx context.Context,
-) (Response[PTTINFOPPSR], error) {
+func (b *PTTINFOPPSRBuilder) FetchBulkJson(ctx context.Context) (Response[PTTINFOPPSR], error) {
     return fetchBulkJson[PTTINFOPPSR](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11486InfId,
         "1",
-        PTTINFOPPSRParams{},
+        *b.params,
     )
+}
+
+// NewPTTINFOPPSRBuilder creates a new PTTINFOPPSRBuilder
+func (c *Client) NewPTTINFOPPSRBuilder() *PTTINFOPPSRBuilder {
+    return &PTTINFOPPSRBuilder{
+        BaseAPIRequester: BaseAPIRequester[*PTTINFOPPSRParams, PTTINFOPPSR]{
+            client: c,
+            params: &PTTINFOPPSRParams{},
+            apiResKey: "PTTINFOPPSR",
+        },
+    }
 }

@@ -46,6 +46,30 @@ type NmkoorezaqwzfsixyParams struct {
     EduDt string `query:"EDU_DT" db:"edu_dt"`
 }
 
+func (p *NmkoorezaqwzfsixyParams) Next()               { p.Index += 1 }
+func (p *NmkoorezaqwzfsixyParams) PageIndex(index int) { p.Index = index }
+func (p *NmkoorezaqwzfsixyParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NmkoorezaqwzfsixyParams as URL query parameters.
+func (p *NmkoorezaqwzfsixyParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.EduTitleNm != "" {
+        params.Add("EDU_TITLE_NM", p.EduTitleNm)
+    }
+    if p.EduOjr != "" {
+        params.Add("EDU_OJR", p.EduOjr)
+    }
+    if p.EduPlcNm != "" {
+        params.Add("EDU_PLC_NM", p.EduPlcNm)
+    }
+    if p.EduGubunNm != "" {
+        params.Add("EDU_GUBUN_NM", p.EduGubunNm)
+    }
+    if p.EduDt != "" {
+        params.Add("EDU_DT", p.EduDt)
+    }
+}
+
 // Nmkoorezaqwzfsixy is a result struct for 지방의회 연수 교육일정.
 // API : 지방의회연수 월별 교육일정 정보를 제공합니다. 
 type Nmkoorezaqwzfsixy struct {
@@ -73,52 +97,139 @@ type Nmkoorezaqwzfsixy struct {
     EduAplCncDt string `json:"EDU_APL_CNC_DT" db:"edu_apl_cnc_dt"`
 }
 
-// Encode encodes NmkoorezaqwzfsixyParams as URL query parameters.
-func (p *NmkoorezaqwzfsixyParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.EduTitleNm != "" {
-        params.Add("EDU_TITLE_NM", p.EduTitleNm)
-    }
-    if p.EduOjr != "" {
-        params.Add("EDU_OJR", p.EduOjr)
-    }
-    if p.EduPlcNm != "" {
-        params.Add("EDU_PLC_NM", p.EduPlcNm)
-    }
-    if p.EduGubunNm != "" {
-        params.Add("EDU_GUBUN_NM", p.EduGubunNm)
-    }
-    if p.EduDt != "" {
-        params.Add("EDU_DT", p.EduDt)
-    }
+// GetEduTitleNm returns the "연수명" value.
+func (r *Nmkoorezaqwzfsixy) GetEduTitleNm() string {
+    return r.EduTitleNm
 }
 
-// FetchNmkoorezaqwzfsixy calls the 지방의회 연수 교육일정 API.
-func (c *KAssembly) FetchNmkoorezaqwzfsixy(
-    ctx context.Context,
-    params *NmkoorezaqwzfsixyParams,
-) (Response[Nmkoorezaqwzfsixy], error) {
-    return fetchApi[Nmkoorezaqwzfsixy](ctx, c, "nmkoorezaqwzfsixy", params)
+// GetEduOjr returns the "대상자" value.
+func (r *Nmkoorezaqwzfsixy) GetEduOjr() string {
+    return r.EduOjr
 }
 
-// IsValid checks the validity of NmkoorezaqwzfsixyParams.
-func (p *NmkoorezaqwzfsixyParams) IsValid() bool {
-    return true
+// GetEduPlcNm returns the "장소" value.
+func (r *Nmkoorezaqwzfsixy) GetEduPlcNm() string {
+    return r.EduPlcNm
 }
 
-// FetchNmkoorezaqwzfsixyBulkJson fetches data from the 지방의회 연수 교육일정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetEduGubunCd returns the "교육_대상자_구분코드" value.
+func (r *Nmkoorezaqwzfsixy) GetEduGubunCd() string {
+    return r.EduGubunCd
+}
+
+// GetEduGubunNm returns the "대상구분명" value.
+func (r *Nmkoorezaqwzfsixy) GetEduGubunNm() string {
+    return r.EduGubunNm
+}
+
+// GetEduFxdnoppl returns the "정원" value.
+func (r *Nmkoorezaqwzfsixy) GetEduFxdnoppl() string {
+    return r.EduFxdnoppl
+}
+
+// GetCrtDt returns the "작성일" value.
+func (r *Nmkoorezaqwzfsixy) GetCrtDt() string {
+    return r.CrtDt
+}
+
+// GetEduDpstgExpense returns the "연수비" value.
+func (r *Nmkoorezaqwzfsixy) GetEduDpstgExpense() string {
+    return r.EduDpstgExpense
+}
+
+// GetEduDt returns the "연수기간" value.
+func (r *Nmkoorezaqwzfsixy) GetEduDt() string {
+    return r.EduDt
+}
+
+// GetEduAplDt returns the "신청기간" value.
+func (r *Nmkoorezaqwzfsixy) GetEduAplDt() string {
+    return r.EduAplDt
+}
+
+// GetEduAplCncDt returns the "취소가능기간" value.
+func (r *Nmkoorezaqwzfsixy) GetEduAplCncDt() string {
+    return r.EduAplCncDt
+}
+
+// NmkoorezaqwzfsixyBuilder is a builder for 지방의회 연수 교육일정.
+type NmkoorezaqwzfsixyBuilder struct {
+    BaseAPIRequester[*NmkoorezaqwzfsixyParams, Nmkoorezaqwzfsixy]
+}
+
+// Next increments the page index.
+func (b *NmkoorezaqwzfsixyBuilder) Next() *NmkoorezaqwzfsixyBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NmkoorezaqwzfsixyBuilder) PageIndex(index int) *NmkoorezaqwzfsixyBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NmkoorezaqwzfsixyBuilder) PageSize(size int) *NmkoorezaqwzfsixyBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// EduTitleNm sets the 연수명 parameter.
+func (b *NmkoorezaqwzfsixyBuilder) EduTitleNm(value string) *NmkoorezaqwzfsixyBuilder {
+    b.params.EduTitleNm = value
+    return b
+}
+
+// EduOjr sets the 대상자 parameter.
+func (b *NmkoorezaqwzfsixyBuilder) EduOjr(value string) *NmkoorezaqwzfsixyBuilder {
+    b.params.EduOjr = value
+    return b
+}
+
+// EduPlcNm sets the 장소 parameter.
+func (b *NmkoorezaqwzfsixyBuilder) EduPlcNm(value string) *NmkoorezaqwzfsixyBuilder {
+    b.params.EduPlcNm = value
+    return b
+}
+
+// EduGubunNm sets the 대상구분명 parameter.
+func (b *NmkoorezaqwzfsixyBuilder) EduGubunNm(value string) *NmkoorezaqwzfsixyBuilder {
+    b.params.EduGubunNm = value
+    return b
+}
+
+// EduDt sets the 연수기간 parameter.
+func (b *NmkoorezaqwzfsixyBuilder) EduDt(value string) *NmkoorezaqwzfsixyBuilder {
+    b.params.EduDt = value
+    return b
+}
+
+// Fetch calls the 지방의회 연수 교육일정 API.
+func (b *NmkoorezaqwzfsixyBuilder) Fetch(ctx context.Context) (Response[Nmkoorezaqwzfsixy], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNmkoorezaqwzfsixyBulkJson fetches data from the 지방의회 연수 교육일정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNmkoorezaqwzfsixyBulkJson(
-    ctx context.Context,
-) (Response[Nmkoorezaqwzfsixy], error) {
+func (b *NmkoorezaqwzfsixyBuilder) FetchBulkJson(ctx context.Context) (Response[Nmkoorezaqwzfsixy], error) {
     return fetchBulkJson[Nmkoorezaqwzfsixy](
         ctx,
-        c,
+        b.client,
         OITFOE000968XH15981InfId,
         "1",
-        NmkoorezaqwzfsixyParams{},
+        *b.params,
     )
+}
+
+// NewNmkoorezaqwzfsixyBuilder creates a new NmkoorezaqwzfsixyBuilder
+func (c *Client) NewNmkoorezaqwzfsixyBuilder() *NmkoorezaqwzfsixyBuilder {
+    return &NmkoorezaqwzfsixyBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NmkoorezaqwzfsixyParams, Nmkoorezaqwzfsixy]{
+            client: c,
+            params: &NmkoorezaqwzfsixyParams{},
+            apiResKey: "nmkoorezaqwzfsixy",
+        },
+    }
 }

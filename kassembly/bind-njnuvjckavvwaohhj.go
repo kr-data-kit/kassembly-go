@@ -37,6 +37,21 @@ type NjnuvjckavvwaohhjParams struct {
     Subject string `query:"SUBJECT" db:"subject"`
 }
 
+func (p *NjnuvjckavvwaohhjParams) Next()               { p.Index += 1 }
+func (p *NjnuvjckavvwaohhjParams) PageIndex(index int) { p.Index = index }
+func (p *NjnuvjckavvwaohhjParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NjnuvjckavvwaohhjParams as URL query parameters.
+func (p *NjnuvjckavvwaohhjParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.DepartmentName != "" {
+        params.Add("DEPARTMENT_NAME", p.DepartmentName)
+    }
+    if p.Subject != "" {
+        params.Add("SUBJECT", p.Subject)
+    }
+}
+
 // Njnuvjckavvwaohhj is a result struct for NABO 추계 세제 이슈.
 // API : NABO 추계&세제 이슈는 추계세제, 주요 정책현안 분석, 한눈에 보는 조세지표 등 다양한 정보를 제공합니다.
 type Njnuvjckavvwaohhj struct {
@@ -50,43 +65,86 @@ type Njnuvjckavvwaohhj struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes NjnuvjckavvwaohhjParams as URL query parameters.
-func (p *NjnuvjckavvwaohhjParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.DepartmentName != "" {
-        params.Add("DEPARTMENT_NAME", p.DepartmentName)
-    }
-    if p.Subject != "" {
-        params.Add("SUBJECT", p.Subject)
-    }
+// GetRegDate returns the "발간일" value.
+func (r *Njnuvjckavvwaohhj) GetRegDate() string {
+    return r.RegDate
 }
 
-// FetchNjnuvjckavvwaohhj calls the NABO 추계 세제 이슈 API.
-func (c *KAssembly) FetchNjnuvjckavvwaohhj(
-    ctx context.Context,
-    params *NjnuvjckavvwaohhjParams,
-) (Response[Njnuvjckavvwaohhj], error) {
-    return fetchApi[Njnuvjckavvwaohhj](ctx, c, "njnuvjckavvwaohhj", params)
+// GetDepartmentName returns the "부서명" value.
+func (r *Njnuvjckavvwaohhj) GetDepartmentName() string {
+    return r.DepartmentName
 }
 
-// IsValid checks the validity of NjnuvjckavvwaohhjParams.
-func (p *NjnuvjckavvwaohhjParams) IsValid() bool {
-    return true
+// GetSubject returns the "보고서명" value.
+func (r *Njnuvjckavvwaohhj) GetSubject() string {
+    return r.Subject
 }
 
-// FetchNjnuvjckavvwaohhjBulkJson fetches data from the NABO 추계 세제 이슈 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetLinkUrl returns the "링크 주소" value.
+func (r *Njnuvjckavvwaohhj) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NjnuvjckavvwaohhjBuilder is a builder for NABO 추계 세제 이슈.
+type NjnuvjckavvwaohhjBuilder struct {
+    BaseAPIRequester[*NjnuvjckavvwaohhjParams, Njnuvjckavvwaohhj]
+}
+
+// Next increments the page index.
+func (b *NjnuvjckavvwaohhjBuilder) Next() *NjnuvjckavvwaohhjBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NjnuvjckavvwaohhjBuilder) PageIndex(index int) *NjnuvjckavvwaohhjBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NjnuvjckavvwaohhjBuilder) PageSize(size int) *NjnuvjckavvwaohhjBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// DepartmentName sets the 부서명 parameter.
+func (b *NjnuvjckavvwaohhjBuilder) DepartmentName(value string) *NjnuvjckavvwaohhjBuilder {
+    b.params.DepartmentName = value
+    return b
+}
+
+// Subject sets the 보고서명 parameter.
+func (b *NjnuvjckavvwaohhjBuilder) Subject(value string) *NjnuvjckavvwaohhjBuilder {
+    b.params.Subject = value
+    return b
+}
+
+// Fetch calls the NABO 추계 세제 이슈 API.
+func (b *NjnuvjckavvwaohhjBuilder) Fetch(ctx context.Context) (Response[Njnuvjckavvwaohhj], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNjnuvjckavvwaohhjBulkJson fetches data from the NABO 추계 세제 이슈 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNjnuvjckavvwaohhjBulkJson(
-    ctx context.Context,
-) (Response[Njnuvjckavvwaohhj], error) {
+func (b *NjnuvjckavvwaohhjBuilder) FetchBulkJson(ctx context.Context) (Response[Njnuvjckavvwaohhj], error) {
     return fetchBulkJson[Njnuvjckavvwaohhj](
         ctx,
-        c,
+        b.client,
         O13FRZ001177X318752InfId,
         "1",
-        NjnuvjckavvwaohhjParams{},
+        *b.params,
     )
+}
+
+// NewNjnuvjckavvwaohhjBuilder creates a new NjnuvjckavvwaohhjBuilder
+func (c *Client) NewNjnuvjckavvwaohhjBuilder() *NjnuvjckavvwaohhjBuilder {
+    return &NjnuvjckavvwaohhjBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NjnuvjckavvwaohhjParams, Njnuvjckavvwaohhj]{
+            client: c,
+            params: &NjnuvjckavvwaohhjParams{},
+            apiResKey: "njnuvjckavvwaohhj",
+        },
+    }
 }

@@ -40,16 +40,9 @@ type NakxneqwaouwyagimParams struct {
     Subject string `query:"SUBJECT" db:"subject"`
 }
 
-// Nakxneqwaouwyagim is a result struct for 정책연구용역.
-// API : 국회예산정책처 정책연구용역 입니다.
-type Nakxneqwaouwyagim struct {
-    // RegDate : 발간일
-    RegDate string `json:"REG_DATE" db:"reg_date"`
-    // DepartmentName : 부서명
-    DepartmentName string `json:"DEPARTMENT_NAME" db:"department_name"`
-    // Subject : 보고서명
-    Subject string `json:"SUBJECT" db:"subject"`
-}
+func (p *NakxneqwaouwyagimParams) Next()               { p.Index += 1 }
+func (p *NakxneqwaouwyagimParams) PageIndex(index int) { p.Index = index }
+func (p *NakxneqwaouwyagimParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NakxneqwaouwyagimParams as URL query parameters.
 func (p *NakxneqwaouwyagimParams) Encode(params *url.Values) {
@@ -65,32 +58,98 @@ func (p *NakxneqwaouwyagimParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNakxneqwaouwyagim calls the 정책연구용역 API.
-func (c *KAssembly) FetchNakxneqwaouwyagim(
-    ctx context.Context,
-    params *NakxneqwaouwyagimParams,
-) (Response[Nakxneqwaouwyagim], error) {
-    return fetchApi[Nakxneqwaouwyagim](ctx, c, "nakxneqwaouwyagim", params)
+// Nakxneqwaouwyagim is a result struct for 정책연구용역.
+// API : 국회예산정책처 정책연구용역 입니다.
+type Nakxneqwaouwyagim struct {
+    // RegDate : 발간일
+    RegDate string `json:"REG_DATE" db:"reg_date"`
+    // DepartmentName : 부서명
+    DepartmentName string `json:"DEPARTMENT_NAME" db:"department_name"`
+    // Subject : 보고서명
+    Subject string `json:"SUBJECT" db:"subject"`
 }
 
-// IsValid checks the validity of NakxneqwaouwyagimParams.
-func (p *NakxneqwaouwyagimParams) IsValid() bool {
-    return true
+// GetRegDate returns the "발간일" value.
+func (r *Nakxneqwaouwyagim) GetRegDate() string {
+    return r.RegDate
 }
 
-// FetchNakxneqwaouwyagimBulkJson fetches data from the 정책연구용역 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDepartmentName returns the "부서명" value.
+func (r *Nakxneqwaouwyagim) GetDepartmentName() string {
+    return r.DepartmentName
+}
+
+// GetSubject returns the "보고서명" value.
+func (r *Nakxneqwaouwyagim) GetSubject() string {
+    return r.Subject
+}
+
+// NakxneqwaouwyagimBuilder is a builder for 정책연구용역.
+type NakxneqwaouwyagimBuilder struct {
+    BaseAPIRequester[*NakxneqwaouwyagimParams, Nakxneqwaouwyagim]
+}
+
+// Next increments the page index.
+func (b *NakxneqwaouwyagimBuilder) Next() *NakxneqwaouwyagimBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NakxneqwaouwyagimBuilder) PageIndex(index int) *NakxneqwaouwyagimBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NakxneqwaouwyagimBuilder) PageSize(size int) *NakxneqwaouwyagimBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// RegDate sets the 발간일 parameter.
+func (b *NakxneqwaouwyagimBuilder) RegDate(value string) *NakxneqwaouwyagimBuilder {
+    b.params.RegDate = value
+    return b
+}
+
+// DepartmentName sets the 부서명 parameter.
+func (b *NakxneqwaouwyagimBuilder) DepartmentName(value string) *NakxneqwaouwyagimBuilder {
+    b.params.DepartmentName = value
+    return b
+}
+
+// Subject sets the 보고서명 parameter.
+func (b *NakxneqwaouwyagimBuilder) Subject(value string) *NakxneqwaouwyagimBuilder {
+    b.params.Subject = value
+    return b
+}
+
+// Fetch calls the 정책연구용역 API.
+func (b *NakxneqwaouwyagimBuilder) Fetch(ctx context.Context) (Response[Nakxneqwaouwyagim], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNakxneqwaouwyagimBulkJson fetches data from the 정책연구용역 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNakxneqwaouwyagimBulkJson(
-    ctx context.Context,
-) (Response[Nakxneqwaouwyagim], error) {
+func (b *NakxneqwaouwyagimBuilder) FetchBulkJson(ctx context.Context) (Response[Nakxneqwaouwyagim], error) {
     return fetchBulkJson[Nakxneqwaouwyagim](
         ctx,
-        c,
+        b.client,
         O7RUVD001183U610140InfId,
         "1",
-        NakxneqwaouwyagimParams{},
+        *b.params,
     )
+}
+
+// NewNakxneqwaouwyagimBuilder creates a new NakxneqwaouwyagimBuilder
+func (c *Client) NewNakxneqwaouwyagimBuilder() *NakxneqwaouwyagimBuilder {
+    return &NakxneqwaouwyagimBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NakxneqwaouwyagimParams, Nakxneqwaouwyagim]{
+            client: c,
+            params: &NakxneqwaouwyagimParams{},
+            apiResKey: "nakxneqwaouwyagim",
+        },
+    }
 }

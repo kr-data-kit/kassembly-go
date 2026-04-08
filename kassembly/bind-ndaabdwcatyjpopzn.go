@@ -49,28 +49,9 @@ type NdaabdwcatyjpopznParams struct {
     ImokNm string `query:"IMOK_NM" db:"imok_nm"`
 }
 
-// Ndaabdwcatyjpopzn is a result struct for 수입징수현황(수입목별).
-// API : 국회 수입목별 수입징수 현황 정보를 제공합니다. (13월: 연이월액 등 포함)
-type Ndaabdwcatyjpopzn struct {
-    // FsclYy : 회계년도
-    FsclYy string `json:"FSCL_YY" db:"fscl_yy"`
-    // ExeM : 회계월
-    ExeM string `json:"EXE_M" db:"exe_m"`
-    // FsclNm : 회계명
-    FsclNm string `json:"FSCL_NM" db:"fscl_nm"`
-    // IkwanNm : 수입관명
-    IkwanNm string `json:"IKWAN_NM" db:"ikwan_nm"`
-    // IhangNm : 수입항명
-    IhangNm string `json:"IHANG_NM" db:"ihang_nm"`
-    // ImokNm : 수입목명
-    ImokNm string `json:"IMOK_NM" db:"imok_nm"`
-    // BdgCamt : 예산
-    BdgCamt string `json:"BDG_CAMT" db:"bdg_camt"`
-    // RcAmt : 수납본월금액
-    RcAmt string `json:"RC_AMT" db:"rc_amt"`
-    // RcAggrAmt : 수납누계금액
-    RcAggrAmt string `json:"RC_AGGR_AMT" db:"rc_aggr_amt"`
-}
+func (p *NdaabdwcatyjpopznParams) Next()               { p.Index += 1 }
+func (p *NdaabdwcatyjpopznParams) PageIndex(index int) { p.Index = index }
+func (p *NdaabdwcatyjpopznParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NdaabdwcatyjpopznParams as URL query parameters.
 func (p *NdaabdwcatyjpopznParams) Encode(params *url.Values) {
@@ -95,32 +76,158 @@ func (p *NdaabdwcatyjpopznParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNdaabdwcatyjpopzn calls the 수입징수현황(수입목별) API.
-func (c *KAssembly) FetchNdaabdwcatyjpopzn(
-    ctx context.Context,
-    params *NdaabdwcatyjpopznParams,
-) (Response[Ndaabdwcatyjpopzn], error) {
-    return fetchApi[Ndaabdwcatyjpopzn](ctx, c, "ndaabdwcatyjpopzn", params)
+// Ndaabdwcatyjpopzn is a result struct for 수입징수현황(수입목별).
+// API : 국회 수입목별 수입징수 현황 정보를 제공합니다. (13월: 연이월액 등 포함)
+type Ndaabdwcatyjpopzn struct {
+    // FsclYy : 회계년도
+    FsclYy string `json:"FSCL_YY" db:"fscl_yy"`
+    // ExeM : 회계월
+    ExeM string `json:"EXE_M" db:"exe_m"`
+    // FsclNm : 회계명
+    FsclNm string `json:"FSCL_NM" db:"fscl_nm"`
+    // IkwanNm : 수입관명
+    IkwanNm string `json:"IKWAN_NM" db:"ikwan_nm"`
+    // IhangNm : 수입항명
+    IhangNm string `json:"IHANG_NM" db:"ihang_nm"`
+    // ImokNm : 수입목명
+    ImokNm string `json:"IMOK_NM" db:"imok_nm"`
+    // BdgCamt : 예산
+    BdgCamt string `json:"BDG_CAMT" db:"bdg_camt"`
+    // RcAmt : 수납본월금액
+    RcAmt string `json:"RC_AMT" db:"rc_amt"`
+    // RcAggrAmt : 수납누계금액
+    RcAggrAmt string `json:"RC_AGGR_AMT" db:"rc_aggr_amt"`
 }
 
-// IsValid checks the validity of NdaabdwcatyjpopznParams.
-func (p *NdaabdwcatyjpopznParams) IsValid() bool {
-    return true
+// GetFsclYy returns the "회계년도" value.
+func (r *Ndaabdwcatyjpopzn) GetFsclYy() string {
+    return r.FsclYy
 }
 
-// FetchNdaabdwcatyjpopznBulkJson fetches data from the 수입징수현황(수입목별) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetExeM returns the "회계월" value.
+func (r *Ndaabdwcatyjpopzn) GetExeM() string {
+    return r.ExeM
+}
+
+// GetFsclNm returns the "회계명" value.
+func (r *Ndaabdwcatyjpopzn) GetFsclNm() string {
+    return r.FsclNm
+}
+
+// GetIkwanNm returns the "수입관명" value.
+func (r *Ndaabdwcatyjpopzn) GetIkwanNm() string {
+    return r.IkwanNm
+}
+
+// GetIhangNm returns the "수입항명" value.
+func (r *Ndaabdwcatyjpopzn) GetIhangNm() string {
+    return r.IhangNm
+}
+
+// GetImokNm returns the "수입목명" value.
+func (r *Ndaabdwcatyjpopzn) GetImokNm() string {
+    return r.ImokNm
+}
+
+// GetBdgCamt returns the "예산" value.
+func (r *Ndaabdwcatyjpopzn) GetBdgCamt() string {
+    return r.BdgCamt
+}
+
+// GetRcAmt returns the "수납본월금액" value.
+func (r *Ndaabdwcatyjpopzn) GetRcAmt() string {
+    return r.RcAmt
+}
+
+// GetRcAggrAmt returns the "수납누계금액" value.
+func (r *Ndaabdwcatyjpopzn) GetRcAggrAmt() string {
+    return r.RcAggrAmt
+}
+
+// NdaabdwcatyjpopznBuilder is a builder for 수입징수현황(수입목별).
+type NdaabdwcatyjpopznBuilder struct {
+    BaseAPIRequester[*NdaabdwcatyjpopznParams, Ndaabdwcatyjpopzn]
+}
+
+// Next increments the page index.
+func (b *NdaabdwcatyjpopznBuilder) Next() *NdaabdwcatyjpopznBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NdaabdwcatyjpopznBuilder) PageIndex(index int) *NdaabdwcatyjpopznBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NdaabdwcatyjpopznBuilder) PageSize(size int) *NdaabdwcatyjpopznBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// FsclYy sets the 회계년도 parameter.
+func (b *NdaabdwcatyjpopznBuilder) FsclYy(value string) *NdaabdwcatyjpopznBuilder {
+    b.params.FsclYy = value
+    return b
+}
+
+// ExeM sets the 회계월 parameter.
+func (b *NdaabdwcatyjpopznBuilder) ExeM(value string) *NdaabdwcatyjpopznBuilder {
+    b.params.ExeM = value
+    return b
+}
+
+// FsclNm sets the 회계명 parameter.
+func (b *NdaabdwcatyjpopznBuilder) FsclNm(value string) *NdaabdwcatyjpopznBuilder {
+    b.params.FsclNm = value
+    return b
+}
+
+// IkwanNm sets the 수입관명 parameter.
+func (b *NdaabdwcatyjpopznBuilder) IkwanNm(value string) *NdaabdwcatyjpopznBuilder {
+    b.params.IkwanNm = value
+    return b
+}
+
+// IhangNm sets the 수입항명 parameter.
+func (b *NdaabdwcatyjpopznBuilder) IhangNm(value string) *NdaabdwcatyjpopznBuilder {
+    b.params.IhangNm = value
+    return b
+}
+
+// ImokNm sets the 수입목명 parameter.
+func (b *NdaabdwcatyjpopznBuilder) ImokNm(value string) *NdaabdwcatyjpopznBuilder {
+    b.params.ImokNm = value
+    return b
+}
+
+// Fetch calls the 수입징수현황(수입목별) API.
+func (b *NdaabdwcatyjpopznBuilder) Fetch(ctx context.Context) (Response[Ndaabdwcatyjpopzn], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNdaabdwcatyjpopznBulkJson fetches data from the 수입징수현황(수입목별) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNdaabdwcatyjpopznBulkJson(
-    ctx context.Context,
-) (Response[Ndaabdwcatyjpopzn], error) {
+func (b *NdaabdwcatyjpopznBuilder) FetchBulkJson(ctx context.Context) (Response[Ndaabdwcatyjpopzn], error) {
     return fetchBulkJson[Ndaabdwcatyjpopzn](
         ctx,
-        c,
+        b.client,
         O6DY4U000931SN17960InfId,
         "1",
-        NdaabdwcatyjpopznParams{},
+        *b.params,
     )
+}
+
+// NewNdaabdwcatyjpopznBuilder creates a new NdaabdwcatyjpopznBuilder
+func (c *Client) NewNdaabdwcatyjpopznBuilder() *NdaabdwcatyjpopznBuilder {
+    return &NdaabdwcatyjpopznBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NdaabdwcatyjpopznParams, Ndaabdwcatyjpopzn]{
+            client: c,
+            params: &NdaabdwcatyjpopznParams{},
+            apiResKey: "ndaabdwcatyjpopzn",
+        },
+    }
 }

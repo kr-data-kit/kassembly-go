@@ -40,6 +40,24 @@ type NljgwkpgacamiyjodParams struct {
     CreateDt string `query:"CREATE_DT" db:"create_dt"`
 }
 
+func (p *NljgwkpgacamiyjodParams) Next()               { p.Index += 1 }
+func (p *NljgwkpgacamiyjodParams) PageIndex(index int) { p.Index = index }
+func (p *NljgwkpgacamiyjodParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NljgwkpgacamiyjodParams as URL query parameters.
+func (p *NljgwkpgacamiyjodParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.ArticleTitle != "" {
+        params.Add("ARTICLE_TITLE", p.ArticleTitle)
+    }
+    if p.WriterNm != "" {
+        params.Add("WRITER_NM", p.WriterNm)
+    }
+    if p.CreateDt != "" {
+        params.Add("CREATE_DT", p.CreateDt)
+    }
+}
+
 // Nljgwkpgacamiyjod is a result struct for 법제사례 연구발표.
 // API : 국회사무처 법제실에서 실시한 법제사례 연구발표 자료를 제공합니다.
 type Nljgwkpgacamiyjod struct {
@@ -57,46 +75,102 @@ type Nljgwkpgacamiyjod struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes NljgwkpgacamiyjodParams as URL query parameters.
-func (p *NljgwkpgacamiyjodParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.ArticleTitle != "" {
-        params.Add("ARTICLE_TITLE", p.ArticleTitle)
-    }
-    if p.WriterNm != "" {
-        params.Add("WRITER_NM", p.WriterNm)
-    }
-    if p.CreateDt != "" {
-        params.Add("CREATE_DT", p.CreateDt)
-    }
+// GetArticleTitle returns the "제목" value.
+func (r *Nljgwkpgacamiyjod) GetArticleTitle() string {
+    return r.ArticleTitle
 }
 
-// FetchNljgwkpgacamiyjod calls the 법제사례 연구발표 API.
-func (c *KAssembly) FetchNljgwkpgacamiyjod(
-    ctx context.Context,
-    params *NljgwkpgacamiyjodParams,
-) (Response[Nljgwkpgacamiyjod], error) {
-    return fetchApi[Nljgwkpgacamiyjod](ctx, c, "nljgwkpgacamiyjod", params)
+// GetWriterNm returns the "작성자" value.
+func (r *Nljgwkpgacamiyjod) GetWriterNm() string {
+    return r.WriterNm
 }
 
-// IsValid checks the validity of NljgwkpgacamiyjodParams.
-func (p *NljgwkpgacamiyjodParams) IsValid() bool {
-    return true
+// GetCategoryId returns the "분류번호" value.
+func (r *Nljgwkpgacamiyjod) GetCategoryId() string {
+    return r.CategoryId
 }
 
-// FetchNljgwkpgacamiyjodBulkJson fetches data from the 법제사례 연구발표 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetCategoryNm returns the "구분" value.
+func (r *Nljgwkpgacamiyjod) GetCategoryNm() string {
+    return r.CategoryNm
+}
+
+// GetCreateDt returns the "등록일" value.
+func (r *Nljgwkpgacamiyjod) GetCreateDt() string {
+    return r.CreateDt
+}
+
+// GetLinkUrl returns the "상세보기URL" value.
+func (r *Nljgwkpgacamiyjod) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NljgwkpgacamiyjodBuilder is a builder for 법제사례 연구발표.
+type NljgwkpgacamiyjodBuilder struct {
+    BaseAPIRequester[*NljgwkpgacamiyjodParams, Nljgwkpgacamiyjod]
+}
+
+// Next increments the page index.
+func (b *NljgwkpgacamiyjodBuilder) Next() *NljgwkpgacamiyjodBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NljgwkpgacamiyjodBuilder) PageIndex(index int) *NljgwkpgacamiyjodBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NljgwkpgacamiyjodBuilder) PageSize(size int) *NljgwkpgacamiyjodBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ArticleTitle sets the 제목 parameter.
+func (b *NljgwkpgacamiyjodBuilder) ArticleTitle(value string) *NljgwkpgacamiyjodBuilder {
+    b.params.ArticleTitle = value
+    return b
+}
+
+// WriterNm sets the 작성자 parameter.
+func (b *NljgwkpgacamiyjodBuilder) WriterNm(value string) *NljgwkpgacamiyjodBuilder {
+    b.params.WriterNm = value
+    return b
+}
+
+// CreateDt sets the 등록일 parameter.
+func (b *NljgwkpgacamiyjodBuilder) CreateDt(value string) *NljgwkpgacamiyjodBuilder {
+    b.params.CreateDt = value
+    return b
+}
+
+// Fetch calls the 법제사례 연구발표 API.
+func (b *NljgwkpgacamiyjodBuilder) Fetch(ctx context.Context) (Response[Nljgwkpgacamiyjod], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNljgwkpgacamiyjodBulkJson fetches data from the 법제사례 연구발표 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNljgwkpgacamiyjodBulkJson(
-    ctx context.Context,
-) (Response[Nljgwkpgacamiyjod], error) {
+func (b *NljgwkpgacamiyjodBuilder) FetchBulkJson(ctx context.Context) (Response[Nljgwkpgacamiyjod], error) {
     return fetchBulkJson[Nljgwkpgacamiyjod](
         ctx,
-        c,
+        b.client,
         O8XZ8U001160SW12010InfId,
         "1",
-        NljgwkpgacamiyjodParams{},
+        *b.params,
     )
+}
+
+// NewNljgwkpgacamiyjodBuilder creates a new NljgwkpgacamiyjodBuilder
+func (c *Client) NewNljgwkpgacamiyjodBuilder() *NljgwkpgacamiyjodBuilder {
+    return &NljgwkpgacamiyjodBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NljgwkpgacamiyjodParams, Nljgwkpgacamiyjod]{
+            client: c,
+            params: &NljgwkpgacamiyjodParams{},
+            apiResKey: "nljgwkpgacamiyjod",
+        },
+    }
 }

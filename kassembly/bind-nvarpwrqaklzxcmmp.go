@@ -37,6 +37,21 @@ type NvarpwrqaklzxcmmpParams struct {
     PlptNm string `query:"PLPT_NM" db:"plpt_nm"`
 }
 
+func (p *NvarpwrqaklzxcmmpParams) Next()               { p.Index += 1 }
+func (p *NvarpwrqaklzxcmmpParams) PageIndex(index int) { p.Index = index }
+func (p *NvarpwrqaklzxcmmpParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NvarpwrqaklzxcmmpParams as URL query parameters.
+func (p *NvarpwrqaklzxcmmpParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+    if p.PlptNm != "" {
+        params.Add("PLPT_NM", p.PlptNm)
+    }
+}
+
 // Nvarpwrqaklzxcmmp is a result struct for 역대 국회 정당별 국회의원 지역분포.
 // API : 역대 국회의 선거당시 정당별, 지역별 국회의원 수 정보를 제공합니다. 
 type Nvarpwrqaklzxcmmp struct {
@@ -88,43 +103,181 @@ type Nvarpwrqaklzxcmmp struct {
     Rmk string `json:"RMK" db:"rmk"`
 }
 
-// Encode encodes NvarpwrqaklzxcmmpParams as URL query parameters.
-func (p *NvarpwrqaklzxcmmpParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
-    if p.PlptNm != "" {
-        params.Add("PLPT_NM", p.PlptNm)
-    }
+// GetEraco returns the "대수" value.
+func (r *Nvarpwrqaklzxcmmp) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchNvarpwrqaklzxcmmp calls the 역대 국회 정당별 국회의원 지역분포 API.
-func (c *KAssembly) FetchNvarpwrqaklzxcmmp(
-    ctx context.Context,
-    params *NvarpwrqaklzxcmmpParams,
-) (Response[Nvarpwrqaklzxcmmp], error) {
-    return fetchApi[Nvarpwrqaklzxcmmp](ctx, c, "nvarpwrqaklzxcmmp", params)
+// GetPlptNm returns the "정당명" value.
+func (r *Nvarpwrqaklzxcmmp) GetPlptNm() string {
+    return r.PlptNm
 }
 
-// IsValid checks the validity of NvarpwrqaklzxcmmpParams.
-func (p *NvarpwrqaklzxcmmpParams) IsValid() bool {
-    return true
+// GetSeoul returns the "서울" value.
+func (r *Nvarpwrqaklzxcmmp) GetSeoul() string {
+    return r.Seoul
 }
 
-// FetchNvarpwrqaklzxcmmpBulkJson fetches data from the 역대 국회 정당별 국회의원 지역분포 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBusan returns the "부산" value.
+func (r *Nvarpwrqaklzxcmmp) GetBusan() string {
+    return r.Busan
+}
+
+// GetDeagu returns the "대구" value.
+func (r *Nvarpwrqaklzxcmmp) GetDeagu() string {
+    return r.Deagu
+}
+
+// GetInchun returns the "인천" value.
+func (r *Nvarpwrqaklzxcmmp) GetInchun() string {
+    return r.Inchun
+}
+
+// GetGwangju returns the "광주" value.
+func (r *Nvarpwrqaklzxcmmp) GetGwangju() string {
+    return r.Gwangju
+}
+
+// GetDeajun returns the "대전" value.
+func (r *Nvarpwrqaklzxcmmp) GetDeajun() string {
+    return r.Deajun
+}
+
+// GetUlsan returns the "울산" value.
+func (r *Nvarpwrqaklzxcmmp) GetUlsan() string {
+    return r.Ulsan
+}
+
+// GetSejong returns the "세종" value.
+func (r *Nvarpwrqaklzxcmmp) GetSejong() string {
+    return r.Sejong
+}
+
+// GetGyunggi returns the "경기" value.
+func (r *Nvarpwrqaklzxcmmp) GetGyunggi() string {
+    return r.Gyunggi
+}
+
+// GetGangwon returns the "강원" value.
+func (r *Nvarpwrqaklzxcmmp) GetGangwon() string {
+    return r.Gangwon
+}
+
+// GetChungbuk returns the "충북" value.
+func (r *Nvarpwrqaklzxcmmp) GetChungbuk() string {
+    return r.Chungbuk
+}
+
+// GetChungnam returns the "충남" value.
+func (r *Nvarpwrqaklzxcmmp) GetChungnam() string {
+    return r.Chungnam
+}
+
+// GetJunbuk returns the "전북" value.
+func (r *Nvarpwrqaklzxcmmp) GetJunbuk() string {
+    return r.Junbuk
+}
+
+// GetJunnam returns the "전남" value.
+func (r *Nvarpwrqaklzxcmmp) GetJunnam() string {
+    return r.Junnam
+}
+
+// GetKyungbuk returns the "경북" value.
+func (r *Nvarpwrqaklzxcmmp) GetKyungbuk() string {
+    return r.Kyungbuk
+}
+
+// GetKyungnam returns the "경남" value.
+func (r *Nvarpwrqaklzxcmmp) GetKyungnam() string {
+    return r.Kyungnam
+}
+
+// GetJeju returns the "제주" value.
+func (r *Nvarpwrqaklzxcmmp) GetJeju() string {
+    return r.Jeju
+}
+
+// GetTncfuct returns the "통일주체국민회의" value.
+func (r *Nvarpwrqaklzxcmmp) GetTncfuct() string {
+    return r.Tncfuct
+}
+
+// GetPrpr returns the "비례" value.
+func (r *Nvarpwrqaklzxcmmp) GetPrpr() string {
+    return r.Prpr
+}
+
+// GetSum returns the "합계" value.
+func (r *Nvarpwrqaklzxcmmp) GetSum() string {
+    return r.Sum
+}
+
+// GetRmk returns the "비고" value.
+func (r *Nvarpwrqaklzxcmmp) GetRmk() string {
+    return r.Rmk
+}
+
+// NvarpwrqaklzxcmmpBuilder is a builder for 역대 국회 정당별 국회의원 지역분포.
+type NvarpwrqaklzxcmmpBuilder struct {
+    BaseAPIRequester[*NvarpwrqaklzxcmmpParams, Nvarpwrqaklzxcmmp]
+}
+
+// Next increments the page index.
+func (b *NvarpwrqaklzxcmmpBuilder) Next() *NvarpwrqaklzxcmmpBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NvarpwrqaklzxcmmpBuilder) PageIndex(index int) *NvarpwrqaklzxcmmpBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NvarpwrqaklzxcmmpBuilder) PageSize(size int) *NvarpwrqaklzxcmmpBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *NvarpwrqaklzxcmmpBuilder) Eraco(value string) *NvarpwrqaklzxcmmpBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// PlptNm sets the 정당명 parameter.
+func (b *NvarpwrqaklzxcmmpBuilder) PlptNm(value string) *NvarpwrqaklzxcmmpBuilder {
+    b.params.PlptNm = value
+    return b
+}
+
+// Fetch calls the 역대 국회 정당별 국회의원 지역분포 API.
+func (b *NvarpwrqaklzxcmmpBuilder) Fetch(ctx context.Context) (Response[Nvarpwrqaklzxcmmp], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNvarpwrqaklzxcmmpBulkJson fetches data from the 역대 국회 정당별 국회의원 지역분포 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNvarpwrqaklzxcmmpBulkJson(
-    ctx context.Context,
-) (Response[Nvarpwrqaklzxcmmp], error) {
+func (b *NvarpwrqaklzxcmmpBuilder) FetchBulkJson(ctx context.Context) (Response[Nvarpwrqaklzxcmmp], error) {
     return fetchBulkJson[Nvarpwrqaklzxcmmp](
         ctx,
-        c,
+        b.client,
         O0MH4O001149BH11948InfId,
         "1",
-        NvarpwrqaklzxcmmpParams{},
+        *b.params,
     )
+}
+
+// NewNvarpwrqaklzxcmmpBuilder creates a new NvarpwrqaklzxcmmpBuilder
+func (c *Client) NewNvarpwrqaklzxcmmpBuilder() *NvarpwrqaklzxcmmpBuilder {
+    return &NvarpwrqaklzxcmmpBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NvarpwrqaklzxcmmpParams, Nvarpwrqaklzxcmmp]{
+            client: c,
+            params: &NvarpwrqaklzxcmmpParams{},
+            apiResKey: "nvarpwrqaklzxcmmp",
+        },
+    }
 }

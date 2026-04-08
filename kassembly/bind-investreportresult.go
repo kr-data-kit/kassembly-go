@@ -34,6 +34,18 @@ type INVESTREPORTRESULTParams struct {
     BillNm string `query:"BILL_NM" db:"bill_nm"`
 }
 
+func (p *INVESTREPORTRESULTParams) Next()               { p.Index += 1 }
+func (p *INVESTREPORTRESULTParams) PageIndex(index int) { p.Index = index }
+func (p *INVESTREPORTRESULTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes INVESTREPORTRESULTParams as URL query parameters.
+func (p *INVESTREPORTRESULTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.BillNm != "" {
+        params.Add("BILL_NM", p.BillNm)
+    }
+}
+
 // INVESTREPORTRESULT is a result struct for 국정조사 결과보고서.
 // API : 국정조사 결과보고서의 정보를 제공합니다.
 type INVESTREPORTRESULT struct {
@@ -57,40 +69,105 @@ type INVESTREPORTRESULT struct {
     PdfDwldUrl string `json:"PDF_DWLD_URL" db:"pdf_dwld_url"`
 }
 
-// Encode encodes INVESTREPORTRESULTParams as URL query parameters.
-func (p *INVESTREPORTRESULTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.BillNm != "" {
-        params.Add("BILL_NM", p.BillNm)
-    }
+// GetEraco returns the "대수" value.
+func (r *INVESTREPORTRESULT) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchINVESTREPORTRESULT calls the 국정조사 결과보고서 API.
-func (c *KAssembly) FetchINVESTREPORTRESULT(
-    ctx context.Context,
-    params *INVESTREPORTRESULTParams,
-) (Response[INVESTREPORTRESULT], error) {
-    return fetchApi[INVESTREPORTRESULT](ctx, c, "INVESTREPORTRESULT", params)
+// GetBillId returns the "의안ID" value.
+func (r *INVESTREPORTRESULT) GetBillId() string {
+    return r.BillId
 }
 
-// IsValid checks the validity of INVESTREPORTRESULTParams.
-func (p *INVESTREPORTRESULTParams) IsValid() bool {
-    return true
+// GetBillNo returns the "의안번호" value.
+func (r *INVESTREPORTRESULT) GetBillNo() string {
+    return r.BillNo
 }
 
-// FetchINVESTREPORTRESULTBulkJson fetches data from the 국정조사 결과보고서 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBillNm returns the "의안명" value.
+func (r *INVESTREPORTRESULT) GetBillNm() string {
+    return r.BillNm
+}
+
+// GetPpslDt returns the "제안일" value.
+func (r *INVESTREPORTRESULT) GetPpslDt() string {
+    return r.PpslDt
+}
+
+// GetRgsPrsntDt returns the "본회의 심의 상정일" value.
+func (r *INVESTREPORTRESULT) GetRgsPrsntDt() string {
+    return r.RgsPrsntDt
+}
+
+// GetRgsRslnDt returns the "본회의 심의 의결일" value.
+func (r *INVESTREPORTRESULT) GetRgsRslnDt() string {
+    return r.RgsRslnDt
+}
+
+// GetHwpDwldUrl returns the "PDF 다운 URL" value.
+func (r *INVESTREPORTRESULT) GetHwpDwldUrl() string {
+    return r.HwpDwldUrl
+}
+
+// GetPdfDwldUrl returns the "HWP 다운 URL" value.
+func (r *INVESTREPORTRESULT) GetPdfDwldUrl() string {
+    return r.PdfDwldUrl
+}
+
+// INVESTREPORTRESULTBuilder is a builder for 국정조사 결과보고서.
+type INVESTREPORTRESULTBuilder struct {
+    BaseAPIRequester[*INVESTREPORTRESULTParams, INVESTREPORTRESULT]
+}
+
+// Next increments the page index.
+func (b *INVESTREPORTRESULTBuilder) Next() *INVESTREPORTRESULTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *INVESTREPORTRESULTBuilder) PageIndex(index int) *INVESTREPORTRESULTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *INVESTREPORTRESULTBuilder) PageSize(size int) *INVESTREPORTRESULTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillNm sets the 의안명 parameter.
+func (b *INVESTREPORTRESULTBuilder) BillNm(value string) *INVESTREPORTRESULTBuilder {
+    b.params.BillNm = value
+    return b
+}
+
+// Fetch calls the 국정조사 결과보고서 API.
+func (b *INVESTREPORTRESULTBuilder) Fetch(ctx context.Context) (Response[INVESTREPORTRESULT], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchINVESTREPORTRESULTBulkJson fetches data from the 국정조사 결과보고서 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchINVESTREPORTRESULTBulkJson(
-    ctx context.Context,
-) (Response[INVESTREPORTRESULT], error) {
+func (b *INVESTREPORTRESULTBuilder) FetchBulkJson(ctx context.Context) (Response[INVESTREPORTRESULT], error) {
     return fetchBulkJson[INVESTREPORTRESULT](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11418InfId,
         "1",
-        INVESTREPORTRESULTParams{},
+        *b.params,
     )
+}
+
+// NewINVESTREPORTRESULTBuilder creates a new INVESTREPORTRESULTBuilder
+func (c *Client) NewINVESTREPORTRESULTBuilder() *INVESTREPORTRESULTBuilder {
+    return &INVESTREPORTRESULTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*INVESTREPORTRESULTParams, INVESTREPORTRESULT]{
+            client: c,
+            params: &INVESTREPORTRESULTParams{},
+            apiResKey: "INVESTREPORTRESULT",
+        },
+    }
 }

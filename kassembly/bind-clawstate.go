@@ -31,6 +31,15 @@ type CLAWSTATEParams struct {
     CommonParams
 }
 
+func (p *CLAWSTATEParams) Next()               { p.Index += 1 }
+func (p *CLAWSTATEParams) PageIndex(index int) { p.Index = index }
+func (p *CLAWSTATEParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes CLAWSTATEParams as URL query parameters.
+func (p *CLAWSTATEParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+}
+
 // CLAWSTATE is a result struct for 위원회별 개정대상 법률 현황.
 // API : 위원회별 개정대상 법률 현황의 정보를 제공합니다.
 type CLAWSTATE struct {
@@ -44,37 +53,74 @@ type CLAWSTATE struct {
     OverClawMisCnt string `json:"OVER_CLAW_MIS_CNT" db:"over_claw_mis_cnt"`
 }
 
-// Encode encodes CLAWSTATEParams as URL query parameters.
-func (p *CLAWSTATEParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
+// GetCmitNm returns the "위원회명" value.
+func (r *CLAWSTATE) GetCmitNm() string {
+    return r.CmitNm
 }
 
-// FetchCLAWSTATE calls the 위원회별 개정대상 법률 현황 API.
-func (c *KAssembly) FetchCLAWSTATE(
-    ctx context.Context,
-    params *CLAWSTATEParams,
-) (Response[CLAWSTATE], error) {
-    return fetchApi[CLAWSTATE](ctx, c, "CLAWSTATE", params)
+// GetUncsCnt returns the "위헌 개수" value.
+func (r *CLAWSTATE) GetUncsCnt() string {
+    return r.UncsCnt
 }
 
-// IsValid checks the validity of CLAWSTATEParams.
-func (p *CLAWSTATEParams) IsValid() bool {
-    return true
+// GetClawMisCnt returns the "헌법 불일치 개수" value.
+func (r *CLAWSTATE) GetClawMisCnt() string {
+    return r.ClawMisCnt
 }
 
-// FetchCLAWSTATEBulkJson fetches data from the 위원회별 개정대상 법률 현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetOverClawMisCnt returns the "헌법 불일치 개정시한 경과 개수" value.
+func (r *CLAWSTATE) GetOverClawMisCnt() string {
+    return r.OverClawMisCnt
+}
+
+// CLAWSTATEBuilder is a builder for 위원회별 개정대상 법률 현황.
+type CLAWSTATEBuilder struct {
+    BaseAPIRequester[*CLAWSTATEParams, CLAWSTATE]
+}
+
+// Next increments the page index.
+func (b *CLAWSTATEBuilder) Next() *CLAWSTATEBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *CLAWSTATEBuilder) PageIndex(index int) *CLAWSTATEBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *CLAWSTATEBuilder) PageSize(size int) *CLAWSTATEBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Fetch calls the 위원회별 개정대상 법률 현황 API.
+func (b *CLAWSTATEBuilder) Fetch(ctx context.Context) (Response[CLAWSTATE], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchCLAWSTATEBulkJson fetches data from the 위원회별 개정대상 법률 현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchCLAWSTATEBulkJson(
-    ctx context.Context,
-) (Response[CLAWSTATE], error) {
+func (b *CLAWSTATEBuilder) FetchBulkJson(ctx context.Context) (Response[CLAWSTATE], error) {
     return fetchBulkJson[CLAWSTATE](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11421InfId,
         "1",
-        CLAWSTATEParams{},
+        *b.params,
     )
+}
+
+// NewCLAWSTATEBuilder creates a new CLAWSTATEBuilder
+func (c *Client) NewCLAWSTATEBuilder() *CLAWSTATEBuilder {
+    return &CLAWSTATEBuilder{
+        BaseAPIRequester: BaseAPIRequester[*CLAWSTATEParams, CLAWSTATE]{
+            client: c,
+            params: &CLAWSTATEParams{},
+            apiResKey: "CLAWSTATE",
+        },
+    }
 }

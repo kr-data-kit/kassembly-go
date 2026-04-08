@@ -33,6 +33,18 @@ type NkyhxppmamrzejhijParams struct {
     VTitle string `query:"V_TITLE" db:"v_title"`
 }
 
+func (p *NkyhxppmamrzejhijParams) Next()               { p.Index += 1 }
+func (p *NkyhxppmamrzejhijParams) PageIndex(index int) { p.Index = index }
+func (p *NkyhxppmamrzejhijParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NkyhxppmamrzejhijParams as URL query parameters.
+func (p *NkyhxppmamrzejhijParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.VTitle != "" {
+        params.Add("V_TITLE", p.VTitle)
+    }
+}
+
 // Nkyhxppmamrzejhij is a result struct for 국회뉴스ON_국회는 지금.
 // API : 바르고 공정한 국회소식인 국회뉴스ON의 "국회는 지금" 과 관련된 뉴스 정보를 제공합니다. 
 type Nkyhxppmamrzejhij struct {
@@ -48,40 +60,85 @@ type Nkyhxppmamrzejhij struct {
     VBody string `json:"V_BODY" db:"v_body"`
 }
 
-// Encode encodes NkyhxppmamrzejhijParams as URL query parameters.
-func (p *NkyhxppmamrzejhijParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.VTitle != "" {
-        params.Add("V_TITLE", p.VTitle)
-    }
+// GetVTitle returns the "제목" value.
+func (r *Nkyhxppmamrzejhij) GetVTitle() string {
+    return r.VTitle
 }
 
-// FetchNkyhxppmamrzejhij calls the 국회뉴스ON_국회는 지금 API.
-func (c *KAssembly) FetchNkyhxppmamrzejhij(
-    ctx context.Context,
-    params *NkyhxppmamrzejhijParams,
-) (Response[Nkyhxppmamrzejhij], error) {
-    return fetchApi[Nkyhxppmamrzejhij](ctx, c, "nkyhxppmamrzejhij", params)
+// GetUrlLink returns the "기사 URL" value.
+func (r *Nkyhxppmamrzejhij) GetUrlLink() string {
+    return r.UrlLink
 }
 
-// IsValid checks the validity of NkyhxppmamrzejhijParams.
-func (p *NkyhxppmamrzejhijParams) IsValid() bool {
-    return true
+// GetDateLastmodified returns the "최종수정일" value.
+func (r *Nkyhxppmamrzejhij) GetDateLastmodified() string {
+    return r.DateLastmodified
 }
 
-// FetchNkyhxppmamrzejhijBulkJson fetches data from the 국회뉴스ON_국회는 지금 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDateReleased returns the "기사작성일" value.
+func (r *Nkyhxppmamrzejhij) GetDateReleased() string {
+    return r.DateReleased
+}
+
+// GetVBody returns the "기사내용" value.
+func (r *Nkyhxppmamrzejhij) GetVBody() string {
+    return r.VBody
+}
+
+// NkyhxppmamrzejhijBuilder is a builder for 국회뉴스ON_국회는 지금.
+type NkyhxppmamrzejhijBuilder struct {
+    BaseAPIRequester[*NkyhxppmamrzejhijParams, Nkyhxppmamrzejhij]
+}
+
+// Next increments the page index.
+func (b *NkyhxppmamrzejhijBuilder) Next() *NkyhxppmamrzejhijBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NkyhxppmamrzejhijBuilder) PageIndex(index int) *NkyhxppmamrzejhijBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NkyhxppmamrzejhijBuilder) PageSize(size int) *NkyhxppmamrzejhijBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// VTitle sets the 제목 parameter.
+func (b *NkyhxppmamrzejhijBuilder) VTitle(value string) *NkyhxppmamrzejhijBuilder {
+    b.params.VTitle = value
+    return b
+}
+
+// Fetch calls the 국회뉴스ON_국회는 지금 API.
+func (b *NkyhxppmamrzejhijBuilder) Fetch(ctx context.Context) (Response[Nkyhxppmamrzejhij], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNkyhxppmamrzejhijBulkJson fetches data from the 국회뉴스ON_국회는 지금 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNkyhxppmamrzejhijBulkJson(
-    ctx context.Context,
-) (Response[Nkyhxppmamrzejhij], error) {
+func (b *NkyhxppmamrzejhijBuilder) FetchBulkJson(ctx context.Context) (Response[Nkyhxppmamrzejhij], error) {
     return fetchBulkJson[Nkyhxppmamrzejhij](
         ctx,
-        c,
+        b.client,
         OAUD9V000973QN17203InfId,
         "1",
-        NkyhxppmamrzejhijParams{},
+        *b.params,
     )
+}
+
+// NewNkyhxppmamrzejhijBuilder creates a new NkyhxppmamrzejhijBuilder
+func (c *Client) NewNkyhxppmamrzejhijBuilder() *NkyhxppmamrzejhijBuilder {
+    return &NkyhxppmamrzejhijBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NkyhxppmamrzejhijParams, Nkyhxppmamrzejhij]{
+            client: c,
+            params: &NkyhxppmamrzejhijParams{},
+            apiResKey: "nkyhxppmamrzejhij",
+        },
+    }
 }

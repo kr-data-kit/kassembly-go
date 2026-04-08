@@ -37,6 +37,21 @@ type ALLSCHEDULEParams struct {
     SchDt string `query:"SCH_DT" db:"sch_dt"`
 }
 
+func (p *ALLSCHEDULEParams) Next()               { p.Index += 1 }
+func (p *ALLSCHEDULEParams) PageIndex(index int) { p.Index = index }
+func (p *ALLSCHEDULEParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes ALLSCHEDULEParams as URL query parameters.
+func (p *ALLSCHEDULEParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.SchKind != "" {
+        params.Add("SCH_KIND", p.SchKind)
+    }
+    if p.SchDt != "" {
+        params.Add("SCH_DT", p.SchDt)
+    }
+}
+
 // ALLSCHEDULE is a result struct for 국회일정 통합 API.
 // API : 국회일정 통합 API의 정보를 제공합니다.
 type ALLSCHEDULE struct {
@@ -62,43 +77,116 @@ type ALLSCHEDULE struct {
     EvPlc string `json:"EV_PLC" db:"ev_plc"`
 }
 
-// Encode encodes ALLSCHEDULEParams as URL query parameters.
-func (p *ALLSCHEDULEParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.SchKind != "" {
-        params.Add("SCH_KIND", p.SchKind)
-    }
-    if p.SchDt != "" {
-        params.Add("SCH_DT", p.SchDt)
-    }
+// GetSchKind returns the "일정종류" value.
+func (r *ALLSCHEDULE) GetSchKind() string {
+    return r.SchKind
 }
 
-// FetchALLSCHEDULE calls the 국회일정 통합 API API.
-func (c *KAssembly) FetchALLSCHEDULE(
-    ctx context.Context,
-    params *ALLSCHEDULEParams,
-) (Response[ALLSCHEDULE], error) {
-    return fetchApi[ALLSCHEDULE](ctx, c, "ALLSCHEDULE", params)
+// GetSchCn returns the "일정내용" value.
+func (r *ALLSCHEDULE) GetSchCn() string {
+    return r.SchCn
 }
 
-// IsValid checks the validity of ALLSCHEDULEParams.
-func (p *ALLSCHEDULEParams) IsValid() bool {
-    return true
+// GetSchDt returns the "일자" value.
+func (r *ALLSCHEDULE) GetSchDt() string {
+    return r.SchDt
 }
 
-// FetchALLSCHEDULEBulkJson fetches data from the 국회일정 통합 API API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetSchTm returns the "시간" value.
+func (r *ALLSCHEDULE) GetSchTm() string {
+    return r.SchTm
+}
+
+// GetConfDiv returns the "회의구분" value.
+func (r *ALLSCHEDULE) GetConfDiv() string {
+    return r.ConfDiv
+}
+
+// GetCmitNm returns the "위원회명" value.
+func (r *ALLSCHEDULE) GetCmitNm() string {
+    return r.CmitNm
+}
+
+// GetConfSess returns the "회의회기" value.
+func (r *ALLSCHEDULE) GetConfSess() string {
+    return r.ConfSess
+}
+
+// GetConfDgr returns the "회의차수" value.
+func (r *ALLSCHEDULE) GetConfDgr() string {
+    return r.ConfDgr
+}
+
+// GetEvInstNm returns the "행사주체자" value.
+func (r *ALLSCHEDULE) GetEvInstNm() string {
+    return r.EvInstNm
+}
+
+// GetEvPlc returns the "행사장소" value.
+func (r *ALLSCHEDULE) GetEvPlc() string {
+    return r.EvPlc
+}
+
+// ALLSCHEDULEBuilder is a builder for 국회일정 통합 API.
+type ALLSCHEDULEBuilder struct {
+    BaseAPIRequester[*ALLSCHEDULEParams, ALLSCHEDULE]
+}
+
+// Next increments the page index.
+func (b *ALLSCHEDULEBuilder) Next() *ALLSCHEDULEBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *ALLSCHEDULEBuilder) PageIndex(index int) *ALLSCHEDULEBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *ALLSCHEDULEBuilder) PageSize(size int) *ALLSCHEDULEBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// SchKind sets the 일정종류 parameter.
+func (b *ALLSCHEDULEBuilder) SchKind(value string) *ALLSCHEDULEBuilder {
+    b.params.SchKind = value
+    return b
+}
+
+// SchDt sets the 일자 parameter.
+func (b *ALLSCHEDULEBuilder) SchDt(value string) *ALLSCHEDULEBuilder {
+    b.params.SchDt = value
+    return b
+}
+
+// Fetch calls the 국회일정 통합 API API.
+func (b *ALLSCHEDULEBuilder) Fetch(ctx context.Context) (Response[ALLSCHEDULE], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchALLSCHEDULEBulkJson fetches data from the 국회일정 통합 API API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchALLSCHEDULEBulkJson(
-    ctx context.Context,
-) (Response[ALLSCHEDULE], error) {
+func (b *ALLSCHEDULEBuilder) FetchBulkJson(ctx context.Context) (Response[ALLSCHEDULE], error) {
     return fetchBulkJson[ALLSCHEDULE](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11437InfId,
         "1",
-        ALLSCHEDULEParams{},
+        *b.params,
     )
+}
+
+// NewALLSCHEDULEBuilder creates a new ALLSCHEDULEBuilder
+func (c *Client) NewALLSCHEDULEBuilder() *ALLSCHEDULEBuilder {
+    return &ALLSCHEDULEBuilder{
+        BaseAPIRequester: BaseAPIRequester[*ALLSCHEDULEParams, ALLSCHEDULE]{
+            client: c,
+            params: &ALLSCHEDULEParams{},
+            apiResKey: "ALLSCHEDULE",
+        },
+    }
 }

@@ -37,6 +37,21 @@ type WEBCASTVCONFParams struct {
     ConfDt string `query:"CONF_DT" db:"conf_dt"`
 }
 
+func (p *WEBCASTVCONFParams) Next()               { p.Index += 1 }
+func (p *WEBCASTVCONFParams) PageIndex(index int) { p.Index = index }
+func (p *WEBCASTVCONFParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes WEBCASTVCONFParams as URL query parameters.
+func (p *WEBCASTVCONFParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+    if p.ConfDt != "" {
+        params.Add("CONF_DT", p.ConfDt)
+    }
+}
+
 // WEBCASTVCONF is a result struct for 영상회의록 목록.
 // API : 영상회의록 목록의 정보를 제공합니다.
 type WEBCASTVCONF struct {
@@ -52,43 +67,91 @@ type WEBCASTVCONF struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes WEBCASTVCONFParams as URL query parameters.
-func (p *WEBCASTVCONFParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
-    if p.ConfDt != "" {
-        params.Add("CONF_DT", p.ConfDt)
-    }
+// GetEraco returns the "대수" value.
+func (r *WEBCASTVCONF) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchWEBCASTVCONF calls the 영상회의록 목록 API.
-func (c *KAssembly) FetchWEBCASTVCONF(
-    ctx context.Context,
-    params *WEBCASTVCONFParams,
-) (Response[WEBCASTVCONF], error) {
-    return fetchApi[WEBCASTVCONF](ctx, c, "WEBCASTVCONF", params)
+// GetConfDt returns the "회의일자" value.
+func (r *WEBCASTVCONF) GetConfDt() string {
+    return r.ConfDt
 }
 
-// IsValid checks the validity of WEBCASTVCONFParams.
-func (p *WEBCASTVCONFParams) IsValid() bool {
-    return true
+// GetConfPtm returns the "회의시간" value.
+func (r *WEBCASTVCONF) GetConfPtm() string {
+    return r.ConfPtm
 }
 
-// FetchWEBCASTVCONFBulkJson fetches data from the 영상회의록 목록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetConfNm returns the "회의명" value.
+func (r *WEBCASTVCONF) GetConfNm() string {
+    return r.ConfNm
+}
+
+// GetLinkUrl returns the "링크URL" value.
+func (r *WEBCASTVCONF) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// WEBCASTVCONFBuilder is a builder for 영상회의록 목록.
+type WEBCASTVCONFBuilder struct {
+    BaseAPIRequester[*WEBCASTVCONFParams, WEBCASTVCONF]
+}
+
+// Next increments the page index.
+func (b *WEBCASTVCONFBuilder) Next() *WEBCASTVCONFBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *WEBCASTVCONFBuilder) PageIndex(index int) *WEBCASTVCONFBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *WEBCASTVCONFBuilder) PageSize(size int) *WEBCASTVCONFBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *WEBCASTVCONFBuilder) Eraco(value string) *WEBCASTVCONFBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// ConfDt sets the 회의일자 parameter.
+func (b *WEBCASTVCONFBuilder) ConfDt(value string) *WEBCASTVCONFBuilder {
+    b.params.ConfDt = value
+    return b
+}
+
+// Fetch calls the 영상회의록 목록 API.
+func (b *WEBCASTVCONFBuilder) Fetch(ctx context.Context) (Response[WEBCASTVCONF], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchWEBCASTVCONFBulkJson fetches data from the 영상회의록 목록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchWEBCASTVCONFBulkJson(
-    ctx context.Context,
-) (Response[WEBCASTVCONF], error) {
+func (b *WEBCASTVCONFBuilder) FetchBulkJson(ctx context.Context) (Response[WEBCASTVCONF], error) {
     return fetchBulkJson[WEBCASTVCONF](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11424InfId,
         "1",
-        WEBCASTVCONFParams{},
+        *b.params,
     )
+}
+
+// NewWEBCASTVCONFBuilder creates a new WEBCASTVCONFBuilder
+func (c *Client) NewWEBCASTVCONFBuilder() *WEBCASTVCONFBuilder {
+    return &WEBCASTVCONFBuilder{
+        BaseAPIRequester: BaseAPIRequester[*WEBCASTVCONFParams, WEBCASTVCONF]{
+            client: c,
+            params: &WEBCASTVCONFParams{},
+            apiResKey: "WEBCASTVCONF",
+        },
+    }
 }

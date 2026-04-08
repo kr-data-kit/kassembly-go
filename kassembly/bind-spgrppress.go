@@ -37,6 +37,21 @@ type SPGRPPRESSParams struct {
     ArtcTtl string `query:"ARTC_TTL" db:"artc_ttl"`
 }
 
+func (p *SPGRPPRESSParams) Next()               { p.Index += 1 }
+func (p *SPGRPPRESSParams) PageIndex(index int) { p.Index = index }
+func (p *SPGRPPRESSParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes SPGRPPRESSParams as URL query parameters.
+func (p *SPGRPPRESSParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.ChmDiv != "" {
+        params.Add("CHM_DIV", p.ChmDiv)
+    }
+    if p.ArtcTtl != "" {
+        params.Add("ARTC_TTL", p.ArtcTtl)
+    }
+}
+
 // SPGRPPRESS is a result struct for 의장단 보도자료.
 // API : 의장단 보도자료 정보를 제공합니다.
 type SPGRPPRESS struct {
@@ -50,43 +65,86 @@ type SPGRPPRESS struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes SPGRPPRESSParams as URL query parameters.
-func (p *SPGRPPRESSParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.ChmDiv != "" {
-        params.Add("CHM_DIV", p.ChmDiv)
-    }
-    if p.ArtcTtl != "" {
-        params.Add("ARTC_TTL", p.ArtcTtl)
-    }
+// GetChmDiv returns the "의장단구분 (의장, 부의장 구분)" value.
+func (r *SPGRPPRESS) GetChmDiv() string {
+    return r.ChmDiv
 }
 
-// FetchSPGRPPRESS calls the 의장단 보도자료 API.
-func (c *KAssembly) FetchSPGRPPRESS(
-    ctx context.Context,
-    params *SPGRPPRESSParams,
-) (Response[SPGRPPRESS], error) {
-    return fetchApi[SPGRPPRESS](ctx, c, "SPGRPPRESS", params)
+// GetArtcTtl returns the "보도자료 제목" value.
+func (r *SPGRPPRESS) GetArtcTtl() string {
+    return r.ArtcTtl
 }
 
-// IsValid checks the validity of SPGRPPRESSParams.
-func (p *SPGRPPRESSParams) IsValid() bool {
-    return true
+// GetWrtDt returns the "작성일자" value.
+func (r *SPGRPPRESS) GetWrtDt() string {
+    return r.WrtDt
 }
 
-// FetchSPGRPPRESSBulkJson fetches data from the 의장단 보도자료 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetLinkUrl returns the "링크URL" value.
+func (r *SPGRPPRESS) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// SPGRPPRESSBuilder is a builder for 의장단 보도자료.
+type SPGRPPRESSBuilder struct {
+    BaseAPIRequester[*SPGRPPRESSParams, SPGRPPRESS]
+}
+
+// Next increments the page index.
+func (b *SPGRPPRESSBuilder) Next() *SPGRPPRESSBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *SPGRPPRESSBuilder) PageIndex(index int) *SPGRPPRESSBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *SPGRPPRESSBuilder) PageSize(size int) *SPGRPPRESSBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ChmDiv sets the 의장단구분 (의장, 부의장 구분) parameter.
+func (b *SPGRPPRESSBuilder) ChmDiv(value string) *SPGRPPRESSBuilder {
+    b.params.ChmDiv = value
+    return b
+}
+
+// ArtcTtl sets the 보도자료 제목 parameter.
+func (b *SPGRPPRESSBuilder) ArtcTtl(value string) *SPGRPPRESSBuilder {
+    b.params.ArtcTtl = value
+    return b
+}
+
+// Fetch calls the 의장단 보도자료 API.
+func (b *SPGRPPRESSBuilder) Fetch(ctx context.Context) (Response[SPGRPPRESS], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchSPGRPPRESSBulkJson fetches data from the 의장단 보도자료 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchSPGRPPRESSBulkJson(
-    ctx context.Context,
-) (Response[SPGRPPRESS], error) {
+func (b *SPGRPPRESSBuilder) FetchBulkJson(ctx context.Context) (Response[SPGRPPRESS], error) {
     return fetchBulkJson[SPGRPPRESS](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11434InfId,
         "1",
-        SPGRPPRESSParams{},
+        *b.params,
     )
+}
+
+// NewSPGRPPRESSBuilder creates a new SPGRPPRESSBuilder
+func (c *Client) NewSPGRPPRESSBuilder() *SPGRPPRESSBuilder {
+    return &SPGRPPRESSBuilder{
+        BaseAPIRequester: BaseAPIRequester[*SPGRPPRESSParams, SPGRPPRESS]{
+            client: c,
+            params: &SPGRPPRESSParams{},
+            apiResKey: "SPGRPPRESS",
+        },
+    }
 }

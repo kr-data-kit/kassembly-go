@@ -46,6 +46,30 @@ type NmykqpjxamciskklkParams struct {
     EduDt string `query:"EDU_DT" db:"edu_dt"`
 }
 
+func (p *NmykqpjxamciskklkParams) Next()               { p.Index += 1 }
+func (p *NmykqpjxamciskklkParams) PageIndex(index int) { p.Index = index }
+func (p *NmykqpjxamciskklkParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NmykqpjxamciskklkParams as URL query parameters.
+func (p *NmykqpjxamciskklkParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.EduTitleNm != "" {
+        params.Add("EDU_TITLE_NM", p.EduTitleNm)
+    }
+    if p.EduOjr != "" {
+        params.Add("EDU_OJR", p.EduOjr)
+    }
+    if p.EduPlcNm != "" {
+        params.Add("EDU_PLC_NM", p.EduPlcNm)
+    }
+    if p.EduGubunNm != "" {
+        params.Add("EDU_GUBUN_NM", p.EduGubunNm)
+    }
+    if p.EduDt != "" {
+        params.Add("EDU_DT", p.EduDt)
+    }
+}
+
 // Nmykqpjxamciskklk is a result struct for 시민의정연수.
 // API : 시민의정연수 월별 교육일정 정보를 제공합니다. 
 type Nmykqpjxamciskklk struct {
@@ -73,52 +97,139 @@ type Nmykqpjxamciskklk struct {
     EduInqCnt string `json:"EDU_INQ_CNT" db:"edu_inq_cnt"`
 }
 
-// Encode encodes NmykqpjxamciskklkParams as URL query parameters.
-func (p *NmykqpjxamciskklkParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.EduTitleNm != "" {
-        params.Add("EDU_TITLE_NM", p.EduTitleNm)
-    }
-    if p.EduOjr != "" {
-        params.Add("EDU_OJR", p.EduOjr)
-    }
-    if p.EduPlcNm != "" {
-        params.Add("EDU_PLC_NM", p.EduPlcNm)
-    }
-    if p.EduGubunNm != "" {
-        params.Add("EDU_GUBUN_NM", p.EduGubunNm)
-    }
-    if p.EduDt != "" {
-        params.Add("EDU_DT", p.EduDt)
-    }
+// GetEduTitleNm returns the "연수명" value.
+func (r *Nmykqpjxamciskklk) GetEduTitleNm() string {
+    return r.EduTitleNm
 }
 
-// FetchNmykqpjxamciskklk calls the 시민의정연수 API.
-func (c *KAssembly) FetchNmykqpjxamciskklk(
-    ctx context.Context,
-    params *NmykqpjxamciskklkParams,
-) (Response[Nmykqpjxamciskklk], error) {
-    return fetchApi[Nmykqpjxamciskklk](ctx, c, "nmykqpjxamciskklk", params)
+// GetEduOjr returns the "대상자" value.
+func (r *Nmykqpjxamciskklk) GetEduOjr() string {
+    return r.EduOjr
 }
 
-// IsValid checks the validity of NmykqpjxamciskklkParams.
-func (p *NmykqpjxamciskklkParams) IsValid() bool {
-    return true
+// GetEduPlcNm returns the "장소" value.
+func (r *Nmykqpjxamciskklk) GetEduPlcNm() string {
+    return r.EduPlcNm
 }
 
-// FetchNmykqpjxamciskklkBulkJson fetches data from the 시민의정연수 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetEduGubunCd returns the "교육_대상자_구분코드" value.
+func (r *Nmykqpjxamciskklk) GetEduGubunCd() string {
+    return r.EduGubunCd
+}
+
+// GetEduGubunNm returns the "대상구분명" value.
+func (r *Nmykqpjxamciskklk) GetEduGubunNm() string {
+    return r.EduGubunNm
+}
+
+// GetEduFxdnoppl returns the "정원" value.
+func (r *Nmykqpjxamciskklk) GetEduFxdnoppl() string {
+    return r.EduFxdnoppl
+}
+
+// GetCrtDt returns the "작성일" value.
+func (r *Nmykqpjxamciskklk) GetCrtDt() string {
+    return r.CrtDt
+}
+
+// GetEduDt returns the "연수기간" value.
+func (r *Nmykqpjxamciskklk) GetEduDt() string {
+    return r.EduDt
+}
+
+// GetEduAplDt returns the "신청기간" value.
+func (r *Nmykqpjxamciskklk) GetEduAplDt() string {
+    return r.EduAplDt
+}
+
+// GetEduAplCncDt returns the "취소가능기간" value.
+func (r *Nmykqpjxamciskklk) GetEduAplCncDt() string {
+    return r.EduAplCncDt
+}
+
+// GetEduInqCnt returns the "조회수" value.
+func (r *Nmykqpjxamciskklk) GetEduInqCnt() string {
+    return r.EduInqCnt
+}
+
+// NmykqpjxamciskklkBuilder is a builder for 시민의정연수.
+type NmykqpjxamciskklkBuilder struct {
+    BaseAPIRequester[*NmykqpjxamciskklkParams, Nmykqpjxamciskklk]
+}
+
+// Next increments the page index.
+func (b *NmykqpjxamciskklkBuilder) Next() *NmykqpjxamciskklkBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NmykqpjxamciskklkBuilder) PageIndex(index int) *NmykqpjxamciskklkBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NmykqpjxamciskklkBuilder) PageSize(size int) *NmykqpjxamciskklkBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// EduTitleNm sets the 연수명 parameter.
+func (b *NmykqpjxamciskklkBuilder) EduTitleNm(value string) *NmykqpjxamciskklkBuilder {
+    b.params.EduTitleNm = value
+    return b
+}
+
+// EduOjr sets the 대상자 parameter.
+func (b *NmykqpjxamciskklkBuilder) EduOjr(value string) *NmykqpjxamciskklkBuilder {
+    b.params.EduOjr = value
+    return b
+}
+
+// EduPlcNm sets the 장소 parameter.
+func (b *NmykqpjxamciskklkBuilder) EduPlcNm(value string) *NmykqpjxamciskklkBuilder {
+    b.params.EduPlcNm = value
+    return b
+}
+
+// EduGubunNm sets the 대상구분명 parameter.
+func (b *NmykqpjxamciskklkBuilder) EduGubunNm(value string) *NmykqpjxamciskklkBuilder {
+    b.params.EduGubunNm = value
+    return b
+}
+
+// EduDt sets the 연수기간 parameter.
+func (b *NmykqpjxamciskklkBuilder) EduDt(value string) *NmykqpjxamciskklkBuilder {
+    b.params.EduDt = value
+    return b
+}
+
+// Fetch calls the 시민의정연수 API.
+func (b *NmykqpjxamciskklkBuilder) Fetch(ctx context.Context) (Response[Nmykqpjxamciskklk], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNmykqpjxamciskklkBulkJson fetches data from the 시민의정연수 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNmykqpjxamciskklkBulkJson(
-    ctx context.Context,
-) (Response[Nmykqpjxamciskklk], error) {
+func (b *NmykqpjxamciskklkBuilder) FetchBulkJson(ctx context.Context) (Response[Nmykqpjxamciskklk], error) {
     return fetchBulkJson[Nmykqpjxamciskklk](
         ctx,
-        c,
+        b.client,
         OA8HOU000969OM19602InfId,
         "1",
-        NmykqpjxamciskklkParams{},
+        *b.params,
     )
+}
+
+// NewNmykqpjxamciskklkBuilder creates a new NmykqpjxamciskklkBuilder
+func (c *Client) NewNmykqpjxamciskklkBuilder() *NmykqpjxamciskklkBuilder {
+    return &NmykqpjxamciskklkBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NmykqpjxamciskklkParams, Nmykqpjxamciskklk]{
+            client: c,
+            params: &NmykqpjxamciskklkParams{},
+            apiResKey: "nmykqpjxamciskklk",
+        },
+    }
 }

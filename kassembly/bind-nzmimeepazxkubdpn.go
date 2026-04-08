@@ -54,6 +54,39 @@ type NzmimeepazxkubdpnParams struct {
     CommitteeId string `query:"COMMITTEE_ID" db:"committee_id"`
 }
 
+func (p *NzmimeepazxkubdpnParams) Next()               { p.Index += 1 }
+func (p *NzmimeepazxkubdpnParams) PageIndex(index int) { p.Index = index }
+func (p *NzmimeepazxkubdpnParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NzmimeepazxkubdpnParams as URL query parameters.
+func (p *NzmimeepazxkubdpnParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+    if p.BillNo != "" {
+        params.Add("BILL_NO", p.BillNo)
+    }
+    if p.BillName != "" {
+        params.Add("BILL_NAME", p.BillName)
+    }
+    if p.Committee != "" {
+        params.Add("COMMITTEE", p.Committee)
+    }
+    if p.ProcResult != "" {
+        params.Add("PROC_RESULT", p.ProcResult)
+    }
+    if p.Age != "" {
+        params.Add("AGE", p.Age)
+    }
+    if p.Proposer != "" {
+        params.Add("PROPOSER", p.Proposer)
+    }
+    if p.CommitteeId != "" {
+        params.Add("COMMITTEE_ID", p.CommitteeId)
+    }
+}
+
 // Nzmimeepazxkubdpn is a result struct for 국회의원 발의법률안.
 // API : 국회의원별 대표발의법률안 정보를 제공합니다.
 type Nzmimeepazxkubdpn struct {
@@ -107,64 +140,222 @@ type Nzmimeepazxkubdpn struct {
     PublProposer string `json:"PUBL_PROPOSER" db:"publ_proposer"`
 }
 
-// Encode encodes NzmimeepazxkubdpnParams as URL query parameters.
-func (p *NzmimeepazxkubdpnParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
-    if p.BillNo != "" {
-        params.Add("BILL_NO", p.BillNo)
-    }
-    if p.BillName != "" {
-        params.Add("BILL_NAME", p.BillName)
-    }
-    if p.Committee != "" {
-        params.Add("COMMITTEE", p.Committee)
-    }
-    if p.ProcResult != "" {
-        params.Add("PROC_RESULT", p.ProcResult)
-    }
-    if p.Age != "" {
-        params.Add("AGE", p.Age)
-    }
-    if p.Proposer != "" {
-        params.Add("PROPOSER", p.Proposer)
-    }
-    if p.CommitteeId != "" {
-        params.Add("COMMITTEE_ID", p.CommitteeId)
-    }
+// GetBillId returns the "의안ID" value.
+func (r *Nzmimeepazxkubdpn) GetBillId() string {
+    return r.BillId
 }
 
-// FetchNzmimeepazxkubdpn calls the 국회의원 발의법률안 API.
-func (c *KAssembly) FetchNzmimeepazxkubdpn(
-    ctx context.Context,
-    params *NzmimeepazxkubdpnParams,
-) (Response[Nzmimeepazxkubdpn], error) {
-    return fetchApi[Nzmimeepazxkubdpn](ctx, c, "nzmimeepazxkubdpn", params)
+// GetBillNo returns the "의안번호" value.
+func (r *Nzmimeepazxkubdpn) GetBillNo() string {
+    return r.BillNo
 }
 
-// IsValid checks the validity of NzmimeepazxkubdpnParams.
-func (p *NzmimeepazxkubdpnParams) IsValid() bool {
-    if p.Age == "" {
-        return false
-    }
-    return true
+// GetBillName returns the "법률안명" value.
+func (r *Nzmimeepazxkubdpn) GetBillName() string {
+    return r.BillName
 }
 
-// FetchNzmimeepazxkubdpnBulkJson fetches data from the 국회의원 발의법률안 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetCommittee returns the "소관위원회" value.
+func (r *Nzmimeepazxkubdpn) GetCommittee() string {
+    return r.Committee
+}
+
+// GetProposeDt returns the "제안일" value.
+func (r *Nzmimeepazxkubdpn) GetProposeDt() string {
+    return r.ProposeDt
+}
+
+// GetProcResult returns the "본회의심의결과" value.
+func (r *Nzmimeepazxkubdpn) GetProcResult() string {
+    return r.ProcResult
+}
+
+// GetAge returns the "대수" value.
+func (r *Nzmimeepazxkubdpn) GetAge() string {
+    return r.Age
+}
+
+// GetDetailLink returns the "상세페이지" value.
+func (r *Nzmimeepazxkubdpn) GetDetailLink() string {
+    return r.DetailLink
+}
+
+// GetProposer returns the "제안자" value.
+func (r *Nzmimeepazxkubdpn) GetProposer() string {
+    return r.Proposer
+}
+
+// GetMemberList returns the "제안자목록링크" value.
+func (r *Nzmimeepazxkubdpn) GetMemberList() string {
+    return r.MemberList
+}
+
+// GetLawProcDt returns the "법사위처리일" value.
+func (r *Nzmimeepazxkubdpn) GetLawProcDt() string {
+    return r.LawProcDt
+}
+
+// GetLawProcResultCd returns the "법사위처리결과" value.
+func (r *Nzmimeepazxkubdpn) GetLawProcResultCd() string {
+    return r.LawProcResultCd
+}
+
+// GetRstMonaCd returns the "대표발의자코드" value.
+func (r *Nzmimeepazxkubdpn) GetRstMonaCd() string {
+    return r.RstMonaCd
+}
+
+// GetLawPresentDt returns the "법사위상정일" value.
+func (r *Nzmimeepazxkubdpn) GetLawPresentDt() string {
+    return r.LawPresentDt
+}
+
+// GetLawSubmitDt returns the "법사위회부일" value.
+func (r *Nzmimeepazxkubdpn) GetLawSubmitDt() string {
+    return r.LawSubmitDt
+}
+
+// GetCmtProcResultCd returns the "소관위처리결과" value.
+func (r *Nzmimeepazxkubdpn) GetCmtProcResultCd() string {
+    return r.CmtProcResultCd
+}
+
+// GetCmtProcDt returns the "소관위처리일" value.
+func (r *Nzmimeepazxkubdpn) GetCmtProcDt() string {
+    return r.CmtProcDt
+}
+
+// GetCmtPresentDt returns the "소관위상정일" value.
+func (r *Nzmimeepazxkubdpn) GetCmtPresentDt() string {
+    return r.CmtPresentDt
+}
+
+// GetCommitteeDt returns the "소관위회부일" value.
+func (r *Nzmimeepazxkubdpn) GetCommitteeDt() string {
+    return r.CommitteeDt
+}
+
+// GetProcDt returns the "의결일" value.
+func (r *Nzmimeepazxkubdpn) GetProcDt() string {
+    return r.ProcDt
+}
+
+// GetCommitteeId returns the "소관위원회ID" value.
+func (r *Nzmimeepazxkubdpn) GetCommitteeId() string {
+    return r.CommitteeId
+}
+
+// GetPublMonaCd returns the "공동발의자코드" value.
+func (r *Nzmimeepazxkubdpn) GetPublMonaCd() string {
+    return r.PublMonaCd
+}
+
+// GetRstProposer returns the "대표발의자" value.
+func (r *Nzmimeepazxkubdpn) GetRstProposer() string {
+    return r.RstProposer
+}
+
+// GetPublProposer returns the "공동발의자" value.
+func (r *Nzmimeepazxkubdpn) GetPublProposer() string {
+    return r.PublProposer
+}
+
+// NzmimeepazxkubdpnBuilder is a builder for 국회의원 발의법률안.
+type NzmimeepazxkubdpnBuilder struct {
+    BaseAPIRequester[*NzmimeepazxkubdpnParams, Nzmimeepazxkubdpn]
+}
+
+// Next increments the page index.
+func (b *NzmimeepazxkubdpnBuilder) Next() *NzmimeepazxkubdpnBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NzmimeepazxkubdpnBuilder) PageIndex(index int) *NzmimeepazxkubdpnBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NzmimeepazxkubdpnBuilder) PageSize(size int) *NzmimeepazxkubdpnBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *NzmimeepazxkubdpnBuilder) BillId(value string) *NzmimeepazxkubdpnBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// BillNo sets the 의안번호 parameter.
+func (b *NzmimeepazxkubdpnBuilder) BillNo(value string) *NzmimeepazxkubdpnBuilder {
+    b.params.BillNo = value
+    return b
+}
+
+// BillName sets the 법률안명 parameter.
+func (b *NzmimeepazxkubdpnBuilder) BillName(value string) *NzmimeepazxkubdpnBuilder {
+    b.params.BillName = value
+    return b
+}
+
+// Committee sets the 소관위원회 parameter.
+func (b *NzmimeepazxkubdpnBuilder) Committee(value string) *NzmimeepazxkubdpnBuilder {
+    b.params.Committee = value
+    return b
+}
+
+// ProcResult sets the 본회의심의결과 parameter.
+func (b *NzmimeepazxkubdpnBuilder) ProcResult(value string) *NzmimeepazxkubdpnBuilder {
+    b.params.ProcResult = value
+    return b
+}
+
+// Age sets the 대수 parameter.
+func (b *NzmimeepazxkubdpnBuilder) Age(value string) *NzmimeepazxkubdpnBuilder {
+    b.params.Age = value
+    return b
+}
+
+// Proposer sets the 제안자 parameter.
+func (b *NzmimeepazxkubdpnBuilder) Proposer(value string) *NzmimeepazxkubdpnBuilder {
+    b.params.Proposer = value
+    return b
+}
+
+// CommitteeId sets the 소관위원회ID parameter.
+func (b *NzmimeepazxkubdpnBuilder) CommitteeId(value string) *NzmimeepazxkubdpnBuilder {
+    b.params.CommitteeId = value
+    return b
+}
+
+// Fetch calls the 국회의원 발의법률안 API.
+func (b *NzmimeepazxkubdpnBuilder) Fetch(ctx context.Context) (Response[Nzmimeepazxkubdpn], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNzmimeepazxkubdpnBulkJson fetches data from the 국회의원 발의법률안 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNzmimeepazxkubdpnBulkJson(
-    ctx context.Context,
-) (Response[Nzmimeepazxkubdpn], error) {
+func (b *NzmimeepazxkubdpnBuilder) FetchBulkJson(ctx context.Context) (Response[Nzmimeepazxkubdpn], error) {
     return fetchBulkJson[Nzmimeepazxkubdpn](
         ctx,
-        c,
+        b.client,
         OK7XM1000938DS17215InfId,
         "1",
-        NzmimeepazxkubdpnParams{},
+        *b.params,
     )
+}
+
+// NewNzmimeepazxkubdpnBuilder creates a new NzmimeepazxkubdpnBuilder
+func (c *Client) NewNzmimeepazxkubdpnBuilder() *NzmimeepazxkubdpnBuilder {
+    return &NzmimeepazxkubdpnBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NzmimeepazxkubdpnParams, Nzmimeepazxkubdpn]{
+            client: c,
+            params: &NzmimeepazxkubdpnParams{},
+            apiResKey: "nzmimeepazxkubdpn",
+        },
+    }
 }

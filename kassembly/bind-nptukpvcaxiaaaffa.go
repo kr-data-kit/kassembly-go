@@ -40,18 +40,9 @@ type NptukpvcaxiaaaffaParams struct {
     EtcChar11 string `query:"ETC_CHAR11" db:"etc_char11"`
 }
 
-// Nptukpvcaxiaaaffa is a result struct for 아트갤러리 전시 일정.
-// API : 국회에서 주최하는 전시 관련 정보를 제공합니다. 
-type Nptukpvcaxiaaaffa struct {
-    // ArticleTitle : 제목
-    ArticleTitle string `json:"ARTICLE_TITLE" db:"article_title"`
-    // Dt : 일시
-    Dt string `json:"DT" db:"dt"`
-    // EtcChar11 : 장소
-    EtcChar11 string `json:"ETC_CHAR11" db:"etc_char11"`
-    // LinkUrl : 링크주소
-    LinkUrl string `json:"LINK_URL" db:"link_url"`
-}
+func (p *NptukpvcaxiaaaffaParams) Next()               { p.Index += 1 }
+func (p *NptukpvcaxiaaaffaParams) PageIndex(index int) { p.Index = index }
+func (p *NptukpvcaxiaaaffaParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NptukpvcaxiaaaffaParams as URL query parameters.
 func (p *NptukpvcaxiaaaffaParams) Encode(params *url.Values) {
@@ -67,32 +58,105 @@ func (p *NptukpvcaxiaaaffaParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNptukpvcaxiaaaffa calls the 아트갤러리 전시 일정 API.
-func (c *KAssembly) FetchNptukpvcaxiaaaffa(
-    ctx context.Context,
-    params *NptukpvcaxiaaaffaParams,
-) (Response[Nptukpvcaxiaaaffa], error) {
-    return fetchApi[Nptukpvcaxiaaaffa](ctx, c, "nptukpvcaxiaaaffa", params)
+// Nptukpvcaxiaaaffa is a result struct for 아트갤러리 전시 일정.
+// API : 국회에서 주최하는 전시 관련 정보를 제공합니다. 
+type Nptukpvcaxiaaaffa struct {
+    // ArticleTitle : 제목
+    ArticleTitle string `json:"ARTICLE_TITLE" db:"article_title"`
+    // Dt : 일시
+    Dt string `json:"DT" db:"dt"`
+    // EtcChar11 : 장소
+    EtcChar11 string `json:"ETC_CHAR11" db:"etc_char11"`
+    // LinkUrl : 링크주소
+    LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// IsValid checks the validity of NptukpvcaxiaaaffaParams.
-func (p *NptukpvcaxiaaaffaParams) IsValid() bool {
-    return true
+// GetArticleTitle returns the "제목" value.
+func (r *Nptukpvcaxiaaaffa) GetArticleTitle() string {
+    return r.ArticleTitle
 }
 
-// FetchNptukpvcaxiaaaffaBulkJson fetches data from the 아트갤러리 전시 일정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDt returns the "일시" value.
+func (r *Nptukpvcaxiaaaffa) GetDt() string {
+    return r.Dt
+}
+
+// GetEtcChar11 returns the "장소" value.
+func (r *Nptukpvcaxiaaaffa) GetEtcChar11() string {
+    return r.EtcChar11
+}
+
+// GetLinkUrl returns the "링크주소" value.
+func (r *Nptukpvcaxiaaaffa) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NptukpvcaxiaaaffaBuilder is a builder for 아트갤러리 전시 일정.
+type NptukpvcaxiaaaffaBuilder struct {
+    BaseAPIRequester[*NptukpvcaxiaaaffaParams, Nptukpvcaxiaaaffa]
+}
+
+// Next increments the page index.
+func (b *NptukpvcaxiaaaffaBuilder) Next() *NptukpvcaxiaaaffaBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NptukpvcaxiaaaffaBuilder) PageIndex(index int) *NptukpvcaxiaaaffaBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NptukpvcaxiaaaffaBuilder) PageSize(size int) *NptukpvcaxiaaaffaBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ArticleTitle sets the 제목 parameter.
+func (b *NptukpvcaxiaaaffaBuilder) ArticleTitle(value string) *NptukpvcaxiaaaffaBuilder {
+    b.params.ArticleTitle = value
+    return b
+}
+
+// Dt sets the 일시 parameter.
+func (b *NptukpvcaxiaaaffaBuilder) Dt(value string) *NptukpvcaxiaaaffaBuilder {
+    b.params.Dt = value
+    return b
+}
+
+// EtcChar11 sets the 장소 parameter.
+func (b *NptukpvcaxiaaaffaBuilder) EtcChar11(value string) *NptukpvcaxiaaaffaBuilder {
+    b.params.EtcChar11 = value
+    return b
+}
+
+// Fetch calls the 아트갤러리 전시 일정 API.
+func (b *NptukpvcaxiaaaffaBuilder) Fetch(ctx context.Context) (Response[Nptukpvcaxiaaaffa], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNptukpvcaxiaaaffaBulkJson fetches data from the 아트갤러리 전시 일정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNptukpvcaxiaaaffaBulkJson(
-    ctx context.Context,
-) (Response[Nptukpvcaxiaaaffa], error) {
+func (b *NptukpvcaxiaaaffaBuilder) FetchBulkJson(ctx context.Context) (Response[Nptukpvcaxiaaaffa], error) {
     return fetchBulkJson[Nptukpvcaxiaaaffa](
         ctx,
-        c,
+        b.client,
         O70WYZ000950T211169InfId,
         "1",
-        NptukpvcaxiaaaffaParams{},
+        *b.params,
     )
+}
+
+// NewNptukpvcaxiaaaffaBuilder creates a new NptukpvcaxiaaaffaBuilder
+func (c *Client) NewNptukpvcaxiaaaffaBuilder() *NptukpvcaxiaaaffaBuilder {
+    return &NptukpvcaxiaaaffaBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NptukpvcaxiaaaffaParams, Nptukpvcaxiaaaffa]{
+            client: c,
+            params: &NptukpvcaxiaaaffaParams{},
+            apiResKey: "nptukpvcaxiaaaffa",
+        },
+    }
 }

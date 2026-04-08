@@ -31,6 +31,15 @@ type NAMEMBEREVENTParams struct {
     CommonParams
 }
 
+func (p *NAMEMBEREVENTParams) Next()               { p.Index += 1 }
+func (p *NAMEMBEREVENTParams) PageIndex(index int) { p.Index = index }
+func (p *NAMEMBEREVENTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NAMEMBEREVENTParams as URL query parameters.
+func (p *NAMEMBEREVENTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+}
+
 // NAMEMBEREVENT is a result struct for 의원실 행사 정보.
 // API : 의원실 행사 정보를 조회합니다.
 type NAMEMBEREVENT struct {
@@ -46,37 +55,79 @@ type NAMEMBEREVENT struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes NAMEMBEREVENTParams as URL query parameters.
-func (p *NAMEMBEREVENTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
+// GetNaasNm returns the "국회의원명" value.
+func (r *NAMEMBEREVENT) GetNaasNm() string {
+    return r.NaasNm
 }
 
-// FetchNAMEMBEREVENT calls the 의원실 행사 정보 API.
-func (c *KAssembly) FetchNAMEMBEREVENT(
-    ctx context.Context,
-    params *NAMEMBEREVENTParams,
-) (Response[NAMEMBEREVENT], error) {
-    return fetchApi[NAMEMBEREVENT](ctx, c, "NAMEMBEREVENT", params)
+// GetEvTtl returns the "행사 제목" value.
+func (r *NAMEMBEREVENT) GetEvTtl() string {
+    return r.EvTtl
 }
 
-// IsValid checks the validity of NAMEMBEREVENTParams.
-func (p *NAMEMBEREVENTParams) IsValid() bool {
-    return true
+// GetEvDtm returns the "행사 일시" value.
+func (r *NAMEMBEREVENT) GetEvDtm() string {
+    return r.EvDtm
 }
 
-// FetchNAMEMBEREVENTBulkJson fetches data from the 의원실 행사 정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetEvPlc returns the "행사 장소" value.
+func (r *NAMEMBEREVENT) GetEvPlc() string {
+    return r.EvPlc
+}
+
+// GetLinkUrl returns the "링크URL" value.
+func (r *NAMEMBEREVENT) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NAMEMBEREVENTBuilder is a builder for 의원실 행사 정보.
+type NAMEMBEREVENTBuilder struct {
+    BaseAPIRequester[*NAMEMBEREVENTParams, NAMEMBEREVENT]
+}
+
+// Next increments the page index.
+func (b *NAMEMBEREVENTBuilder) Next() *NAMEMBEREVENTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NAMEMBEREVENTBuilder) PageIndex(index int) *NAMEMBEREVENTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NAMEMBEREVENTBuilder) PageSize(size int) *NAMEMBEREVENTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Fetch calls the 의원실 행사 정보 API.
+func (b *NAMEMBEREVENTBuilder) Fetch(ctx context.Context) (Response[NAMEMBEREVENT], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNAMEMBEREVENTBulkJson fetches data from the 의원실 행사 정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNAMEMBEREVENTBulkJson(
-    ctx context.Context,
-) (Response[NAMEMBEREVENT], error) {
+func (b *NAMEMBEREVENTBuilder) FetchBulkJson(ctx context.Context) (Response[NAMEMBEREVENT], error) {
     return fetchBulkJson[NAMEMBEREVENT](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11501InfId,
         "1",
-        NAMEMBEREVENTParams{},
+        *b.params,
     )
+}
+
+// NewNAMEMBEREVENTBuilder creates a new NAMEMBEREVENTBuilder
+func (c *Client) NewNAMEMBEREVENTBuilder() *NAMEMBEREVENTBuilder {
+    return &NAMEMBEREVENTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NAMEMBEREVENTParams, NAMEMBEREVENT]{
+            client: c,
+            params: &NAMEMBEREVENTParams{},
+            apiResKey: "NAMEMBEREVENT",
+        },
+    }
 }

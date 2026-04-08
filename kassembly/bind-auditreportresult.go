@@ -37,6 +37,21 @@ type AUDITREPORTRESULTParams struct {
     RptTtl string `query:"RPT_TTL" db:"rpt_ttl"`
 }
 
+func (p *AUDITREPORTRESULTParams) Next()               { p.Index += 1 }
+func (p *AUDITREPORTRESULTParams) PageIndex(index int) { p.Index = index }
+func (p *AUDITREPORTRESULTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes AUDITREPORTRESULTParams as URL query parameters.
+func (p *AUDITREPORTRESULTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.RptYr != "" {
+        params.Add("RPT_YR", p.RptYr)
+    }
+    if p.RptTtl != "" {
+        params.Add("RPT_TTL", p.RptTtl)
+    }
+}
+
 // AUDITREPORTRESULT is a result struct for 국정감사 결과보고서.
 // API : 국정감사결과보고서의 정보를 제공합니다.
 type AUDITREPORTRESULT struct {
@@ -52,43 +67,91 @@ type AUDITREPORTRESULT struct {
     HwpDwldUrl string `json:"HWP_DWLD_URL" db:"hwp_dwld_url"`
 }
 
-// Encode encodes AUDITREPORTRESULTParams as URL query parameters.
-func (p *AUDITREPORTRESULTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.RptYr != "" {
-        params.Add("RPT_YR", p.RptYr)
-    }
-    if p.RptTtl != "" {
-        params.Add("RPT_TTL", p.RptTtl)
-    }
+// GetRptYr returns the "보고서 년도" value.
+func (r *AUDITREPORTRESULT) GetRptYr() string {
+    return r.RptYr
 }
 
-// FetchAUDITREPORTRESULT calls the 국정감사 결과보고서 API.
-func (c *KAssembly) FetchAUDITREPORTRESULT(
-    ctx context.Context,
-    params *AUDITREPORTRESULTParams,
-) (Response[AUDITREPORTRESULT], error) {
-    return fetchApi[AUDITREPORTRESULT](ctx, c, "AUDITREPORTRESULT", params)
+// GetCmitNm returns the "위원회명" value.
+func (r *AUDITREPORTRESULT) GetCmitNm() string {
+    return r.CmitNm
 }
 
-// IsValid checks the validity of AUDITREPORTRESULTParams.
-func (p *AUDITREPORTRESULTParams) IsValid() bool {
-    return true
+// GetRptTtl returns the "보고서 제목" value.
+func (r *AUDITREPORTRESULT) GetRptTtl() string {
+    return r.RptTtl
 }
 
-// FetchAUDITREPORTRESULTBulkJson fetches data from the 국정감사 결과보고서 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetPdfDwldUrl returns the "PDF 다운 URL" value.
+func (r *AUDITREPORTRESULT) GetPdfDwldUrl() string {
+    return r.PdfDwldUrl
+}
+
+// GetHwpDwldUrl returns the "HWP 다운 URL" value.
+func (r *AUDITREPORTRESULT) GetHwpDwldUrl() string {
+    return r.HwpDwldUrl
+}
+
+// AUDITREPORTRESULTBuilder is a builder for 국정감사 결과보고서.
+type AUDITREPORTRESULTBuilder struct {
+    BaseAPIRequester[*AUDITREPORTRESULTParams, AUDITREPORTRESULT]
+}
+
+// Next increments the page index.
+func (b *AUDITREPORTRESULTBuilder) Next() *AUDITREPORTRESULTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *AUDITREPORTRESULTBuilder) PageIndex(index int) *AUDITREPORTRESULTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *AUDITREPORTRESULTBuilder) PageSize(size int) *AUDITREPORTRESULTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// RptYr sets the 보고서 년도 parameter.
+func (b *AUDITREPORTRESULTBuilder) RptYr(value string) *AUDITREPORTRESULTBuilder {
+    b.params.RptYr = value
+    return b
+}
+
+// RptTtl sets the 보고서 제목 parameter.
+func (b *AUDITREPORTRESULTBuilder) RptTtl(value string) *AUDITREPORTRESULTBuilder {
+    b.params.RptTtl = value
+    return b
+}
+
+// Fetch calls the 국정감사 결과보고서 API.
+func (b *AUDITREPORTRESULTBuilder) Fetch(ctx context.Context) (Response[AUDITREPORTRESULT], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchAUDITREPORTRESULTBulkJson fetches data from the 국정감사 결과보고서 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchAUDITREPORTRESULTBulkJson(
-    ctx context.Context,
-) (Response[AUDITREPORTRESULT], error) {
+func (b *AUDITREPORTRESULTBuilder) FetchBulkJson(ctx context.Context) (Response[AUDITREPORTRESULT], error) {
     return fetchBulkJson[AUDITREPORTRESULT](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11497InfId,
         "1",
-        AUDITREPORTRESULTParams{},
+        *b.params,
     )
+}
+
+// NewAUDITREPORTRESULTBuilder creates a new AUDITREPORTRESULTBuilder
+func (c *Client) NewAUDITREPORTRESULTBuilder() *AUDITREPORTRESULTBuilder {
+    return &AUDITREPORTRESULTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*AUDITREPORTRESULTParams, AUDITREPORTRESULT]{
+            client: c,
+            params: &AUDITREPORTRESULTParams{},
+            apiResKey: "AUDITREPORTRESULT",
+        },
+    }
 }

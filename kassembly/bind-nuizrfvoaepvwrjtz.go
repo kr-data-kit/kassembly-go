@@ -39,18 +39,9 @@ type NuizrfvoaepvwrjtzParams struct {
     CompContent string `query:"COMP_CONTENT" db:"comp_content"`
 }
 
-// Nuizrfvoaepvwrjtz is a result struct for NATV 뉴스_위원회.
-// API : 국회방송국에서 제공하는 "위원회" 뉴스 정보를 제공합니다. 
-type Nuizrfvoaepvwrjtz struct {
-    // CompMainTitle : 제목
-    CompMainTitle string `json:"COMP_MAIN_TITLE" db:"comp_main_title"`
-    // RegDate : 등록일자
-    RegDate string `json:"REG_DATE" db:"reg_date"`
-    // CompContent : 내용
-    CompContent string `json:"COMP_CONTENT" db:"comp_content"`
-    // LinkUrl : 상세보기
-    LinkUrl string `json:"LINK_URL" db:"link_url"`
-}
+func (p *NuizrfvoaepvwrjtzParams) Next()               { p.Index += 1 }
+func (p *NuizrfvoaepvwrjtzParams) PageIndex(index int) { p.Index = index }
+func (p *NuizrfvoaepvwrjtzParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NuizrfvoaepvwrjtzParams as URL query parameters.
 func (p *NuizrfvoaepvwrjtzParams) Encode(params *url.Values) {
@@ -66,35 +57,105 @@ func (p *NuizrfvoaepvwrjtzParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNuizrfvoaepvwrjtz calls the NATV 뉴스_위원회 API.
-func (c *KAssembly) FetchNuizrfvoaepvwrjtz(
-    ctx context.Context,
-    params *NuizrfvoaepvwrjtzParams,
-) (Response[Nuizrfvoaepvwrjtz], error) {
-    return fetchApi[Nuizrfvoaepvwrjtz](ctx, c, "nuizrfvoaepvwrjtz", params)
+// Nuizrfvoaepvwrjtz is a result struct for NATV 뉴스_위원회.
+// API : 국회방송국에서 제공하는 "위원회" 뉴스 정보를 제공합니다. 
+type Nuizrfvoaepvwrjtz struct {
+    // CompMainTitle : 제목
+    CompMainTitle string `json:"COMP_MAIN_TITLE" db:"comp_main_title"`
+    // RegDate : 등록일자
+    RegDate string `json:"REG_DATE" db:"reg_date"`
+    // CompContent : 내용
+    CompContent string `json:"COMP_CONTENT" db:"comp_content"`
+    // LinkUrl : 상세보기
+    LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// IsValid checks the validity of NuizrfvoaepvwrjtzParams.
-func (p *NuizrfvoaepvwrjtzParams) IsValid() bool {
-    if p.RegDate == "" {
-        return false
-    }
-    return true
+// GetCompMainTitle returns the "제목" value.
+func (r *Nuizrfvoaepvwrjtz) GetCompMainTitle() string {
+    return r.CompMainTitle
 }
 
-// FetchNuizrfvoaepvwrjtzBulkJson fetches data from the NATV 뉴스_위원회 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetRegDate returns the "등록일자" value.
+func (r *Nuizrfvoaepvwrjtz) GetRegDate() string {
+    return r.RegDate
+}
+
+// GetCompContent returns the "내용" value.
+func (r *Nuizrfvoaepvwrjtz) GetCompContent() string {
+    return r.CompContent
+}
+
+// GetLinkUrl returns the "상세보기" value.
+func (r *Nuizrfvoaepvwrjtz) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NuizrfvoaepvwrjtzBuilder is a builder for NATV 뉴스_위원회.
+type NuizrfvoaepvwrjtzBuilder struct {
+    BaseAPIRequester[*NuizrfvoaepvwrjtzParams, Nuizrfvoaepvwrjtz]
+}
+
+// Next increments the page index.
+func (b *NuizrfvoaepvwrjtzBuilder) Next() *NuizrfvoaepvwrjtzBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NuizrfvoaepvwrjtzBuilder) PageIndex(index int) *NuizrfvoaepvwrjtzBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NuizrfvoaepvwrjtzBuilder) PageSize(size int) *NuizrfvoaepvwrjtzBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// CompMainTitle sets the 제목 parameter.
+func (b *NuizrfvoaepvwrjtzBuilder) CompMainTitle(value string) *NuizrfvoaepvwrjtzBuilder {
+    b.params.CompMainTitle = value
+    return b
+}
+
+// RegDate sets the 등록일자 parameter.
+func (b *NuizrfvoaepvwrjtzBuilder) RegDate(value string) *NuizrfvoaepvwrjtzBuilder {
+    b.params.RegDate = value
+    return b
+}
+
+// CompContent sets the 내용 parameter.
+func (b *NuizrfvoaepvwrjtzBuilder) CompContent(value string) *NuizrfvoaepvwrjtzBuilder {
+    b.params.CompContent = value
+    return b
+}
+
+// Fetch calls the NATV 뉴스_위원회 API.
+func (b *NuizrfvoaepvwrjtzBuilder) Fetch(ctx context.Context) (Response[Nuizrfvoaepvwrjtz], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNuizrfvoaepvwrjtzBulkJson fetches data from the NATV 뉴스_위원회 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNuizrfvoaepvwrjtzBulkJson(
-    ctx context.Context,
-) (Response[Nuizrfvoaepvwrjtz], error) {
+func (b *NuizrfvoaepvwrjtzBuilder) FetchBulkJson(ctx context.Context) (Response[Nuizrfvoaepvwrjtz], error) {
     return fetchBulkJson[Nuizrfvoaepvwrjtz](
         ctx,
-        c,
+        b.client,
         ODNHIU0010588P19122InfId,
         "1",
-        NuizrfvoaepvwrjtzParams{},
+        *b.params,
     )
+}
+
+// NewNuizrfvoaepvwrjtzBuilder creates a new NuizrfvoaepvwrjtzBuilder
+func (c *Client) NewNuizrfvoaepvwrjtzBuilder() *NuizrfvoaepvwrjtzBuilder {
+    return &NuizrfvoaepvwrjtzBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NuizrfvoaepvwrjtzParams, Nuizrfvoaepvwrjtz]{
+            client: c,
+            params: &NuizrfvoaepvwrjtzParams{},
+            apiResKey: "nuizrfvoaepvwrjtz",
+        },
+    }
 }

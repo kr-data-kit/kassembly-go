@@ -58,34 +58,9 @@ type NcryefyuaflxnqbqoParams struct {
     CurrCommittee string `query:"CURR_COMMITTEE" db:"curr_committee"`
 }
 
-// Ncryefyuaflxnqbqo is a result struct for 청원 처리현황.
-// API : 의원소개청원과 국민동의청원의 처리현황 정보를 제공합니다.
-type Ncryefyuaflxnqbqo struct {
-    // BillNo : 청원번호
-    BillNo string `json:"BILL_NO" db:"bill_no"`
-    // BillId : 의안ID
-    BillId string `json:"BILL_ID" db:"bill_id"`
-    // Age : 대
-    Age string `json:"AGE" db:"age"`
-    // BillName : 청원명
-    BillName string `json:"BILL_NAME" db:"bill_name"`
-    // Proposer : 청원인
-    Proposer string `json:"PROPOSER" db:"proposer"`
-    // Approver : 소개의원
-    Approver string `json:"APPROVER" db:"approver"`
-    // ProposeDt : 접수일자
-    ProposeDt string `json:"PROPOSE_DT" db:"propose_dt"`
-    // ProcResultCd : 의결결과
-    ProcResultCd string `json:"PROC_RESULT_CD" db:"proc_result_cd"`
-    // CurrCommitteeId : 소관위코드
-    CurrCommitteeId string `json:"CURR_COMMITTEE_ID" db:"curr_committee_id"`
-    // CurrCommittee : 소관위
-    CurrCommittee string `json:"CURR_COMMITTEE" db:"curr_committee"`
-    // CommitteeDt : 위원회회부일
-    CommitteeDt string `json:"COMMITTEE_DT" db:"committee_dt"`
-    // LinkUrl : 상세보기URL
-    LinkUrl string `json:"LINK_URL" db:"link_url"`
-}
+func (p *NcryefyuaflxnqbqoParams) Next()               { p.Index += 1 }
+func (p *NcryefyuaflxnqbqoParams) PageIndex(index int) { p.Index = index }
+func (p *NcryefyuaflxnqbqoParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NcryefyuaflxnqbqoParams as URL query parameters.
 func (p *NcryefyuaflxnqbqoParams) Encode(params *url.Values) {
@@ -119,35 +94,197 @@ func (p *NcryefyuaflxnqbqoParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNcryefyuaflxnqbqo calls the 청원 처리현황 API.
-func (c *KAssembly) FetchNcryefyuaflxnqbqo(
-    ctx context.Context,
-    params *NcryefyuaflxnqbqoParams,
-) (Response[Ncryefyuaflxnqbqo], error) {
-    return fetchApi[Ncryefyuaflxnqbqo](ctx, c, "ncryefyuaflxnqbqo", params)
+// Ncryefyuaflxnqbqo is a result struct for 청원 처리현황.
+// API : 의원소개청원과 국민동의청원의 처리현황 정보를 제공합니다.
+type Ncryefyuaflxnqbqo struct {
+    // BillNo : 청원번호
+    BillNo string `json:"BILL_NO" db:"bill_no"`
+    // BillId : 의안ID
+    BillId string `json:"BILL_ID" db:"bill_id"`
+    // Age : 대
+    Age string `json:"AGE" db:"age"`
+    // BillName : 청원명
+    BillName string `json:"BILL_NAME" db:"bill_name"`
+    // Proposer : 청원인
+    Proposer string `json:"PROPOSER" db:"proposer"`
+    // Approver : 소개의원
+    Approver string `json:"APPROVER" db:"approver"`
+    // ProposeDt : 접수일자
+    ProposeDt string `json:"PROPOSE_DT" db:"propose_dt"`
+    // ProcResultCd : 의결결과
+    ProcResultCd string `json:"PROC_RESULT_CD" db:"proc_result_cd"`
+    // CurrCommitteeId : 소관위코드
+    CurrCommitteeId string `json:"CURR_COMMITTEE_ID" db:"curr_committee_id"`
+    // CurrCommittee : 소관위
+    CurrCommittee string `json:"CURR_COMMITTEE" db:"curr_committee"`
+    // CommitteeDt : 위원회회부일
+    CommitteeDt string `json:"COMMITTEE_DT" db:"committee_dt"`
+    // LinkUrl : 상세보기URL
+    LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// IsValid checks the validity of NcryefyuaflxnqbqoParams.
-func (p *NcryefyuaflxnqbqoParams) IsValid() bool {
-    if p.Age == "" {
-        return false
-    }
-    return true
+// GetBillNo returns the "청원번호" value.
+func (r *Ncryefyuaflxnqbqo) GetBillNo() string {
+    return r.BillNo
 }
 
-// FetchNcryefyuaflxnqbqoBulkJson fetches data from the 청원 처리현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBillId returns the "의안ID" value.
+func (r *Ncryefyuaflxnqbqo) GetBillId() string {
+    return r.BillId
+}
+
+// GetAge returns the "대" value.
+func (r *Ncryefyuaflxnqbqo) GetAge() string {
+    return r.Age
+}
+
+// GetBillName returns the "청원명" value.
+func (r *Ncryefyuaflxnqbqo) GetBillName() string {
+    return r.BillName
+}
+
+// GetProposer returns the "청원인" value.
+func (r *Ncryefyuaflxnqbqo) GetProposer() string {
+    return r.Proposer
+}
+
+// GetApprover returns the "소개의원" value.
+func (r *Ncryefyuaflxnqbqo) GetApprover() string {
+    return r.Approver
+}
+
+// GetProposeDt returns the "접수일자" value.
+func (r *Ncryefyuaflxnqbqo) GetProposeDt() string {
+    return r.ProposeDt
+}
+
+// GetProcResultCd returns the "의결결과" value.
+func (r *Ncryefyuaflxnqbqo) GetProcResultCd() string {
+    return r.ProcResultCd
+}
+
+// GetCurrCommitteeId returns the "소관위코드" value.
+func (r *Ncryefyuaflxnqbqo) GetCurrCommitteeId() string {
+    return r.CurrCommitteeId
+}
+
+// GetCurrCommittee returns the "소관위" value.
+func (r *Ncryefyuaflxnqbqo) GetCurrCommittee() string {
+    return r.CurrCommittee
+}
+
+// GetCommitteeDt returns the "위원회회부일" value.
+func (r *Ncryefyuaflxnqbqo) GetCommitteeDt() string {
+    return r.CommitteeDt
+}
+
+// GetLinkUrl returns the "상세보기URL" value.
+func (r *Ncryefyuaflxnqbqo) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NcryefyuaflxnqbqoBuilder is a builder for 청원 처리현황.
+type NcryefyuaflxnqbqoBuilder struct {
+    BaseAPIRequester[*NcryefyuaflxnqbqoParams, Ncryefyuaflxnqbqo]
+}
+
+// Next increments the page index.
+func (b *NcryefyuaflxnqbqoBuilder) Next() *NcryefyuaflxnqbqoBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NcryefyuaflxnqbqoBuilder) PageIndex(index int) *NcryefyuaflxnqbqoBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NcryefyuaflxnqbqoBuilder) PageSize(size int) *NcryefyuaflxnqbqoBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillNo sets the 청원번호 parameter.
+func (b *NcryefyuaflxnqbqoBuilder) BillNo(value string) *NcryefyuaflxnqbqoBuilder {
+    b.params.BillNo = value
+    return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *NcryefyuaflxnqbqoBuilder) BillId(value string) *NcryefyuaflxnqbqoBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// Age sets the 대 parameter.
+func (b *NcryefyuaflxnqbqoBuilder) Age(value string) *NcryefyuaflxnqbqoBuilder {
+    b.params.Age = value
+    return b
+}
+
+// BillName sets the 청원명 parameter.
+func (b *NcryefyuaflxnqbqoBuilder) BillName(value string) *NcryefyuaflxnqbqoBuilder {
+    b.params.BillName = value
+    return b
+}
+
+// Proposer sets the 청원인 parameter.
+func (b *NcryefyuaflxnqbqoBuilder) Proposer(value string) *NcryefyuaflxnqbqoBuilder {
+    b.params.Proposer = value
+    return b
+}
+
+// Approver sets the 소개의원 parameter.
+func (b *NcryefyuaflxnqbqoBuilder) Approver(value string) *NcryefyuaflxnqbqoBuilder {
+    b.params.Approver = value
+    return b
+}
+
+// ProcResultCd sets the 의결결과 parameter.
+func (b *NcryefyuaflxnqbqoBuilder) ProcResultCd(value string) *NcryefyuaflxnqbqoBuilder {
+    b.params.ProcResultCd = value
+    return b
+}
+
+// CurrCommitteeId sets the 소관위코드 parameter.
+func (b *NcryefyuaflxnqbqoBuilder) CurrCommitteeId(value string) *NcryefyuaflxnqbqoBuilder {
+    b.params.CurrCommitteeId = value
+    return b
+}
+
+// CurrCommittee sets the 소관위 parameter.
+func (b *NcryefyuaflxnqbqoBuilder) CurrCommittee(value string) *NcryefyuaflxnqbqoBuilder {
+    b.params.CurrCommittee = value
+    return b
+}
+
+// Fetch calls the 청원 처리현황 API.
+func (b *NcryefyuaflxnqbqoBuilder) Fetch(ctx context.Context) (Response[Ncryefyuaflxnqbqo], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNcryefyuaflxnqbqoBulkJson fetches data from the 청원 처리현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNcryefyuaflxnqbqoBulkJson(
-    ctx context.Context,
-) (Response[Ncryefyuaflxnqbqo], error) {
+func (b *NcryefyuaflxnqbqoBuilder) FetchBulkJson(ctx context.Context) (Response[Ncryefyuaflxnqbqo], error) {
     return fetchBulkJson[Ncryefyuaflxnqbqo](
         ctx,
-        c,
+        b.client,
         OQ50H1000962NX16376InfId,
         "1",
-        NcryefyuaflxnqbqoParams{},
+        *b.params,
     )
+}
+
+// NewNcryefyuaflxnqbqoBuilder creates a new NcryefyuaflxnqbqoBuilder
+func (c *Client) NewNcryefyuaflxnqbqoBuilder() *NcryefyuaflxnqbqoBuilder {
+    return &NcryefyuaflxnqbqoBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NcryefyuaflxnqbqoParams, Ncryefyuaflxnqbqo]{
+            client: c,
+            params: &NcryefyuaflxnqbqoParams{},
+            apiResKey: "ncryefyuaflxnqbqo",
+        },
+    }
 }

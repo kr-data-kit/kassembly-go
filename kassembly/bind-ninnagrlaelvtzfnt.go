@@ -45,22 +45,9 @@ type NinnagrlaelvtzfntParams struct {
     BbsTitle string `query:"BBS_TITLE" db:"bbs_title"`
 }
 
-// Ninnagrlaelvtzfnt is a result struct for 보도자료.
-// API : 국회의장, 국회소속기관, 위원회 등 국회 모든 보도자료 정보를 제공합니다. 
-type Ninnagrlaelvtzfnt struct {
-    // Num : 게시물번호
-    Num string `json:"NUM" db:"num"`
-    // Title : 제목
-    Title string `json:"TITLE" db:"title"`
-    // WriteDate : 작성일
-    WriteDate string `json:"WRITE_DATE" db:"write_date"`
-    // Content : 내용
-    Content string `json:"CONTENT" db:"content"`
-    // ContentUrl : 상세내용URL
-    ContentUrl string `json:"CONTENT_URL" db:"content_url"`
-    // BbsTitle : 구분
-    BbsTitle string `json:"BBS_TITLE" db:"bbs_title"`
-}
+func (p *NinnagrlaelvtzfntParams) Next()               { p.Index += 1 }
+func (p *NinnagrlaelvtzfntParams) PageIndex(index int) { p.Index = index }
+func (p *NinnagrlaelvtzfntParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NinnagrlaelvtzfntParams as URL query parameters.
 func (p *NinnagrlaelvtzfntParams) Encode(params *url.Values) {
@@ -82,32 +69,131 @@ func (p *NinnagrlaelvtzfntParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNinnagrlaelvtzfnt calls the 보도자료 API.
-func (c *KAssembly) FetchNinnagrlaelvtzfnt(
-    ctx context.Context,
-    params *NinnagrlaelvtzfntParams,
-) (Response[Ninnagrlaelvtzfnt], error) {
-    return fetchApi[Ninnagrlaelvtzfnt](ctx, c, "ninnagrlaelvtzfnt", params)
+// Ninnagrlaelvtzfnt is a result struct for 보도자료.
+// API : 국회의장, 국회소속기관, 위원회 등 국회 모든 보도자료 정보를 제공합니다. 
+type Ninnagrlaelvtzfnt struct {
+    // Num : 게시물번호
+    Num string `json:"NUM" db:"num"`
+    // Title : 제목
+    Title string `json:"TITLE" db:"title"`
+    // WriteDate : 작성일
+    WriteDate string `json:"WRITE_DATE" db:"write_date"`
+    // Content : 내용
+    Content string `json:"CONTENT" db:"content"`
+    // ContentUrl : 상세내용URL
+    ContentUrl string `json:"CONTENT_URL" db:"content_url"`
+    // BbsTitle : 구분
+    BbsTitle string `json:"BBS_TITLE" db:"bbs_title"`
 }
 
-// IsValid checks the validity of NinnagrlaelvtzfntParams.
-func (p *NinnagrlaelvtzfntParams) IsValid() bool {
-    return true
+// GetNum returns the "게시물번호" value.
+func (r *Ninnagrlaelvtzfnt) GetNum() string {
+    return r.Num
 }
 
-// FetchNinnagrlaelvtzfntBulkJson fetches data from the 보도자료 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetTitle returns the "제목" value.
+func (r *Ninnagrlaelvtzfnt) GetTitle() string {
+    return r.Title
+}
+
+// GetWriteDate returns the "작성일" value.
+func (r *Ninnagrlaelvtzfnt) GetWriteDate() string {
+    return r.WriteDate
+}
+
+// GetContent returns the "내용" value.
+func (r *Ninnagrlaelvtzfnt) GetContent() string {
+    return r.Content
+}
+
+// GetContentUrl returns the "상세내용URL" value.
+func (r *Ninnagrlaelvtzfnt) GetContentUrl() string {
+    return r.ContentUrl
+}
+
+// GetBbsTitle returns the "구분" value.
+func (r *Ninnagrlaelvtzfnt) GetBbsTitle() string {
+    return r.BbsTitle
+}
+
+// NinnagrlaelvtzfntBuilder is a builder for 보도자료.
+type NinnagrlaelvtzfntBuilder struct {
+    BaseAPIRequester[*NinnagrlaelvtzfntParams, Ninnagrlaelvtzfnt]
+}
+
+// Next increments the page index.
+func (b *NinnagrlaelvtzfntBuilder) Next() *NinnagrlaelvtzfntBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NinnagrlaelvtzfntBuilder) PageIndex(index int) *NinnagrlaelvtzfntBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NinnagrlaelvtzfntBuilder) PageSize(size int) *NinnagrlaelvtzfntBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Num sets the 게시물번호 parameter.
+func (b *NinnagrlaelvtzfntBuilder) Num(value string) *NinnagrlaelvtzfntBuilder {
+    b.params.Num = value
+    return b
+}
+
+// Title sets the 제목 parameter.
+func (b *NinnagrlaelvtzfntBuilder) Title(value string) *NinnagrlaelvtzfntBuilder {
+    b.params.Title = value
+    return b
+}
+
+// WriteDate sets the 작성일 parameter.
+func (b *NinnagrlaelvtzfntBuilder) WriteDate(value string) *NinnagrlaelvtzfntBuilder {
+    b.params.WriteDate = value
+    return b
+}
+
+// Content sets the 내용 parameter.
+func (b *NinnagrlaelvtzfntBuilder) Content(value string) *NinnagrlaelvtzfntBuilder {
+    b.params.Content = value
+    return b
+}
+
+// BbsTitle sets the 구분 parameter.
+func (b *NinnagrlaelvtzfntBuilder) BbsTitle(value string) *NinnagrlaelvtzfntBuilder {
+    b.params.BbsTitle = value
+    return b
+}
+
+// Fetch calls the 보도자료 API.
+func (b *NinnagrlaelvtzfntBuilder) Fetch(ctx context.Context) (Response[Ninnagrlaelvtzfnt], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNinnagrlaelvtzfntBulkJson fetches data from the 보도자료 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNinnagrlaelvtzfntBulkJson(
-    ctx context.Context,
-) (Response[Ninnagrlaelvtzfnt], error) {
+func (b *NinnagrlaelvtzfntBuilder) FetchBulkJson(ctx context.Context) (Response[Ninnagrlaelvtzfnt], error) {
     return fetchBulkJson[Ninnagrlaelvtzfnt](
         ctx,
-        c,
+        b.client,
         OBX2DO001030E516625InfId,
         "1",
-        NinnagrlaelvtzfntParams{},
+        *b.params,
     )
+}
+
+// NewNinnagrlaelvtzfntBuilder creates a new NinnagrlaelvtzfntBuilder
+func (c *Client) NewNinnagrlaelvtzfntBuilder() *NinnagrlaelvtzfntBuilder {
+    return &NinnagrlaelvtzfntBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NinnagrlaelvtzfntParams, Ninnagrlaelvtzfnt]{
+            client: c,
+            params: &NinnagrlaelvtzfntParams{},
+            apiResKey: "ninnagrlaelvtzfnt",
+        },
+    }
 }

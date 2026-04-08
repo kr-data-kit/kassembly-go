@@ -55,32 +55,9 @@ type NrkqqbvfanfybishuParams struct {
     HrDeptCd string `query:"HR_DEPT_CD" db:"hr_dept_cd"`
 }
 
-// Nrkqqbvfanfybishu is a result struct for 위원회별 소위원회 일정.
-// API : 위원회별 소위원회  일정 정보를 제공합니다.  
-type Nrkqqbvfanfybishu struct {
-    // MeetingDate : 회의일자
-    MeetingDate string `json:"MEETING_DATE" db:"meeting_date"`
-    // MeetingTime : 시간
-    MeetingTime string `json:"MEETING_TIME" db:"meeting_time"`
-    // Sess : 회기
-    Sess string `json:"SESS" db:"sess"`
-    // Degree : 차수
-    Degree string `json:"DEGREE" db:"degree"`
-    // Title : 구분
-    Title string `json:"TITLE" db:"title"`
-    // CommitteeName : 위원회 명
-    CommitteeName string `json:"COMMITTEE_NAME" db:"committee_name"`
-    // LinkUrl2 : 상세_URL
-    LinkUrl2 string `json:"LINK_URL2" db:"link_url2"`
-    // UnitCd : 대수
-    UnitCd string `json:"UNIT_CD" db:"unit_cd"`
-    // UnitNm : 대수
-    UnitNm string `json:"UNIT_NM" db:"unit_nm"`
-    // HrDeptCd : 위원회코드
-    HrDeptCd string `json:"HR_DEPT_CD" db:"hr_dept_cd"`
-    // Angun : 안건
-    Angun string `json:"ANGUN" db:"angun"`
-}
+func (p *NrkqqbvfanfybishuParams) Next()               { p.Index += 1 }
+func (p *NrkqqbvfanfybishuParams) PageIndex(index int) { p.Index = index }
+func (p *NrkqqbvfanfybishuParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NrkqqbvfanfybishuParams as URL query parameters.
 func (p *NrkqqbvfanfybishuParams) Encode(params *url.Values) {
@@ -111,35 +88,184 @@ func (p *NrkqqbvfanfybishuParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNrkqqbvfanfybishu calls the 위원회별 소위원회 일정 API.
-func (c *KAssembly) FetchNrkqqbvfanfybishu(
-    ctx context.Context,
-    params *NrkqqbvfanfybishuParams,
-) (Response[Nrkqqbvfanfybishu], error) {
-    return fetchApi[Nrkqqbvfanfybishu](ctx, c, "nrkqqbvfanfybishu", params)
+// Nrkqqbvfanfybishu is a result struct for 위원회별 소위원회 일정.
+// API : 위원회별 소위원회  일정 정보를 제공합니다.  
+type Nrkqqbvfanfybishu struct {
+    // MeetingDate : 회의일자
+    MeetingDate string `json:"MEETING_DATE" db:"meeting_date"`
+    // MeetingTime : 시간
+    MeetingTime string `json:"MEETING_TIME" db:"meeting_time"`
+    // Sess : 회기
+    Sess string `json:"SESS" db:"sess"`
+    // Degree : 차수
+    Degree string `json:"DEGREE" db:"degree"`
+    // Title : 구분
+    Title string `json:"TITLE" db:"title"`
+    // CommitteeName : 위원회 명
+    CommitteeName string `json:"COMMITTEE_NAME" db:"committee_name"`
+    // LinkUrl2 : 상세_URL
+    LinkUrl2 string `json:"LINK_URL2" db:"link_url2"`
+    // UnitCd : 대수
+    UnitCd string `json:"UNIT_CD" db:"unit_cd"`
+    // UnitNm : 대수
+    UnitNm string `json:"UNIT_NM" db:"unit_nm"`
+    // HrDeptCd : 위원회코드
+    HrDeptCd string `json:"HR_DEPT_CD" db:"hr_dept_cd"`
+    // Angun : 안건
+    Angun string `json:"ANGUN" db:"angun"`
 }
 
-// IsValid checks the validity of NrkqqbvfanfybishuParams.
-func (p *NrkqqbvfanfybishuParams) IsValid() bool {
-    if p.UnitCd == "" {
-        return false
-    }
-    return true
+// GetMeetingDate returns the "회의일자" value.
+func (r *Nrkqqbvfanfybishu) GetMeetingDate() string {
+    return r.MeetingDate
 }
 
-// FetchNrkqqbvfanfybishuBulkJson fetches data from the 위원회별 소위원회 일정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetMeetingTime returns the "시간" value.
+func (r *Nrkqqbvfanfybishu) GetMeetingTime() string {
+    return r.MeetingTime
+}
+
+// GetSess returns the "회기" value.
+func (r *Nrkqqbvfanfybishu) GetSess() string {
+    return r.Sess
+}
+
+// GetDegree returns the "차수" value.
+func (r *Nrkqqbvfanfybishu) GetDegree() string {
+    return r.Degree
+}
+
+// GetTitle returns the "구분" value.
+func (r *Nrkqqbvfanfybishu) GetTitle() string {
+    return r.Title
+}
+
+// GetCommitteeName returns the "위원회 명" value.
+func (r *Nrkqqbvfanfybishu) GetCommitteeName() string {
+    return r.CommitteeName
+}
+
+// GetLinkUrl2 returns the "상세_URL" value.
+func (r *Nrkqqbvfanfybishu) GetLinkUrl2() string {
+    return r.LinkUrl2
+}
+
+// GetUnitCd returns the "대수" value.
+func (r *Nrkqqbvfanfybishu) GetUnitCd() string {
+    return r.UnitCd
+}
+
+// GetUnitNm returns the "대수" value.
+func (r *Nrkqqbvfanfybishu) GetUnitNm() string {
+    return r.UnitNm
+}
+
+// GetHrDeptCd returns the "위원회코드" value.
+func (r *Nrkqqbvfanfybishu) GetHrDeptCd() string {
+    return r.HrDeptCd
+}
+
+// GetAngun returns the "안건" value.
+func (r *Nrkqqbvfanfybishu) GetAngun() string {
+    return r.Angun
+}
+
+// NrkqqbvfanfybishuBuilder is a builder for 위원회별 소위원회 일정.
+type NrkqqbvfanfybishuBuilder struct {
+    BaseAPIRequester[*NrkqqbvfanfybishuParams, Nrkqqbvfanfybishu]
+}
+
+// Next increments the page index.
+func (b *NrkqqbvfanfybishuBuilder) Next() *NrkqqbvfanfybishuBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NrkqqbvfanfybishuBuilder) PageIndex(index int) *NrkqqbvfanfybishuBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NrkqqbvfanfybishuBuilder) PageSize(size int) *NrkqqbvfanfybishuBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// MeetingDate sets the 회의일자 parameter.
+func (b *NrkqqbvfanfybishuBuilder) MeetingDate(value string) *NrkqqbvfanfybishuBuilder {
+    b.params.MeetingDate = value
+    return b
+}
+
+// MeetingTime sets the 시간 parameter.
+func (b *NrkqqbvfanfybishuBuilder) MeetingTime(value string) *NrkqqbvfanfybishuBuilder {
+    b.params.MeetingTime = value
+    return b
+}
+
+// Sess sets the 회기 parameter.
+func (b *NrkqqbvfanfybishuBuilder) Sess(value string) *NrkqqbvfanfybishuBuilder {
+    b.params.Sess = value
+    return b
+}
+
+// Degree sets the 차수 parameter.
+func (b *NrkqqbvfanfybishuBuilder) Degree(value string) *NrkqqbvfanfybishuBuilder {
+    b.params.Degree = value
+    return b
+}
+
+// Title sets the 구분 parameter.
+func (b *NrkqqbvfanfybishuBuilder) Title(value string) *NrkqqbvfanfybishuBuilder {
+    b.params.Title = value
+    return b
+}
+
+// CommitteeName sets the 위원회 명 parameter.
+func (b *NrkqqbvfanfybishuBuilder) CommitteeName(value string) *NrkqqbvfanfybishuBuilder {
+    b.params.CommitteeName = value
+    return b
+}
+
+// UnitCd sets the 대수 parameter.
+func (b *NrkqqbvfanfybishuBuilder) UnitCd(value string) *NrkqqbvfanfybishuBuilder {
+    b.params.UnitCd = value
+    return b
+}
+
+// HrDeptCd sets the 위원회코드 parameter.
+func (b *NrkqqbvfanfybishuBuilder) HrDeptCd(value string) *NrkqqbvfanfybishuBuilder {
+    b.params.HrDeptCd = value
+    return b
+}
+
+// Fetch calls the 위원회별 소위원회 일정 API.
+func (b *NrkqqbvfanfybishuBuilder) Fetch(ctx context.Context) (Response[Nrkqqbvfanfybishu], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNrkqqbvfanfybishuBulkJson fetches data from the 위원회별 소위원회 일정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNrkqqbvfanfybishuBulkJson(
-    ctx context.Context,
-) (Response[Nrkqqbvfanfybishu], error) {
+func (b *NrkqqbvfanfybishuBuilder) FetchBulkJson(ctx context.Context) (Response[Nrkqqbvfanfybishu], error) {
     return fetchBulkJson[Nrkqqbvfanfybishu](
         ctx,
-        c,
+        b.client,
         O4UN9N000961PS11812InfId,
         "1",
-        NrkqqbvfanfybishuParams{},
+        *b.params,
     )
+}
+
+// NewNrkqqbvfanfybishuBuilder creates a new NrkqqbvfanfybishuBuilder
+func (c *Client) NewNrkqqbvfanfybishuBuilder() *NrkqqbvfanfybishuBuilder {
+    return &NrkqqbvfanfybishuBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NrkqqbvfanfybishuParams, Nrkqqbvfanfybishu]{
+            client: c,
+            params: &NrkqqbvfanfybishuParams{},
+            apiResKey: "nrkqqbvfanfybishu",
+        },
+    }
 }

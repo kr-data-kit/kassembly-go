@@ -40,6 +40,24 @@ type NipnblofawwyxdhmxParams struct {
     OrgNm string `query:"ORG_NM" db:"org_nm"`
 }
 
+func (p *NipnblofawwyxdhmxParams) Next()               { p.Index += 1 }
+func (p *NipnblofawwyxdhmxParams) PageIndex(index int) { p.Index = index }
+func (p *NipnblofawwyxdhmxParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NipnblofawwyxdhmxParams as URL query parameters.
+func (p *NipnblofawwyxdhmxParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Year != "" {
+        params.Add("YEAR", p.Year)
+    }
+    if p.Majr != "" {
+        params.Add("MAJR", p.Majr)
+    }
+    if p.OrgNm != "" {
+        params.Add("ORG_NM", p.OrgNm)
+    }
+}
+
 // Nipnblofawwyxdhmx is a result struct for 연구단체 연구활동비 집행현황.
 // API : 국회의원 연구단체 연구활동비 집행 현황 정보를 제공합니다.
 type Nipnblofawwyxdhmx struct {
@@ -63,46 +81,107 @@ type Nipnblofawwyxdhmx struct {
     PolicyResrchAtm string `json:"POLICY_RESRCH_ATM" db:"policy_resrch_atm"`
 }
 
-// Encode encodes NipnblofawwyxdhmxParams as URL query parameters.
-func (p *NipnblofawwyxdhmxParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Year != "" {
-        params.Add("YEAR", p.Year)
-    }
-    if p.Majr != "" {
-        params.Add("MAJR", p.Majr)
-    }
-    if p.OrgNm != "" {
-        params.Add("ORG_NM", p.OrgNm)
-    }
+// GetYear returns the "연도" value.
+func (r *Nipnblofawwyxdhmx) GetYear() string {
+    return r.Year
 }
 
-// FetchNipnblofawwyxdhmx calls the 연구단체 연구활동비 집행현황 API.
-func (c *KAssembly) FetchNipnblofawwyxdhmx(
-    ctx context.Context,
-    params *NipnblofawwyxdhmxParams,
-) (Response[Nipnblofawwyxdhmx], error) {
-    return fetchApi[Nipnblofawwyxdhmx](ctx, c, "nipnblofawwyxdhmx", params)
+// GetMajr returns the "분야" value.
+func (r *Nipnblofawwyxdhmx) GetMajr() string {
+    return r.Majr
 }
 
-// IsValid checks the validity of NipnblofawwyxdhmxParams.
-func (p *NipnblofawwyxdhmxParams) IsValid() bool {
-    return true
+// GetOrgNm returns the "단체" value.
+func (r *Nipnblofawwyxdhmx) GetOrgNm() string {
+    return r.OrgNm
 }
 
-// FetchNipnblofawwyxdhmxBulkJson fetches data from the 연구단체 연구활동비 집행현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetNorEnteratm returns the "일반수용비" value.
+func (r *Nipnblofawwyxdhmx) GetNorEnteratm() string {
+    return r.NorEnteratm
+}
+
+// GetBusGoatm returns the "사업추진비" value.
+func (r *Nipnblofawwyxdhmx) GetBusGoatm() string {
+    return r.BusGoatm
+}
+
+// GetSpeWorkatm returns the "특정업무경비" value.
+func (r *Nipnblofawwyxdhmx) GetSpeWorkatm() string {
+    return r.SpeWorkatm
+}
+
+// GetPolicyResrchAtm returns the "정책연구비" value.
+func (r *Nipnblofawwyxdhmx) GetPolicyResrchAtm() string {
+    return r.PolicyResrchAtm
+}
+
+// NipnblofawwyxdhmxBuilder is a builder for 연구단체 연구활동비 집행현황.
+type NipnblofawwyxdhmxBuilder struct {
+    BaseAPIRequester[*NipnblofawwyxdhmxParams, Nipnblofawwyxdhmx]
+}
+
+// Next increments the page index.
+func (b *NipnblofawwyxdhmxBuilder) Next() *NipnblofawwyxdhmxBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NipnblofawwyxdhmxBuilder) PageIndex(index int) *NipnblofawwyxdhmxBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NipnblofawwyxdhmxBuilder) PageSize(size int) *NipnblofawwyxdhmxBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Year sets the 연도 parameter.
+func (b *NipnblofawwyxdhmxBuilder) Year(value string) *NipnblofawwyxdhmxBuilder {
+    b.params.Year = value
+    return b
+}
+
+// Majr sets the 분야 parameter.
+func (b *NipnblofawwyxdhmxBuilder) Majr(value string) *NipnblofawwyxdhmxBuilder {
+    b.params.Majr = value
+    return b
+}
+
+// OrgNm sets the 단체 parameter.
+func (b *NipnblofawwyxdhmxBuilder) OrgNm(value string) *NipnblofawwyxdhmxBuilder {
+    b.params.OrgNm = value
+    return b
+}
+
+// Fetch calls the 연구단체 연구활동비 집행현황 API.
+func (b *NipnblofawwyxdhmxBuilder) Fetch(ctx context.Context) (Response[Nipnblofawwyxdhmx], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNipnblofawwyxdhmxBulkJson fetches data from the 연구단체 연구활동비 집행현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNipnblofawwyxdhmxBulkJson(
-    ctx context.Context,
-) (Response[Nipnblofawwyxdhmx], error) {
+func (b *NipnblofawwyxdhmxBuilder) FetchBulkJson(ctx context.Context) (Response[Nipnblofawwyxdhmx], error) {
     return fetchBulkJson[Nipnblofawwyxdhmx](
         ctx,
-        c,
+        b.client,
         O5VQRK0008587911609InfId,
         "1",
-        NipnblofawwyxdhmxParams{},
+        *b.params,
     )
+}
+
+// NewNipnblofawwyxdhmxBuilder creates a new NipnblofawwyxdhmxBuilder
+func (c *Client) NewNipnblofawwyxdhmxBuilder() *NipnblofawwyxdhmxBuilder {
+    return &NipnblofawwyxdhmxBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NipnblofawwyxdhmxParams, Nipnblofawwyxdhmx]{
+            client: c,
+            params: &NipnblofawwyxdhmxParams{},
+            apiResKey: "nipnblofawwyxdhmx",
+        },
+    }
 }

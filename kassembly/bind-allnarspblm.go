@@ -37,6 +37,21 @@ type ALLNARSPBLMParams struct {
     MtrTtl string `query:"MTR_TTL" db:"mtr_ttl"`
 }
 
+func (p *ALLNARSPBLMParams) Next()               { p.Index += 1 }
+func (p *ALLNARSPBLMParams) PageIndex(index int) { p.Index = index }
+func (p *ALLNARSPBLMParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes ALLNARSPBLMParams as URL query parameters.
+func (p *ALLNARSPBLMParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.MtrDiv != "" {
+        params.Add("MTR_DIV", p.MtrDiv)
+    }
+    if p.MtrTtl != "" {
+        params.Add("MTR_TTL", p.MtrTtl)
+    }
+}
+
 // ALLNARSPBLM is a result struct for 국회입법조사처 제공 자료 통합 API.
 // API : 국회입법조사처 제공 자료 통합 API의 정보를 제공합니다.
 type ALLNARSPBLM struct {
@@ -50,43 +65,86 @@ type ALLNARSPBLM struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes ALLNARSPBLMParams as URL query parameters.
-func (p *ALLNARSPBLMParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.MtrDiv != "" {
-        params.Add("MTR_DIV", p.MtrDiv)
-    }
-    if p.MtrTtl != "" {
-        params.Add("MTR_TTL", p.MtrTtl)
-    }
+// GetMtrDiv returns the "발간자료구분" value.
+func (r *ALLNARSPBLM) GetMtrDiv() string {
+    return r.MtrDiv
 }
 
-// FetchALLNARSPBLM calls the 국회입법조사처 제공 자료 통합 API API.
-func (c *KAssembly) FetchALLNARSPBLM(
-    ctx context.Context,
-    params *ALLNARSPBLMParams,
-) (Response[ALLNARSPBLM], error) {
-    return fetchApi[ALLNARSPBLM](ctx, c, "ALLNARSPBLM", params)
+// GetMtrTtl returns the "발간자료제목" value.
+func (r *ALLNARSPBLM) GetMtrTtl() string {
+    return r.MtrTtl
 }
 
-// IsValid checks the validity of ALLNARSPBLMParams.
-func (p *ALLNARSPBLMParams) IsValid() bool {
-    return true
+// GetWrtDt returns the "작성일" value.
+func (r *ALLNARSPBLM) GetWrtDt() string {
+    return r.WrtDt
 }
 
-// FetchALLNARSPBLMBulkJson fetches data from the 국회입법조사처 제공 자료 통합 API API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetLinkUrl returns the "링크 URL" value.
+func (r *ALLNARSPBLM) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// ALLNARSPBLMBuilder is a builder for 국회입법조사처 제공 자료 통합 API.
+type ALLNARSPBLMBuilder struct {
+    BaseAPIRequester[*ALLNARSPBLMParams, ALLNARSPBLM]
+}
+
+// Next increments the page index.
+func (b *ALLNARSPBLMBuilder) Next() *ALLNARSPBLMBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *ALLNARSPBLMBuilder) PageIndex(index int) *ALLNARSPBLMBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *ALLNARSPBLMBuilder) PageSize(size int) *ALLNARSPBLMBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// MtrDiv sets the 발간자료구분 parameter.
+func (b *ALLNARSPBLMBuilder) MtrDiv(value string) *ALLNARSPBLMBuilder {
+    b.params.MtrDiv = value
+    return b
+}
+
+// MtrTtl sets the 발간자료제목 parameter.
+func (b *ALLNARSPBLMBuilder) MtrTtl(value string) *ALLNARSPBLMBuilder {
+    b.params.MtrTtl = value
+    return b
+}
+
+// Fetch calls the 국회입법조사처 제공 자료 통합 API API.
+func (b *ALLNARSPBLMBuilder) Fetch(ctx context.Context) (Response[ALLNARSPBLM], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchALLNARSPBLMBulkJson fetches data from the 국회입법조사처 제공 자료 통합 API API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchALLNARSPBLMBulkJson(
-    ctx context.Context,
-) (Response[ALLNARSPBLM], error) {
+func (b *ALLNARSPBLMBuilder) FetchBulkJson(ctx context.Context) (Response[ALLNARSPBLM], error) {
     return fetchBulkJson[ALLNARSPBLM](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11446InfId,
         "1",
-        ALLNARSPBLMParams{},
+        *b.params,
     )
+}
+
+// NewALLNARSPBLMBuilder creates a new ALLNARSPBLMBuilder
+func (c *Client) NewALLNARSPBLMBuilder() *ALLNARSPBLMBuilder {
+    return &ALLNARSPBLMBuilder{
+        BaseAPIRequester: BaseAPIRequester[*ALLNARSPBLMParams, ALLNARSPBLM]{
+            client: c,
+            params: &ALLNARSPBLMParams{},
+            apiResKey: "ALLNARSPBLM",
+        },
+    }
 }

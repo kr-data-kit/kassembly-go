@@ -33,6 +33,18 @@ type NkulntiravezskrjdParams struct {
     VTitle string `query:"V_TITLE" db:"v_title"`
 }
 
+func (p *NkulntiravezskrjdParams) Next()               { p.Index += 1 }
+func (p *NkulntiravezskrjdParams) PageIndex(index int) { p.Index = index }
+func (p *NkulntiravezskrjdParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NkulntiravezskrjdParams as URL query parameters.
+func (p *NkulntiravezskrjdParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.VTitle != "" {
+        params.Add("V_TITLE", p.VTitle)
+    }
+}
+
 // Nkulntiravezskrjd is a result struct for 국회뉴스ON_의원실 행사.
 // API : 바르고 공정한 국회소식인 국회뉴스ON의 "의원실 행사" 와 관련된 뉴스 정보를 제공합니다. 
 type Nkulntiravezskrjd struct {
@@ -48,40 +60,85 @@ type Nkulntiravezskrjd struct {
     VBody string `json:"V_BODY" db:"v_body"`
 }
 
-// Encode encodes NkulntiravezskrjdParams as URL query parameters.
-func (p *NkulntiravezskrjdParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.VTitle != "" {
-        params.Add("V_TITLE", p.VTitle)
-    }
+// GetVTitle returns the "제목" value.
+func (r *Nkulntiravezskrjd) GetVTitle() string {
+    return r.VTitle
 }
 
-// FetchNkulntiravezskrjd calls the 국회뉴스ON_의원실 행사 API.
-func (c *KAssembly) FetchNkulntiravezskrjd(
-    ctx context.Context,
-    params *NkulntiravezskrjdParams,
-) (Response[Nkulntiravezskrjd], error) {
-    return fetchApi[Nkulntiravezskrjd](ctx, c, "nkulntiravezskrjd", params)
+// GetUrlLink returns the "기사 URL" value.
+func (r *Nkulntiravezskrjd) GetUrlLink() string {
+    return r.UrlLink
 }
 
-// IsValid checks the validity of NkulntiravezskrjdParams.
-func (p *NkulntiravezskrjdParams) IsValid() bool {
-    return true
+// GetDateLastmodified returns the "최종수정일" value.
+func (r *Nkulntiravezskrjd) GetDateLastmodified() string {
+    return r.DateLastmodified
 }
 
-// FetchNkulntiravezskrjdBulkJson fetches data from the 국회뉴스ON_의원실 행사 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDateReleased returns the "기사작성일" value.
+func (r *Nkulntiravezskrjd) GetDateReleased() string {
+    return r.DateReleased
+}
+
+// GetVBody returns the "기사내용" value.
+func (r *Nkulntiravezskrjd) GetVBody() string {
+    return r.VBody
+}
+
+// NkulntiravezskrjdBuilder is a builder for 국회뉴스ON_의원실 행사.
+type NkulntiravezskrjdBuilder struct {
+    BaseAPIRequester[*NkulntiravezskrjdParams, Nkulntiravezskrjd]
+}
+
+// Next increments the page index.
+func (b *NkulntiravezskrjdBuilder) Next() *NkulntiravezskrjdBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NkulntiravezskrjdBuilder) PageIndex(index int) *NkulntiravezskrjdBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NkulntiravezskrjdBuilder) PageSize(size int) *NkulntiravezskrjdBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// VTitle sets the 제목 parameter.
+func (b *NkulntiravezskrjdBuilder) VTitle(value string) *NkulntiravezskrjdBuilder {
+    b.params.VTitle = value
+    return b
+}
+
+// Fetch calls the 국회뉴스ON_의원실 행사 API.
+func (b *NkulntiravezskrjdBuilder) Fetch(ctx context.Context) (Response[Nkulntiravezskrjd], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNkulntiravezskrjdBulkJson fetches data from the 국회뉴스ON_의원실 행사 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNkulntiravezskrjdBulkJson(
-    ctx context.Context,
-) (Response[Nkulntiravezskrjd], error) {
+func (b *NkulntiravezskrjdBuilder) FetchBulkJson(ctx context.Context) (Response[Nkulntiravezskrjd], error) {
     return fetchBulkJson[Nkulntiravezskrjd](
         ctx,
-        c,
+        b.client,
         O4BV430009830710440InfId,
         "1",
-        NkulntiravezskrjdParams{},
+        *b.params,
     )
+}
+
+// NewNkulntiravezskrjdBuilder creates a new NkulntiravezskrjdBuilder
+func (c *Client) NewNkulntiravezskrjdBuilder() *NkulntiravezskrjdBuilder {
+    return &NkulntiravezskrjdBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NkulntiravezskrjdParams, Nkulntiravezskrjd]{
+            client: c,
+            params: &NkulntiravezskrjdParams{},
+            apiResKey: "nkulntiravezskrjd",
+        },
+    }
 }

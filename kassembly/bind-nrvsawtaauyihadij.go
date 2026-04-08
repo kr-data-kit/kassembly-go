@@ -52,6 +52,36 @@ type NrvsawtaauyihadijParams struct {
     BillId string `query:"BILL_ID" db:"bill_id"`
 }
 
+func (p *NrvsawtaauyihadijParams) Next()               { p.Index += 1 }
+func (p *NrvsawtaauyihadijParams) PageIndex(index int) { p.Index = index }
+func (p *NrvsawtaauyihadijParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NrvsawtaauyihadijParams as URL query parameters.
+func (p *NrvsawtaauyihadijParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.AppointGrade != "" {
+        params.Add("APPOINT_GRADE", p.AppointGrade)
+    }
+    if p.AppointName != "" {
+        params.Add("APPOINT_NAME", p.AppointName)
+    }
+    if p.BillName != "" {
+        params.Add("BILL_NAME", p.BillName)
+    }
+    if p.BillNo != "" {
+        params.Add("BILL_NO", p.BillNo)
+    }
+    if p.Age != "" {
+        params.Add("AGE", p.Age)
+    }
+    if p.CurrCommitteeId != "" {
+        params.Add("CURR_COMMITTEE_ID", p.CurrCommitteeId)
+    }
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+}
+
 // Nrvsawtaauyihadij is a result struct for 인사청문회.
 // API : 인사청문회 입니다.
 type Nrvsawtaauyihadij struct {
@@ -87,58 +117,171 @@ type Nrvsawtaauyihadij struct {
     BillNo string `json:"BILL_NO" db:"bill_no"`
 }
 
-// Encode encodes NrvsawtaauyihadijParams as URL query parameters.
-func (p *NrvsawtaauyihadijParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.AppointGrade != "" {
-        params.Add("APPOINT_GRADE", p.AppointGrade)
-    }
-    if p.AppointName != "" {
-        params.Add("APPOINT_NAME", p.AppointName)
-    }
-    if p.BillName != "" {
-        params.Add("BILL_NAME", p.BillName)
-    }
-    if p.BillNo != "" {
-        params.Add("BILL_NO", p.BillNo)
-    }
-    if p.Age != "" {
-        params.Add("AGE", p.Age)
-    }
-    if p.CurrCommitteeId != "" {
-        params.Add("CURR_COMMITTEE_ID", p.CurrCommitteeId)
-    }
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
+// GetAppointGrade returns the "직위정보" value.
+func (r *Nrvsawtaauyihadij) GetAppointGrade() string {
+    return r.AppointGrade
 }
 
-// FetchNrvsawtaauyihadij calls the 인사청문회 API.
-func (c *KAssembly) FetchNrvsawtaauyihadij(
-    ctx context.Context,
-    params *NrvsawtaauyihadijParams,
-) (Response[Nrvsawtaauyihadij], error) {
-    return fetchApi[Nrvsawtaauyihadij](ctx, c, "nrvsawtaauyihadij", params)
+// GetAppointName returns the "후보자명" value.
+func (r *Nrvsawtaauyihadij) GetAppointName() string {
+    return r.AppointName
 }
 
-// IsValid checks the validity of NrvsawtaauyihadijParams.
-func (p *NrvsawtaauyihadijParams) IsValid() bool {
-    return true
+// GetBillName returns the "의안명" value.
+func (r *Nrvsawtaauyihadij) GetBillName() string {
+    return r.BillName
 }
 
-// FetchNrvsawtaauyihadijBulkJson fetches data from the 인사청문회 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetProposeDt returns the "제안일" value.
+func (r *Nrvsawtaauyihadij) GetProposeDt() string {
+    return r.ProposeDt
+}
+
+// GetCurrCommittee returns the "소관위원회" value.
+func (r *Nrvsawtaauyihadij) GetCurrCommittee() string {
+    return r.CurrCommittee
+}
+
+// GetSubmitDt returns the "소관위 회부일" value.
+func (r *Nrvsawtaauyihadij) GetSubmitDt() string {
+    return r.SubmitDt
+}
+
+// GetPresentDt returns the "소관위상정일" value.
+func (r *Nrvsawtaauyihadij) GetPresentDt() string {
+    return r.PresentDt
+}
+
+// GetProcDt returns the "소관위처리일" value.
+func (r *Nrvsawtaauyihadij) GetProcDt() string {
+    return r.ProcDt
+}
+
+// GetProcResult returns the "처리결과" value.
+func (r *Nrvsawtaauyihadij) GetProcResult() string {
+    return r.ProcResult
+}
+
+// GetLinkUrl returns the "바로가기URL" value.
+func (r *Nrvsawtaauyihadij) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// GetMpBookUrl returns the "청문회실시계획서" value.
+func (r *Nrvsawtaauyihadij) GetMpBookUrl() string {
+    return r.MpBookUrl
+}
+
+// GetAge returns the "대수" value.
+func (r *Nrvsawtaauyihadij) GetAge() string {
+    return r.Age
+}
+
+// GetCurrCommitteeId returns the "소관위원회ID" value.
+func (r *Nrvsawtaauyihadij) GetCurrCommitteeId() string {
+    return r.CurrCommitteeId
+}
+
+// GetBillId returns the "의안ID" value.
+func (r *Nrvsawtaauyihadij) GetBillId() string {
+    return r.BillId
+}
+
+// GetBillNo returns the "의안번호" value.
+func (r *Nrvsawtaauyihadij) GetBillNo() string {
+    return r.BillNo
+}
+
+// NrvsawtaauyihadijBuilder is a builder for 인사청문회.
+type NrvsawtaauyihadijBuilder struct {
+    BaseAPIRequester[*NrvsawtaauyihadijParams, Nrvsawtaauyihadij]
+}
+
+// Next increments the page index.
+func (b *NrvsawtaauyihadijBuilder) Next() *NrvsawtaauyihadijBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NrvsawtaauyihadijBuilder) PageIndex(index int) *NrvsawtaauyihadijBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NrvsawtaauyihadijBuilder) PageSize(size int) *NrvsawtaauyihadijBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// AppointGrade sets the 직위정보 parameter.
+func (b *NrvsawtaauyihadijBuilder) AppointGrade(value string) *NrvsawtaauyihadijBuilder {
+    b.params.AppointGrade = value
+    return b
+}
+
+// AppointName sets the 후보자명 parameter.
+func (b *NrvsawtaauyihadijBuilder) AppointName(value string) *NrvsawtaauyihadijBuilder {
+    b.params.AppointName = value
+    return b
+}
+
+// BillName sets the 의안명 parameter.
+func (b *NrvsawtaauyihadijBuilder) BillName(value string) *NrvsawtaauyihadijBuilder {
+    b.params.BillName = value
+    return b
+}
+
+// BillNo sets the 의안번호 parameter.
+func (b *NrvsawtaauyihadijBuilder) BillNo(value string) *NrvsawtaauyihadijBuilder {
+    b.params.BillNo = value
+    return b
+}
+
+// Age sets the 대수 parameter.
+func (b *NrvsawtaauyihadijBuilder) Age(value string) *NrvsawtaauyihadijBuilder {
+    b.params.Age = value
+    return b
+}
+
+// CurrCommitteeId sets the 소관위원회ID parameter.
+func (b *NrvsawtaauyihadijBuilder) CurrCommitteeId(value string) *NrvsawtaauyihadijBuilder {
+    b.params.CurrCommitteeId = value
+    return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *NrvsawtaauyihadijBuilder) BillId(value string) *NrvsawtaauyihadijBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// Fetch calls the 인사청문회 API.
+func (b *NrvsawtaauyihadijBuilder) Fetch(ctx context.Context) (Response[Nrvsawtaauyihadij], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNrvsawtaauyihadijBulkJson fetches data from the 인사청문회 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNrvsawtaauyihadijBulkJson(
-    ctx context.Context,
-) (Response[Nrvsawtaauyihadij], error) {
+func (b *NrvsawtaauyihadijBuilder) FetchBulkJson(ctx context.Context) (Response[Nrvsawtaauyihadij], error) {
     return fetchBulkJson[Nrvsawtaauyihadij](
         ctx,
-        c,
+        b.client,
         O4W19G001189TV11044InfId,
         "1",
-        NrvsawtaauyihadijParams{},
+        *b.params,
     )
+}
+
+// NewNrvsawtaauyihadijBuilder creates a new NrvsawtaauyihadijBuilder
+func (c *Client) NewNrvsawtaauyihadijBuilder() *NrvsawtaauyihadijBuilder {
+    return &NrvsawtaauyihadijBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NrvsawtaauyihadijParams, Nrvsawtaauyihadij]{
+            client: c,
+            params: &NrvsawtaauyihadijParams{},
+            apiResKey: "nrvsawtaauyihadij",
+        },
+    }
 }

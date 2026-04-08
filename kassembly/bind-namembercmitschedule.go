@@ -33,6 +33,18 @@ type NAMEMBERCMITSCHEDULEParams struct {
     NaasCd string `query:"NAAS_CD" db:"naas_cd"`
 }
 
+func (p *NAMEMBERCMITSCHEDULEParams) Next()               { p.Index += 1 }
+func (p *NAMEMBERCMITSCHEDULEParams) PageIndex(index int) { p.Index = index }
+func (p *NAMEMBERCMITSCHEDULEParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NAMEMBERCMITSCHEDULEParams as URL query parameters.
+func (p *NAMEMBERCMITSCHEDULEParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.NaasCd != "" {
+        params.Add("NAAS_CD", p.NaasCd)
+    }
+}
+
 // NAMEMBERCMITSCHEDULE is a result struct for 국회의원 위원회 의사일정.
 // API : 국회의원 위원회 의사일정 정보를 제공합니다.
 type NAMEMBERCMITSCHEDULE struct {
@@ -54,43 +66,100 @@ type NAMEMBERCMITSCHEDULE struct {
     ConfDgr string `json:"CONF_DGR" db:"conf_dgr"`
 }
 
-// Encode encodes NAMEMBERCMITSCHEDULEParams as URL query parameters.
-func (p *NAMEMBERCMITSCHEDULEParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.NaasCd != "" {
-        params.Add("NAAS_CD", p.NaasCd)
-    }
+// GetSchKind returns the "일정종류" value.
+func (r *NAMEMBERCMITSCHEDULE) GetSchKind() string {
+    return r.SchKind
 }
 
-// FetchNAMEMBERCMITSCHEDULE calls the 국회의원 위원회 의사일정 API.
-func (c *KAssembly) FetchNAMEMBERCMITSCHEDULE(
-    ctx context.Context,
-    params *NAMEMBERCMITSCHEDULEParams,
-) (Response[NAMEMBERCMITSCHEDULE], error) {
-    return fetchApi[NAMEMBERCMITSCHEDULE](ctx, c, "NAMEMBERCMITSCHEDULE", params)
+// GetSchCn returns the "일정내용" value.
+func (r *NAMEMBERCMITSCHEDULE) GetSchCn() string {
+    return r.SchCn
 }
 
-// IsValid checks the validity of NAMEMBERCMITSCHEDULEParams.
-func (p *NAMEMBERCMITSCHEDULEParams) IsValid() bool {
-    if p.NaasCd == "" {
-        return false
-    }
-    return true
+// GetSchDt returns the "일자" value.
+func (r *NAMEMBERCMITSCHEDULE) GetSchDt() string {
+    return r.SchDt
 }
 
-// FetchNAMEMBERCMITSCHEDULEBulkJson fetches data from the 국회의원 위원회 의사일정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetSchTm returns the "시간" value.
+func (r *NAMEMBERCMITSCHEDULE) GetSchTm() string {
+    return r.SchTm
+}
+
+// GetConfDiv returns the "회의구분" value.
+func (r *NAMEMBERCMITSCHEDULE) GetConfDiv() string {
+    return r.ConfDiv
+}
+
+// GetCmitNm returns the "위원회명" value.
+func (r *NAMEMBERCMITSCHEDULE) GetCmitNm() string {
+    return r.CmitNm
+}
+
+// GetConfSess returns the "회의회기" value.
+func (r *NAMEMBERCMITSCHEDULE) GetConfSess() string {
+    return r.ConfSess
+}
+
+// GetConfDgr returns the "회의차수" value.
+func (r *NAMEMBERCMITSCHEDULE) GetConfDgr() string {
+    return r.ConfDgr
+}
+
+// NAMEMBERCMITSCHEDULEBuilder is a builder for 국회의원 위원회 의사일정.
+type NAMEMBERCMITSCHEDULEBuilder struct {
+    BaseAPIRequester[*NAMEMBERCMITSCHEDULEParams, NAMEMBERCMITSCHEDULE]
+}
+
+// Next increments the page index.
+func (b *NAMEMBERCMITSCHEDULEBuilder) Next() *NAMEMBERCMITSCHEDULEBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NAMEMBERCMITSCHEDULEBuilder) PageIndex(index int) *NAMEMBERCMITSCHEDULEBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NAMEMBERCMITSCHEDULEBuilder) PageSize(size int) *NAMEMBERCMITSCHEDULEBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// NaasCd sets the 국회의원코드 parameter.
+func (b *NAMEMBERCMITSCHEDULEBuilder) NaasCd(value string) *NAMEMBERCMITSCHEDULEBuilder {
+    b.params.NaasCd = value
+    return b
+}
+
+// Fetch calls the 국회의원 위원회 의사일정 API.
+func (b *NAMEMBERCMITSCHEDULEBuilder) Fetch(ctx context.Context) (Response[NAMEMBERCMITSCHEDULE], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNAMEMBERCMITSCHEDULEBulkJson fetches data from the 국회의원 위원회 의사일정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNAMEMBERCMITSCHEDULEBulkJson(
-    ctx context.Context,
-) (Response[NAMEMBERCMITSCHEDULE], error) {
+func (b *NAMEMBERCMITSCHEDULEBuilder) FetchBulkJson(ctx context.Context) (Response[NAMEMBERCMITSCHEDULE], error) {
     return fetchBulkJson[NAMEMBERCMITSCHEDULE](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11417InfId,
         "1",
-        NAMEMBERCMITSCHEDULEParams{},
+        *b.params,
     )
+}
+
+// NewNAMEMBERCMITSCHEDULEBuilder creates a new NAMEMBERCMITSCHEDULEBuilder
+func (c *Client) NewNAMEMBERCMITSCHEDULEBuilder() *NAMEMBERCMITSCHEDULEBuilder {
+    return &NAMEMBERCMITSCHEDULEBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NAMEMBERCMITSCHEDULEParams, NAMEMBERCMITSCHEDULE]{
+            client: c,
+            params: &NAMEMBERCMITSCHEDULEParams{},
+            apiResKey: "NAMEMBERCMITSCHEDULE",
+        },
+    }
 }

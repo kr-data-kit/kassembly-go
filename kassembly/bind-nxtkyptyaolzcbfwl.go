@@ -52,6 +52,36 @@ type NxtkyptyaolzcbfwlParams struct {
     CurrCommittee string `query:"CURR_COMMITTEE" db:"curr_committee"`
 }
 
+func (p *NxtkyptyaolzcbfwlParams) Next()               { p.Index += 1 }
+func (p *NxtkyptyaolzcbfwlParams) PageIndex(index int) { p.Index = index }
+func (p *NxtkyptyaolzcbfwlParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NxtkyptyaolzcbfwlParams as URL query parameters.
+func (p *NxtkyptyaolzcbfwlParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+    if p.BillNo != "" {
+        params.Add("BILL_NO", p.BillNo)
+    }
+    if p.BillName != "" {
+        params.Add("BILL_NAME", p.BillName)
+    }
+    if p.Proposer != "" {
+        params.Add("PROPOSER", p.Proposer)
+    }
+    if p.ProposeDt != "" {
+        params.Add("PROPOSE_DT", p.ProposeDt)
+    }
+    if p.CurrCommitteeId != "" {
+        params.Add("CURR_COMMITTEE_ID", p.CurrCommitteeId)
+    }
+    if p.CurrCommittee != "" {
+        params.Add("CURR_COMMITTEE", p.CurrCommittee)
+    }
+}
+
 // Nxtkyptyaolzcbfwl is a result struct for 법률안 심사 및 처리(위원회안, 대안).
 // API : 위원회에서 의결하고, 제출하기 전의 법률안 심사 및 처리(위원회안, 대안) 정보를 제공합니다. 
 type Nxtkyptyaolzcbfwl struct {
@@ -89,58 +119,176 @@ type Nxtkyptyaolzcbfwl struct {
     LawPresentDt string `json:"LAW_PRESENT_DT" db:"law_present_dt"`
 }
 
-// Encode encodes NxtkyptyaolzcbfwlParams as URL query parameters.
-func (p *NxtkyptyaolzcbfwlParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
-    if p.BillNo != "" {
-        params.Add("BILL_NO", p.BillNo)
-    }
-    if p.BillName != "" {
-        params.Add("BILL_NAME", p.BillName)
-    }
-    if p.Proposer != "" {
-        params.Add("PROPOSER", p.Proposer)
-    }
-    if p.ProposeDt != "" {
-        params.Add("PROPOSE_DT", p.ProposeDt)
-    }
-    if p.CurrCommitteeId != "" {
-        params.Add("CURR_COMMITTEE_ID", p.CurrCommitteeId)
-    }
-    if p.CurrCommittee != "" {
-        params.Add("CURR_COMMITTEE", p.CurrCommittee)
-    }
+// GetBillId returns the "의안ID" value.
+func (r *Nxtkyptyaolzcbfwl) GetBillId() string {
+    return r.BillId
 }
 
-// FetchNxtkyptyaolzcbfwl calls the 법률안 심사 및 처리(위원회안, 대안) API.
-func (c *KAssembly) FetchNxtkyptyaolzcbfwl(
-    ctx context.Context,
-    params *NxtkyptyaolzcbfwlParams,
-) (Response[Nxtkyptyaolzcbfwl], error) {
-    return fetchApi[Nxtkyptyaolzcbfwl](ctx, c, "nxtkyptyaolzcbfwl", params)
+// GetBillNo returns the "의안번호" value.
+func (r *Nxtkyptyaolzcbfwl) GetBillNo() string {
+    return r.BillNo
 }
 
-// IsValid checks the validity of NxtkyptyaolzcbfwlParams.
-func (p *NxtkyptyaolzcbfwlParams) IsValid() bool {
-    return true
+// GetAge returns the "대수" value.
+func (r *Nxtkyptyaolzcbfwl) GetAge() string {
+    return r.Age
 }
 
-// FetchNxtkyptyaolzcbfwlBulkJson fetches data from the 법률안 심사 및 처리(위원회안, 대안) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBillName returns the "의안명" value.
+func (r *Nxtkyptyaolzcbfwl) GetBillName() string {
+    return r.BillName
+}
+
+// GetProposer returns the "제안자" value.
+func (r *Nxtkyptyaolzcbfwl) GetProposer() string {
+    return r.Proposer
+}
+
+// GetProposerKind returns the "제안자구분" value.
+func (r *Nxtkyptyaolzcbfwl) GetProposerKind() string {
+    return r.ProposerKind
+}
+
+// GetProposeDt returns the "제안일" value.
+func (r *Nxtkyptyaolzcbfwl) GetProposeDt() string {
+    return r.ProposeDt
+}
+
+// GetCurrCommitteeId returns the "소관위코드" value.
+func (r *Nxtkyptyaolzcbfwl) GetCurrCommitteeId() string {
+    return r.CurrCommitteeId
+}
+
+// GetCurrCommittee returns the "소관위" value.
+func (r *Nxtkyptyaolzcbfwl) GetCurrCommittee() string {
+    return r.CurrCommittee
+}
+
+// GetCommitteeDt returns the "소관위회부일" value.
+func (r *Nxtkyptyaolzcbfwl) GetCommitteeDt() string {
+    return r.CommitteeDt
+}
+
+// GetLinkUrl returns the "의안상세정보 URL" value.
+func (r *Nxtkyptyaolzcbfwl) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// GetCommitteeResult returns the "소관위처리결과" value.
+func (r *Nxtkyptyaolzcbfwl) GetCommitteeResult() string {
+    return r.CommitteeResult
+}
+
+// GetCommitteeProcDt returns the "소관위처리일" value.
+func (r *Nxtkyptyaolzcbfwl) GetCommitteeProcDt() string {
+    return r.CommitteeProcDt
+}
+
+// GetCmtPresentDt returns the "소관위상정일" value.
+func (r *Nxtkyptyaolzcbfwl) GetCmtPresentDt() string {
+    return r.CmtPresentDt
+}
+
+// GetLawSubmitDt returns the "법사위회부일" value.
+func (r *Nxtkyptyaolzcbfwl) GetLawSubmitDt() string {
+    return r.LawSubmitDt
+}
+
+// GetLawPresentDt returns the "법사위상정일" value.
+func (r *Nxtkyptyaolzcbfwl) GetLawPresentDt() string {
+    return r.LawPresentDt
+}
+
+// NxtkyptyaolzcbfwlBuilder is a builder for 법률안 심사 및 처리(위원회안, 대안).
+type NxtkyptyaolzcbfwlBuilder struct {
+    BaseAPIRequester[*NxtkyptyaolzcbfwlParams, Nxtkyptyaolzcbfwl]
+}
+
+// Next increments the page index.
+func (b *NxtkyptyaolzcbfwlBuilder) Next() *NxtkyptyaolzcbfwlBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NxtkyptyaolzcbfwlBuilder) PageIndex(index int) *NxtkyptyaolzcbfwlBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NxtkyptyaolzcbfwlBuilder) PageSize(size int) *NxtkyptyaolzcbfwlBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *NxtkyptyaolzcbfwlBuilder) BillId(value string) *NxtkyptyaolzcbfwlBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// BillNo sets the 의안번호 parameter.
+func (b *NxtkyptyaolzcbfwlBuilder) BillNo(value string) *NxtkyptyaolzcbfwlBuilder {
+    b.params.BillNo = value
+    return b
+}
+
+// BillName sets the 의안명 parameter.
+func (b *NxtkyptyaolzcbfwlBuilder) BillName(value string) *NxtkyptyaolzcbfwlBuilder {
+    b.params.BillName = value
+    return b
+}
+
+// Proposer sets the 제안자 parameter.
+func (b *NxtkyptyaolzcbfwlBuilder) Proposer(value string) *NxtkyptyaolzcbfwlBuilder {
+    b.params.Proposer = value
+    return b
+}
+
+// ProposeDt sets the 제안일 parameter.
+func (b *NxtkyptyaolzcbfwlBuilder) ProposeDt(value string) *NxtkyptyaolzcbfwlBuilder {
+    b.params.ProposeDt = value
+    return b
+}
+
+// CurrCommitteeId sets the 소관위코드 parameter.
+func (b *NxtkyptyaolzcbfwlBuilder) CurrCommitteeId(value string) *NxtkyptyaolzcbfwlBuilder {
+    b.params.CurrCommitteeId = value
+    return b
+}
+
+// CurrCommittee sets the 소관위 parameter.
+func (b *NxtkyptyaolzcbfwlBuilder) CurrCommittee(value string) *NxtkyptyaolzcbfwlBuilder {
+    b.params.CurrCommittee = value
+    return b
+}
+
+// Fetch calls the 법률안 심사 및 처리(위원회안, 대안) API.
+func (b *NxtkyptyaolzcbfwlBuilder) Fetch(ctx context.Context) (Response[Nxtkyptyaolzcbfwl], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNxtkyptyaolzcbfwlBulkJson fetches data from the 법률안 심사 및 처리(위원회안, 대안) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNxtkyptyaolzcbfwlBulkJson(
-    ctx context.Context,
-) (Response[Nxtkyptyaolzcbfwl], error) {
+func (b *NxtkyptyaolzcbfwlBuilder) FetchBulkJson(ctx context.Context) (Response[Nxtkyptyaolzcbfwl], error) {
     return fetchBulkJson[Nxtkyptyaolzcbfwl](
         ctx,
-        c,
+        b.client,
         OG88RA000978S210177InfId,
         "1",
-        NxtkyptyaolzcbfwlParams{},
+        *b.params,
     )
+}
+
+// NewNxtkyptyaolzcbfwlBuilder creates a new NxtkyptyaolzcbfwlBuilder
+func (c *Client) NewNxtkyptyaolzcbfwlBuilder() *NxtkyptyaolzcbfwlBuilder {
+    return &NxtkyptyaolzcbfwlBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NxtkyptyaolzcbfwlParams, Nxtkyptyaolzcbfwl]{
+            client: c,
+            params: &NxtkyptyaolzcbfwlParams{},
+            apiResKey: "nxtkyptyaolzcbfwl",
+        },
+    }
 }

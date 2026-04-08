@@ -43,6 +43,27 @@ type NfzegpkvaclgtscxtParams struct {
     ProfileUnitCd string `query:"PROFILE_UNIT_CD" db:"profile_unit_cd"`
 }
 
+func (p *NfzegpkvaclgtscxtParams) Next()               { p.Index += 1 }
+func (p *NfzegpkvaclgtscxtParams) PageIndex(index int) { p.Index = index }
+func (p *NfzegpkvaclgtscxtParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NfzegpkvaclgtscxtParams as URL query parameters.
+func (p *NfzegpkvaclgtscxtParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.HgNm != "" {
+        params.Add("HG_NM", p.HgNm)
+    }
+    if p.ProfileSj != "" {
+        params.Add("PROFILE_SJ", p.ProfileSj)
+    }
+    if p.MonaCd != "" {
+        params.Add("MONA_CD", p.MonaCd)
+    }
+    if p.ProfileUnitCd != "" {
+        params.Add("PROFILE_UNIT_CD", p.ProfileUnitCd)
+    }
+}
+
 // Nfzegpkvaclgtscxt is a result struct for 역대 국회의원 의원이력.
 // API : 역대 국회의원별 국회의원 이력 정보를 제공합니다.(재직자 미포함)
 type Nfzegpkvaclgtscxt struct {
@@ -62,52 +83,113 @@ type Nfzegpkvaclgtscxt struct {
     ProfileUnitNm string `json:"PROFILE_UNIT_NM" db:"profile_unit_nm"`
 }
 
-// Encode encodes NfzegpkvaclgtscxtParams as URL query parameters.
-func (p *NfzegpkvaclgtscxtParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.HgNm != "" {
-        params.Add("HG_NM", p.HgNm)
-    }
-    if p.ProfileSj != "" {
-        params.Add("PROFILE_SJ", p.ProfileSj)
-    }
-    if p.MonaCd != "" {
-        params.Add("MONA_CD", p.MonaCd)
-    }
-    if p.ProfileUnitCd != "" {
-        params.Add("PROFILE_UNIT_CD", p.ProfileUnitCd)
-    }
+// GetHgNm returns the "의원이름(한글)" value.
+func (r *Nfzegpkvaclgtscxt) GetHgNm() string {
+    return r.HgNm
 }
 
-// FetchNfzegpkvaclgtscxt calls the 역대 국회의원 의원이력 API.
-func (c *KAssembly) FetchNfzegpkvaclgtscxt(
-    ctx context.Context,
-    params *NfzegpkvaclgtscxtParams,
-) (Response[Nfzegpkvaclgtscxt], error) {
-    return fetchApi[Nfzegpkvaclgtscxt](ctx, c, "nfzegpkvaclgtscxt", params)
+// GetHjNm returns the "의원이름(한자)" value.
+func (r *Nfzegpkvaclgtscxt) GetHjNm() string {
+    return r.HjNm
 }
 
-// IsValid checks the validity of NfzegpkvaclgtscxtParams.
-func (p *NfzegpkvaclgtscxtParams) IsValid() bool {
-    if p.ProfileUnitCd == "" {
-        return false
-    }
-    return true
+// GetFrtoDate returns the "활동기간" value.
+func (r *Nfzegpkvaclgtscxt) GetFrtoDate() string {
+    return r.FrtoDate
 }
 
-// FetchNfzegpkvaclgtscxtBulkJson fetches data from the 역대 국회의원 의원이력 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetProfileSj returns the "의원이력" value.
+func (r *Nfzegpkvaclgtscxt) GetProfileSj() string {
+    return r.ProfileSj
+}
+
+// GetMonaCd returns the "국회의원코드" value.
+func (r *Nfzegpkvaclgtscxt) GetMonaCd() string {
+    return r.MonaCd
+}
+
+// GetProfileUnitCd returns the "경력대수코드" value.
+func (r *Nfzegpkvaclgtscxt) GetProfileUnitCd() string {
+    return r.ProfileUnitCd
+}
+
+// GetProfileUnitNm returns the "경력대수" value.
+func (r *Nfzegpkvaclgtscxt) GetProfileUnitNm() string {
+    return r.ProfileUnitNm
+}
+
+// NfzegpkvaclgtscxtBuilder is a builder for 역대 국회의원 의원이력.
+type NfzegpkvaclgtscxtBuilder struct {
+    BaseAPIRequester[*NfzegpkvaclgtscxtParams, Nfzegpkvaclgtscxt]
+}
+
+// Next increments the page index.
+func (b *NfzegpkvaclgtscxtBuilder) Next() *NfzegpkvaclgtscxtBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NfzegpkvaclgtscxtBuilder) PageIndex(index int) *NfzegpkvaclgtscxtBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NfzegpkvaclgtscxtBuilder) PageSize(size int) *NfzegpkvaclgtscxtBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// HgNm sets the 의원이름(한글) parameter.
+func (b *NfzegpkvaclgtscxtBuilder) HgNm(value string) *NfzegpkvaclgtscxtBuilder {
+    b.params.HgNm = value
+    return b
+}
+
+// ProfileSj sets the 의원이력 parameter.
+func (b *NfzegpkvaclgtscxtBuilder) ProfileSj(value string) *NfzegpkvaclgtscxtBuilder {
+    b.params.ProfileSj = value
+    return b
+}
+
+// MonaCd sets the 국회의원코드 parameter.
+func (b *NfzegpkvaclgtscxtBuilder) MonaCd(value string) *NfzegpkvaclgtscxtBuilder {
+    b.params.MonaCd = value
+    return b
+}
+
+// ProfileUnitCd sets the 경력대수코드 parameter.
+func (b *NfzegpkvaclgtscxtBuilder) ProfileUnitCd(value string) *NfzegpkvaclgtscxtBuilder {
+    b.params.ProfileUnitCd = value
+    return b
+}
+
+// Fetch calls the 역대 국회의원 의원이력 API.
+func (b *NfzegpkvaclgtscxtBuilder) Fetch(ctx context.Context) (Response[Nfzegpkvaclgtscxt], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNfzegpkvaclgtscxtBulkJson fetches data from the 역대 국회의원 의원이력 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNfzegpkvaclgtscxtBulkJson(
-    ctx context.Context,
-) (Response[Nfzegpkvaclgtscxt], error) {
+func (b *NfzegpkvaclgtscxtBuilder) FetchBulkJson(ctx context.Context) (Response[Nfzegpkvaclgtscxt], error) {
     return fetchBulkJson[Nfzegpkvaclgtscxt](
         ctx,
-        c,
+        b.client,
         OD21030011944P19666InfId,
         "1",
-        NfzegpkvaclgtscxtParams{},
+        *b.params,
     )
+}
+
+// NewNfzegpkvaclgtscxtBuilder creates a new NfzegpkvaclgtscxtBuilder
+func (c *Client) NewNfzegpkvaclgtscxtBuilder() *NfzegpkvaclgtscxtBuilder {
+    return &NfzegpkvaclgtscxtBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NfzegpkvaclgtscxtParams, Nfzegpkvaclgtscxt]{
+            client: c,
+            params: &NfzegpkvaclgtscxtParams{},
+            apiResKey: "nfzegpkvaclgtscxt",
+        },
+    }
 }

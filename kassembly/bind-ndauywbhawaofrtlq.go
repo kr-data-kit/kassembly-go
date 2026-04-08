@@ -37,6 +37,21 @@ type NdauywbhawaofrtlqParams struct {
     OpbFlNm string `query:"OPB_FL_NM" db:"opb_fl_nm"`
 }
 
+func (p *NdauywbhawaofrtlqParams) Next()               { p.Index += 1 }
+func (p *NdauywbhawaofrtlqParams) PageIndex(index int) { p.Index = index }
+func (p *NdauywbhawaofrtlqParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NdauywbhawaofrtlqParams as URL query parameters.
+func (p *NdauywbhawaofrtlqParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.PrdcYmNm != "" {
+        params.Add("PRDC_YM_NM", p.PrdcYmNm)
+    }
+    if p.OpbFlNm != "" {
+        params.Add("OPB_FL_NM", p.OpbFlNm)
+    }
+}
+
 // Ndauywbhawaofrtlq is a result struct for 국회도서관 행정정보 공표목록.
 // API : 국회도서관은 「공공기관의 정보공개에 관한 법률」 제7조에 따라 국민생활에 큰 영향을 미치는 주요 정책에 관한 정보, 대규모 예산이 투입되는 주요 사업에 관한 정보, 예산집행의 내용과 사업명 등 행정감시를 위하여 필요한 정보, 그 밖에 공공기관의 장이 정보 등에 대하여 국민의 정보공개 청구가 없더라도 사전에 공개 범위, 주기, 시기, 방법 등 행정정보를 제공합니다. 
 type Ndauywbhawaofrtlq struct {
@@ -58,43 +73,106 @@ type Ndauywbhawaofrtlq struct {
     FileId string `json:"FILE_ID" db:"file_id"`
 }
 
-// Encode encodes NdauywbhawaofrtlqParams as URL query parameters.
-func (p *NdauywbhawaofrtlqParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.PrdcYmNm != "" {
-        params.Add("PRDC_YM_NM", p.PrdcYmNm)
-    }
-    if p.OpbFlNm != "" {
-        params.Add("OPB_FL_NM", p.OpbFlNm)
-    }
+// GetPrdcYmNm returns the "생산년월" value.
+func (r *Ndauywbhawaofrtlq) GetPrdcYmNm() string {
+    return r.PrdcYmNm
 }
 
-// FetchNdauywbhawaofrtlq calls the 국회도서관 행정정보 공표목록 API.
-func (c *KAssembly) FetchNdauywbhawaofrtlq(
-    ctx context.Context,
-    params *NdauywbhawaofrtlqParams,
-) (Response[Ndauywbhawaofrtlq], error) {
-    return fetchApi[Ndauywbhawaofrtlq](ctx, c, "ndauywbhawaofrtlq", params)
+// GetOpbFlNm returns the "공개파일명" value.
+func (r *Ndauywbhawaofrtlq) GetOpbFlNm() string {
+    return r.OpbFlNm
 }
 
-// IsValid checks the validity of NdauywbhawaofrtlqParams.
-func (p *NdauywbhawaofrtlqParams) IsValid() bool {
-    return true
+// GetInstCd returns the "기관코드" value.
+func (r *Ndauywbhawaofrtlq) GetInstCd() string {
+    return r.InstCd
 }
 
-// FetchNdauywbhawaofrtlqBulkJson fetches data from the 국회도서관 행정정보 공표목록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetInstNm returns the "기관명" value.
+func (r *Ndauywbhawaofrtlq) GetInstNm() string {
+    return r.InstNm
+}
+
+// GetOpbFlPh returns the "공개파일경로" value.
+func (r *Ndauywbhawaofrtlq) GetOpbFlPh() string {
+    return r.OpbFlPh
+}
+
+// GetCtgrCd returns the "분류항목코드" value.
+func (r *Ndauywbhawaofrtlq) GetCtgrCd() string {
+    return r.CtgrCd
+}
+
+// GetCtgrNm returns the "분류항목" value.
+func (r *Ndauywbhawaofrtlq) GetCtgrNm() string {
+    return r.CtgrNm
+}
+
+// GetFileId returns the "파일ID" value.
+func (r *Ndauywbhawaofrtlq) GetFileId() string {
+    return r.FileId
+}
+
+// NdauywbhawaofrtlqBuilder is a builder for 국회도서관 행정정보 공표목록.
+type NdauywbhawaofrtlqBuilder struct {
+    BaseAPIRequester[*NdauywbhawaofrtlqParams, Ndauywbhawaofrtlq]
+}
+
+// Next increments the page index.
+func (b *NdauywbhawaofrtlqBuilder) Next() *NdauywbhawaofrtlqBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NdauywbhawaofrtlqBuilder) PageIndex(index int) *NdauywbhawaofrtlqBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NdauywbhawaofrtlqBuilder) PageSize(size int) *NdauywbhawaofrtlqBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// PrdcYmNm sets the 생산년월 parameter.
+func (b *NdauywbhawaofrtlqBuilder) PrdcYmNm(value string) *NdauywbhawaofrtlqBuilder {
+    b.params.PrdcYmNm = value
+    return b
+}
+
+// OpbFlNm sets the 공개파일명 parameter.
+func (b *NdauywbhawaofrtlqBuilder) OpbFlNm(value string) *NdauywbhawaofrtlqBuilder {
+    b.params.OpbFlNm = value
+    return b
+}
+
+// Fetch calls the 국회도서관 행정정보 공표목록 API.
+func (b *NdauywbhawaofrtlqBuilder) Fetch(ctx context.Context) (Response[Ndauywbhawaofrtlq], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNdauywbhawaofrtlqBulkJson fetches data from the 국회도서관 행정정보 공표목록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNdauywbhawaofrtlqBulkJson(
-    ctx context.Context,
-) (Response[Ndauywbhawaofrtlq], error) {
+func (b *NdauywbhawaofrtlqBuilder) FetchBulkJson(ctx context.Context) (Response[Ndauywbhawaofrtlq], error) {
     return fetchBulkJson[Ndauywbhawaofrtlq](
         ctx,
-        c,
+        b.client,
         OZ2W6L0011539T11384InfId,
         "1",
-        NdauywbhawaofrtlqParams{},
+        *b.params,
     )
+}
+
+// NewNdauywbhawaofrtlqBuilder creates a new NdauywbhawaofrtlqBuilder
+func (c *Client) NewNdauywbhawaofrtlqBuilder() *NdauywbhawaofrtlqBuilder {
+    return &NdauywbhawaofrtlqBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NdauywbhawaofrtlqParams, Ndauywbhawaofrtlq]{
+            client: c,
+            params: &NdauywbhawaofrtlqParams{},
+            apiResKey: "ndauywbhawaofrtlq",
+        },
+    }
 }

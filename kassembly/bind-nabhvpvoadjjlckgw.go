@@ -36,6 +36,21 @@ type NabhvpvoadjjlckgwParams struct {
     CompltnDys string `query:"COMPLTN_DYS" db:"compltn_dys"`
 }
 
+func (p *NabhvpvoadjjlckgwParams) Next()               { p.Index += 1 }
+func (p *NabhvpvoadjjlckgwParams) PageIndex(index int) { p.Index = index }
+func (p *NabhvpvoadjjlckgwParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NabhvpvoadjjlckgwParams as URL query parameters.
+func (p *NabhvpvoadjjlckgwParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.FcltNm != "" {
+        params.Add("FCLT_NM", p.FcltNm)
+    }
+    if p.CompltnDys != "" {
+        params.Add("COMPLTN_DYS", p.CompltnDys)
+    }
+}
+
 // Nabhvpvoadjjlckgw is a result struct for 국회 시설물 안내.
 // API : 국회의사당, 의원회관, 국회도서관, 국회의정관, 방문자센터 시설물 정보를 제공합니다. 
 type Nabhvpvoadjjlckgw struct {
@@ -53,43 +68,96 @@ type Nabhvpvoadjjlckgw struct {
     Rmk string `json:"RMK" db:"rmk"`
 }
 
-// Encode encodes NabhvpvoadjjlckgwParams as URL query parameters.
-func (p *NabhvpvoadjjlckgwParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.FcltNm != "" {
-        params.Add("FCLT_NM", p.FcltNm)
-    }
-    if p.CompltnDys != "" {
-        params.Add("COMPLTN_DYS", p.CompltnDys)
-    }
+// GetFcltNm returns the "시설물명" value.
+func (r *Nabhvpvoadjjlckgw) GetFcltNm() string {
+    return r.FcltNm
 }
 
-// FetchNabhvpvoadjjlckgw calls the 국회 시설물 안내 API.
-func (c *KAssembly) FetchNabhvpvoadjjlckgw(
-    ctx context.Context,
-    params *NabhvpvoadjjlckgwParams,
-) (Response[Nabhvpvoadjjlckgw], error) {
-    return fetchApi[Nabhvpvoadjjlckgw](ctx, c, "nabhvpvoadjjlckgw", params)
+// GetYyAre returns the "연면적" value.
+func (r *Nabhvpvoadjjlckgw) GetYyAre() string {
+    return r.YyAre
 }
 
-// IsValid checks the validity of NabhvpvoadjjlckgwParams.
-func (p *NabhvpvoadjjlckgwParams) IsValid() bool {
-    return true
+// GetArctcAre returns the "건축면적" value.
+func (r *Nabhvpvoadjjlckgw) GetArctcAre() string {
+    return r.ArctcAre
 }
 
-// FetchNabhvpvoadjjlckgwBulkJson fetches data from the 국회 시설물 안내 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetFlorSz returns the "층수(지상/지하)" value.
+func (r *Nabhvpvoadjjlckgw) GetFlorSz() string {
+    return r.FlorSz
+}
+
+// GetCompltnDys returns the "준공년월일" value.
+func (r *Nabhvpvoadjjlckgw) GetCompltnDys() string {
+    return r.CompltnDys
+}
+
+// GetRmk returns the "비고" value.
+func (r *Nabhvpvoadjjlckgw) GetRmk() string {
+    return r.Rmk
+}
+
+// NabhvpvoadjjlckgwBuilder is a builder for 국회 시설물 안내.
+type NabhvpvoadjjlckgwBuilder struct {
+    BaseAPIRequester[*NabhvpvoadjjlckgwParams, Nabhvpvoadjjlckgw]
+}
+
+// Next increments the page index.
+func (b *NabhvpvoadjjlckgwBuilder) Next() *NabhvpvoadjjlckgwBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NabhvpvoadjjlckgwBuilder) PageIndex(index int) *NabhvpvoadjjlckgwBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NabhvpvoadjjlckgwBuilder) PageSize(size int) *NabhvpvoadjjlckgwBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// FcltNm sets the 시설물명 parameter.
+func (b *NabhvpvoadjjlckgwBuilder) FcltNm(value string) *NabhvpvoadjjlckgwBuilder {
+    b.params.FcltNm = value
+    return b
+}
+
+// CompltnDys sets the 준공년월일 parameter.
+func (b *NabhvpvoadjjlckgwBuilder) CompltnDys(value string) *NabhvpvoadjjlckgwBuilder {
+    b.params.CompltnDys = value
+    return b
+}
+
+// Fetch calls the 국회 시설물 안내 API.
+func (b *NabhvpvoadjjlckgwBuilder) Fetch(ctx context.Context) (Response[Nabhvpvoadjjlckgw], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNabhvpvoadjjlckgwBulkJson fetches data from the 국회 시설물 안내 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNabhvpvoadjjlckgwBulkJson(
-    ctx context.Context,
-) (Response[Nabhvpvoadjjlckgw], error) {
+func (b *NabhvpvoadjjlckgwBuilder) FetchBulkJson(ctx context.Context) (Response[Nabhvpvoadjjlckgw], error) {
     return fetchBulkJson[Nabhvpvoadjjlckgw](
         ctx,
-        c,
+        b.client,
         O8FQ4U000888KF14544InfId,
         "1",
-        NabhvpvoadjjlckgwParams{},
+        *b.params,
     )
+}
+
+// NewNabhvpvoadjjlckgwBuilder creates a new NabhvpvoadjjlckgwBuilder
+func (c *Client) NewNabhvpvoadjjlckgwBuilder() *NabhvpvoadjjlckgwBuilder {
+    return &NabhvpvoadjjlckgwBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NabhvpvoadjjlckgwParams, Nabhvpvoadjjlckgw]{
+            client: c,
+            params: &NabhvpvoadjjlckgwParams{},
+            apiResKey: "nabhvpvoadjjlckgw",
+        },
+    }
 }

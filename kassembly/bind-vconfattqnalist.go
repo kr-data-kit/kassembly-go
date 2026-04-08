@@ -35,6 +35,21 @@ type VCONFATTQNALISTParams struct {
     ConfId string `query:"CONF_ID" db:"conf_id"`
 }
 
+func (p *VCONFATTQNALISTParams) Next()               { p.Index += 1 }
+func (p *VCONFATTQNALISTParams) PageIndex(index int) { p.Index = index }
+func (p *VCONFATTQNALISTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes VCONFATTQNALISTParams as URL query parameters.
+func (p *VCONFATTQNALISTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+    if p.ConfId != "" {
+        params.Add("CONF_ID", p.ConfId)
+    }
+}
+
 // VCONFATTQNALIST is a result struct for 서면질의답변서 목록.
 // API : 서면질의답변서 목록 정보를 제공합니다.
 type VCONFATTQNALIST struct {
@@ -58,43 +73,111 @@ type VCONFATTQNALIST struct {
     DownUrl string `json:"DOWN_URL" db:"down_url"`
 }
 
-// Encode encodes VCONFATTQNALISTParams as URL query parameters.
-func (p *VCONFATTQNALISTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
-    if p.ConfId != "" {
-        params.Add("CONF_ID", p.ConfId)
-    }
+// GetConfKnd returns the "회의종류" value.
+func (r *VCONFATTQNALIST) GetConfKnd() string {
+    return r.ConfKnd
 }
 
-// FetchVCONFATTQNALIST calls the 서면질의답변서 목록 API.
-func (c *KAssembly) FetchVCONFATTQNALIST(
-    ctx context.Context,
-    params *VCONFATTQNALISTParams,
-) (Response[VCONFATTQNALIST], error) {
-    return fetchApi[VCONFATTQNALIST](ctx, c, "VCONFATTQNALIST", params)
+// GetEraco returns the "대수" value.
+func (r *VCONFATTQNALIST) GetEraco() string {
+    return r.Eraco
 }
 
-// IsValid checks the validity of VCONFATTQNALISTParams.
-func (p *VCONFATTQNALISTParams) IsValid() bool {
-    return true
+// GetSess returns the "회기" value.
+func (r *VCONFATTQNALIST) GetSess() string {
+    return r.Sess
 }
 
-// FetchVCONFATTQNALISTBulkJson fetches data from the 서면질의답변서 목록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDgr returns the "차수" value.
+func (r *VCONFATTQNALIST) GetDgr() string {
+    return r.Dgr
+}
+
+// GetConfDt returns the "회의일자" value.
+func (r *VCONFATTQNALIST) GetConfDt() string {
+    return r.ConfDt
+}
+
+// GetConfId returns the "회의ID" value.
+func (r *VCONFATTQNALIST) GetConfId() string {
+    return r.ConfId
+}
+
+// GetFileKnd returns the "파일종류" value.
+func (r *VCONFATTQNALIST) GetFileKnd() string {
+    return r.FileKnd
+}
+
+// GetFileCn returns the "파일설명" value.
+func (r *VCONFATTQNALIST) GetFileCn() string {
+    return r.FileCn
+}
+
+// GetDownUrl returns the "다운URL" value.
+func (r *VCONFATTQNALIST) GetDownUrl() string {
+    return r.DownUrl
+}
+
+// VCONFATTQNALISTBuilder is a builder for 서면질의답변서 목록.
+type VCONFATTQNALISTBuilder struct {
+    BaseAPIRequester[*VCONFATTQNALISTParams, VCONFATTQNALIST]
+}
+
+// Next increments the page index.
+func (b *VCONFATTQNALISTBuilder) Next() *VCONFATTQNALISTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *VCONFATTQNALISTBuilder) PageIndex(index int) *VCONFATTQNALISTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *VCONFATTQNALISTBuilder) PageSize(size int) *VCONFATTQNALISTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *VCONFATTQNALISTBuilder) Eraco(value string) *VCONFATTQNALISTBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// ConfId sets the 회의ID parameter.
+func (b *VCONFATTQNALISTBuilder) ConfId(value string) *VCONFATTQNALISTBuilder {
+    b.params.ConfId = value
+    return b
+}
+
+// Fetch calls the 서면질의답변서 목록 API.
+func (b *VCONFATTQNALISTBuilder) Fetch(ctx context.Context) (Response[VCONFATTQNALIST], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchVCONFATTQNALISTBulkJson fetches data from the 서면질의답변서 목록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchVCONFATTQNALISTBulkJson(
-    ctx context.Context,
-) (Response[VCONFATTQNALIST], error) {
+func (b *VCONFATTQNALISTBuilder) FetchBulkJson(ctx context.Context) (Response[VCONFATTQNALIST], error) {
     return fetchBulkJson[VCONFATTQNALIST](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11517InfId,
         "1",
-        VCONFATTQNALISTParams{},
+        *b.params,
     )
+}
+
+// NewVCONFATTQNALISTBuilder creates a new VCONFATTQNALISTBuilder
+func (c *Client) NewVCONFATTQNALISTBuilder() *VCONFATTQNALISTBuilder {
+    return &VCONFATTQNALISTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*VCONFATTQNALISTParams, VCONFATTQNALIST]{
+            client: c,
+            params: &VCONFATTQNALISTParams{},
+            apiResKey: "VCONFATTQNALIST",
+        },
+    }
 }

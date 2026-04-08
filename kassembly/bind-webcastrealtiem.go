@@ -31,6 +31,15 @@ type WEBCASTREALTIEMParams struct {
     CommonParams
 }
 
+func (p *WEBCASTREALTIEMParams) Next()               { p.Index += 1 }
+func (p *WEBCASTREALTIEMParams) PageIndex(index int) { p.Index = index }
+func (p *WEBCASTREALTIEMParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes WEBCASTREALTIEMParams as URL query parameters.
+func (p *WEBCASTREALTIEMParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+}
+
 // WEBCASTREALTIEM is a result struct for 실시간 의사중계 현황.
 // API : 실시간 의사중계 현황의 정보를 제공합니다.
 type WEBCASTREALTIEM struct {
@@ -42,37 +51,69 @@ type WEBCASTREALTIEM struct {
     LbrdStat string `json:"LBRD_STAT" db:"lbrd_stat"`
 }
 
-// Encode encodes WEBCASTREALTIEMParams as URL query parameters.
-func (p *WEBCASTREALTIEMParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
+// GetCmitNm returns the "위원회명" value.
+func (r *WEBCASTREALTIEM) GetCmitNm() string {
+    return r.CmitNm
 }
 
-// FetchWEBCASTREALTIEM calls the 실시간 의사중계 현황 API.
-func (c *KAssembly) FetchWEBCASTREALTIEM(
-    ctx context.Context,
-    params *WEBCASTREALTIEMParams,
-) (Response[WEBCASTREALTIEM], error) {
-    return fetchApi[WEBCASTREALTIEM](ctx, c, "WEBCASTREALTIEM", params)
+// GetConfNm returns the "회의명" value.
+func (r *WEBCASTREALTIEM) GetConfNm() string {
+    return r.ConfNm
 }
 
-// IsValid checks the validity of WEBCASTREALTIEMParams.
-func (p *WEBCASTREALTIEMParams) IsValid() bool {
-    return true
+// GetLbrdStat returns the "생중계상태" value.
+func (r *WEBCASTREALTIEM) GetLbrdStat() string {
+    return r.LbrdStat
 }
 
-// FetchWEBCASTREALTIEMBulkJson fetches data from the 실시간 의사중계 현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// WEBCASTREALTIEMBuilder is a builder for 실시간 의사중계 현황.
+type WEBCASTREALTIEMBuilder struct {
+    BaseAPIRequester[*WEBCASTREALTIEMParams, WEBCASTREALTIEM]
+}
+
+// Next increments the page index.
+func (b *WEBCASTREALTIEMBuilder) Next() *WEBCASTREALTIEMBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *WEBCASTREALTIEMBuilder) PageIndex(index int) *WEBCASTREALTIEMBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *WEBCASTREALTIEMBuilder) PageSize(size int) *WEBCASTREALTIEMBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Fetch calls the 실시간 의사중계 현황 API.
+func (b *WEBCASTREALTIEMBuilder) Fetch(ctx context.Context) (Response[WEBCASTREALTIEM], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchWEBCASTREALTIEMBulkJson fetches data from the 실시간 의사중계 현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchWEBCASTREALTIEMBulkJson(
-    ctx context.Context,
-) (Response[WEBCASTREALTIEM], error) {
+func (b *WEBCASTREALTIEMBuilder) FetchBulkJson(ctx context.Context) (Response[WEBCASTREALTIEM], error) {
     return fetchBulkJson[WEBCASTREALTIEM](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11423InfId,
         "1",
-        WEBCASTREALTIEMParams{},
+        *b.params,
     )
+}
+
+// NewWEBCASTREALTIEMBuilder creates a new WEBCASTREALTIEMBuilder
+func (c *Client) NewWEBCASTREALTIEMBuilder() *WEBCASTREALTIEMBuilder {
+    return &WEBCASTREALTIEMBuilder{
+        BaseAPIRequester: BaseAPIRequester[*WEBCASTREALTIEMParams, WEBCASTREALTIEM]{
+            client: c,
+            params: &WEBCASTREALTIEMParams{},
+            apiResKey: "WEBCASTREALTIEM",
+        },
+    }
 }

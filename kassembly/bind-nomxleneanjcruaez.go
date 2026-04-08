@@ -45,26 +45,9 @@ type NomxleneanjcruaezParams struct {
     MeettingDate string `query:"MEETTING_DATE" db:"meetting_date"`
 }
 
-// Nomxleneanjcruaez is a result struct for 전원위원회 일정.
-// API : 국회 전원위원회 의사일정 정보를 제공합니다. 
-type Nomxleneanjcruaez struct {
-    // UnitCd : 대수
-    UnitCd string `json:"UNIT_CD" db:"unit_cd"`
-    // UnitNm : 대수
-    UnitNm string `json:"UNIT_NM" db:"unit_nm"`
-    // Meetingsession : 회기
-    Meetingsession string `json:"MEETINGSESSION" db:"meetingsession"`
-    // Cha : 차수
-    Cha string `json:"CHA" db:"cha"`
-    // Title : 제목
-    Title string `json:"TITLE" db:"title"`
-    // MeettingDate : 일자
-    MeettingDate string `json:"MEETTING_DATE" db:"meetting_date"`
-    // MeettingTime : 일시
-    MeettingTime string `json:"MEETTING_TIME" db:"meetting_time"`
-    // LinkUrl : 링크주소
-    LinkUrl string `json:"LINK_URL" db:"link_url"`
-}
+func (p *NomxleneanjcruaezParams) Next()               { p.Index += 1 }
+func (p *NomxleneanjcruaezParams) PageIndex(index int) { p.Index = index }
+func (p *NomxleneanjcruaezParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NomxleneanjcruaezParams as URL query parameters.
 func (p *NomxleneanjcruaezParams) Encode(params *url.Values) {
@@ -86,35 +69,145 @@ func (p *NomxleneanjcruaezParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNomxleneanjcruaez calls the 전원위원회 일정 API.
-func (c *KAssembly) FetchNomxleneanjcruaez(
-    ctx context.Context,
-    params *NomxleneanjcruaezParams,
-) (Response[Nomxleneanjcruaez], error) {
-    return fetchApi[Nomxleneanjcruaez](ctx, c, "nomxleneanjcruaez", params)
+// Nomxleneanjcruaez is a result struct for 전원위원회 일정.
+// API : 국회 전원위원회 의사일정 정보를 제공합니다. 
+type Nomxleneanjcruaez struct {
+    // UnitCd : 대수
+    UnitCd string `json:"UNIT_CD" db:"unit_cd"`
+    // UnitNm : 대수
+    UnitNm string `json:"UNIT_NM" db:"unit_nm"`
+    // Meetingsession : 회기
+    Meetingsession string `json:"MEETINGSESSION" db:"meetingsession"`
+    // Cha : 차수
+    Cha string `json:"CHA" db:"cha"`
+    // Title : 제목
+    Title string `json:"TITLE" db:"title"`
+    // MeettingDate : 일자
+    MeettingDate string `json:"MEETTING_DATE" db:"meetting_date"`
+    // MeettingTime : 일시
+    MeettingTime string `json:"MEETTING_TIME" db:"meetting_time"`
+    // LinkUrl : 링크주소
+    LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// IsValid checks the validity of NomxleneanjcruaezParams.
-func (p *NomxleneanjcruaezParams) IsValid() bool {
-    if p.UnitCd == "" {
-        return false
-    }
-    return true
+// GetUnitCd returns the "대수" value.
+func (r *Nomxleneanjcruaez) GetUnitCd() string {
+    return r.UnitCd
 }
 
-// FetchNomxleneanjcruaezBulkJson fetches data from the 전원위원회 일정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetUnitNm returns the "대수" value.
+func (r *Nomxleneanjcruaez) GetUnitNm() string {
+    return r.UnitNm
+}
+
+// GetMeetingsession returns the "회기" value.
+func (r *Nomxleneanjcruaez) GetMeetingsession() string {
+    return r.Meetingsession
+}
+
+// GetCha returns the "차수" value.
+func (r *Nomxleneanjcruaez) GetCha() string {
+    return r.Cha
+}
+
+// GetTitle returns the "제목" value.
+func (r *Nomxleneanjcruaez) GetTitle() string {
+    return r.Title
+}
+
+// GetMeettingDate returns the "일자" value.
+func (r *Nomxleneanjcruaez) GetMeettingDate() string {
+    return r.MeettingDate
+}
+
+// GetMeettingTime returns the "일시" value.
+func (r *Nomxleneanjcruaez) GetMeettingTime() string {
+    return r.MeettingTime
+}
+
+// GetLinkUrl returns the "링크주소" value.
+func (r *Nomxleneanjcruaez) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NomxleneanjcruaezBuilder is a builder for 전원위원회 일정.
+type NomxleneanjcruaezBuilder struct {
+    BaseAPIRequester[*NomxleneanjcruaezParams, Nomxleneanjcruaez]
+}
+
+// Next increments the page index.
+func (b *NomxleneanjcruaezBuilder) Next() *NomxleneanjcruaezBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NomxleneanjcruaezBuilder) PageIndex(index int) *NomxleneanjcruaezBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NomxleneanjcruaezBuilder) PageSize(size int) *NomxleneanjcruaezBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// UnitCd sets the 대수 parameter.
+func (b *NomxleneanjcruaezBuilder) UnitCd(value string) *NomxleneanjcruaezBuilder {
+    b.params.UnitCd = value
+    return b
+}
+
+// Meetingsession sets the 회기 parameter.
+func (b *NomxleneanjcruaezBuilder) Meetingsession(value string) *NomxleneanjcruaezBuilder {
+    b.params.Meetingsession = value
+    return b
+}
+
+// Cha sets the 차수 parameter.
+func (b *NomxleneanjcruaezBuilder) Cha(value string) *NomxleneanjcruaezBuilder {
+    b.params.Cha = value
+    return b
+}
+
+// Title sets the 제목 parameter.
+func (b *NomxleneanjcruaezBuilder) Title(value string) *NomxleneanjcruaezBuilder {
+    b.params.Title = value
+    return b
+}
+
+// MeettingDate sets the 일자 parameter.
+func (b *NomxleneanjcruaezBuilder) MeettingDate(value string) *NomxleneanjcruaezBuilder {
+    b.params.MeettingDate = value
+    return b
+}
+
+// Fetch calls the 전원위원회 일정 API.
+func (b *NomxleneanjcruaezBuilder) Fetch(ctx context.Context) (Response[Nomxleneanjcruaez], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNomxleneanjcruaezBulkJson fetches data from the 전원위원회 일정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNomxleneanjcruaezBulkJson(
-    ctx context.Context,
-) (Response[Nomxleneanjcruaez], error) {
+func (b *NomxleneanjcruaezBuilder) FetchBulkJson(ctx context.Context) (Response[Nomxleneanjcruaez], error) {
     return fetchBulkJson[Nomxleneanjcruaez](
         ctx,
-        c,
+        b.client,
         OEUJQB0012145514537InfId,
         "1",
-        NomxleneanjcruaezParams{},
+        *b.params,
     )
+}
+
+// NewNomxleneanjcruaezBuilder creates a new NomxleneanjcruaezBuilder
+func (c *Client) NewNomxleneanjcruaezBuilder() *NomxleneanjcruaezBuilder {
+    return &NomxleneanjcruaezBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NomxleneanjcruaezParams, Nomxleneanjcruaez]{
+            client: c,
+            params: &NomxleneanjcruaezParams{},
+            apiResKey: "nomxleneanjcruaez",
+        },
+    }
 }

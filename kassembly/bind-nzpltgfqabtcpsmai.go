@@ -58,6 +58,42 @@ type NzpltgfqabtcpsmaiParams struct {
     CurrCommittee string `query:"CURR_COMMITTEE" db:"curr_committee"`
 }
 
+func (p *NzpltgfqabtcpsmaiParams) Next()               { p.Index += 1 }
+func (p *NzpltgfqabtcpsmaiParams) PageIndex(index int) { p.Index = index }
+func (p *NzpltgfqabtcpsmaiParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NzpltgfqabtcpsmaiParams as URL query parameters.
+func (p *NzpltgfqabtcpsmaiParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+    if p.BillNo != "" {
+        params.Add("BILL_NO", p.BillNo)
+    }
+    if p.Age != "" {
+        params.Add("AGE", p.Age)
+    }
+    if p.BillName != "" {
+        params.Add("BILL_NAME", p.BillName)
+    }
+    if p.Proposer != "" {
+        params.Add("PROPOSER", p.Proposer)
+    }
+    if p.ProposerKind != "" {
+        params.Add("PROPOSER_KIND", p.ProposerKind)
+    }
+    if p.ProcResultCd != "" {
+        params.Add("PROC_RESULT_CD", p.ProcResultCd)
+    }
+    if p.CurrCommitteeId != "" {
+        params.Add("CURR_COMMITTEE_ID", p.CurrCommitteeId)
+    }
+    if p.CurrCommittee != "" {
+        params.Add("CURR_COMMITTEE", p.CurrCommittee)
+    }
+}
+
 // Nzpltgfqabtcpsmai is a result struct for 법률안 심사 및 처리(처리의안).
 // API : 법률안 심사 및 처리 결과 중 처리의안 정보를 제공합니다. 
 type Nzpltgfqabtcpsmai struct {
@@ -103,67 +139,208 @@ type Nzpltgfqabtcpsmai struct {
     CmtProcDt string `json:"CMT_PROC_DT" db:"cmt_proc_dt"`
 }
 
-// Encode encodes NzpltgfqabtcpsmaiParams as URL query parameters.
-func (p *NzpltgfqabtcpsmaiParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
-    if p.BillNo != "" {
-        params.Add("BILL_NO", p.BillNo)
-    }
-    if p.Age != "" {
-        params.Add("AGE", p.Age)
-    }
-    if p.BillName != "" {
-        params.Add("BILL_NAME", p.BillName)
-    }
-    if p.Proposer != "" {
-        params.Add("PROPOSER", p.Proposer)
-    }
-    if p.ProposerKind != "" {
-        params.Add("PROPOSER_KIND", p.ProposerKind)
-    }
-    if p.ProcResultCd != "" {
-        params.Add("PROC_RESULT_CD", p.ProcResultCd)
-    }
-    if p.CurrCommitteeId != "" {
-        params.Add("CURR_COMMITTEE_ID", p.CurrCommitteeId)
-    }
-    if p.CurrCommittee != "" {
-        params.Add("CURR_COMMITTEE", p.CurrCommittee)
-    }
+// GetBillId returns the "의안ID" value.
+func (r *Nzpltgfqabtcpsmai) GetBillId() string {
+    return r.BillId
 }
 
-// FetchNzpltgfqabtcpsmai calls the 법률안 심사 및 처리(처리의안) API.
-func (c *KAssembly) FetchNzpltgfqabtcpsmai(
-    ctx context.Context,
-    params *NzpltgfqabtcpsmaiParams,
-) (Response[Nzpltgfqabtcpsmai], error) {
-    return fetchApi[Nzpltgfqabtcpsmai](ctx, c, "nzpltgfqabtcpsmai", params)
+// GetBillNo returns the "의안번호" value.
+func (r *Nzpltgfqabtcpsmai) GetBillNo() string {
+    return r.BillNo
 }
 
-// IsValid checks the validity of NzpltgfqabtcpsmaiParams.
-func (p *NzpltgfqabtcpsmaiParams) IsValid() bool {
-    if p.Age == "" {
-        return false
-    }
-    return true
+// GetAge returns the "대수" value.
+func (r *Nzpltgfqabtcpsmai) GetAge() string {
+    return r.Age
 }
 
-// FetchNzpltgfqabtcpsmaiBulkJson fetches data from the 법률안 심사 및 처리(처리의안) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBillName returns the "의안명" value.
+func (r *Nzpltgfqabtcpsmai) GetBillName() string {
+    return r.BillName
+}
+
+// GetProposer returns the "제안자" value.
+func (r *Nzpltgfqabtcpsmai) GetProposer() string {
+    return r.Proposer
+}
+
+// GetProposerKind returns the "제안자구분" value.
+func (r *Nzpltgfqabtcpsmai) GetProposerKind() string {
+    return r.ProposerKind
+}
+
+// GetProposeDt returns the "제안일" value.
+func (r *Nzpltgfqabtcpsmai) GetProposeDt() string {
+    return r.ProposeDt
+}
+
+// GetProcResultCd returns the "본회의심의결과" value.
+func (r *Nzpltgfqabtcpsmai) GetProcResultCd() string {
+    return r.ProcResultCd
+}
+
+// GetCurrCommitteeId returns the "소관위코드" value.
+func (r *Nzpltgfqabtcpsmai) GetCurrCommitteeId() string {
+    return r.CurrCommitteeId
+}
+
+// GetCurrCommittee returns the "소관위" value.
+func (r *Nzpltgfqabtcpsmai) GetCurrCommittee() string {
+    return r.CurrCommittee
+}
+
+// GetCommitteeDt returns the "소관위회부일" value.
+func (r *Nzpltgfqabtcpsmai) GetCommitteeDt() string {
+    return r.CommitteeDt
+}
+
+// GetProcDt returns the "의결일" value.
+func (r *Nzpltgfqabtcpsmai) GetProcDt() string {
+    return r.ProcDt
+}
+
+// GetLinkUrl returns the "의안상세정보_URL" value.
+func (r *Nzpltgfqabtcpsmai) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// GetLawSubmitDt returns the "법사위회부일" value.
+func (r *Nzpltgfqabtcpsmai) GetLawSubmitDt() string {
+    return r.LawSubmitDt
+}
+
+// GetLawPresentDt returns the "법사위상정일" value.
+func (r *Nzpltgfqabtcpsmai) GetLawPresentDt() string {
+    return r.LawPresentDt
+}
+
+// GetLawProcDt returns the "법사위처리일" value.
+func (r *Nzpltgfqabtcpsmai) GetLawProcDt() string {
+    return r.LawProcDt
+}
+
+// GetCmtProcResultCd returns the "소관위처리결과" value.
+func (r *Nzpltgfqabtcpsmai) GetCmtProcResultCd() string {
+    return r.CmtProcResultCd
+}
+
+// GetLawProcResultCd returns the "법사위처리결과" value.
+func (r *Nzpltgfqabtcpsmai) GetLawProcResultCd() string {
+    return r.LawProcResultCd
+}
+
+// GetCmtPresentDt returns the "소관위상정일" value.
+func (r *Nzpltgfqabtcpsmai) GetCmtPresentDt() string {
+    return r.CmtPresentDt
+}
+
+// GetCmtProcDt returns the "소관위처리일" value.
+func (r *Nzpltgfqabtcpsmai) GetCmtProcDt() string {
+    return r.CmtProcDt
+}
+
+// NzpltgfqabtcpsmaiBuilder is a builder for 법률안 심사 및 처리(처리의안).
+type NzpltgfqabtcpsmaiBuilder struct {
+    BaseAPIRequester[*NzpltgfqabtcpsmaiParams, Nzpltgfqabtcpsmai]
+}
+
+// Next increments the page index.
+func (b *NzpltgfqabtcpsmaiBuilder) Next() *NzpltgfqabtcpsmaiBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NzpltgfqabtcpsmaiBuilder) PageIndex(index int) *NzpltgfqabtcpsmaiBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NzpltgfqabtcpsmaiBuilder) PageSize(size int) *NzpltgfqabtcpsmaiBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *NzpltgfqabtcpsmaiBuilder) BillId(value string) *NzpltgfqabtcpsmaiBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// BillNo sets the 의안번호 parameter.
+func (b *NzpltgfqabtcpsmaiBuilder) BillNo(value string) *NzpltgfqabtcpsmaiBuilder {
+    b.params.BillNo = value
+    return b
+}
+
+// Age sets the 대수 parameter.
+func (b *NzpltgfqabtcpsmaiBuilder) Age(value string) *NzpltgfqabtcpsmaiBuilder {
+    b.params.Age = value
+    return b
+}
+
+// BillName sets the 의안명 parameter.
+func (b *NzpltgfqabtcpsmaiBuilder) BillName(value string) *NzpltgfqabtcpsmaiBuilder {
+    b.params.BillName = value
+    return b
+}
+
+// Proposer sets the 제안자 parameter.
+func (b *NzpltgfqabtcpsmaiBuilder) Proposer(value string) *NzpltgfqabtcpsmaiBuilder {
+    b.params.Proposer = value
+    return b
+}
+
+// ProposerKind sets the 제안자구분 parameter.
+func (b *NzpltgfqabtcpsmaiBuilder) ProposerKind(value string) *NzpltgfqabtcpsmaiBuilder {
+    b.params.ProposerKind = value
+    return b
+}
+
+// ProcResultCd sets the 본회의심의결과 parameter.
+func (b *NzpltgfqabtcpsmaiBuilder) ProcResultCd(value string) *NzpltgfqabtcpsmaiBuilder {
+    b.params.ProcResultCd = value
+    return b
+}
+
+// CurrCommitteeId sets the 소관위코드 parameter.
+func (b *NzpltgfqabtcpsmaiBuilder) CurrCommitteeId(value string) *NzpltgfqabtcpsmaiBuilder {
+    b.params.CurrCommitteeId = value
+    return b
+}
+
+// CurrCommittee sets the 소관위 parameter.
+func (b *NzpltgfqabtcpsmaiBuilder) CurrCommittee(value string) *NzpltgfqabtcpsmaiBuilder {
+    b.params.CurrCommittee = value
+    return b
+}
+
+// Fetch calls the 법률안 심사 및 처리(처리의안) API.
+func (b *NzpltgfqabtcpsmaiBuilder) Fetch(ctx context.Context) (Response[Nzpltgfqabtcpsmai], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNzpltgfqabtcpsmaiBulkJson fetches data from the 법률안 심사 및 처리(처리의안) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNzpltgfqabtcpsmaiBulkJson(
-    ctx context.Context,
-) (Response[Nzpltgfqabtcpsmai], error) {
+func (b *NzpltgfqabtcpsmaiBuilder) FetchBulkJson(ctx context.Context) (Response[Nzpltgfqabtcpsmai], error) {
     return fetchBulkJson[Nzpltgfqabtcpsmai](
         ctx,
-        c,
+        b.client,
         OM5S9O0009857U12121InfId,
         "1",
-        NzpltgfqabtcpsmaiParams{},
+        *b.params,
     )
+}
+
+// NewNzpltgfqabtcpsmaiBuilder creates a new NzpltgfqabtcpsmaiBuilder
+func (c *Client) NewNzpltgfqabtcpsmaiBuilder() *NzpltgfqabtcpsmaiBuilder {
+    return &NzpltgfqabtcpsmaiBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NzpltgfqabtcpsmaiParams, Nzpltgfqabtcpsmai]{
+            client: c,
+            params: &NzpltgfqabtcpsmaiParams{},
+            apiResKey: "nzpltgfqabtcpsmai",
+        },
+    }
 }

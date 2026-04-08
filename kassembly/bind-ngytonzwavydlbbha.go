@@ -48,6 +48,33 @@ type NgytonzwavydlbbhaParams struct {
     SubName string `query:"SUB_NAME" db:"sub_name"`
 }
 
+func (p *NgytonzwavydlbbhaParams) Next()               { p.Index += 1 }
+func (p *NgytonzwavydlbbhaParams) PageIndex(index int) { p.Index = index }
+func (p *NgytonzwavydlbbhaParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NgytonzwavydlbbhaParams as URL query parameters.
+func (p *NgytonzwavydlbbhaParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Title != "" {
+        params.Add("TITLE", p.Title)
+    }
+    if p.ClassName != "" {
+        params.Add("CLASS_NAME", p.ClassName)
+    }
+    if p.DaeNum != "" {
+        params.Add("DAE_NUM", p.DaeNum)
+    }
+    if p.ConfDate != "" {
+        params.Add("CONF_DATE", p.ConfDate)
+    }
+    if p.SubNum != "" {
+        params.Add("SUB_NUM", p.SubNum)
+    }
+    if p.SubName != "" {
+        params.Add("SUB_NAME", p.SubName)
+    }
+}
+
 // Ngytonzwavydlbbha is a result struct for 전원위원회 회의록.
 // API : 전원위원회 회의록 정보를 제공합니다.
 type Ngytonzwavydlbbha struct {
@@ -73,61 +100,140 @@ type Ngytonzwavydlbbha struct {
     ConfId string `json:"CONF_ID" db:"conf_id"`
 }
 
-// Encode encodes NgytonzwavydlbbhaParams as URL query parameters.
-func (p *NgytonzwavydlbbhaParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Title != "" {
-        params.Add("TITLE", p.Title)
-    }
-    if p.ClassName != "" {
-        params.Add("CLASS_NAME", p.ClassName)
-    }
-    if p.DaeNum != "" {
-        params.Add("DAE_NUM", p.DaeNum)
-    }
-    if p.ConfDate != "" {
-        params.Add("CONF_DATE", p.ConfDate)
-    }
-    if p.SubNum != "" {
-        params.Add("SUB_NUM", p.SubNum)
-    }
-    if p.SubName != "" {
-        params.Add("SUB_NAME", p.SubName)
-    }
+// GetConferNum returns the "회의번호" value.
+func (r *Ngytonzwavydlbbha) GetConferNum() string {
+    return r.ConferNum
 }
 
-// FetchNgytonzwavydlbbha calls the 전원위원회 회의록 API.
-func (c *KAssembly) FetchNgytonzwavydlbbha(
-    ctx context.Context,
-    params *NgytonzwavydlbbhaParams,
-) (Response[Ngytonzwavydlbbha], error) {
-    return fetchApi[Ngytonzwavydlbbha](ctx, c, "ngytonzwavydlbbha", params)
+// GetTitle returns the "회의명" value.
+func (r *Ngytonzwavydlbbha) GetTitle() string {
+    return r.Title
 }
 
-// IsValid checks the validity of NgytonzwavydlbbhaParams.
-func (p *NgytonzwavydlbbhaParams) IsValid() bool {
-    if p.DaeNum == "" {
-        return false
-    }
-    if p.ConfDate == "" {
-        return false
-    }
-    return true
+// GetClassName returns the "회의종류명" value.
+func (r *Ngytonzwavydlbbha) GetClassName() string {
+    return r.ClassName
 }
 
-// FetchNgytonzwavydlbbhaBulkJson fetches data from the 전원위원회 회의록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDaeNum returns the "대수" value.
+func (r *Ngytonzwavydlbbha) GetDaeNum() string {
+    return r.DaeNum
+}
+
+// GetConfDate returns the "회의날짜" value.
+func (r *Ngytonzwavydlbbha) GetConfDate() string {
+    return r.ConfDate
+}
+
+// GetSubName returns the "안건명" value.
+func (r *Ngytonzwavydlbbha) GetSubName() string {
+    return r.SubName
+}
+
+// GetVodLinkUrl returns the "영상회의록 링크" value.
+func (r *Ngytonzwavydlbbha) GetVodLinkUrl() string {
+    return r.VodLinkUrl
+}
+
+// GetConfLinkUrl returns the "요약정보 팝업" value.
+func (r *Ngytonzwavydlbbha) GetConfLinkUrl() string {
+    return r.ConfLinkUrl
+}
+
+// GetPdfLinkUrl returns the "PDF파일 링크" value.
+func (r *Ngytonzwavydlbbha) GetPdfLinkUrl() string {
+    return r.PdfLinkUrl
+}
+
+// GetConfId returns the "회의ID" value.
+func (r *Ngytonzwavydlbbha) GetConfId() string {
+    return r.ConfId
+}
+
+// NgytonzwavydlbbhaBuilder is a builder for 전원위원회 회의록.
+type NgytonzwavydlbbhaBuilder struct {
+    BaseAPIRequester[*NgytonzwavydlbbhaParams, Ngytonzwavydlbbha]
+}
+
+// Next increments the page index.
+func (b *NgytonzwavydlbbhaBuilder) Next() *NgytonzwavydlbbhaBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NgytonzwavydlbbhaBuilder) PageIndex(index int) *NgytonzwavydlbbhaBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NgytonzwavydlbbhaBuilder) PageSize(size int) *NgytonzwavydlbbhaBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Title sets the 회의명 parameter.
+func (b *NgytonzwavydlbbhaBuilder) Title(value string) *NgytonzwavydlbbhaBuilder {
+    b.params.Title = value
+    return b
+}
+
+// ClassName sets the 회의종류명 parameter.
+func (b *NgytonzwavydlbbhaBuilder) ClassName(value string) *NgytonzwavydlbbhaBuilder {
+    b.params.ClassName = value
+    return b
+}
+
+// DaeNum sets the 대수 parameter.
+func (b *NgytonzwavydlbbhaBuilder) DaeNum(value string) *NgytonzwavydlbbhaBuilder {
+    b.params.DaeNum = value
+    return b
+}
+
+// ConfDate sets the 회의날짜 parameter.
+func (b *NgytonzwavydlbbhaBuilder) ConfDate(value string) *NgytonzwavydlbbhaBuilder {
+    b.params.ConfDate = value
+    return b
+}
+
+// SubNum sets the 안건번호 parameter.
+func (b *NgytonzwavydlbbhaBuilder) SubNum(value string) *NgytonzwavydlbbhaBuilder {
+    b.params.SubNum = value
+    return b
+}
+
+// SubName sets the 안건명 parameter.
+func (b *NgytonzwavydlbbhaBuilder) SubName(value string) *NgytonzwavydlbbhaBuilder {
+    b.params.SubName = value
+    return b
+}
+
+// Fetch calls the 전원위원회 회의록 API.
+func (b *NgytonzwavydlbbhaBuilder) Fetch(ctx context.Context) (Response[Ngytonzwavydlbbha], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNgytonzwavydlbbhaBulkJson fetches data from the 전원위원회 회의록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNgytonzwavydlbbhaBulkJson(
-    ctx context.Context,
-) (Response[Ngytonzwavydlbbha], error) {
+func (b *NgytonzwavydlbbhaBuilder) FetchBulkJson(ctx context.Context) (Response[Ngytonzwavydlbbha], error) {
     return fetchBulkJson[Ngytonzwavydlbbha](
         ctx,
-        c,
+        b.client,
         O8WI650012155G10023InfId,
         "1",
-        NgytonzwavydlbbhaParams{},
+        *b.params,
     )
+}
+
+// NewNgytonzwavydlbbhaBuilder creates a new NgytonzwavydlbbhaBuilder
+func (c *Client) NewNgytonzwavydlbbhaBuilder() *NgytonzwavydlbbhaBuilder {
+    return &NgytonzwavydlbbhaBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NgytonzwavydlbbhaParams, Ngytonzwavydlbbha]{
+            client: c,
+            params: &NgytonzwavydlbbhaParams{},
+            apiResKey: "ngytonzwavydlbbha",
+        },
+    }
 }

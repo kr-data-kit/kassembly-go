@@ -37,6 +37,21 @@ type NknmvzexapgiarqcdParams struct {
     OpbFlNm string `query:"OPB_FL_NM" db:"opb_fl_nm"`
 }
 
+func (p *NknmvzexapgiarqcdParams) Next()               { p.Index += 1 }
+func (p *NknmvzexapgiarqcdParams) PageIndex(index int) { p.Index = index }
+func (p *NknmvzexapgiarqcdParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NknmvzexapgiarqcdParams as URL query parameters.
+func (p *NknmvzexapgiarqcdParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.PrdcYm != "" {
+        params.Add("PRDC_YM", p.PrdcYm)
+    }
+    if p.OpbFlNm != "" {
+        params.Add("OPB_FL_NM", p.OpbFlNm)
+    }
+}
+
 // Nknmvzexapgiarqcd is a result struct for 국회예산정책처 업무추진비 집행현황.
 // API : 국회예산정책처 실·국장급 부서장 업무추진비 집행내역 정보를 제공합니다. 
 type Nknmvzexapgiarqcd struct {
@@ -54,43 +69,96 @@ type Nknmvzexapgiarqcd struct {
     FileId string `json:"FILE_ID" db:"file_id"`
 }
 
-// Encode encodes NknmvzexapgiarqcdParams as URL query parameters.
-func (p *NknmvzexapgiarqcdParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.PrdcYm != "" {
-        params.Add("PRDC_YM", p.PrdcYm)
-    }
-    if p.OpbFlNm != "" {
-        params.Add("OPB_FL_NM", p.OpbFlNm)
-    }
+// GetPrdcYmNm returns the "생산년월" value.
+func (r *Nknmvzexapgiarqcd) GetPrdcYmNm() string {
+    return r.PrdcYmNm
 }
 
-// FetchNknmvzexapgiarqcd calls the 국회예산정책처 업무추진비 집행현황 API.
-func (c *KAssembly) FetchNknmvzexapgiarqcd(
-    ctx context.Context,
-    params *NknmvzexapgiarqcdParams,
-) (Response[Nknmvzexapgiarqcd], error) {
-    return fetchApi[Nknmvzexapgiarqcd](ctx, c, "nknmvzexapgiarqcd", params)
+// GetOpbFlNm returns the "공개파일명" value.
+func (r *Nknmvzexapgiarqcd) GetOpbFlNm() string {
+    return r.OpbFlNm
 }
 
-// IsValid checks the validity of NknmvzexapgiarqcdParams.
-func (p *NknmvzexapgiarqcdParams) IsValid() bool {
-    return true
+// GetInstCd returns the "기관코드" value.
+func (r *Nknmvzexapgiarqcd) GetInstCd() string {
+    return r.InstCd
 }
 
-// FetchNknmvzexapgiarqcdBulkJson fetches data from the 국회예산정책처 업무추진비 집행현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetInstNm returns the "기관명" value.
+func (r *Nknmvzexapgiarqcd) GetInstNm() string {
+    return r.InstNm
+}
+
+// GetOpbFlPh returns the "공개파일경로" value.
+func (r *Nknmvzexapgiarqcd) GetOpbFlPh() string {
+    return r.OpbFlPh
+}
+
+// GetFileId returns the "파일ID" value.
+func (r *Nknmvzexapgiarqcd) GetFileId() string {
+    return r.FileId
+}
+
+// NknmvzexapgiarqcdBuilder is a builder for 국회예산정책처 업무추진비 집행현황.
+type NknmvzexapgiarqcdBuilder struct {
+    BaseAPIRequester[*NknmvzexapgiarqcdParams, Nknmvzexapgiarqcd]
+}
+
+// Next increments the page index.
+func (b *NknmvzexapgiarqcdBuilder) Next() *NknmvzexapgiarqcdBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NknmvzexapgiarqcdBuilder) PageIndex(index int) *NknmvzexapgiarqcdBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NknmvzexapgiarqcdBuilder) PageSize(size int) *NknmvzexapgiarqcdBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// PrdcYm sets the 생산년월 parameter.
+func (b *NknmvzexapgiarqcdBuilder) PrdcYm(value string) *NknmvzexapgiarqcdBuilder {
+    b.params.PrdcYm = value
+    return b
+}
+
+// OpbFlNm sets the 공개파일명 parameter.
+func (b *NknmvzexapgiarqcdBuilder) OpbFlNm(value string) *NknmvzexapgiarqcdBuilder {
+    b.params.OpbFlNm = value
+    return b
+}
+
+// Fetch calls the 국회예산정책처 업무추진비 집행현황 API.
+func (b *NknmvzexapgiarqcdBuilder) Fetch(ctx context.Context) (Response[Nknmvzexapgiarqcd], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNknmvzexapgiarqcdBulkJson fetches data from the 국회예산정책처 업무추진비 집행현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNknmvzexapgiarqcdBulkJson(
-    ctx context.Context,
-) (Response[Nknmvzexapgiarqcd], error) {
+func (b *NknmvzexapgiarqcdBuilder) FetchBulkJson(ctx context.Context) (Response[Nknmvzexapgiarqcd], error) {
     return fetchBulkJson[Nknmvzexapgiarqcd](
         ctx,
-        c,
+        b.client,
         OLI05G0011283N16926InfId,
         "1",
-        NknmvzexapgiarqcdParams{},
+        *b.params,
     )
+}
+
+// NewNknmvzexapgiarqcdBuilder creates a new NknmvzexapgiarqcdBuilder
+func (c *Client) NewNknmvzexapgiarqcdBuilder() *NknmvzexapgiarqcdBuilder {
+    return &NknmvzexapgiarqcdBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NknmvzexapgiarqcdParams, Nknmvzexapgiarqcd]{
+            client: c,
+            params: &NknmvzexapgiarqcdParams{},
+            apiResKey: "nknmvzexapgiarqcd",
+        },
+    }
 }

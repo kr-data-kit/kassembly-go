@@ -36,6 +36,21 @@ type NezimfsfayvtciyvxParams struct {
     Insertdt string `query:"INSERTDT" db:"insertdt"`
 }
 
+func (p *NezimfsfayvtciyvxParams) Next()               { p.Index += 1 }
+func (p *NezimfsfayvtciyvxParams) PageIndex(index int) { p.Index = index }
+func (p *NezimfsfayvtciyvxParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NezimfsfayvtciyvxParams as URL query parameters.
+func (p *NezimfsfayvtciyvxParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Booknm != "" {
+        params.Add("BOOKNM", p.Booknm)
+    }
+    if p.Insertdt != "" {
+        params.Add("INSERTDT", p.Insertdt)
+    }
+}
+
 // Nezimfsfayvtciyvx is a result struct for 국회입법조사처 알림지(국회입법조사처보).
 // API : 국회입법조사처 국회입법조사처보 정보를 제공합니다. 
 type Nezimfsfayvtciyvx struct {
@@ -49,43 +64,86 @@ type Nezimfsfayvtciyvx struct {
     Insertdt string `json:"INSERTDT" db:"insertdt"`
 }
 
-// Encode encodes NezimfsfayvtciyvxParams as URL query parameters.
-func (p *NezimfsfayvtciyvxParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Booknm != "" {
-        params.Add("BOOKNM", p.Booknm)
-    }
-    if p.Insertdt != "" {
-        params.Add("INSERTDT", p.Insertdt)
-    }
+// GetPdffileurl returns the "PDF파일URL" value.
+func (r *Nezimfsfayvtciyvx) GetPdffileurl() string {
+    return r.Pdffileurl
 }
 
-// FetchNezimfsfayvtciyvx calls the 국회입법조사처 알림지(국회입법조사처보) API.
-func (c *KAssembly) FetchNezimfsfayvtciyvx(
-    ctx context.Context,
-    params *NezimfsfayvtciyvxParams,
-) (Response[Nezimfsfayvtciyvx], error) {
-    return fetchApi[Nezimfsfayvtciyvx](ctx, c, "nezimfsfayvtciyvx", params)
+// GetViewerurl returns the "뷰어URL" value.
+func (r *Nezimfsfayvtciyvx) GetViewerurl() string {
+    return r.Viewerurl
 }
 
-// IsValid checks the validity of NezimfsfayvtciyvxParams.
-func (p *NezimfsfayvtciyvxParams) IsValid() bool {
-    return true
+// GetBooknm returns the "자료명" value.
+func (r *Nezimfsfayvtciyvx) GetBooknm() string {
+    return r.Booknm
 }
 
-// FetchNezimfsfayvtciyvxBulkJson fetches data from the 국회입법조사처 알림지(국회입법조사처보) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetInsertdt returns the "등록일자" value.
+func (r *Nezimfsfayvtciyvx) GetInsertdt() string {
+    return r.Insertdt
+}
+
+// NezimfsfayvtciyvxBuilder is a builder for 국회입법조사처 알림지(국회입법조사처보).
+type NezimfsfayvtciyvxBuilder struct {
+    BaseAPIRequester[*NezimfsfayvtciyvxParams, Nezimfsfayvtciyvx]
+}
+
+// Next increments the page index.
+func (b *NezimfsfayvtciyvxBuilder) Next() *NezimfsfayvtciyvxBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NezimfsfayvtciyvxBuilder) PageIndex(index int) *NezimfsfayvtciyvxBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NezimfsfayvtciyvxBuilder) PageSize(size int) *NezimfsfayvtciyvxBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Booknm sets the 자료명 parameter.
+func (b *NezimfsfayvtciyvxBuilder) Booknm(value string) *NezimfsfayvtciyvxBuilder {
+    b.params.Booknm = value
+    return b
+}
+
+// Insertdt sets the 등록일자 parameter.
+func (b *NezimfsfayvtciyvxBuilder) Insertdt(value string) *NezimfsfayvtciyvxBuilder {
+    b.params.Insertdt = value
+    return b
+}
+
+// Fetch calls the 국회입법조사처 알림지(국회입법조사처보) API.
+func (b *NezimfsfayvtciyvxBuilder) Fetch(ctx context.Context) (Response[Nezimfsfayvtciyvx], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNezimfsfayvtciyvxBulkJson fetches data from the 국회입법조사처 알림지(국회입법조사처보) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNezimfsfayvtciyvxBulkJson(
-    ctx context.Context,
-) (Response[Nezimfsfayvtciyvx], error) {
+func (b *NezimfsfayvtciyvxBuilder) FetchBulkJson(ctx context.Context) (Response[Nezimfsfayvtciyvx], error) {
     return fetchBulkJson[Nezimfsfayvtciyvx](
         ctx,
-        c,
+        b.client,
         OXZDRJ0011169E17589InfId,
         "1",
-        NezimfsfayvtciyvxParams{},
+        *b.params,
     )
+}
+
+// NewNezimfsfayvtciyvxBuilder creates a new NezimfsfayvtciyvxBuilder
+func (c *Client) NewNezimfsfayvtciyvxBuilder() *NezimfsfayvtciyvxBuilder {
+    return &NezimfsfayvtciyvxBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NezimfsfayvtciyvxParams, Nezimfsfayvtciyvx]{
+            client: c,
+            params: &NezimfsfayvtciyvxParams{},
+            apiResKey: "nezimfsfayvtciyvx",
+        },
+    }
 }

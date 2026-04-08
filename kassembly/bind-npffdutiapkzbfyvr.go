@@ -48,6 +48,33 @@ type NpffdutiapkzbfyvrParams struct {
     OrigNm string `query:"ORIG_NM" db:"orig_nm"`
 }
 
+func (p *NpffdutiapkzbfyvrParams) Next()               { p.Index += 1 }
+func (p *NpffdutiapkzbfyvrParams) PageIndex(index int) { p.Index = index }
+func (p *NpffdutiapkzbfyvrParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NpffdutiapkzbfyvrParams as URL query parameters.
+func (p *NpffdutiapkzbfyvrParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.MonaCd != "" {
+        params.Add("MONA_CD", p.MonaCd)
+    }
+    if p.HgNm != "" {
+        params.Add("HG_NM", p.HgNm)
+    }
+    if p.SexGbnNm != "" {
+        params.Add("SEX_GBN_NM", p.SexGbnNm)
+    }
+    if p.UnitCd != "" {
+        params.Add("UNIT_CD", p.UnitCd)
+    }
+    if p.PolyNm != "" {
+        params.Add("POLY_NM", p.PolyNm)
+    }
+    if p.OrigNm != "" {
+        params.Add("ORIG_NM", p.OrigNm)
+    }
+}
+
 // Npffdutiapkzbfyvr is a result struct for 역대 국회의원 인적사항.
 // API : 역대 국회의원별 소속정당, 위원회, 재선여부, 당선대수 등 인적정보를 제공합니다. 
 type Npffdutiapkzbfyvr struct {
@@ -81,58 +108,160 @@ type Npffdutiapkzbfyvr struct {
     ElectGbnNm string `json:"ELECT_GBN_NM" db:"elect_gbn_nm"`
 }
 
-// Encode encodes NpffdutiapkzbfyvrParams as URL query parameters.
-func (p *NpffdutiapkzbfyvrParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.MonaCd != "" {
-        params.Add("MONA_CD", p.MonaCd)
-    }
-    if p.HgNm != "" {
-        params.Add("HG_NM", p.HgNm)
-    }
-    if p.SexGbnNm != "" {
-        params.Add("SEX_GBN_NM", p.SexGbnNm)
-    }
-    if p.UnitCd != "" {
-        params.Add("UNIT_CD", p.UnitCd)
-    }
-    if p.PolyNm != "" {
-        params.Add("POLY_NM", p.PolyNm)
-    }
-    if p.OrigNm != "" {
-        params.Add("ORIG_NM", p.OrigNm)
-    }
+// GetMonaCd returns the "국회의원코드" value.
+func (r *Npffdutiapkzbfyvr) GetMonaCd() string {
+    return r.MonaCd
 }
 
-// FetchNpffdutiapkzbfyvr calls the 역대 국회의원 인적사항 API.
-func (c *KAssembly) FetchNpffdutiapkzbfyvr(
-    ctx context.Context,
-    params *NpffdutiapkzbfyvrParams,
-) (Response[Npffdutiapkzbfyvr], error) {
-    return fetchApi[Npffdutiapkzbfyvr](ctx, c, "npffdutiapkzbfyvr", params)
+// GetHgNm returns the "이름" value.
+func (r *Npffdutiapkzbfyvr) GetHgNm() string {
+    return r.HgNm
 }
 
-// IsValid checks the validity of NpffdutiapkzbfyvrParams.
-func (p *NpffdutiapkzbfyvrParams) IsValid() bool {
-    if p.UnitCd == "" {
-        return false
-    }
-    return true
+// GetHjNm returns the "한자명" value.
+func (r *Npffdutiapkzbfyvr) GetHjNm() string {
+    return r.HjNm
 }
 
-// FetchNpffdutiapkzbfyvrBulkJson fetches data from the 역대 국회의원 인적사항 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetEngNm returns the "영문명칭" value.
+func (r *Npffdutiapkzbfyvr) GetEngNm() string {
+    return r.EngNm
+}
+
+// GetBthGbnNm returns the "음/양력" value.
+func (r *Npffdutiapkzbfyvr) GetBthGbnNm() string {
+    return r.BthGbnNm
+}
+
+// GetBthDate returns the "생년월일" value.
+func (r *Npffdutiapkzbfyvr) GetBthDate() string {
+    return r.BthDate
+}
+
+// GetSexGbnNm returns the "성별" value.
+func (r *Npffdutiapkzbfyvr) GetSexGbnNm() string {
+    return r.SexGbnNm
+}
+
+// GetReeleGbnNm returns the "재선" value.
+func (r *Npffdutiapkzbfyvr) GetReeleGbnNm() string {
+    return r.ReeleGbnNm
+}
+
+// GetUnits returns the "당선" value.
+func (r *Npffdutiapkzbfyvr) GetUnits() string {
+    return r.Units
+}
+
+// GetUnitCd returns the "대별코드" value.
+func (r *Npffdutiapkzbfyvr) GetUnitCd() string {
+    return r.UnitCd
+}
+
+// GetUnitNm returns the "대" value.
+func (r *Npffdutiapkzbfyvr) GetUnitNm() string {
+    return r.UnitNm
+}
+
+// GetPolyNm returns the "정당명" value.
+func (r *Npffdutiapkzbfyvr) GetPolyNm() string {
+    return r.PolyNm
+}
+
+// GetOrigNm returns the "선거구" value.
+func (r *Npffdutiapkzbfyvr) GetOrigNm() string {
+    return r.OrigNm
+}
+
+// GetElectGbnNm returns the "선거구구분" value.
+func (r *Npffdutiapkzbfyvr) GetElectGbnNm() string {
+    return r.ElectGbnNm
+}
+
+// NpffdutiapkzbfyvrBuilder is a builder for 역대 국회의원 인적사항.
+type NpffdutiapkzbfyvrBuilder struct {
+    BaseAPIRequester[*NpffdutiapkzbfyvrParams, Npffdutiapkzbfyvr]
+}
+
+// Next increments the page index.
+func (b *NpffdutiapkzbfyvrBuilder) Next() *NpffdutiapkzbfyvrBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NpffdutiapkzbfyvrBuilder) PageIndex(index int) *NpffdutiapkzbfyvrBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NpffdutiapkzbfyvrBuilder) PageSize(size int) *NpffdutiapkzbfyvrBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// MonaCd sets the 국회의원코드 parameter.
+func (b *NpffdutiapkzbfyvrBuilder) MonaCd(value string) *NpffdutiapkzbfyvrBuilder {
+    b.params.MonaCd = value
+    return b
+}
+
+// HgNm sets the 이름 parameter.
+func (b *NpffdutiapkzbfyvrBuilder) HgNm(value string) *NpffdutiapkzbfyvrBuilder {
+    b.params.HgNm = value
+    return b
+}
+
+// SexGbnNm sets the 성별 parameter.
+func (b *NpffdutiapkzbfyvrBuilder) SexGbnNm(value string) *NpffdutiapkzbfyvrBuilder {
+    b.params.SexGbnNm = value
+    return b
+}
+
+// UnitCd sets the 대별코드 parameter.
+func (b *NpffdutiapkzbfyvrBuilder) UnitCd(value string) *NpffdutiapkzbfyvrBuilder {
+    b.params.UnitCd = value
+    return b
+}
+
+// PolyNm sets the 정당명 parameter.
+func (b *NpffdutiapkzbfyvrBuilder) PolyNm(value string) *NpffdutiapkzbfyvrBuilder {
+    b.params.PolyNm = value
+    return b
+}
+
+// OrigNm sets the 선거구 parameter.
+func (b *NpffdutiapkzbfyvrBuilder) OrigNm(value string) *NpffdutiapkzbfyvrBuilder {
+    b.params.OrigNm = value
+    return b
+}
+
+// Fetch calls the 역대 국회의원 인적사항 API.
+func (b *NpffdutiapkzbfyvrBuilder) Fetch(ctx context.Context) (Response[Npffdutiapkzbfyvr], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNpffdutiapkzbfyvrBulkJson fetches data from the 역대 국회의원 인적사항 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNpffdutiapkzbfyvrBulkJson(
-    ctx context.Context,
-) (Response[Npffdutiapkzbfyvr], error) {
+func (b *NpffdutiapkzbfyvrBuilder) FetchBulkJson(ctx context.Context) (Response[Npffdutiapkzbfyvr], error) {
     return fetchBulkJson[Npffdutiapkzbfyvr](
         ctx,
-        c,
+        b.client,
         OBL7NF0011935G18076InfId,
         "1",
-        NpffdutiapkzbfyvrParams{},
+        *b.params,
     )
+}
+
+// NewNpffdutiapkzbfyvrBuilder creates a new NpffdutiapkzbfyvrBuilder
+func (c *Client) NewNpffdutiapkzbfyvrBuilder() *NpffdutiapkzbfyvrBuilder {
+    return &NpffdutiapkzbfyvrBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NpffdutiapkzbfyvrParams, Npffdutiapkzbfyvr]{
+            client: c,
+            params: &NpffdutiapkzbfyvrParams{},
+            apiResKey: "npffdutiapkzbfyvr",
+        },
+    }
 }

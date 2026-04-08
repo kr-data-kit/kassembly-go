@@ -34,6 +34,18 @@ type BILLCNTLAWDIVParams struct {
     Eraco string `query:"ERACO" db:"eraco"`
 }
 
+func (p *BILLCNTLAWDIVParams) Next()               { p.Index += 1 }
+func (p *BILLCNTLAWDIVParams) PageIndex(index int) { p.Index = index }
+func (p *BILLCNTLAWDIVParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes BILLCNTLAWDIVParams as URL query parameters.
+func (p *BILLCNTLAWDIVParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+}
+
 // BILLCNTLAWDIV is a result struct for 처리 의안통계(의안종류별ㆍ위원회별).
 // API : 처리 의안통계(의안종류별ㆍ위원회별) 정보를 제공합니다.
 type BILLCNTLAWDIV struct {
@@ -73,43 +85,145 @@ type BILLCNTLAWDIV struct {
     CmitBySum string `json:"CMIT_BY_SUM" db:"cmit_by_sum"`
 }
 
-// Encode encodes BILLCNTLAWDIVParams as URL query parameters.
-func (p *BILLCNTLAWDIVParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
+// GetCmitNm returns the "위원회명" value.
+func (r *BILLCNTLAWDIV) GetCmitNm() string {
+    return r.CmitNm
 }
 
-// FetchBILLCNTLAWDIV calls the 처리 의안통계(의안종류별ㆍ위원회별) API.
-func (c *KAssembly) FetchBILLCNTLAWDIV(
-    ctx context.Context,
-    params *BILLCNTLAWDIVParams,
-) (Response[BILLCNTLAWDIV], error) {
-    return fetchApi[BILLCNTLAWDIV](ctx, c, "BILLCNTLAWDIV", params)
+// GetDrfbdCnt returns the "예산안건수" value.
+func (r *BILLCNTLAWDIV) GetDrfbdCnt() string {
+    return r.DrfbdCnt
 }
 
-// IsValid checks the validity of BILLCNTLAWDIVParams.
-func (p *BILLCNTLAWDIVParams) IsValid() bool {
-    if p.Eraco == "" {
-        return false
-    }
-    return true
+// GetStlCnt returns the "결산건수" value.
+func (r *BILLCNTLAWDIV) GetStlCnt() string {
+    return r.StlCnt
 }
 
-// FetchBILLCNTLAWDIVBulkJson fetches data from the 처리 의안통계(의안종류별ㆍ위원회별) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetLgslbAsblmPrpsrCnt returns the "법률안의원발의건수" value.
+func (r *BILLCNTLAWDIV) GetLgslbAsblmPrpsrCnt() string {
+    return r.LgslbAsblmPrpsrCnt
+}
+
+// GetLgslbGvrnPrpsrCnt returns the "법률안정부발의건수" value.
+func (r *BILLCNTLAWDIV) GetLgslbGvrnPrpsrCnt() string {
+    return r.LgslbGvrnPrpsrCnt
+}
+
+// GetLgslbSum returns the "법률안합계" value.
+func (r *BILLCNTLAWDIV) GetLgslbSum() string {
+    return r.LgslbSum
+}
+
+// GetAgmbCnt returns the "동의안건수" value.
+func (r *BILLCNTLAWDIV) GetAgmbCnt() string {
+    return r.AgmbCnt
+}
+
+// GetRslnbGnCnt returns the "결의안 일반 건수" value.
+func (r *BILLCNTLAWDIV) GetRslnbGnCnt() string {
+    return r.RslnbGnCnt
+}
+
+// GetRslnbAditReqCnt returns the "결의안 감사요구 건수" value.
+func (r *BILLCNTLAWDIV) GetRslnbAditReqCnt() string {
+    return r.RslnbAditReqCnt
+}
+
+// GetRslnbSubt returns the "결의안 소계" value.
+func (r *BILLCNTLAWDIV) GetRslnbSubt() string {
+    return r.RslnbSubt
+}
+
+// GetPrpstbCnt returns the "건의안건수" value.
+func (r *BILLCNTLAWDIV) GetPrpstbCnt() string {
+    return r.PrpstbCnt
+}
+
+// GetRulbCnt returns the "규칙안 건수" value.
+func (r *BILLCNTLAWDIV) GetRulbCnt() string {
+    return r.RulbCnt
+}
+
+// GetElctbCnt returns the "선출안 건수" value.
+func (r *BILLCNTLAWDIV) GetElctbCnt() string {
+    return r.ElctbCnt
+}
+
+// GetImptAgmCnt returns the "중요동의 건수" value.
+func (r *BILLCNTLAWDIV) GetImptAgmCnt() string {
+    return r.ImptAgmCnt
+}
+
+// GetCmtmDscpCnt returns the "의원징계 건수" value.
+func (r *BILLCNTLAWDIV) GetCmtmDscpCnt() string {
+    return r.CmtmDscpCnt
+}
+
+// GetCmtmQlfInscCnt returns the "의원자격심사 건수" value.
+func (r *BILLCNTLAWDIV) GetCmtmQlfInscCnt() string {
+    return r.CmtmQlfInscCnt
+}
+
+// GetCmitBySum returns the "위원회별합계" value.
+func (r *BILLCNTLAWDIV) GetCmitBySum() string {
+    return r.CmitBySum
+}
+
+// BILLCNTLAWDIVBuilder is a builder for 처리 의안통계(의안종류별ㆍ위원회별).
+type BILLCNTLAWDIVBuilder struct {
+    BaseAPIRequester[*BILLCNTLAWDIVParams, BILLCNTLAWDIV]
+}
+
+// Next increments the page index.
+func (b *BILLCNTLAWDIVBuilder) Next() *BILLCNTLAWDIVBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *BILLCNTLAWDIVBuilder) PageIndex(index int) *BILLCNTLAWDIVBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *BILLCNTLAWDIVBuilder) PageSize(size int) *BILLCNTLAWDIVBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *BILLCNTLAWDIVBuilder) Eraco(value string) *BILLCNTLAWDIVBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// Fetch calls the 처리 의안통계(의안종류별ㆍ위원회별) API.
+func (b *BILLCNTLAWDIVBuilder) Fetch(ctx context.Context) (Response[BILLCNTLAWDIV], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchBILLCNTLAWDIVBulkJson fetches data from the 처리 의안통계(의안종류별ㆍ위원회별) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchBILLCNTLAWDIVBulkJson(
-    ctx context.Context,
-) (Response[BILLCNTLAWDIV], error) {
+func (b *BILLCNTLAWDIVBuilder) FetchBulkJson(ctx context.Context) (Response[BILLCNTLAWDIV], error) {
     return fetchBulkJson[BILLCNTLAWDIV](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11473InfId,
         "1",
-        BILLCNTLAWDIVParams{},
+        *b.params,
     )
+}
+
+// NewBILLCNTLAWDIVBuilder creates a new BILLCNTLAWDIVBuilder
+func (c *Client) NewBILLCNTLAWDIVBuilder() *BILLCNTLAWDIVBuilder {
+    return &BILLCNTLAWDIVBuilder{
+        BaseAPIRequester: BaseAPIRequester[*BILLCNTLAWDIVParams, BILLCNTLAWDIV]{
+            client: c,
+            params: &BILLCNTLAWDIVParams{},
+            apiResKey: "BILLCNTLAWDIV",
+        },
+    }
 }

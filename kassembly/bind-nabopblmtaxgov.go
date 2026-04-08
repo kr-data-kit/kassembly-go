@@ -34,6 +34,18 @@ type NABOPBLMTAXGOVParams struct {
     PblmTtl string `query:"PBLM_TTL" db:"pblm_ttl"`
 }
 
+func (p *NABOPBLMTAXGOVParams) Next()               { p.Index += 1 }
+func (p *NABOPBLMTAXGOVParams) PageIndex(index int) { p.Index = index }
+func (p *NABOPBLMTAXGOVParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NABOPBLMTAXGOVParams as URL query parameters.
+func (p *NABOPBLMTAXGOVParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.PblmTtl != "" {
+        params.Add("PBLM_TTL", p.PblmTtl)
+    }
+}
+
 // NABOPBLMTAXGOV is a result struct for 대한민국 조세.
 // API : 대한민국 조세의 정보를 제공합니다.
 type NABOPBLMTAXGOV struct {
@@ -47,40 +59,80 @@ type NABOPBLMTAXGOV struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes NABOPBLMTAXGOVParams as URL query parameters.
-func (p *NABOPBLMTAXGOVParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.PblmTtl != "" {
-        params.Add("PBLM_TTL", p.PblmTtl)
-    }
+// GetPblmTtl returns the "발간물 제목" value.
+func (r *NABOPBLMTAXGOV) GetPblmTtl() string {
+    return r.PblmTtl
 }
 
-// FetchNABOPBLMTAXGOV calls the 대한민국 조세 API.
-func (c *KAssembly) FetchNABOPBLMTAXGOV(
-    ctx context.Context,
-    params *NABOPBLMTAXGOVParams,
-) (Response[NABOPBLMTAXGOV], error) {
-    return fetchApi[NABOPBLMTAXGOV](ctx, c, "NABOPBLMTAXGOV", params)
+// GetWrtDept returns the "작성부서" value.
+func (r *NABOPBLMTAXGOV) GetWrtDept() string {
+    return r.WrtDept
 }
 
-// IsValid checks the validity of NABOPBLMTAXGOVParams.
-func (p *NABOPBLMTAXGOVParams) IsValid() bool {
-    return true
+// GetWrtDt returns the "작성일" value.
+func (r *NABOPBLMTAXGOV) GetWrtDt() string {
+    return r.WrtDt
 }
 
-// FetchNABOPBLMTAXGOVBulkJson fetches data from the 대한민국 조세 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetLinkUrl returns the "링크URL" value.
+func (r *NABOPBLMTAXGOV) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NABOPBLMTAXGOVBuilder is a builder for 대한민국 조세.
+type NABOPBLMTAXGOVBuilder struct {
+    BaseAPIRequester[*NABOPBLMTAXGOVParams, NABOPBLMTAXGOV]
+}
+
+// Next increments the page index.
+func (b *NABOPBLMTAXGOVBuilder) Next() *NABOPBLMTAXGOVBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NABOPBLMTAXGOVBuilder) PageIndex(index int) *NABOPBLMTAXGOVBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NABOPBLMTAXGOVBuilder) PageSize(size int) *NABOPBLMTAXGOVBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// PblmTtl sets the 발간물 제목 parameter.
+func (b *NABOPBLMTAXGOVBuilder) PblmTtl(value string) *NABOPBLMTAXGOVBuilder {
+    b.params.PblmTtl = value
+    return b
+}
+
+// Fetch calls the 대한민국 조세 API.
+func (b *NABOPBLMTAXGOVBuilder) Fetch(ctx context.Context) (Response[NABOPBLMTAXGOV], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNABOPBLMTAXGOVBulkJson fetches data from the 대한민국 조세 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNABOPBLMTAXGOVBulkJson(
-    ctx context.Context,
-) (Response[NABOPBLMTAXGOV], error) {
+func (b *NABOPBLMTAXGOVBuilder) FetchBulkJson(ctx context.Context) (Response[NABOPBLMTAXGOV], error) {
     return fetchBulkJson[NABOPBLMTAXGOV](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11433InfId,
         "1",
-        NABOPBLMTAXGOVParams{},
+        *b.params,
     )
+}
+
+// NewNABOPBLMTAXGOVBuilder creates a new NABOPBLMTAXGOVBuilder
+func (c *Client) NewNABOPBLMTAXGOVBuilder() *NABOPBLMTAXGOVBuilder {
+    return &NABOPBLMTAXGOVBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NABOPBLMTAXGOVParams, NABOPBLMTAXGOV]{
+            client: c,
+            params: &NABOPBLMTAXGOVParams{},
+            apiResKey: "NABOPBLMTAXGOV",
+        },
+    }
 }

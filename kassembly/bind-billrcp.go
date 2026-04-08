@@ -34,6 +34,18 @@ type BILLRCPParams struct {
     Eraco string `query:"ERACO" db:"eraco"`
 }
 
+func (p *BILLRCPParams) Next()               { p.Index += 1 }
+func (p *BILLRCPParams) PageIndex(index int) { p.Index = index }
+func (p *BILLRCPParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes BILLRCPParams as URL query parameters.
+func (p *BILLRCPParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+}
+
 // BILLRCP is a result struct for 의안 접수목록 (Version 1).
 // API : 의안 접수목록 정보를 제공합니다. - Updated Version
 type BILLRCP struct {
@@ -57,40 +69,105 @@ type BILLRCP struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes BILLRCPParams as URL query parameters.
-func (p *BILLRCPParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
+// GetEraco returns the "대수" value.
+func (r *BILLRCP) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchBILLRCP calls the 의안 접수목록 (Version 1) API.
-func (c *KAssembly) FetchBILLRCP(
-    ctx context.Context,
-    params *BILLRCPParams,
-) (Response[BILLRCP], error) {
-    return fetchApi[BILLRCP](ctx, c, "BILLRCP", params)
+// GetBillId returns the "의안ID" value.
+func (r *BILLRCP) GetBillId() string {
+    return r.BillId
 }
 
-// IsValid checks the validity of BILLRCPParams.
-func (p *BILLRCPParams) IsValid() bool {
-    return true
+// GetBillNo returns the "의안번호" value.
+func (r *BILLRCP) GetBillNo() string {
+    return r.BillNo
 }
 
-// FetchBILLRCPBulkJson fetches data from the 의안 접수목록 (Version 1) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBillKind returns the "의안 종류" value.
+func (r *BILLRCP) GetBillKind() string {
+    return r.BillKind
+}
+
+// GetBillNm returns the "의안명" value.
+func (r *BILLRCP) GetBillNm() string {
+    return r.BillNm
+}
+
+// GetPpsrKind returns the "제안자 구분" value.
+func (r *BILLRCP) GetPpsrKind() string {
+    return r.PpsrKind
+}
+
+// GetPpslDt returns the "제안일" value.
+func (r *BILLRCP) GetPpslDt() string {
+    return r.PpslDt
+}
+
+// GetProcRslt returns the "처리결과" value.
+func (r *BILLRCP) GetProcRslt() string {
+    return r.ProcRslt
+}
+
+// GetLinkUrl returns the "링크URL" value.
+func (r *BILLRCP) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// BILLRCPBuilder is a builder for 의안 접수목록 (Version 1).
+type BILLRCPBuilder struct {
+    BaseAPIRequester[*BILLRCPParams, BILLRCP]
+}
+
+// Next increments the page index.
+func (b *BILLRCPBuilder) Next() *BILLRCPBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *BILLRCPBuilder) PageIndex(index int) *BILLRCPBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *BILLRCPBuilder) PageSize(size int) *BILLRCPBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *BILLRCPBuilder) Eraco(value string) *BILLRCPBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// Fetch calls the 의안 접수목록 (Version 1) API.
+func (b *BILLRCPBuilder) Fetch(ctx context.Context) (Response[BILLRCP], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchBILLRCPBulkJson fetches data from the 의안 접수목록 (Version 1) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchBILLRCPBulkJson(
-    ctx context.Context,
-) (Response[BILLRCP], error) {
+func (b *BILLRCPBuilder) FetchBulkJson(ctx context.Context) (Response[BILLRCP], error) {
     return fetchBulkJson[BILLRCP](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11458InfId,
         "1",
-        BILLRCPParams{},
+        *b.params,
     )
+}
+
+// NewBILLRCPBuilder creates a new BILLRCPBuilder
+func (c *Client) NewBILLRCPBuilder() *BILLRCPBuilder {
+    return &BILLRCPBuilder{
+        BaseAPIRequester: BaseAPIRequester[*BILLRCPParams, BILLRCP]{
+            client: c,
+            params: &BILLRCPParams{},
+            apiResKey: "BILLRCP",
+        },
+    }
 }

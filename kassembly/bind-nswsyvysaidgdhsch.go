@@ -42,20 +42,9 @@ type NswsyvysaidgdhschParams struct {
     Rdt string `query:"RDT" db:"rdt"`
 }
 
-// Nswsyvysaidgdhsch is a result struct for 국회채용정보.
-// API : 국회 지원기관별 채용공고 정보를 제공합니다. 
-type Nswsyvysaidgdhsch struct {
-    // BlngInstNm : 소속기관명
-    BlngInstNm string `json:"BLNG_INST_NM" db:"blng_inst_nm"`
-    // BrdiSj : 제목
-    BrdiSj string `json:"BRDI_SJ" db:"brdi_sj"`
-    // BrdiCn : 내용
-    BrdiCn string `json:"BRDI_CN" db:"brdi_cn"`
-    // Rdt : 작성일자
-    Rdt string `json:"RDT" db:"rdt"`
-    // HomeUrl : 바로가기URL
-    HomeUrl string `json:"HOME_URL" db:"home_url"`
-}
+func (p *NswsyvysaidgdhschParams) Next()               { p.Index += 1 }
+func (p *NswsyvysaidgdhschParams) PageIndex(index int) { p.Index = index }
+func (p *NswsyvysaidgdhschParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NswsyvysaidgdhschParams as URL query parameters.
 func (p *NswsyvysaidgdhschParams) Encode(params *url.Values) {
@@ -74,32 +63,118 @@ func (p *NswsyvysaidgdhschParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNswsyvysaidgdhsch calls the 국회채용정보 API.
-func (c *KAssembly) FetchNswsyvysaidgdhsch(
-    ctx context.Context,
-    params *NswsyvysaidgdhschParams,
-) (Response[Nswsyvysaidgdhsch], error) {
-    return fetchApi[Nswsyvysaidgdhsch](ctx, c, "nswsyvysaidgdhsch", params)
+// Nswsyvysaidgdhsch is a result struct for 국회채용정보.
+// API : 국회 지원기관별 채용공고 정보를 제공합니다. 
+type Nswsyvysaidgdhsch struct {
+    // BlngInstNm : 소속기관명
+    BlngInstNm string `json:"BLNG_INST_NM" db:"blng_inst_nm"`
+    // BrdiSj : 제목
+    BrdiSj string `json:"BRDI_SJ" db:"brdi_sj"`
+    // BrdiCn : 내용
+    BrdiCn string `json:"BRDI_CN" db:"brdi_cn"`
+    // Rdt : 작성일자
+    Rdt string `json:"RDT" db:"rdt"`
+    // HomeUrl : 바로가기URL
+    HomeUrl string `json:"HOME_URL" db:"home_url"`
 }
 
-// IsValid checks the validity of NswsyvysaidgdhschParams.
-func (p *NswsyvysaidgdhschParams) IsValid() bool {
-    return true
+// GetBlngInstNm returns the "소속기관명" value.
+func (r *Nswsyvysaidgdhsch) GetBlngInstNm() string {
+    return r.BlngInstNm
 }
 
-// FetchNswsyvysaidgdhschBulkJson fetches data from the 국회채용정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBrdiSj returns the "제목" value.
+func (r *Nswsyvysaidgdhsch) GetBrdiSj() string {
+    return r.BrdiSj
+}
+
+// GetBrdiCn returns the "내용" value.
+func (r *Nswsyvysaidgdhsch) GetBrdiCn() string {
+    return r.BrdiCn
+}
+
+// GetRdt returns the "작성일자" value.
+func (r *Nswsyvysaidgdhsch) GetRdt() string {
+    return r.Rdt
+}
+
+// GetHomeUrl returns the "바로가기URL" value.
+func (r *Nswsyvysaidgdhsch) GetHomeUrl() string {
+    return r.HomeUrl
+}
+
+// NswsyvysaidgdhschBuilder is a builder for 국회채용정보.
+type NswsyvysaidgdhschBuilder struct {
+    BaseAPIRequester[*NswsyvysaidgdhschParams, Nswsyvysaidgdhsch]
+}
+
+// Next increments the page index.
+func (b *NswsyvysaidgdhschBuilder) Next() *NswsyvysaidgdhschBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NswsyvysaidgdhschBuilder) PageIndex(index int) *NswsyvysaidgdhschBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NswsyvysaidgdhschBuilder) PageSize(size int) *NswsyvysaidgdhschBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BlngInstNm sets the 소속기관명 parameter.
+func (b *NswsyvysaidgdhschBuilder) BlngInstNm(value string) *NswsyvysaidgdhschBuilder {
+    b.params.BlngInstNm = value
+    return b
+}
+
+// BrdiSj sets the 제목 parameter.
+func (b *NswsyvysaidgdhschBuilder) BrdiSj(value string) *NswsyvysaidgdhschBuilder {
+    b.params.BrdiSj = value
+    return b
+}
+
+// BrdiCn sets the 내용 parameter.
+func (b *NswsyvysaidgdhschBuilder) BrdiCn(value string) *NswsyvysaidgdhschBuilder {
+    b.params.BrdiCn = value
+    return b
+}
+
+// Rdt sets the 작성일자 parameter.
+func (b *NswsyvysaidgdhschBuilder) Rdt(value string) *NswsyvysaidgdhschBuilder {
+    b.params.Rdt = value
+    return b
+}
+
+// Fetch calls the 국회채용정보 API.
+func (b *NswsyvysaidgdhschBuilder) Fetch(ctx context.Context) (Response[Nswsyvysaidgdhsch], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNswsyvysaidgdhschBulkJson fetches data from the 국회채용정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNswsyvysaidgdhschBulkJson(
-    ctx context.Context,
-) (Response[Nswsyvysaidgdhsch], error) {
+func (b *NswsyvysaidgdhschBuilder) FetchBulkJson(ctx context.Context) (Response[Nswsyvysaidgdhsch], error) {
     return fetchBulkJson[Nswsyvysaidgdhsch](
         ctx,
-        c,
+        b.client,
         ORL1S4001007HM19790InfId,
         "1",
-        NswsyvysaidgdhschParams{},
+        *b.params,
     )
+}
+
+// NewNswsyvysaidgdhschBuilder creates a new NswsyvysaidgdhschBuilder
+func (c *Client) NewNswsyvysaidgdhschBuilder() *NswsyvysaidgdhschBuilder {
+    return &NswsyvysaidgdhschBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NswsyvysaidgdhschParams, Nswsyvysaidgdhsch]{
+            client: c,
+            params: &NswsyvysaidgdhschParams{},
+            apiResKey: "nswsyvysaidgdhsch",
+        },
+    }
 }

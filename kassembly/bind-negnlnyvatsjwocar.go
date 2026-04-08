@@ -37,6 +37,21 @@ type NegnlnyvatsjwocarParams struct {
     MonaCd string `query:"MONA_CD" db:"mona_cd"`
 }
 
+func (p *NegnlnyvatsjwocarParams) Next()               { p.Index += 1 }
+func (p *NegnlnyvatsjwocarParams) PageIndex(index int) { p.Index = index }
+func (p *NegnlnyvatsjwocarParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NegnlnyvatsjwocarParams as URL query parameters.
+func (p *NegnlnyvatsjwocarParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.HgNm != "" {
+        params.Add("HG_NM", p.HgNm)
+    }
+    if p.MonaCd != "" {
+        params.Add("MONA_CD", p.MonaCd)
+    }
+}
+
 // Negnlnyvatsjwocar is a result struct for 국회의원 SNS정보.
 // API : 국회의원별 페이스북, 트위터 등 다양한 SNS 정보를 제공합니다. 
 type Negnlnyvatsjwocar struct {
@@ -54,43 +69,96 @@ type Negnlnyvatsjwocar struct {
     MonaCd string `json:"MONA_CD" db:"mona_cd"`
 }
 
-// Encode encodes NegnlnyvatsjwocarParams as URL query parameters.
-func (p *NegnlnyvatsjwocarParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.HgNm != "" {
-        params.Add("HG_NM", p.HgNm)
-    }
-    if p.MonaCd != "" {
-        params.Add("MONA_CD", p.MonaCd)
-    }
+// GetHgNm returns the "이름" value.
+func (r *Negnlnyvatsjwocar) GetHgNm() string {
+    return r.HgNm
 }
 
-// FetchNegnlnyvatsjwocar calls the 국회의원 SNS정보 API.
-func (c *KAssembly) FetchNegnlnyvatsjwocar(
-    ctx context.Context,
-    params *NegnlnyvatsjwocarParams,
-) (Response[Negnlnyvatsjwocar], error) {
-    return fetchApi[Negnlnyvatsjwocar](ctx, c, "negnlnyvatsjwocar", params)
+// GetTUrl returns the "트위터 URL" value.
+func (r *Negnlnyvatsjwocar) GetTUrl() string {
+    return r.TUrl
 }
 
-// IsValid checks the validity of NegnlnyvatsjwocarParams.
-func (p *NegnlnyvatsjwocarParams) IsValid() bool {
-    return true
+// GetFUrl returns the "페이스북 URL" value.
+func (r *Negnlnyvatsjwocar) GetFUrl() string {
+    return r.FUrl
 }
 
-// FetchNegnlnyvatsjwocarBulkJson fetches data from the 국회의원 SNS정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetYUrl returns the "유튜브 URL" value.
+func (r *Negnlnyvatsjwocar) GetYUrl() string {
+    return r.YUrl
+}
+
+// GetBUrl returns the "블로그 URL" value.
+func (r *Negnlnyvatsjwocar) GetBUrl() string {
+    return r.BUrl
+}
+
+// GetMonaCd returns the "국회의원코드" value.
+func (r *Negnlnyvatsjwocar) GetMonaCd() string {
+    return r.MonaCd
+}
+
+// NegnlnyvatsjwocarBuilder is a builder for 국회의원 SNS정보.
+type NegnlnyvatsjwocarBuilder struct {
+    BaseAPIRequester[*NegnlnyvatsjwocarParams, Negnlnyvatsjwocar]
+}
+
+// Next increments the page index.
+func (b *NegnlnyvatsjwocarBuilder) Next() *NegnlnyvatsjwocarBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NegnlnyvatsjwocarBuilder) PageIndex(index int) *NegnlnyvatsjwocarBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NegnlnyvatsjwocarBuilder) PageSize(size int) *NegnlnyvatsjwocarBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// HgNm sets the 이름 parameter.
+func (b *NegnlnyvatsjwocarBuilder) HgNm(value string) *NegnlnyvatsjwocarBuilder {
+    b.params.HgNm = value
+    return b
+}
+
+// MonaCd sets the 국회의원코드 parameter.
+func (b *NegnlnyvatsjwocarBuilder) MonaCd(value string) *NegnlnyvatsjwocarBuilder {
+    b.params.MonaCd = value
+    return b
+}
+
+// Fetch calls the 국회의원 SNS정보 API.
+func (b *NegnlnyvatsjwocarBuilder) Fetch(ctx context.Context) (Response[Negnlnyvatsjwocar], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNegnlnyvatsjwocarBulkJson fetches data from the 국회의원 SNS정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNegnlnyvatsjwocarBulkJson(
-    ctx context.Context,
-) (Response[Negnlnyvatsjwocar], error) {
+func (b *NegnlnyvatsjwocarBuilder) FetchBulkJson(ctx context.Context) (Response[Negnlnyvatsjwocar], error) {
     return fetchBulkJson[Negnlnyvatsjwocar](
         ctx,
-        c,
+        b.client,
         OET0D9001078G318850InfId,
         "1",
-        NegnlnyvatsjwocarParams{},
+        *b.params,
     )
+}
+
+// NewNegnlnyvatsjwocarBuilder creates a new NegnlnyvatsjwocarBuilder
+func (c *Client) NewNegnlnyvatsjwocarBuilder() *NegnlnyvatsjwocarBuilder {
+    return &NegnlnyvatsjwocarBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NegnlnyvatsjwocarParams, Negnlnyvatsjwocar]{
+            client: c,
+            params: &NegnlnyvatsjwocarParams{},
+            apiResKey: "negnlnyvatsjwocar",
+        },
+    }
 }

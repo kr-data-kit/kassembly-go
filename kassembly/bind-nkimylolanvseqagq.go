@@ -37,6 +37,24 @@ type NkimylolanvseqagqParams struct {
     CmitNm string `query:"CMIT_NM" db:"cmit_nm"`
 }
 
+func (p *NkimylolanvseqagqParams) Next()               { p.Index += 1 }
+func (p *NkimylolanvseqagqParams) PageIndex(index int) { p.Index = index }
+func (p *NkimylolanvseqagqParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NkimylolanvseqagqParams as URL query parameters.
+func (p *NkimylolanvseqagqParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Th != "" {
+        params.Add("TH", p.Th)
+    }
+    if p.ClassId != "" {
+        params.Add("CLASS_ID", p.ClassId)
+    }
+    if p.CmitNm != "" {
+        params.Add("CMIT_NM", p.CmitNm)
+    }
+}
+
 // Nkimylolanvseqagq is a result struct for 회의록 대별 위원회 목록.
 // API : 회의록 대별 위원회 코드 정보를 제공합니다.
 type Nkimylolanvseqagq struct {
@@ -56,46 +74,107 @@ type Nkimylolanvseqagq struct {
     SubCmitNm string `json:"SUB_CMIT_NM" db:"sub_cmit_nm"`
 }
 
-// Encode encodes NkimylolanvseqagqParams as URL query parameters.
-func (p *NkimylolanvseqagqParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Th != "" {
-        params.Add("TH", p.Th)
-    }
-    if p.ClassId != "" {
-        params.Add("CLASS_ID", p.ClassId)
-    }
-    if p.CmitNm != "" {
-        params.Add("CMIT_NM", p.CmitNm)
-    }
+// GetTh returns the "대수" value.
+func (r *Nkimylolanvseqagq) GetTh() string {
+    return r.Th
 }
 
-// FetchNkimylolanvseqagq calls the 회의록 대별 위원회 목록 API.
-func (c *KAssembly) FetchNkimylolanvseqagq(
-    ctx context.Context,
-    params *NkimylolanvseqagqParams,
-) (Response[Nkimylolanvseqagq], error) {
-    return fetchApi[Nkimylolanvseqagq](ctx, c, "nkimylolanvseqagq", params)
+// GetClassId returns the "회의종류" value.
+func (r *Nkimylolanvseqagq) GetClassId() string {
+    return r.ClassId
 }
 
-// IsValid checks the validity of NkimylolanvseqagqParams.
-func (p *NkimylolanvseqagqParams) IsValid() bool {
-    return true
+// GetClassNm returns the "회의종류명" value.
+func (r *Nkimylolanvseqagq) GetClassNm() string {
+    return r.ClassNm
 }
 
-// FetchNkimylolanvseqagqBulkJson fetches data from the 회의록 대별 위원회 목록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetCmitNm returns the "위원회명" value.
+func (r *Nkimylolanvseqagq) GetCmitNm() string {
+    return r.CmitNm
+}
+
+// GetCmitCd returns the "위원회코드" value.
+func (r *Nkimylolanvseqagq) GetCmitCd() string {
+    return r.CmitCd
+}
+
+// GetSubCmitCd returns the "소위원회코드" value.
+func (r *Nkimylolanvseqagq) GetSubCmitCd() string {
+    return r.SubCmitCd
+}
+
+// GetSubCmitNm returns the "소위원회명" value.
+func (r *Nkimylolanvseqagq) GetSubCmitNm() string {
+    return r.SubCmitNm
+}
+
+// NkimylolanvseqagqBuilder is a builder for 회의록 대별 위원회 목록.
+type NkimylolanvseqagqBuilder struct {
+    BaseAPIRequester[*NkimylolanvseqagqParams, Nkimylolanvseqagq]
+}
+
+// Next increments the page index.
+func (b *NkimylolanvseqagqBuilder) Next() *NkimylolanvseqagqBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NkimylolanvseqagqBuilder) PageIndex(index int) *NkimylolanvseqagqBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NkimylolanvseqagqBuilder) PageSize(size int) *NkimylolanvseqagqBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Th sets the 대수 parameter.
+func (b *NkimylolanvseqagqBuilder) Th(value string) *NkimylolanvseqagqBuilder {
+    b.params.Th = value
+    return b
+}
+
+// ClassId sets the 회의종류 parameter.
+func (b *NkimylolanvseqagqBuilder) ClassId(value string) *NkimylolanvseqagqBuilder {
+    b.params.ClassId = value
+    return b
+}
+
+// CmitNm sets the 위원회명 parameter.
+func (b *NkimylolanvseqagqBuilder) CmitNm(value string) *NkimylolanvseqagqBuilder {
+    b.params.CmitNm = value
+    return b
+}
+
+// Fetch calls the 회의록 대별 위원회 목록 API.
+func (b *NkimylolanvseqagqBuilder) Fetch(ctx context.Context) (Response[Nkimylolanvseqagq], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNkimylolanvseqagqBulkJson fetches data from the 회의록 대별 위원회 목록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNkimylolanvseqagqBulkJson(
-    ctx context.Context,
-) (Response[Nkimylolanvseqagq], error) {
+func (b *NkimylolanvseqagqBuilder) FetchBulkJson(ctx context.Context) (Response[Nkimylolanvseqagq], error) {
     return fetchBulkJson[Nkimylolanvseqagq](
         ctx,
-        c,
+        b.client,
         OU8JBT0015343C14378InfId,
         "1",
-        NkimylolanvseqagqParams{},
+        *b.params,
     )
+}
+
+// NewNkimylolanvseqagqBuilder creates a new NkimylolanvseqagqBuilder
+func (c *Client) NewNkimylolanvseqagqBuilder() *NkimylolanvseqagqBuilder {
+    return &NkimylolanvseqagqBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NkimylolanvseqagqParams, Nkimylolanvseqagq]{
+            client: c,
+            params: &NkimylolanvseqagqParams{},
+            apiResKey: "nkimylolanvseqagq",
+        },
+    }
 }

@@ -53,28 +53,9 @@ type NasphyhkaiaivedefParams struct {
     DemdMean string `query:"DEMD_MEAN" db:"demd_mean"`
 }
 
-// Nasphyhkaiaivedef is a result struct for 정보공개청구 행정소송 판결현황.
-// API : 국회 정보공개 관련 행정소송 제기현황 및 판결결과를 제공합니다.
-type Nasphyhkaiaivedef struct {
-    // Yr : 년도
-    Yr string `json:"YR" db:"yr"`
-    // InstCd : 기관
-    InstCd string `json:"INST_CD" db:"inst_cd"`
-    // Sn : 일련번호
-    Sn string `json:"SN" db:"sn"`
-    // IndNm : 사건명
-    IndNm string `json:"IND_NM" db:"ind_nm"`
-    // RsltDt : 판결일
-    RsltDt string `json:"RSLT_DT" db:"rslt_dt"`
-    // OjPn : 피고
-    OjPn string `json:"OJ_PN" db:"oj_pn"`
-    // OrdgRson : 주문내용
-    OrdgRson string `json:"ORDG_RSON" db:"ordg_rson"`
-    // DemdMean : 청구취지
-    DemdMean string `json:"DEMD_MEAN" db:"demd_mean"`
-    // RsltMth : 이유(판결요지)
-    RsltMth string `json:"RSLT_MTH" db:"rslt_mth"`
-}
+func (p *NasphyhkaiaivedefParams) Next()               { p.Index += 1 }
+func (p *NasphyhkaiaivedefParams) PageIndex(index int) { p.Index = index }
+func (p *NasphyhkaiaivedefParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NasphyhkaiaivedefParams as URL query parameters.
 func (p *NasphyhkaiaivedefParams) Encode(params *url.Values) {
@@ -105,32 +86,170 @@ func (p *NasphyhkaiaivedefParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNasphyhkaiaivedef calls the 정보공개청구 행정소송 판결현황 API.
-func (c *KAssembly) FetchNasphyhkaiaivedef(
-    ctx context.Context,
-    params *NasphyhkaiaivedefParams,
-) (Response[Nasphyhkaiaivedef], error) {
-    return fetchApi[Nasphyhkaiaivedef](ctx, c, "nasphyhkaiaivedef", params)
+// Nasphyhkaiaivedef is a result struct for 정보공개청구 행정소송 판결현황.
+// API : 국회 정보공개 관련 행정소송 제기현황 및 판결결과를 제공합니다.
+type Nasphyhkaiaivedef struct {
+    // Yr : 년도
+    Yr string `json:"YR" db:"yr"`
+    // InstCd : 기관
+    InstCd string `json:"INST_CD" db:"inst_cd"`
+    // Sn : 일련번호
+    Sn string `json:"SN" db:"sn"`
+    // IndNm : 사건명
+    IndNm string `json:"IND_NM" db:"ind_nm"`
+    // RsltDt : 판결일
+    RsltDt string `json:"RSLT_DT" db:"rslt_dt"`
+    // OjPn : 피고
+    OjPn string `json:"OJ_PN" db:"oj_pn"`
+    // OrdgRson : 주문내용
+    OrdgRson string `json:"ORDG_RSON" db:"ordg_rson"`
+    // DemdMean : 청구취지
+    DemdMean string `json:"DEMD_MEAN" db:"demd_mean"`
+    // RsltMth : 이유(판결요지)
+    RsltMth string `json:"RSLT_MTH" db:"rslt_mth"`
 }
 
-// IsValid checks the validity of NasphyhkaiaivedefParams.
-func (p *NasphyhkaiaivedefParams) IsValid() bool {
-    return true
+// GetYr returns the "년도" value.
+func (r *Nasphyhkaiaivedef) GetYr() string {
+    return r.Yr
 }
 
-// FetchNasphyhkaiaivedefBulkJson fetches data from the 정보공개청구 행정소송 판결현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetInstCd returns the "기관" value.
+func (r *Nasphyhkaiaivedef) GetInstCd() string {
+    return r.InstCd
+}
+
+// GetSn returns the "일련번호" value.
+func (r *Nasphyhkaiaivedef) GetSn() string {
+    return r.Sn
+}
+
+// GetIndNm returns the "사건명" value.
+func (r *Nasphyhkaiaivedef) GetIndNm() string {
+    return r.IndNm
+}
+
+// GetRsltDt returns the "판결일" value.
+func (r *Nasphyhkaiaivedef) GetRsltDt() string {
+    return r.RsltDt
+}
+
+// GetOjPn returns the "피고" value.
+func (r *Nasphyhkaiaivedef) GetOjPn() string {
+    return r.OjPn
+}
+
+// GetOrdgRson returns the "주문내용" value.
+func (r *Nasphyhkaiaivedef) GetOrdgRson() string {
+    return r.OrdgRson
+}
+
+// GetDemdMean returns the "청구취지" value.
+func (r *Nasphyhkaiaivedef) GetDemdMean() string {
+    return r.DemdMean
+}
+
+// GetRsltMth returns the "이유(판결요지)" value.
+func (r *Nasphyhkaiaivedef) GetRsltMth() string {
+    return r.RsltMth
+}
+
+// NasphyhkaiaivedefBuilder is a builder for 정보공개청구 행정소송 판결현황.
+type NasphyhkaiaivedefBuilder struct {
+    BaseAPIRequester[*NasphyhkaiaivedefParams, Nasphyhkaiaivedef]
+}
+
+// Next increments the page index.
+func (b *NasphyhkaiaivedefBuilder) Next() *NasphyhkaiaivedefBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NasphyhkaiaivedefBuilder) PageIndex(index int) *NasphyhkaiaivedefBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NasphyhkaiaivedefBuilder) PageSize(size int) *NasphyhkaiaivedefBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Yr sets the 년도 parameter.
+func (b *NasphyhkaiaivedefBuilder) Yr(value string) *NasphyhkaiaivedefBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// InstCd sets the 기관 parameter.
+func (b *NasphyhkaiaivedefBuilder) InstCd(value string) *NasphyhkaiaivedefBuilder {
+    b.params.InstCd = value
+    return b
+}
+
+// Sn sets the 일련번호 parameter.
+func (b *NasphyhkaiaivedefBuilder) Sn(value string) *NasphyhkaiaivedefBuilder {
+    b.params.Sn = value
+    return b
+}
+
+// IndNm sets the 사건명 parameter.
+func (b *NasphyhkaiaivedefBuilder) IndNm(value string) *NasphyhkaiaivedefBuilder {
+    b.params.IndNm = value
+    return b
+}
+
+// RsltDt sets the 판결일 parameter.
+func (b *NasphyhkaiaivedefBuilder) RsltDt(value string) *NasphyhkaiaivedefBuilder {
+    b.params.RsltDt = value
+    return b
+}
+
+// OjPn sets the 피고 parameter.
+func (b *NasphyhkaiaivedefBuilder) OjPn(value string) *NasphyhkaiaivedefBuilder {
+    b.params.OjPn = value
+    return b
+}
+
+// OrdgRson sets the 주문내용 parameter.
+func (b *NasphyhkaiaivedefBuilder) OrdgRson(value string) *NasphyhkaiaivedefBuilder {
+    b.params.OrdgRson = value
+    return b
+}
+
+// DemdMean sets the 청구취지 parameter.
+func (b *NasphyhkaiaivedefBuilder) DemdMean(value string) *NasphyhkaiaivedefBuilder {
+    b.params.DemdMean = value
+    return b
+}
+
+// Fetch calls the 정보공개청구 행정소송 판결현황 API.
+func (b *NasphyhkaiaivedefBuilder) Fetch(ctx context.Context) (Response[Nasphyhkaiaivedef], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNasphyhkaiaivedefBulkJson fetches data from the 정보공개청구 행정소송 판결현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNasphyhkaiaivedefBulkJson(
-    ctx context.Context,
-) (Response[Nasphyhkaiaivedef], error) {
+func (b *NasphyhkaiaivedefBuilder) FetchBulkJson(ctx context.Context) (Response[Nasphyhkaiaivedef], error) {
     return fetchBulkJson[Nasphyhkaiaivedef](
         ctx,
-        c,
+        b.client,
         OVRSWG000917L610310InfId,
         "1",
-        NasphyhkaiaivedefParams{},
+        *b.params,
     )
+}
+
+// NewNasphyhkaiaivedefBuilder creates a new NasphyhkaiaivedefBuilder
+func (c *Client) NewNasphyhkaiaivedefBuilder() *NasphyhkaiaivedefBuilder {
+    return &NasphyhkaiaivedefBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NasphyhkaiaivedefParams, Nasphyhkaiaivedef]{
+            client: c,
+            params: &NasphyhkaiaivedefParams{},
+            apiResKey: "nasphyhkaiaivedef",
+        },
+    }
 }

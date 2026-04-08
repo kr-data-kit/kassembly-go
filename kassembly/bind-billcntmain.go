@@ -34,6 +34,18 @@ type BILLCNTMAINParams struct {
     Eraco string `query:"ERACO" db:"eraco"`
 }
 
+func (p *BILLCNTMAINParams) Next()               { p.Index += 1 }
+func (p *BILLCNTMAINParams) PageIndex(index int) { p.Index = index }
+func (p *BILLCNTMAINParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes BILLCNTMAINParams as URL query parameters.
+func (p *BILLCNTMAINParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+}
+
 // BILLCNTMAIN is a result struct for 처리 의안통계(총괄).
 // API : 처리 의안통계(총괄) 정보를 제공합니다.
 type BILLCNTMAIN struct {
@@ -49,43 +61,85 @@ type BILLCNTMAIN struct {
     RsvtCnt string `json:"RSVT_CNT" db:"rsvt_cnt"`
 }
 
-// Encode encodes BILLCNTMAINParams as URL query parameters.
-func (p *BILLCNTMAINParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
+// GetBilDivNm returns the "의안구분명" value.
+func (r *BILLCNTMAIN) GetBilDivNm() string {
+    return r.BilDivNm
 }
 
-// FetchBILLCNTMAIN calls the 처리 의안통계(총괄) API.
-func (c *KAssembly) FetchBILLCNTMAIN(
-    ctx context.Context,
-    params *BILLCNTMAINParams,
-) (Response[BILLCNTMAIN], error) {
-    return fetchApi[BILLCNTMAIN](ctx, c, "BILLCNTMAIN", params)
+// GetBilDivNm2 returns the "의안구분명" value.
+func (r *BILLCNTMAIN) GetBilDivNm2() string {
+    return r.BilDivNm2
 }
 
-// IsValid checks the validity of BILLCNTMAINParams.
-func (p *BILLCNTMAINParams) IsValid() bool {
-    if p.Eraco == "" {
-        return false
-    }
-    return true
+// GetRcpCnt returns the "접수건수" value.
+func (r *BILLCNTMAIN) GetRcpCnt() string {
+    return r.RcpCnt
 }
 
-// FetchBILLCNTMAINBulkJson fetches data from the 처리 의안통계(총괄) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetProcCnt returns the "처리건수" value.
+func (r *BILLCNTMAIN) GetProcCnt() string {
+    return r.ProcCnt
+}
+
+// GetRsvtCnt returns the "보류건수" value.
+func (r *BILLCNTMAIN) GetRsvtCnt() string {
+    return r.RsvtCnt
+}
+
+// BILLCNTMAINBuilder is a builder for 처리 의안통계(총괄).
+type BILLCNTMAINBuilder struct {
+    BaseAPIRequester[*BILLCNTMAINParams, BILLCNTMAIN]
+}
+
+// Next increments the page index.
+func (b *BILLCNTMAINBuilder) Next() *BILLCNTMAINBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *BILLCNTMAINBuilder) PageIndex(index int) *BILLCNTMAINBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *BILLCNTMAINBuilder) PageSize(size int) *BILLCNTMAINBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *BILLCNTMAINBuilder) Eraco(value string) *BILLCNTMAINBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// Fetch calls the 처리 의안통계(총괄) API.
+func (b *BILLCNTMAINBuilder) Fetch(ctx context.Context) (Response[BILLCNTMAIN], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchBILLCNTMAINBulkJson fetches data from the 처리 의안통계(총괄) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchBILLCNTMAINBulkJson(
-    ctx context.Context,
-) (Response[BILLCNTMAIN], error) {
+func (b *BILLCNTMAINBuilder) FetchBulkJson(ctx context.Context) (Response[BILLCNTMAIN], error) {
     return fetchBulkJson[BILLCNTMAIN](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11471InfId,
         "1",
-        BILLCNTMAINParams{},
+        *b.params,
     )
+}
+
+// NewBILLCNTMAINBuilder creates a new BILLCNTMAINBuilder
+func (c *Client) NewBILLCNTMAINBuilder() *BILLCNTMAINBuilder {
+    return &BILLCNTMAINBuilder{
+        BaseAPIRequester: BaseAPIRequester[*BILLCNTMAINParams, BILLCNTMAIN]{
+            client: c,
+            params: &BILLCNTMAINParams{},
+            apiResKey: "BILLCNTMAIN",
+        },
+    }
 }

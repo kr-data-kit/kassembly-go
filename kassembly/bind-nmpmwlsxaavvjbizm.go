@@ -40,6 +40,24 @@ type NmpmwlsxaavvjbizmParams struct {
     InstNm string `query:"INST_NM" db:"inst_nm"`
 }
 
+func (p *NmpmwlsxaavvjbizmParams) Next()               { p.Index += 1 }
+func (p *NmpmwlsxaavvjbizmParams) PageIndex(index int) { p.Index = index }
+func (p *NmpmwlsxaavvjbizmParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NmpmwlsxaavvjbizmParams as URL query parameters.
+func (p *NmpmwlsxaavvjbizmParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.PrdcYmNm != "" {
+        params.Add("PRDC_YM_NM", p.PrdcYmNm)
+    }
+    if p.OpbFlNm != "" {
+        params.Add("OPB_FL_NM", p.OpbFlNm)
+    }
+    if p.InstNm != "" {
+        params.Add("INST_NM", p.InstNm)
+    }
+}
+
 // Nmpmwlsxaavvjbizm is a result struct for 국회도서관 행정감시 행정정보 공표.
 // API : 국회도서관은 「공공기관의 정보공개에 관한 법률」 제7조에 따라 예산집행의 내용과 사업평가 결과 등 행정감시를 위하여 필요한 정보 등에 대하여 국민의 정보공개 청구가 없더라도 사전에 공개 범위, 주기, 시기 및 방법 등 행정정보를 제공합니다.
 type Nmpmwlsxaavvjbizm struct {
@@ -61,46 +79,112 @@ type Nmpmwlsxaavvjbizm struct {
     FileId string `json:"FILE_ID" db:"file_id"`
 }
 
-// Encode encodes NmpmwlsxaavvjbizmParams as URL query parameters.
-func (p *NmpmwlsxaavvjbizmParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.PrdcYmNm != "" {
-        params.Add("PRDC_YM_NM", p.PrdcYmNm)
-    }
-    if p.OpbFlNm != "" {
-        params.Add("OPB_FL_NM", p.OpbFlNm)
-    }
-    if p.InstNm != "" {
-        params.Add("INST_NM", p.InstNm)
-    }
+// GetPrdcYmNm returns the "생산년월" value.
+func (r *Nmpmwlsxaavvjbizm) GetPrdcYmNm() string {
+    return r.PrdcYmNm
 }
 
-// FetchNmpmwlsxaavvjbizm calls the 국회도서관 행정감시 행정정보 공표 API.
-func (c *KAssembly) FetchNmpmwlsxaavvjbizm(
-    ctx context.Context,
-    params *NmpmwlsxaavvjbizmParams,
-) (Response[Nmpmwlsxaavvjbizm], error) {
-    return fetchApi[Nmpmwlsxaavvjbizm](ctx, c, "nmpmwlsxaavvjbizm", params)
+// GetOpbFlNm returns the "공개파일명" value.
+func (r *Nmpmwlsxaavvjbizm) GetOpbFlNm() string {
+    return r.OpbFlNm
 }
 
-// IsValid checks the validity of NmpmwlsxaavvjbizmParams.
-func (p *NmpmwlsxaavvjbizmParams) IsValid() bool {
-    return true
+// GetInstCd returns the "기관코드" value.
+func (r *Nmpmwlsxaavvjbizm) GetInstCd() string {
+    return r.InstCd
 }
 
-// FetchNmpmwlsxaavvjbizmBulkJson fetches data from the 국회도서관 행정감시 행정정보 공표 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetInstNm returns the "기관명" value.
+func (r *Nmpmwlsxaavvjbizm) GetInstNm() string {
+    return r.InstNm
+}
+
+// GetOpbFlPh returns the "공개파일경로" value.
+func (r *Nmpmwlsxaavvjbizm) GetOpbFlPh() string {
+    return r.OpbFlPh
+}
+
+// GetCtgrCd returns the "분류항목코드" value.
+func (r *Nmpmwlsxaavvjbizm) GetCtgrCd() string {
+    return r.CtgrCd
+}
+
+// GetCtgrNm returns the "분류항목" value.
+func (r *Nmpmwlsxaavvjbizm) GetCtgrNm() string {
+    return r.CtgrNm
+}
+
+// GetFileId returns the "파일ID" value.
+func (r *Nmpmwlsxaavvjbizm) GetFileId() string {
+    return r.FileId
+}
+
+// NmpmwlsxaavvjbizmBuilder is a builder for 국회도서관 행정감시 행정정보 공표.
+type NmpmwlsxaavvjbizmBuilder struct {
+    BaseAPIRequester[*NmpmwlsxaavvjbizmParams, Nmpmwlsxaavvjbizm]
+}
+
+// Next increments the page index.
+func (b *NmpmwlsxaavvjbizmBuilder) Next() *NmpmwlsxaavvjbizmBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NmpmwlsxaavvjbizmBuilder) PageIndex(index int) *NmpmwlsxaavvjbizmBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NmpmwlsxaavvjbizmBuilder) PageSize(size int) *NmpmwlsxaavvjbizmBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// PrdcYmNm sets the 생산년월 parameter.
+func (b *NmpmwlsxaavvjbizmBuilder) PrdcYmNm(value string) *NmpmwlsxaavvjbizmBuilder {
+    b.params.PrdcYmNm = value
+    return b
+}
+
+// OpbFlNm sets the 공개파일명 parameter.
+func (b *NmpmwlsxaavvjbizmBuilder) OpbFlNm(value string) *NmpmwlsxaavvjbizmBuilder {
+    b.params.OpbFlNm = value
+    return b
+}
+
+// InstNm sets the 기관명 parameter.
+func (b *NmpmwlsxaavvjbizmBuilder) InstNm(value string) *NmpmwlsxaavvjbizmBuilder {
+    b.params.InstNm = value
+    return b
+}
+
+// Fetch calls the 국회도서관 행정감시 행정정보 공표 API.
+func (b *NmpmwlsxaavvjbizmBuilder) Fetch(ctx context.Context) (Response[Nmpmwlsxaavvjbizm], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNmpmwlsxaavvjbizmBulkJson fetches data from the 국회도서관 행정감시 행정정보 공표 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNmpmwlsxaavvjbizmBulkJson(
-    ctx context.Context,
-) (Response[Nmpmwlsxaavvjbizm], error) {
+func (b *NmpmwlsxaavvjbizmBuilder) FetchBulkJson(ctx context.Context) (Response[Nmpmwlsxaavvjbizm], error) {
     return fetchBulkJson[Nmpmwlsxaavvjbizm](
         ctx,
-        c,
+        b.client,
         OJAMPB0011929O11426InfId,
         "1",
-        NmpmwlsxaavvjbizmParams{},
+        *b.params,
     )
+}
+
+// NewNmpmwlsxaavvjbizmBuilder creates a new NmpmwlsxaavvjbizmBuilder
+func (c *Client) NewNmpmwlsxaavvjbizmBuilder() *NmpmwlsxaavvjbizmBuilder {
+    return &NmpmwlsxaavvjbizmBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NmpmwlsxaavvjbizmParams, Nmpmwlsxaavvjbizm]{
+            client: c,
+            params: &NmpmwlsxaavvjbizmParams{},
+            apiResKey: "nmpmwlsxaavvjbizm",
+        },
+    }
 }

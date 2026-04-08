@@ -34,6 +34,18 @@ type CHILDRENOPENRESULTParams struct {
     BrdiTtl string `query:"BRDI_TTL" db:"brdi_ttl"`
 }
 
+func (p *CHILDRENOPENRESULTParams) Next()               { p.Index += 1 }
+func (p *CHILDRENOPENRESULTParams) PageIndex(index int) { p.Index = index }
+func (p *CHILDRENOPENRESULTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes CHILDRENOPENRESULTParams as URL query parameters.
+func (p *CHILDRENOPENRESULTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.BrdiTtl != "" {
+        params.Add("BRDI_TTL", p.BrdiTtl)
+    }
+}
+
 // CHILDRENOPENRESULT is a result struct for 어린이국회 개최 결과.
 // API : 어린이국회 개최 결과의 정보를 제공합니다.
 type CHILDRENOPENRESULT struct {
@@ -45,40 +57,75 @@ type CHILDRENOPENRESULT struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes CHILDRENOPENRESULTParams as URL query parameters.
-func (p *CHILDRENOPENRESULTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.BrdiTtl != "" {
-        params.Add("BRDI_TTL", p.BrdiTtl)
-    }
+// GetBrdiTtl returns the "행사개최결과 제목" value.
+func (r *CHILDRENOPENRESULT) GetBrdiTtl() string {
+    return r.BrdiTtl
 }
 
-// FetchCHILDRENOPENRESULT calls the 어린이국회 개최 결과 API.
-func (c *KAssembly) FetchCHILDRENOPENRESULT(
-    ctx context.Context,
-    params *CHILDRENOPENRESULTParams,
-) (Response[CHILDRENOPENRESULT], error) {
-    return fetchApi[CHILDRENOPENRESULT](ctx, c, "CHILDRENOPENRESULT", params)
+// GetWrtDt returns the "작성일" value.
+func (r *CHILDRENOPENRESULT) GetWrtDt() string {
+    return r.WrtDt
 }
 
-// IsValid checks the validity of CHILDRENOPENRESULTParams.
-func (p *CHILDRENOPENRESULTParams) IsValid() bool {
-    return true
+// GetLinkUrl returns the "링크 URL" value.
+func (r *CHILDRENOPENRESULT) GetLinkUrl() string {
+    return r.LinkUrl
 }
 
-// FetchCHILDRENOPENRESULTBulkJson fetches data from the 어린이국회 개최 결과 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// CHILDRENOPENRESULTBuilder is a builder for 어린이국회 개최 결과.
+type CHILDRENOPENRESULTBuilder struct {
+    BaseAPIRequester[*CHILDRENOPENRESULTParams, CHILDRENOPENRESULT]
+}
+
+// Next increments the page index.
+func (b *CHILDRENOPENRESULTBuilder) Next() *CHILDRENOPENRESULTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *CHILDRENOPENRESULTBuilder) PageIndex(index int) *CHILDRENOPENRESULTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *CHILDRENOPENRESULTBuilder) PageSize(size int) *CHILDRENOPENRESULTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BrdiTtl sets the 행사개최결과 제목 parameter.
+func (b *CHILDRENOPENRESULTBuilder) BrdiTtl(value string) *CHILDRENOPENRESULTBuilder {
+    b.params.BrdiTtl = value
+    return b
+}
+
+// Fetch calls the 어린이국회 개최 결과 API.
+func (b *CHILDRENOPENRESULTBuilder) Fetch(ctx context.Context) (Response[CHILDRENOPENRESULT], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchCHILDRENOPENRESULTBulkJson fetches data from the 어린이국회 개최 결과 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchCHILDRENOPENRESULTBulkJson(
-    ctx context.Context,
-) (Response[CHILDRENOPENRESULT], error) {
+func (b *CHILDRENOPENRESULTBuilder) FetchBulkJson(ctx context.Context) (Response[CHILDRENOPENRESULT], error) {
     return fetchBulkJson[CHILDRENOPENRESULT](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11419InfId,
         "1",
-        CHILDRENOPENRESULTParams{},
+        *b.params,
     )
+}
+
+// NewCHILDRENOPENRESULTBuilder creates a new CHILDRENOPENRESULTBuilder
+func (c *Client) NewCHILDRENOPENRESULTBuilder() *CHILDRENOPENRESULTBuilder {
+    return &CHILDRENOPENRESULTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*CHILDRENOPENRESULTParams, CHILDRENOPENRESULT]{
+            client: c,
+            params: &CHILDRENOPENRESULTParams{},
+            apiResKey: "CHILDRENOPENRESULT",
+        },
+    }
 }

@@ -43,6 +43,27 @@ type NxcxrdmpaonzzbkicParams struct {
     UnitNm string `query:"UNIT_NM" db:"unit_nm"`
 }
 
+func (p *NxcxrdmpaonzzbkicParams) Next()               { p.Index += 1 }
+func (p *NxcxrdmpaonzzbkicParams) PageIndex(index int) { p.Index = index }
+func (p *NxcxrdmpaonzzbkicParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NxcxrdmpaonzzbkicParams as URL query parameters.
+func (p *NxcxrdmpaonzzbkicParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.RptTitle != "" {
+        params.Add("RPT_TITLE", p.RptTitle)
+    }
+    if p.StndDt != "" {
+        params.Add("STND_DT", p.StndDt)
+    }
+    if p.WrtNm != "" {
+        params.Add("WRT_NM", p.WrtNm)
+    }
+    if p.UnitNm != "" {
+        params.Add("UNIT_NM", p.UnitNm)
+    }
+}
+
 // Nxcxrdmpaonzzbkic is a result struct for 의원외교협의회 명단.
 // API : 의원외교협의회 임원,회원 명단 정보를 제공합니다. 
 type Nxcxrdmpaonzzbkic struct {
@@ -62,49 +83,113 @@ type Nxcxrdmpaonzzbkic struct {
     FileId string `json:"FILE_ID" db:"file_id"`
 }
 
-// Encode encodes NxcxrdmpaonzzbkicParams as URL query parameters.
-func (p *NxcxrdmpaonzzbkicParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.RptTitle != "" {
-        params.Add("RPT_TITLE", p.RptTitle)
-    }
-    if p.StndDt != "" {
-        params.Add("STND_DT", p.StndDt)
-    }
-    if p.WrtNm != "" {
-        params.Add("WRT_NM", p.WrtNm)
-    }
-    if p.UnitNm != "" {
-        params.Add("UNIT_NM", p.UnitNm)
-    }
+// GetRptNo returns the "다운로드" value.
+func (r *Nxcxrdmpaonzzbkic) GetRptNo() string {
+    return r.RptNo
 }
 
-// FetchNxcxrdmpaonzzbkic calls the 의원외교협의회 명단 API.
-func (c *KAssembly) FetchNxcxrdmpaonzzbkic(
-    ctx context.Context,
-    params *NxcxrdmpaonzzbkicParams,
-) (Response[Nxcxrdmpaonzzbkic], error) {
-    return fetchApi[Nxcxrdmpaonzzbkic](ctx, c, "nxcxrdmpaonzzbkic", params)
+// GetRptTitle returns the "제목" value.
+func (r *Nxcxrdmpaonzzbkic) GetRptTitle() string {
+    return r.RptTitle
 }
 
-// IsValid checks the validity of NxcxrdmpaonzzbkicParams.
-func (p *NxcxrdmpaonzzbkicParams) IsValid() bool {
-    return true
+// GetStndDt returns the "기준일자" value.
+func (r *Nxcxrdmpaonzzbkic) GetStndDt() string {
+    return r.StndDt
 }
 
-// FetchNxcxrdmpaonzzbkicBulkJson fetches data from the 의원외교협의회 명단 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetWrtNm returns the "작성자" value.
+func (r *Nxcxrdmpaonzzbkic) GetWrtNm() string {
+    return r.WrtNm
+}
+
+// GetUnitCd returns the "대별코드" value.
+func (r *Nxcxrdmpaonzzbkic) GetUnitCd() string {
+    return r.UnitCd
+}
+
+// GetUnitNm returns the "대" value.
+func (r *Nxcxrdmpaonzzbkic) GetUnitNm() string {
+    return r.UnitNm
+}
+
+// GetFileId returns the "파일ID" value.
+func (r *Nxcxrdmpaonzzbkic) GetFileId() string {
+    return r.FileId
+}
+
+// NxcxrdmpaonzzbkicBuilder is a builder for 의원외교협의회 명단.
+type NxcxrdmpaonzzbkicBuilder struct {
+    BaseAPIRequester[*NxcxrdmpaonzzbkicParams, Nxcxrdmpaonzzbkic]
+}
+
+// Next increments the page index.
+func (b *NxcxrdmpaonzzbkicBuilder) Next() *NxcxrdmpaonzzbkicBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NxcxrdmpaonzzbkicBuilder) PageIndex(index int) *NxcxrdmpaonzzbkicBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NxcxrdmpaonzzbkicBuilder) PageSize(size int) *NxcxrdmpaonzzbkicBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// RptTitle sets the 제목 parameter.
+func (b *NxcxrdmpaonzzbkicBuilder) RptTitle(value string) *NxcxrdmpaonzzbkicBuilder {
+    b.params.RptTitle = value
+    return b
+}
+
+// StndDt sets the 기준일자 parameter.
+func (b *NxcxrdmpaonzzbkicBuilder) StndDt(value string) *NxcxrdmpaonzzbkicBuilder {
+    b.params.StndDt = value
+    return b
+}
+
+// WrtNm sets the 작성자 parameter.
+func (b *NxcxrdmpaonzzbkicBuilder) WrtNm(value string) *NxcxrdmpaonzzbkicBuilder {
+    b.params.WrtNm = value
+    return b
+}
+
+// UnitNm sets the 대 parameter.
+func (b *NxcxrdmpaonzzbkicBuilder) UnitNm(value string) *NxcxrdmpaonzzbkicBuilder {
+    b.params.UnitNm = value
+    return b
+}
+
+// Fetch calls the 의원외교협의회 명단 API.
+func (b *NxcxrdmpaonzzbkicBuilder) Fetch(ctx context.Context) (Response[Nxcxrdmpaonzzbkic], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNxcxrdmpaonzzbkicBulkJson fetches data from the 의원외교협의회 명단 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNxcxrdmpaonzzbkicBulkJson(
-    ctx context.Context,
-) (Response[Nxcxrdmpaonzzbkic], error) {
+func (b *NxcxrdmpaonzzbkicBuilder) FetchBulkJson(ctx context.Context) (Response[Nxcxrdmpaonzzbkic], error) {
     return fetchBulkJson[Nxcxrdmpaonzzbkic](
         ctx,
-        c,
+        b.client,
         O5IUE30009237O13905InfId,
         "1",
-        NxcxrdmpaonzzbkicParams{},
+        *b.params,
     )
+}
+
+// NewNxcxrdmpaonzzbkicBuilder creates a new NxcxrdmpaonzzbkicBuilder
+func (c *Client) NewNxcxrdmpaonzzbkicBuilder() *NxcxrdmpaonzzbkicBuilder {
+    return &NxcxrdmpaonzzbkicBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NxcxrdmpaonzzbkicParams, Nxcxrdmpaonzzbkic]{
+            client: c,
+            params: &NxcxrdmpaonzzbkicParams{},
+            apiResKey: "nxcxrdmpaonzzbkic",
+        },
+    }
 }

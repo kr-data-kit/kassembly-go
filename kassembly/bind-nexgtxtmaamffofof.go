@@ -40,6 +40,24 @@ type NexgtxtmaamffofofParams struct {
     MonaCd string `query:"MONA_CD" db:"mona_cd"`
 }
 
+func (p *NexgtxtmaamffofofParams) Next()               { p.Index += 1 }
+func (p *NexgtxtmaamffofofParams) PageIndex(index int) { p.Index = index }
+func (p *NexgtxtmaamffofofParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NexgtxtmaamffofofParams as URL query parameters.
+func (p *NexgtxtmaamffofofParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.HgNm != "" {
+        params.Add("HG_NM", p.HgNm)
+    }
+    if p.ProfileSj != "" {
+        params.Add("PROFILE_SJ", p.ProfileSj)
+    }
+    if p.MonaCd != "" {
+        params.Add("MONA_CD", p.MonaCd)
+    }
+}
+
 // Nexgtxtmaamffofof is a result struct for 국회의원 의원이력.
 // API : 국회의원별 국회의원 이력 정보를 제공합니다. 
 type Nexgtxtmaamffofof struct {
@@ -59,46 +77,107 @@ type Nexgtxtmaamffofof struct {
     UnitNm string `json:"UNIT_NM" db:"unit_nm"`
 }
 
-// Encode encodes NexgtxtmaamffofofParams as URL query parameters.
-func (p *NexgtxtmaamffofofParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.HgNm != "" {
-        params.Add("HG_NM", p.HgNm)
-    }
-    if p.ProfileSj != "" {
-        params.Add("PROFILE_SJ", p.ProfileSj)
-    }
-    if p.MonaCd != "" {
-        params.Add("MONA_CD", p.MonaCd)
-    }
+// GetHgNm returns the "의원이름(한글)" value.
+func (r *Nexgtxtmaamffofof) GetHgNm() string {
+    return r.HgNm
 }
 
-// FetchNexgtxtmaamffofof calls the 국회의원 의원이력 API.
-func (c *KAssembly) FetchNexgtxtmaamffofof(
-    ctx context.Context,
-    params *NexgtxtmaamffofofParams,
-) (Response[Nexgtxtmaamffofof], error) {
-    return fetchApi[Nexgtxtmaamffofof](ctx, c, "nexgtxtmaamffofof", params)
+// GetHjNm returns the "의원이름(한자)" value.
+func (r *Nexgtxtmaamffofof) GetHjNm() string {
+    return r.HjNm
 }
 
-// IsValid checks the validity of NexgtxtmaamffofofParams.
-func (p *NexgtxtmaamffofofParams) IsValid() bool {
-    return true
+// GetFrtoDate returns the "활동기간" value.
+func (r *Nexgtxtmaamffofof) GetFrtoDate() string {
+    return r.FrtoDate
 }
 
-// FetchNexgtxtmaamffofofBulkJson fetches data from the 국회의원 의원이력 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetProfileSj returns the "의원이력" value.
+func (r *Nexgtxtmaamffofof) GetProfileSj() string {
+    return r.ProfileSj
+}
+
+// GetMonaCd returns the "국회의원코드" value.
+func (r *Nexgtxtmaamffofof) GetMonaCd() string {
+    return r.MonaCd
+}
+
+// GetUnitCd returns the "대수코드" value.
+func (r *Nexgtxtmaamffofof) GetUnitCd() string {
+    return r.UnitCd
+}
+
+// GetUnitNm returns the "대수" value.
+func (r *Nexgtxtmaamffofof) GetUnitNm() string {
+    return r.UnitNm
+}
+
+// NexgtxtmaamffofofBuilder is a builder for 국회의원 의원이력.
+type NexgtxtmaamffofofBuilder struct {
+    BaseAPIRequester[*NexgtxtmaamffofofParams, Nexgtxtmaamffofof]
+}
+
+// Next increments the page index.
+func (b *NexgtxtmaamffofofBuilder) Next() *NexgtxtmaamffofofBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NexgtxtmaamffofofBuilder) PageIndex(index int) *NexgtxtmaamffofofBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NexgtxtmaamffofofBuilder) PageSize(size int) *NexgtxtmaamffofofBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// HgNm sets the 의원이름(한글) parameter.
+func (b *NexgtxtmaamffofofBuilder) HgNm(value string) *NexgtxtmaamffofofBuilder {
+    b.params.HgNm = value
+    return b
+}
+
+// ProfileSj sets the 의원이력 parameter.
+func (b *NexgtxtmaamffofofBuilder) ProfileSj(value string) *NexgtxtmaamffofofBuilder {
+    b.params.ProfileSj = value
+    return b
+}
+
+// MonaCd sets the 국회의원코드 parameter.
+func (b *NexgtxtmaamffofofBuilder) MonaCd(value string) *NexgtxtmaamffofofBuilder {
+    b.params.MonaCd = value
+    return b
+}
+
+// Fetch calls the 국회의원 의원이력 API.
+func (b *NexgtxtmaamffofofBuilder) Fetch(ctx context.Context) (Response[Nexgtxtmaamffofof], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNexgtxtmaamffofofBulkJson fetches data from the 국회의원 의원이력 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNexgtxtmaamffofofBulkJson(
-    ctx context.Context,
-) (Response[Nexgtxtmaamffofof], error) {
+func (b *NexgtxtmaamffofofBuilder) FetchBulkJson(ctx context.Context) (Response[Nexgtxtmaamffofof], error) {
     return fetchBulkJson[Nexgtxtmaamffofof](
         ctx,
-        c,
+        b.client,
         OAJPOY0010182J19421InfId,
         "1",
-        NexgtxtmaamffofofParams{},
+        *b.params,
     )
+}
+
+// NewNexgtxtmaamffofofBuilder creates a new NexgtxtmaamffofofBuilder
+func (c *Client) NewNexgtxtmaamffofofBuilder() *NexgtxtmaamffofofBuilder {
+    return &NexgtxtmaamffofofBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NexgtxtmaamffofofParams, Nexgtxtmaamffofof]{
+            client: c,
+            params: &NexgtxtmaamffofofParams{},
+            apiResKey: "nexgtxtmaamffofof",
+        },
+    }
 }

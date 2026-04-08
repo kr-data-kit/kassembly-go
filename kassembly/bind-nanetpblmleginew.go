@@ -34,6 +34,18 @@ type NANETPBLMLEGINEWParams struct {
     PblmTtl string `query:"PBLM_TTL" db:"pblm_ttl"`
 }
 
+func (p *NANETPBLMLEGINEWParams) Next()               { p.Index += 1 }
+func (p *NANETPBLMLEGINEWParams) PageIndex(index int) { p.Index = index }
+func (p *NANETPBLMLEGINEWParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NANETPBLMLEGINEWParams as URL query parameters.
+func (p *NANETPBLMLEGINEWParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.PblmTtl != "" {
+        params.Add("PBLM_TTL", p.PblmTtl)
+    }
+}
+
 // NANETPBLMLEGINEW is a result struct for 최신외국입법정보.
 // API : 최신외국입법정보의 정보를 제공합니다.
 type NANETPBLMLEGINEW struct {
@@ -45,40 +57,75 @@ type NANETPBLMLEGINEW struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes NANETPBLMLEGINEWParams as URL query parameters.
-func (p *NANETPBLMLEGINEWParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.PblmTtl != "" {
-        params.Add("PBLM_TTL", p.PblmTtl)
-    }
+// GetPblmTtl returns the "발간물 제목" value.
+func (r *NANETPBLMLEGINEW) GetPblmTtl() string {
+    return r.PblmTtl
 }
 
-// FetchNANETPBLMLEGINEW calls the 최신외국입법정보 API.
-func (c *KAssembly) FetchNANETPBLMLEGINEW(
-    ctx context.Context,
-    params *NANETPBLMLEGINEWParams,
-) (Response[NANETPBLMLEGINEW], error) {
-    return fetchApi[NANETPBLMLEGINEW](ctx, c, "NANETPBLMLEGINEW", params)
+// GetPblDt returns the "작성일" value.
+func (r *NANETPBLMLEGINEW) GetPblDt() string {
+    return r.PblDt
 }
 
-// IsValid checks the validity of NANETPBLMLEGINEWParams.
-func (p *NANETPBLMLEGINEWParams) IsValid() bool {
-    return true
+// GetLinkUrl returns the "링크URL" value.
+func (r *NANETPBLMLEGINEW) GetLinkUrl() string {
+    return r.LinkUrl
 }
 
-// FetchNANETPBLMLEGINEWBulkJson fetches data from the 최신외국입법정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// NANETPBLMLEGINEWBuilder is a builder for 최신외국입법정보.
+type NANETPBLMLEGINEWBuilder struct {
+    BaseAPIRequester[*NANETPBLMLEGINEWParams, NANETPBLMLEGINEW]
+}
+
+// Next increments the page index.
+func (b *NANETPBLMLEGINEWBuilder) Next() *NANETPBLMLEGINEWBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NANETPBLMLEGINEWBuilder) PageIndex(index int) *NANETPBLMLEGINEWBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NANETPBLMLEGINEWBuilder) PageSize(size int) *NANETPBLMLEGINEWBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// PblmTtl sets the 발간물 제목 parameter.
+func (b *NANETPBLMLEGINEWBuilder) PblmTtl(value string) *NANETPBLMLEGINEWBuilder {
+    b.params.PblmTtl = value
+    return b
+}
+
+// Fetch calls the 최신외국입법정보 API.
+func (b *NANETPBLMLEGINEWBuilder) Fetch(ctx context.Context) (Response[NANETPBLMLEGINEW], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNANETPBLMLEGINEWBulkJson fetches data from the 최신외국입법정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNANETPBLMLEGINEWBulkJson(
-    ctx context.Context,
-) (Response[NANETPBLMLEGINEW], error) {
+func (b *NANETPBLMLEGINEWBuilder) FetchBulkJson(ctx context.Context) (Response[NANETPBLMLEGINEW], error) {
     return fetchBulkJson[NANETPBLMLEGINEW](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11428InfId,
         "1",
-        NANETPBLMLEGINEWParams{},
+        *b.params,
     )
+}
+
+// NewNANETPBLMLEGINEWBuilder creates a new NANETPBLMLEGINEWBuilder
+func (c *Client) NewNANETPBLMLEGINEWBuilder() *NANETPBLMLEGINEWBuilder {
+    return &NANETPBLMLEGINEWBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NANETPBLMLEGINEWParams, NANETPBLMLEGINEW]{
+            client: c,
+            params: &NANETPBLMLEGINEWParams{},
+            apiResKey: "NANETPBLMLEGINEW",
+        },
+    }
 }

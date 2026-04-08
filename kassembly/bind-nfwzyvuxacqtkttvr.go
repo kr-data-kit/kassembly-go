@@ -49,26 +49,9 @@ type NfwzyvuxacqtkttvrParams struct {
     DealRsltMth string `query:"DEAL_RSLT_MTH" db:"deal_rslt_mth"`
 }
 
-// Nfwzyvuxacqtkttvr is a result struct for 정보공개청구 이의신청 처리현황.
-// API : 정보 비공개 결정에 대한 이의신청 처리현황을 제공합니다.
-type Nfwzyvuxacqtkttvr struct {
-    // Yr : 년도
-    Yr string `json:"YR" db:"yr"`
-    // InstCd : 기관
-    InstCd string `json:"INST_CD" db:"inst_cd"`
-    // Sn : 일련번호
-    Sn string `json:"SN" db:"sn"`
-    // IndNm : 사건명
-    IndNm string `json:"IND_NM" db:"ind_nm"`
-    // AplDt : 신청일
-    AplDt string `json:"APL_DT" db:"apl_dt"`
-    // OrdgRson : 주문내용
-    OrdgRson string `json:"ORDG_RSON" db:"ordg_rson"`
-    // AplMean : 신청취지
-    AplMean string `json:"APL_MEAN" db:"apl_mean"`
-    // DealRsltMth : 이유(처리결과요지)
-    DealRsltMth string `json:"DEAL_RSLT_MTH" db:"deal_rslt_mth"`
-}
+func (p *NfwzyvuxacqtkttvrParams) Next()               { p.Index += 1 }
+func (p *NfwzyvuxacqtkttvrParams) PageIndex(index int) { p.Index = index }
+func (p *NfwzyvuxacqtkttvrParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NfwzyvuxacqtkttvrParams as URL query parameters.
 func (p *NfwzyvuxacqtkttvrParams) Encode(params *url.Values) {
@@ -96,32 +79,157 @@ func (p *NfwzyvuxacqtkttvrParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNfwzyvuxacqtkttvr calls the 정보공개청구 이의신청 처리현황 API.
-func (c *KAssembly) FetchNfwzyvuxacqtkttvr(
-    ctx context.Context,
-    params *NfwzyvuxacqtkttvrParams,
-) (Response[Nfwzyvuxacqtkttvr], error) {
-    return fetchApi[Nfwzyvuxacqtkttvr](ctx, c, "nfwzyvuxacqtkttvr", params)
+// Nfwzyvuxacqtkttvr is a result struct for 정보공개청구 이의신청 처리현황.
+// API : 정보 비공개 결정에 대한 이의신청 처리현황을 제공합니다.
+type Nfwzyvuxacqtkttvr struct {
+    // Yr : 년도
+    Yr string `json:"YR" db:"yr"`
+    // InstCd : 기관
+    InstCd string `json:"INST_CD" db:"inst_cd"`
+    // Sn : 일련번호
+    Sn string `json:"SN" db:"sn"`
+    // IndNm : 사건명
+    IndNm string `json:"IND_NM" db:"ind_nm"`
+    // AplDt : 신청일
+    AplDt string `json:"APL_DT" db:"apl_dt"`
+    // OrdgRson : 주문내용
+    OrdgRson string `json:"ORDG_RSON" db:"ordg_rson"`
+    // AplMean : 신청취지
+    AplMean string `json:"APL_MEAN" db:"apl_mean"`
+    // DealRsltMth : 이유(처리결과요지)
+    DealRsltMth string `json:"DEAL_RSLT_MTH" db:"deal_rslt_mth"`
 }
 
-// IsValid checks the validity of NfwzyvuxacqtkttvrParams.
-func (p *NfwzyvuxacqtkttvrParams) IsValid() bool {
-    return true
+// GetYr returns the "년도" value.
+func (r *Nfwzyvuxacqtkttvr) GetYr() string {
+    return r.Yr
 }
 
-// FetchNfwzyvuxacqtkttvrBulkJson fetches data from the 정보공개청구 이의신청 처리현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetInstCd returns the "기관" value.
+func (r *Nfwzyvuxacqtkttvr) GetInstCd() string {
+    return r.InstCd
+}
+
+// GetSn returns the "일련번호" value.
+func (r *Nfwzyvuxacqtkttvr) GetSn() string {
+    return r.Sn
+}
+
+// GetIndNm returns the "사건명" value.
+func (r *Nfwzyvuxacqtkttvr) GetIndNm() string {
+    return r.IndNm
+}
+
+// GetAplDt returns the "신청일" value.
+func (r *Nfwzyvuxacqtkttvr) GetAplDt() string {
+    return r.AplDt
+}
+
+// GetOrdgRson returns the "주문내용" value.
+func (r *Nfwzyvuxacqtkttvr) GetOrdgRson() string {
+    return r.OrdgRson
+}
+
+// GetAplMean returns the "신청취지" value.
+func (r *Nfwzyvuxacqtkttvr) GetAplMean() string {
+    return r.AplMean
+}
+
+// GetDealRsltMth returns the "이유(처리결과요지)" value.
+func (r *Nfwzyvuxacqtkttvr) GetDealRsltMth() string {
+    return r.DealRsltMth
+}
+
+// NfwzyvuxacqtkttvrBuilder is a builder for 정보공개청구 이의신청 처리현황.
+type NfwzyvuxacqtkttvrBuilder struct {
+    BaseAPIRequester[*NfwzyvuxacqtkttvrParams, Nfwzyvuxacqtkttvr]
+}
+
+// Next increments the page index.
+func (b *NfwzyvuxacqtkttvrBuilder) Next() *NfwzyvuxacqtkttvrBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NfwzyvuxacqtkttvrBuilder) PageIndex(index int) *NfwzyvuxacqtkttvrBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NfwzyvuxacqtkttvrBuilder) PageSize(size int) *NfwzyvuxacqtkttvrBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Yr sets the 년도 parameter.
+func (b *NfwzyvuxacqtkttvrBuilder) Yr(value string) *NfwzyvuxacqtkttvrBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// InstCd sets the 기관 parameter.
+func (b *NfwzyvuxacqtkttvrBuilder) InstCd(value string) *NfwzyvuxacqtkttvrBuilder {
+    b.params.InstCd = value
+    return b
+}
+
+// Sn sets the 일련번호 parameter.
+func (b *NfwzyvuxacqtkttvrBuilder) Sn(value string) *NfwzyvuxacqtkttvrBuilder {
+    b.params.Sn = value
+    return b
+}
+
+// IndNm sets the 사건명 parameter.
+func (b *NfwzyvuxacqtkttvrBuilder) IndNm(value string) *NfwzyvuxacqtkttvrBuilder {
+    b.params.IndNm = value
+    return b
+}
+
+// OrdgRson sets the 주문내용 parameter.
+func (b *NfwzyvuxacqtkttvrBuilder) OrdgRson(value string) *NfwzyvuxacqtkttvrBuilder {
+    b.params.OrdgRson = value
+    return b
+}
+
+// AplMean sets the 신청취지 parameter.
+func (b *NfwzyvuxacqtkttvrBuilder) AplMean(value string) *NfwzyvuxacqtkttvrBuilder {
+    b.params.AplMean = value
+    return b
+}
+
+// DealRsltMth sets the 이유(처리결과요지) parameter.
+func (b *NfwzyvuxacqtkttvrBuilder) DealRsltMth(value string) *NfwzyvuxacqtkttvrBuilder {
+    b.params.DealRsltMth = value
+    return b
+}
+
+// Fetch calls the 정보공개청구 이의신청 처리현황 API.
+func (b *NfwzyvuxacqtkttvrBuilder) Fetch(ctx context.Context) (Response[Nfwzyvuxacqtkttvr], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNfwzyvuxacqtkttvrBulkJson fetches data from the 정보공개청구 이의신청 처리현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNfwzyvuxacqtkttvrBulkJson(
-    ctx context.Context,
-) (Response[Nfwzyvuxacqtkttvr], error) {
+func (b *NfwzyvuxacqtkttvrBuilder) FetchBulkJson(ctx context.Context) (Response[Nfwzyvuxacqtkttvr], error) {
     return fetchBulkJson[Nfwzyvuxacqtkttvr](
         ctx,
-        c,
+        b.client,
         OVDKBQ000915NE11865InfId,
         "1",
-        NfwzyvuxacqtkttvrParams{},
+        *b.params,
     )
+}
+
+// NewNfwzyvuxacqtkttvrBuilder creates a new NfwzyvuxacqtkttvrBuilder
+func (c *Client) NewNfwzyvuxacqtkttvrBuilder() *NfwzyvuxacqtkttvrBuilder {
+    return &NfwzyvuxacqtkttvrBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NfwzyvuxacqtkttvrParams, Nfwzyvuxacqtkttvr]{
+            client: c,
+            params: &NfwzyvuxacqtkttvrParams{},
+            apiResKey: "nfwzyvuxacqtkttvr",
+        },
+    }
 }

@@ -47,6 +47,33 @@ type NwvrqwxyaytdsfvhuParams struct {
     MonaCd string `query:"MONA_CD" db:"mona_cd"`
 }
 
+func (p *NwvrqwxyaytdsfvhuParams) Next()               { p.Index += 1 }
+func (p *NwvrqwxyaytdsfvhuParams) PageIndex(index int) { p.Index = index }
+func (p *NwvrqwxyaytdsfvhuParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NwvrqwxyaytdsfvhuParams as URL query parameters.
+func (p *NwvrqwxyaytdsfvhuParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.HgNm != "" {
+        params.Add("HG_NM", p.HgNm)
+    }
+    if p.PolyNm != "" {
+        params.Add("POLY_NM", p.PolyNm)
+    }
+    if p.OrigNm != "" {
+        params.Add("ORIG_NM", p.OrigNm)
+    }
+    if p.Cmits != "" {
+        params.Add("CMITS", p.Cmits)
+    }
+    if p.SexGbnNm != "" {
+        params.Add("SEX_GBN_NM", p.SexGbnNm)
+    }
+    if p.MonaCd != "" {
+        params.Add("MONA_CD", p.MonaCd)
+    }
+}
+
 // Nwvrqwxyaytdsfvhu is a result struct for 국회의원 인적사항.
 // API : 국회의원별 소속정당, 위원회, 재선여부, 당선대수 등 인적정보를 제공합니다. 
 type Nwvrqwxyaytdsfvhu struct {
@@ -98,55 +125,205 @@ type Nwvrqwxyaytdsfvhu struct {
     AssemAddr string `json:"ASSEM_ADDR" db:"assem_addr"`
 }
 
-// Encode encodes NwvrqwxyaytdsfvhuParams as URL query parameters.
-func (p *NwvrqwxyaytdsfvhuParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.HgNm != "" {
-        params.Add("HG_NM", p.HgNm)
-    }
-    if p.PolyNm != "" {
-        params.Add("POLY_NM", p.PolyNm)
-    }
-    if p.OrigNm != "" {
-        params.Add("ORIG_NM", p.OrigNm)
-    }
-    if p.Cmits != "" {
-        params.Add("CMITS", p.Cmits)
-    }
-    if p.SexGbnNm != "" {
-        params.Add("SEX_GBN_NM", p.SexGbnNm)
-    }
-    if p.MonaCd != "" {
-        params.Add("MONA_CD", p.MonaCd)
-    }
+// GetHgNm returns the "이름" value.
+func (r *Nwvrqwxyaytdsfvhu) GetHgNm() string {
+    return r.HgNm
 }
 
-// FetchNwvrqwxyaytdsfvhu calls the 국회의원 인적사항 API.
-func (c *KAssembly) FetchNwvrqwxyaytdsfvhu(
-    ctx context.Context,
-    params *NwvrqwxyaytdsfvhuParams,
-) (Response[Nwvrqwxyaytdsfvhu], error) {
-    return fetchApi[Nwvrqwxyaytdsfvhu](ctx, c, "nwvrqwxyaytdsfvhu", params)
+// GetHjNm returns the "한자명" value.
+func (r *Nwvrqwxyaytdsfvhu) GetHjNm() string {
+    return r.HjNm
 }
 
-// IsValid checks the validity of NwvrqwxyaytdsfvhuParams.
-func (p *NwvrqwxyaytdsfvhuParams) IsValid() bool {
-    return true
+// GetEngNm returns the "영문명칭" value.
+func (r *Nwvrqwxyaytdsfvhu) GetEngNm() string {
+    return r.EngNm
 }
 
-// FetchNwvrqwxyaytdsfvhuBulkJson fetches data from the 국회의원 인적사항 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBthGbnNm returns the "음/양력" value.
+func (r *Nwvrqwxyaytdsfvhu) GetBthGbnNm() string {
+    return r.BthGbnNm
+}
+
+// GetBthDate returns the "생년월일" value.
+func (r *Nwvrqwxyaytdsfvhu) GetBthDate() string {
+    return r.BthDate
+}
+
+// GetJobResNm returns the "직책명" value.
+func (r *Nwvrqwxyaytdsfvhu) GetJobResNm() string {
+    return r.JobResNm
+}
+
+// GetPolyNm returns the "정당명" value.
+func (r *Nwvrqwxyaytdsfvhu) GetPolyNm() string {
+    return r.PolyNm
+}
+
+// GetOrigNm returns the "선거구" value.
+func (r *Nwvrqwxyaytdsfvhu) GetOrigNm() string {
+    return r.OrigNm
+}
+
+// GetElectGbnNm returns the "선거구구분" value.
+func (r *Nwvrqwxyaytdsfvhu) GetElectGbnNm() string {
+    return r.ElectGbnNm
+}
+
+// GetCmitNm returns the "대표 위원회" value.
+func (r *Nwvrqwxyaytdsfvhu) GetCmitNm() string {
+    return r.CmitNm
+}
+
+// GetCmits returns the "소속 위원회 목록" value.
+func (r *Nwvrqwxyaytdsfvhu) GetCmits() string {
+    return r.Cmits
+}
+
+// GetReeleGbnNm returns the "재선" value.
+func (r *Nwvrqwxyaytdsfvhu) GetReeleGbnNm() string {
+    return r.ReeleGbnNm
+}
+
+// GetUnits returns the "당선" value.
+func (r *Nwvrqwxyaytdsfvhu) GetUnits() string {
+    return r.Units
+}
+
+// GetSexGbnNm returns the "성별" value.
+func (r *Nwvrqwxyaytdsfvhu) GetSexGbnNm() string {
+    return r.SexGbnNm
+}
+
+// GetTelNo returns the "전화번호" value.
+func (r *Nwvrqwxyaytdsfvhu) GetTelNo() string {
+    return r.TelNo
+}
+
+// GetEMail returns the "이메일" value.
+func (r *Nwvrqwxyaytdsfvhu) GetEMail() string {
+    return r.EMail
+}
+
+// GetHomepage returns the "홈페이지" value.
+func (r *Nwvrqwxyaytdsfvhu) GetHomepage() string {
+    return r.Homepage
+}
+
+// GetStaff returns the "보좌관" value.
+func (r *Nwvrqwxyaytdsfvhu) GetStaff() string {
+    return r.Staff
+}
+
+// GetSecretary returns the "선임비서관" value.
+func (r *Nwvrqwxyaytdsfvhu) GetSecretary() string {
+    return r.Secretary
+}
+
+// GetSecretary2 returns the "비서관" value.
+func (r *Nwvrqwxyaytdsfvhu) GetSecretary2() string {
+    return r.Secretary2
+}
+
+// GetMonaCd returns the "국회의원코드" value.
+func (r *Nwvrqwxyaytdsfvhu) GetMonaCd() string {
+    return r.MonaCd
+}
+
+// GetMemTitle returns the "약력" value.
+func (r *Nwvrqwxyaytdsfvhu) GetMemTitle() string {
+    return r.MemTitle
+}
+
+// GetAssemAddr returns the "사무실 호실" value.
+func (r *Nwvrqwxyaytdsfvhu) GetAssemAddr() string {
+    return r.AssemAddr
+}
+
+// NwvrqwxyaytdsfvhuBuilder is a builder for 국회의원 인적사항.
+type NwvrqwxyaytdsfvhuBuilder struct {
+    BaseAPIRequester[*NwvrqwxyaytdsfvhuParams, Nwvrqwxyaytdsfvhu]
+}
+
+// Next increments the page index.
+func (b *NwvrqwxyaytdsfvhuBuilder) Next() *NwvrqwxyaytdsfvhuBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NwvrqwxyaytdsfvhuBuilder) PageIndex(index int) *NwvrqwxyaytdsfvhuBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NwvrqwxyaytdsfvhuBuilder) PageSize(size int) *NwvrqwxyaytdsfvhuBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// HgNm sets the 이름 parameter.
+func (b *NwvrqwxyaytdsfvhuBuilder) HgNm(value string) *NwvrqwxyaytdsfvhuBuilder {
+    b.params.HgNm = value
+    return b
+}
+
+// PolyNm sets the 정당명 parameter.
+func (b *NwvrqwxyaytdsfvhuBuilder) PolyNm(value string) *NwvrqwxyaytdsfvhuBuilder {
+    b.params.PolyNm = value
+    return b
+}
+
+// OrigNm sets the 선거구 parameter.
+func (b *NwvrqwxyaytdsfvhuBuilder) OrigNm(value string) *NwvrqwxyaytdsfvhuBuilder {
+    b.params.OrigNm = value
+    return b
+}
+
+// Cmits sets the 소속 위원회 목록 parameter.
+func (b *NwvrqwxyaytdsfvhuBuilder) Cmits(value string) *NwvrqwxyaytdsfvhuBuilder {
+    b.params.Cmits = value
+    return b
+}
+
+// SexGbnNm sets the 성별 parameter.
+func (b *NwvrqwxyaytdsfvhuBuilder) SexGbnNm(value string) *NwvrqwxyaytdsfvhuBuilder {
+    b.params.SexGbnNm = value
+    return b
+}
+
+// MonaCd sets the 국회의원코드 parameter.
+func (b *NwvrqwxyaytdsfvhuBuilder) MonaCd(value string) *NwvrqwxyaytdsfvhuBuilder {
+    b.params.MonaCd = value
+    return b
+}
+
+// Fetch calls the 국회의원 인적사항 API.
+func (b *NwvrqwxyaytdsfvhuBuilder) Fetch(ctx context.Context) (Response[Nwvrqwxyaytdsfvhu], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNwvrqwxyaytdsfvhuBulkJson fetches data from the 국회의원 인적사항 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNwvrqwxyaytdsfvhuBulkJson(
-    ctx context.Context,
-) (Response[Nwvrqwxyaytdsfvhu], error) {
+func (b *NwvrqwxyaytdsfvhuBuilder) FetchBulkJson(ctx context.Context) (Response[Nwvrqwxyaytdsfvhu], error) {
     return fetchBulkJson[Nwvrqwxyaytdsfvhu](
         ctx,
-        c,
+        b.client,
         OWSSC6001134T516707InfId,
         "1",
-        NwvrqwxyaytdsfvhuParams{},
+        *b.params,
     )
+}
+
+// NewNwvrqwxyaytdsfvhuBuilder creates a new NwvrqwxyaytdsfvhuBuilder
+func (c *Client) NewNwvrqwxyaytdsfvhuBuilder() *NwvrqwxyaytdsfvhuBuilder {
+    return &NwvrqwxyaytdsfvhuBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NwvrqwxyaytdsfvhuParams, Nwvrqwxyaytdsfvhu]{
+            client: c,
+            params: &NwvrqwxyaytdsfvhuParams{},
+            apiResKey: "nwvrqwxyaytdsfvhu",
+        },
+    }
 }

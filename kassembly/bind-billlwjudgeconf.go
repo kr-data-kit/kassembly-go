@@ -34,6 +34,18 @@ type BILLLWJUDGECONFParams struct {
     BillId string `query:"BILL_ID" db:"bill_id"`
 }
 
+func (p *BILLLWJUDGECONFParams) Next()               { p.Index += 1 }
+func (p *BILLLWJUDGECONFParams) PageIndex(index int) { p.Index = index }
+func (p *BILLLWJUDGECONFParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes BILLLWJUDGECONFParams as URL query parameters.
+func (p *BILLLWJUDGECONFParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+}
+
 // BILLLWJUDGECONF is a result struct for 의안 법사위 회의정보 조회.
 // API : 의안 법사위 회의정보를 제공합니다.
 type BILLLWJUDGECONF struct {
@@ -57,43 +69,105 @@ type BILLLWJUDGECONF struct {
     LwcmitConfRslt string `json:"LWCMIT_CONF_RSLT" db:"lwcmit_conf_rslt"`
 }
 
-// Encode encodes BILLLWJUDGECONFParams as URL query parameters.
-func (p *BILLLWJUDGECONFParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
+// GetEraco returns the "대수" value.
+func (r *BILLLWJUDGECONF) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchBILLLWJUDGECONF calls the 의안 법사위 회의정보 조회 API.
-func (c *KAssembly) FetchBILLLWJUDGECONF(
-    ctx context.Context,
-    params *BILLLWJUDGECONFParams,
-) (Response[BILLLWJUDGECONF], error) {
-    return fetchApi[BILLLWJUDGECONF](ctx, c, "BILLLWJUDGECONF", params)
+// GetBillId returns the "의안ID" value.
+func (r *BILLLWJUDGECONF) GetBillId() string {
+    return r.BillId
 }
 
-// IsValid checks the validity of BILLLWJUDGECONFParams.
-func (p *BILLLWJUDGECONFParams) IsValid() bool {
-    if p.BillId == "" {
-        return false
-    }
-    return true
+// GetBillNo returns the "의안번호" value.
+func (r *BILLLWJUDGECONF) GetBillNo() string {
+    return r.BillNo
 }
 
-// FetchBILLLWJUDGECONFBulkJson fetches data from the 의안 법사위 회의정보 조회 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBillNm returns the "의안명" value.
+func (r *BILLLWJUDGECONF) GetBillNm() string {
+    return r.BillNm
+}
+
+// GetPpsr returns the "제안자" value.
+func (r *BILLLWJUDGECONF) GetPpsr() string {
+    return r.Ppsr
+}
+
+// GetPpslDt returns the "제안일" value.
+func (r *BILLLWJUDGECONF) GetPpslDt() string {
+    return r.PpslDt
+}
+
+// GetLwcmitConfNm returns the "법사위 회의명" value.
+func (r *BILLLWJUDGECONF) GetLwcmitConfNm() string {
+    return r.LwcmitConfNm
+}
+
+// GetLwcmitConfDt returns the "법사위 회의일" value.
+func (r *BILLLWJUDGECONF) GetLwcmitConfDt() string {
+    return r.LwcmitConfDt
+}
+
+// GetLwcmitConfRslt returns the "법사위 회의결과" value.
+func (r *BILLLWJUDGECONF) GetLwcmitConfRslt() string {
+    return r.LwcmitConfRslt
+}
+
+// BILLLWJUDGECONFBuilder is a builder for 의안 법사위 회의정보 조회.
+type BILLLWJUDGECONFBuilder struct {
+    BaseAPIRequester[*BILLLWJUDGECONFParams, BILLLWJUDGECONF]
+}
+
+// Next increments the page index.
+func (b *BILLLWJUDGECONFBuilder) Next() *BILLLWJUDGECONFBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *BILLLWJUDGECONFBuilder) PageIndex(index int) *BILLLWJUDGECONFBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *BILLLWJUDGECONFBuilder) PageSize(size int) *BILLLWJUDGECONFBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *BILLLWJUDGECONFBuilder) BillId(value string) *BILLLWJUDGECONFBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// Fetch calls the 의안 법사위 회의정보 조회 API.
+func (b *BILLLWJUDGECONFBuilder) Fetch(ctx context.Context) (Response[BILLLWJUDGECONF], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchBILLLWJUDGECONFBulkJson fetches data from the 의안 법사위 회의정보 조회 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchBILLLWJUDGECONFBulkJson(
-    ctx context.Context,
-) (Response[BILLLWJUDGECONF], error) {
+func (b *BILLLWJUDGECONFBuilder) FetchBulkJson(ctx context.Context) (Response[BILLLWJUDGECONF], error) {
     return fetchBulkJson[BILLLWJUDGECONF](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11493InfId,
         "1",
-        BILLLWJUDGECONFParams{},
+        *b.params,
     )
+}
+
+// NewBILLLWJUDGECONFBuilder creates a new BILLLWJUDGECONFBuilder
+func (c *Client) NewBILLLWJUDGECONFBuilder() *BILLLWJUDGECONFBuilder {
+    return &BILLLWJUDGECONFBuilder{
+        BaseAPIRequester: BaseAPIRequester[*BILLLWJUDGECONFParams, BILLLWJUDGECONF]{
+            client: c,
+            params: &BILLLWJUDGECONFParams{},
+            apiResKey: "BILLLWJUDGECONF",
+        },
+    }
 }

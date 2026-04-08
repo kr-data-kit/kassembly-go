@@ -43,6 +43,27 @@ type ALLNAMEMBERParams struct {
     BlngCmitNm string `query:"BLNG_CMIT_NM" db:"blng_cmit_nm"`
 }
 
+func (p *ALLNAMEMBERParams) Next()               { p.Index += 1 }
+func (p *ALLNAMEMBERParams) PageIndex(index int) { p.Index = index }
+func (p *ALLNAMEMBERParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes ALLNAMEMBERParams as URL query parameters.
+func (p *ALLNAMEMBERParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.NaasCd != "" {
+        params.Add("NAAS_CD", p.NaasCd)
+    }
+    if p.NaasNm != "" {
+        params.Add("NAAS_NM", p.NaasNm)
+    }
+    if p.PlptNm != "" {
+        params.Add("PLPT_NM", p.PlptNm)
+    }
+    if p.BlngCmitNm != "" {
+        params.Add("BLNG_CMIT_NM", p.BlngCmitNm)
+    }
+}
+
 // ALLNAMEMBER is a result struct for 국회의원 정보 통합 API.
 // API : 국회의원 정보 통합 API의 정보를 제공합니다.
 type ALLNAMEMBER struct {
@@ -96,49 +117,198 @@ type ALLNAMEMBER struct {
     NaasPic string `json:"NAAS_PIC" db:"naas_pic"`
 }
 
-// Encode encodes ALLNAMEMBERParams as URL query parameters.
-func (p *ALLNAMEMBERParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.NaasCd != "" {
-        params.Add("NAAS_CD", p.NaasCd)
-    }
-    if p.NaasNm != "" {
-        params.Add("NAAS_NM", p.NaasNm)
-    }
-    if p.PlptNm != "" {
-        params.Add("PLPT_NM", p.PlptNm)
-    }
-    if p.BlngCmitNm != "" {
-        params.Add("BLNG_CMIT_NM", p.BlngCmitNm)
-    }
+// GetNaasCd returns the "국회의원코드" value.
+func (r *ALLNAMEMBER) GetNaasCd() string {
+    return r.NaasCd
 }
 
-// FetchALLNAMEMBER calls the 국회의원 정보 통합 API API.
-func (c *KAssembly) FetchALLNAMEMBER(
-    ctx context.Context,
-    params *ALLNAMEMBERParams,
-) (Response[ALLNAMEMBER], error) {
-    return fetchApi[ALLNAMEMBER](ctx, c, "ALLNAMEMBER", params)
+// GetNaasNm returns the "국회의원명" value.
+func (r *ALLNAMEMBER) GetNaasNm() string {
+    return r.NaasNm
 }
 
-// IsValid checks the validity of ALLNAMEMBERParams.
-func (p *ALLNAMEMBERParams) IsValid() bool {
-    return true
+// GetNaasChNm returns the "국회의원한자명" value.
+func (r *ALLNAMEMBER) GetNaasChNm() string {
+    return r.NaasChNm
 }
 
-// FetchALLNAMEMBERBulkJson fetches data from the 국회의원 정보 통합 API API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetNaasEnNm returns the "국회의원영문명" value.
+func (r *ALLNAMEMBER) GetNaasEnNm() string {
+    return r.NaasEnNm
+}
+
+// GetBirdyDivCd returns the "생일구분코드" value.
+func (r *ALLNAMEMBER) GetBirdyDivCd() string {
+    return r.BirdyDivCd
+}
+
+// GetBirdyDt returns the "생일일자" value.
+func (r *ALLNAMEMBER) GetBirdyDt() string {
+    return r.BirdyDt
+}
+
+// GetDtyNm returns the "직책명" value.
+func (r *ALLNAMEMBER) GetDtyNm() string {
+    return r.DtyNm
+}
+
+// GetPlptNm returns the "정당명" value.
+func (r *ALLNAMEMBER) GetPlptNm() string {
+    return r.PlptNm
+}
+
+// GetElecdNm returns the "선거구명" value.
+func (r *ALLNAMEMBER) GetElecdNm() string {
+    return r.ElecdNm
+}
+
+// GetElecdDivNm returns the "선거구구분명" value.
+func (r *ALLNAMEMBER) GetElecdDivNm() string {
+    return r.ElecdDivNm
+}
+
+// GetCmitNm returns the "위원회명" value.
+func (r *ALLNAMEMBER) GetCmitNm() string {
+    return r.CmitNm
+}
+
+// GetBlngCmitNm returns the "소속위원회명" value.
+func (r *ALLNAMEMBER) GetBlngCmitNm() string {
+    return r.BlngCmitNm
+}
+
+// GetRlctDivNm returns the "재선구분명" value.
+func (r *ALLNAMEMBER) GetRlctDivNm() string {
+    return r.RlctDivNm
+}
+
+// GetGteltEraco returns the "당선대수" value.
+func (r *ALLNAMEMBER) GetGteltEraco() string {
+    return r.GteltEraco
+}
+
+// GetNtrDiv returns the "성별" value.
+func (r *ALLNAMEMBER) GetNtrDiv() string {
+    return r.NtrDiv
+}
+
+// GetNaasTelNo returns the "전화번호" value.
+func (r *ALLNAMEMBER) GetNaasTelNo() string {
+    return r.NaasTelNo
+}
+
+// GetNaasEmailAddr returns the "국회의원이메일주소" value.
+func (r *ALLNAMEMBER) GetNaasEmailAddr() string {
+    return r.NaasEmailAddr
+}
+
+// GetNaasHpUrl returns the "국회의원홈페이지URL" value.
+func (r *ALLNAMEMBER) GetNaasHpUrl() string {
+    return r.NaasHpUrl
+}
+
+// GetAideNm returns the "보좌관" value.
+func (r *ALLNAMEMBER) GetAideNm() string {
+    return r.AideNm
+}
+
+// GetChfScrtNm returns the "비서관" value.
+func (r *ALLNAMEMBER) GetChfScrtNm() string {
+    return r.ChfScrtNm
+}
+
+// GetScrtNm returns the "비서" value.
+func (r *ALLNAMEMBER) GetScrtNm() string {
+    return r.ScrtNm
+}
+
+// GetBrfHst returns the "약력" value.
+func (r *ALLNAMEMBER) GetBrfHst() string {
+    return r.BrfHst
+}
+
+// GetOffmRnumNo returns the "사무실 호실" value.
+func (r *ALLNAMEMBER) GetOffmRnumNo() string {
+    return r.OffmRnumNo
+}
+
+// GetNaasPic returns the "국회의원사진" value.
+func (r *ALLNAMEMBER) GetNaasPic() string {
+    return r.NaasPic
+}
+
+// ALLNAMEMBERBuilder is a builder for 국회의원 정보 통합 API.
+type ALLNAMEMBERBuilder struct {
+    BaseAPIRequester[*ALLNAMEMBERParams, ALLNAMEMBER]
+}
+
+// Next increments the page index.
+func (b *ALLNAMEMBERBuilder) Next() *ALLNAMEMBERBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *ALLNAMEMBERBuilder) PageIndex(index int) *ALLNAMEMBERBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *ALLNAMEMBERBuilder) PageSize(size int) *ALLNAMEMBERBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// NaasCd sets the 국회의원코드 parameter.
+func (b *ALLNAMEMBERBuilder) NaasCd(value string) *ALLNAMEMBERBuilder {
+    b.params.NaasCd = value
+    return b
+}
+
+// NaasNm sets the 국회의원명 parameter.
+func (b *ALLNAMEMBERBuilder) NaasNm(value string) *ALLNAMEMBERBuilder {
+    b.params.NaasNm = value
+    return b
+}
+
+// PlptNm sets the 정당명 parameter.
+func (b *ALLNAMEMBERBuilder) PlptNm(value string) *ALLNAMEMBERBuilder {
+    b.params.PlptNm = value
+    return b
+}
+
+// BlngCmitNm sets the 소속위원회명 parameter.
+func (b *ALLNAMEMBERBuilder) BlngCmitNm(value string) *ALLNAMEMBERBuilder {
+    b.params.BlngCmitNm = value
+    return b
+}
+
+// Fetch calls the 국회의원 정보 통합 API API.
+func (b *ALLNAMEMBERBuilder) Fetch(ctx context.Context) (Response[ALLNAMEMBER], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchALLNAMEMBERBulkJson fetches data from the 국회의원 정보 통합 API API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchALLNAMEMBERBulkJson(
-    ctx context.Context,
-) (Response[ALLNAMEMBER], error) {
+func (b *ALLNAMEMBERBuilder) FetchBulkJson(ctx context.Context) (Response[ALLNAMEMBER], error) {
     return fetchBulkJson[ALLNAMEMBER](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11439InfId,
         "1",
-        ALLNAMEMBERParams{},
+        *b.params,
     )
+}
+
+// NewALLNAMEMBERBuilder creates a new ALLNAMEMBERBuilder
+func (c *Client) NewALLNAMEMBERBuilder() *ALLNAMEMBERBuilder {
+    return &ALLNAMEMBERBuilder{
+        BaseAPIRequester: BaseAPIRequester[*ALLNAMEMBERParams, ALLNAMEMBER]{
+            client: c,
+            params: &ALLNAMEMBERParams{},
+            apiResKey: "ALLNAMEMBER",
+        },
+    }
 }

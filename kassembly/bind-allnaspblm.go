@@ -37,6 +37,21 @@ type ALLNASPBLMParams struct {
     MtrTtl string `query:"MTR_TTL" db:"mtr_ttl"`
 }
 
+func (p *ALLNASPBLMParams) Next()               { p.Index += 1 }
+func (p *ALLNASPBLMParams) PageIndex(index int) { p.Index = index }
+func (p *ALLNASPBLMParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes ALLNASPBLMParams as URL query parameters.
+func (p *ALLNASPBLMParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.MtrDiv != "" {
+        params.Add("MTR_DIV", p.MtrDiv)
+    }
+    if p.MtrTtl != "" {
+        params.Add("MTR_TTL", p.MtrTtl)
+    }
+}
+
 // ALLNASPBLM is a result struct for 국회발간물 통합 API.
 // API : 국회발간물 통합 API의 정보를 제공합니다.
 type ALLNASPBLM struct {
@@ -50,43 +65,86 @@ type ALLNASPBLM struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes ALLNASPBLMParams as URL query parameters.
-func (p *ALLNASPBLMParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.MtrDiv != "" {
-        params.Add("MTR_DIV", p.MtrDiv)
-    }
-    if p.MtrTtl != "" {
-        params.Add("MTR_TTL", p.MtrTtl)
-    }
+// GetMtrDiv returns the "발간자료구분" value.
+func (r *ALLNASPBLM) GetMtrDiv() string {
+    return r.MtrDiv
 }
 
-// FetchALLNASPBLM calls the 국회발간물 통합 API API.
-func (c *KAssembly) FetchALLNASPBLM(
-    ctx context.Context,
-    params *ALLNASPBLMParams,
-) (Response[ALLNASPBLM], error) {
-    return fetchApi[ALLNASPBLM](ctx, c, "ALLNASPBLM", params)
+// GetMtrTtl returns the "발간자료제목" value.
+func (r *ALLNASPBLM) GetMtrTtl() string {
+    return r.MtrTtl
 }
 
-// IsValid checks the validity of ALLNASPBLMParams.
-func (p *ALLNASPBLMParams) IsValid() bool {
-    return true
+// GetWrtDt returns the "작성일" value.
+func (r *ALLNASPBLM) GetWrtDt() string {
+    return r.WrtDt
 }
 
-// FetchALLNASPBLMBulkJson fetches data from the 국회발간물 통합 API API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetLinkUrl returns the "링크URL" value.
+func (r *ALLNASPBLM) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// ALLNASPBLMBuilder is a builder for 국회발간물 통합 API.
+type ALLNASPBLMBuilder struct {
+    BaseAPIRequester[*ALLNASPBLMParams, ALLNASPBLM]
+}
+
+// Next increments the page index.
+func (b *ALLNASPBLMBuilder) Next() *ALLNASPBLMBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *ALLNASPBLMBuilder) PageIndex(index int) *ALLNASPBLMBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *ALLNASPBLMBuilder) PageSize(size int) *ALLNASPBLMBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// MtrDiv sets the 발간자료구분 parameter.
+func (b *ALLNASPBLMBuilder) MtrDiv(value string) *ALLNASPBLMBuilder {
+    b.params.MtrDiv = value
+    return b
+}
+
+// MtrTtl sets the 발간자료제목 parameter.
+func (b *ALLNASPBLMBuilder) MtrTtl(value string) *ALLNASPBLMBuilder {
+    b.params.MtrTtl = value
+    return b
+}
+
+// Fetch calls the 국회발간물 통합 API API.
+func (b *ALLNASPBLMBuilder) Fetch(ctx context.Context) (Response[ALLNASPBLM], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchALLNASPBLMBulkJson fetches data from the 국회발간물 통합 API API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchALLNASPBLMBulkJson(
-    ctx context.Context,
-) (Response[ALLNASPBLM], error) {
+func (b *ALLNASPBLMBuilder) FetchBulkJson(ctx context.Context) (Response[ALLNASPBLM], error) {
     return fetchBulkJson[ALLNASPBLM](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11441InfId,
         "1",
-        ALLNASPBLMParams{},
+        *b.params,
     )
+}
+
+// NewALLNASPBLMBuilder creates a new ALLNASPBLMBuilder
+func (c *Client) NewALLNASPBLMBuilder() *ALLNASPBLMBuilder {
+    return &ALLNASPBLMBuilder{
+        BaseAPIRequester: BaseAPIRequester[*ALLNASPBLMParams, ALLNASPBLM]{
+            client: c,
+            params: &ALLNASPBLMParams{},
+            apiResKey: "ALLNASPBLM",
+        },
+    }
 }

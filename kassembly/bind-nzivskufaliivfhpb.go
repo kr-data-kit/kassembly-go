@@ -34,6 +34,18 @@ type NzivskufaliivfhpbParams struct {
     Eraco string `query:"ERACO" db:"eraco"`
 }
 
+func (p *NzivskufaliivfhpbParams) Next()               { p.Index += 1 }
+func (p *NzivskufaliivfhpbParams) PageIndex(index int) { p.Index = index }
+func (p *NzivskufaliivfhpbParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NzivskufaliivfhpbParams as URL query parameters.
+func (p *NzivskufaliivfhpbParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+}
+
 // Nzivskufaliivfhpb is a result struct for 역대 의안 통계.
 // API : 제헌국회부터 현재까지 역대 국회 의안 관련 통계 정보를 제공합니다. 
 type Nzivskufaliivfhpb struct {
@@ -65,40 +77,105 @@ type Nzivskufaliivfhpb struct {
     TermExprDsu string `json:"TERM_EXPR_DSU" db:"term_expr_dsu"`
 }
 
-// Encode encodes NzivskufaliivfhpbParams as URL query parameters.
-func (p *NzivskufaliivfhpbParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
+// GetEraco returns the "대수" value.
+func (r *Nzivskufaliivfhpb) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchNzivskufaliivfhpb calls the 역대 의안 통계 API.
-func (c *KAssembly) FetchNzivskufaliivfhpb(
-    ctx context.Context,
-    params *NzivskufaliivfhpbParams,
-) (Response[Nzivskufaliivfhpb], error) {
-    return fetchApi[Nzivskufaliivfhpb](ctx, c, "nzivskufaliivfhpb", params)
+// GetSbm returns the "제출" value.
+func (r *Nzivskufaliivfhpb) GetSbm() string {
+    return r.Sbm
 }
 
-// IsValid checks the validity of NzivskufaliivfhpbParams.
-func (p *NzivskufaliivfhpbParams) IsValid() bool {
-    return true
+// GetDealCnPssg returns the "가결" value.
+func (r *Nzivskufaliivfhpb) GetDealCnPssg() string {
+    return r.DealCnPssg
 }
 
-// FetchNzivskufaliivfhpbBulkJson fetches data from the 역대 의안 통계 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDealCnRjctn returns the "부결" value.
+func (r *Nzivskufaliivfhpb) GetDealCnRjctn() string {
+    return r.DealCnRjctn
+}
+
+// GetDealCnDsu returns the "폐기" value.
+func (r *Nzivskufaliivfhpb) GetDealCnDsu() string {
+    return r.DealCnDsu
+}
+
+// GetDealCnWthd returns the "철회" value.
+func (r *Nzivskufaliivfhpb) GetDealCnWthd() string {
+    return r.DealCnWthd
+}
+
+// GetDealCnGvb returns the "반려" value.
+func (r *Nzivskufaliivfhpb) GetDealCnGvb() string {
+    return r.DealCnGvb
+}
+
+// GetDealCnRsvt returns the "보류" value.
+func (r *Nzivskufaliivfhpb) GetDealCnRsvt() string {
+    return r.DealCnRsvt
+}
+
+// GetTermExprDsu returns the "임기만료폐기" value.
+func (r *Nzivskufaliivfhpb) GetTermExprDsu() string {
+    return r.TermExprDsu
+}
+
+// NzivskufaliivfhpbBuilder is a builder for 역대 의안 통계.
+type NzivskufaliivfhpbBuilder struct {
+    BaseAPIRequester[*NzivskufaliivfhpbParams, Nzivskufaliivfhpb]
+}
+
+// Next increments the page index.
+func (b *NzivskufaliivfhpbBuilder) Next() *NzivskufaliivfhpbBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NzivskufaliivfhpbBuilder) PageIndex(index int) *NzivskufaliivfhpbBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NzivskufaliivfhpbBuilder) PageSize(size int) *NzivskufaliivfhpbBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *NzivskufaliivfhpbBuilder) Eraco(value string) *NzivskufaliivfhpbBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// Fetch calls the 역대 의안 통계 API.
+func (b *NzivskufaliivfhpbBuilder) Fetch(ctx context.Context) (Response[Nzivskufaliivfhpb], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNzivskufaliivfhpbBulkJson fetches data from the 역대 의안 통계 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNzivskufaliivfhpbBulkJson(
-    ctx context.Context,
-) (Response[Nzivskufaliivfhpb], error) {
+func (b *NzivskufaliivfhpbBuilder) FetchBulkJson(ctx context.Context) (Response[Nzivskufaliivfhpb], error) {
     return fetchBulkJson[Nzivskufaliivfhpb](
         ctx,
-        c,
+        b.client,
         OKAPKX000929X915616InfId,
         "1",
-        NzivskufaliivfhpbParams{},
+        *b.params,
     )
+}
+
+// NewNzivskufaliivfhpbBuilder creates a new NzivskufaliivfhpbBuilder
+func (c *Client) NewNzivskufaliivfhpbBuilder() *NzivskufaliivfhpbBuilder {
+    return &NzivskufaliivfhpbBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NzivskufaliivfhpbParams, Nzivskufaliivfhpb]{
+            client: c,
+            params: &NzivskufaliivfhpbParams{},
+            apiResKey: "nzivskufaliivfhpb",
+        },
+    }
 }

@@ -34,6 +34,18 @@ type BUDGETJUDGECONFParams struct {
     BillId string `query:"BILL_ID" db:"bill_id"`
 }
 
+func (p *BUDGETJUDGECONFParams) Next()               { p.Index += 1 }
+func (p *BUDGETJUDGECONFParams) PageIndex(index int) { p.Index = index }
+func (p *BUDGETJUDGECONFParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes BUDGETJUDGECONFParams as URL query parameters.
+func (p *BUDGETJUDGECONFParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+}
+
 // BUDGETJUDGECONF is a result struct for 예결산 종합심사 회의정보 조회.
 // API : 예결산 종합심사 회의정보를 제공합니다.
 type BUDGETJUDGECONF struct {
@@ -57,43 +69,105 @@ type BUDGETJUDGECONF struct {
     Eraco string `json:"ERACO" db:"eraco"`
 }
 
-// Encode encodes BUDGETJUDGECONFParams as URL query parameters.
-func (p *BUDGETJUDGECONFParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
+// GetBdgConfRslt returns the "종합심사 회의결과" value.
+func (r *BUDGETJUDGECONF) GetBdgConfRslt() string {
+    return r.BdgConfRslt
 }
 
-// FetchBUDGETJUDGECONF calls the 예결산 종합심사 회의정보 조회 API.
-func (c *KAssembly) FetchBUDGETJUDGECONF(
-    ctx context.Context,
-    params *BUDGETJUDGECONFParams,
-) (Response[BUDGETJUDGECONF], error) {
-    return fetchApi[BUDGETJUDGECONF](ctx, c, "BUDGETJUDGECONF", params)
+// GetBdgConfDt returns the "종합심사 회의일" value.
+func (r *BUDGETJUDGECONF) GetBdgConfDt() string {
+    return r.BdgConfDt
 }
 
-// IsValid checks the validity of BUDGETJUDGECONFParams.
-func (p *BUDGETJUDGECONFParams) IsValid() bool {
-    if p.BillId == "" {
-        return false
-    }
-    return true
+// GetBdgConfNm returns the "종합심사 회의명" value.
+func (r *BUDGETJUDGECONF) GetBdgConfNm() string {
+    return r.BdgConfNm
 }
 
-// FetchBUDGETJUDGECONFBulkJson fetches data from the 예결산 종합심사 회의정보 조회 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetPpslDt returns the "제안일" value.
+func (r *BUDGETJUDGECONF) GetPpslDt() string {
+    return r.PpslDt
+}
+
+// GetPpsr returns the "제안자" value.
+func (r *BUDGETJUDGECONF) GetPpsr() string {
+    return r.Ppsr
+}
+
+// GetBillNm returns the "의안명" value.
+func (r *BUDGETJUDGECONF) GetBillNm() string {
+    return r.BillNm
+}
+
+// GetBillNo returns the "의안번호" value.
+func (r *BUDGETJUDGECONF) GetBillNo() string {
+    return r.BillNo
+}
+
+// GetBillId returns the "의안ID" value.
+func (r *BUDGETJUDGECONF) GetBillId() string {
+    return r.BillId
+}
+
+// GetEraco returns the "대수" value.
+func (r *BUDGETJUDGECONF) GetEraco() string {
+    return r.Eraco
+}
+
+// BUDGETJUDGECONFBuilder is a builder for 예결산 종합심사 회의정보 조회.
+type BUDGETJUDGECONFBuilder struct {
+    BaseAPIRequester[*BUDGETJUDGECONFParams, BUDGETJUDGECONF]
+}
+
+// Next increments the page index.
+func (b *BUDGETJUDGECONFBuilder) Next() *BUDGETJUDGECONFBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *BUDGETJUDGECONFBuilder) PageIndex(index int) *BUDGETJUDGECONFBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *BUDGETJUDGECONFBuilder) PageSize(size int) *BUDGETJUDGECONFBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *BUDGETJUDGECONFBuilder) BillId(value string) *BUDGETJUDGECONFBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// Fetch calls the 예결산 종합심사 회의정보 조회 API.
+func (b *BUDGETJUDGECONFBuilder) Fetch(ctx context.Context) (Response[BUDGETJUDGECONF], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchBUDGETJUDGECONFBulkJson fetches data from the 예결산 종합심사 회의정보 조회 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchBUDGETJUDGECONFBulkJson(
-    ctx context.Context,
-) (Response[BUDGETJUDGECONF], error) {
+func (b *BUDGETJUDGECONFBuilder) FetchBulkJson(ctx context.Context) (Response[BUDGETJUDGECONF], error) {
     return fetchBulkJson[BUDGETJUDGECONF](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11495InfId,
         "1",
-        BUDGETJUDGECONFParams{},
+        *b.params,
     )
+}
+
+// NewBUDGETJUDGECONFBuilder creates a new BUDGETJUDGECONFBuilder
+func (c *Client) NewBUDGETJUDGECONFBuilder() *BUDGETJUDGECONFBuilder {
+    return &BUDGETJUDGECONFBuilder{
+        BaseAPIRequester: BaseAPIRequester[*BUDGETJUDGECONFParams, BUDGETJUDGECONF]{
+            client: c,
+            params: &BUDGETJUDGECONFParams{},
+            apiResKey: "BUDGETJUDGECONF",
+        },
+    }
 }

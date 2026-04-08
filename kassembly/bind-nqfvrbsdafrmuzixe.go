@@ -64,36 +64,9 @@ type NqfvrbsdafrmuzixeParams struct {
     CommitteeId string `query:"COMMITTEE_ID" db:"committee_id"`
 }
 
-// Nqfvrbsdafrmuzixe is a result struct for 날짜별 의정활동.
-// API : 날짜별 법률안, 예산안, 결산, 기타 의안에 대한 의정 활동 정보를 제공합니다. 
-type Nqfvrbsdafrmuzixe struct {
-    // Seq : 순번
-    Seq string `json:"SEQ" db:"seq"`
-    // Dt : 일자
-    Dt string `json:"DT" db:"dt"`
-    // BillKind : 의안구분
-    BillKind string `json:"BILL_KIND" db:"bill_kind"`
-    // Age : 대수
-    Age string `json:"AGE" db:"age"`
-    // BillNo : 의안번호
-    BillNo string `json:"BILL_NO" db:"bill_no"`
-    // BillNm : 의안명
-    BillNm string `json:"BILL_NM" db:"bill_nm"`
-    // Stage : 단계
-    Stage string `json:"STAGE" db:"stage"`
-    // DtlStage : 세부단계
-    DtlStage string `json:"DTL_STAGE" db:"dtl_stage"`
-    // Committee : 소관위원회
-    Committee string `json:"COMMITTEE" db:"committee"`
-    // ActStatus : 활동상태
-    ActStatus string `json:"ACT_STATUS" db:"act_status"`
-    // BillId : 의안ID
-    BillId string `json:"BILL_ID" db:"bill_id"`
-    // LinkUrl : 링크URL
-    LinkUrl string `json:"LINK_URL" db:"link_url"`
-    // CommitteeId : 소관위원회ID
-    CommitteeId string `json:"COMMITTEE_ID" db:"committee_id"`
-}
+func (p *NqfvrbsdafrmuzixeParams) Next()               { p.Index += 1 }
+func (p *NqfvrbsdafrmuzixeParams) PageIndex(index int) { p.Index = index }
+func (p *NqfvrbsdafrmuzixeParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NqfvrbsdafrmuzixeParams as URL query parameters.
 func (p *NqfvrbsdafrmuzixeParams) Encode(params *url.Values) {
@@ -133,38 +106,216 @@ func (p *NqfvrbsdafrmuzixeParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNqfvrbsdafrmuzixe calls the 날짜별 의정활동 API.
-func (c *KAssembly) FetchNqfvrbsdafrmuzixe(
-    ctx context.Context,
-    params *NqfvrbsdafrmuzixeParams,
-) (Response[Nqfvrbsdafrmuzixe], error) {
-    return fetchApi[Nqfvrbsdafrmuzixe](ctx, c, "nqfvrbsdafrmuzixe", params)
+// Nqfvrbsdafrmuzixe is a result struct for 날짜별 의정활동.
+// API : 날짜별 법률안, 예산안, 결산, 기타 의안에 대한 의정 활동 정보를 제공합니다. 
+type Nqfvrbsdafrmuzixe struct {
+    // Seq : 순번
+    Seq string `json:"SEQ" db:"seq"`
+    // Dt : 일자
+    Dt string `json:"DT" db:"dt"`
+    // BillKind : 의안구분
+    BillKind string `json:"BILL_KIND" db:"bill_kind"`
+    // Age : 대수
+    Age string `json:"AGE" db:"age"`
+    // BillNo : 의안번호
+    BillNo string `json:"BILL_NO" db:"bill_no"`
+    // BillNm : 의안명
+    BillNm string `json:"BILL_NM" db:"bill_nm"`
+    // Stage : 단계
+    Stage string `json:"STAGE" db:"stage"`
+    // DtlStage : 세부단계
+    DtlStage string `json:"DTL_STAGE" db:"dtl_stage"`
+    // Committee : 소관위원회
+    Committee string `json:"COMMITTEE" db:"committee"`
+    // ActStatus : 활동상태
+    ActStatus string `json:"ACT_STATUS" db:"act_status"`
+    // BillId : 의안ID
+    BillId string `json:"BILL_ID" db:"bill_id"`
+    // LinkUrl : 링크URL
+    LinkUrl string `json:"LINK_URL" db:"link_url"`
+    // CommitteeId : 소관위원회ID
+    CommitteeId string `json:"COMMITTEE_ID" db:"committee_id"`
 }
 
-// IsValid checks the validity of NqfvrbsdafrmuzixeParams.
-func (p *NqfvrbsdafrmuzixeParams) IsValid() bool {
-    if p.Dt == "" {
-        return false
-    }
-    if p.Age == "" {
-        return false
-    }
-    return true
+// GetSeq returns the "순번" value.
+func (r *Nqfvrbsdafrmuzixe) GetSeq() string {
+    return r.Seq
 }
 
-// FetchNqfvrbsdafrmuzixeBulkJson fetches data from the 날짜별 의정활동 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDt returns the "일자" value.
+func (r *Nqfvrbsdafrmuzixe) GetDt() string {
+    return r.Dt
+}
+
+// GetBillKind returns the "의안구분" value.
+func (r *Nqfvrbsdafrmuzixe) GetBillKind() string {
+    return r.BillKind
+}
+
+// GetAge returns the "대수" value.
+func (r *Nqfvrbsdafrmuzixe) GetAge() string {
+    return r.Age
+}
+
+// GetBillNo returns the "의안번호" value.
+func (r *Nqfvrbsdafrmuzixe) GetBillNo() string {
+    return r.BillNo
+}
+
+// GetBillNm returns the "의안명" value.
+func (r *Nqfvrbsdafrmuzixe) GetBillNm() string {
+    return r.BillNm
+}
+
+// GetStage returns the "단계" value.
+func (r *Nqfvrbsdafrmuzixe) GetStage() string {
+    return r.Stage
+}
+
+// GetDtlStage returns the "세부단계" value.
+func (r *Nqfvrbsdafrmuzixe) GetDtlStage() string {
+    return r.DtlStage
+}
+
+// GetCommittee returns the "소관위원회" value.
+func (r *Nqfvrbsdafrmuzixe) GetCommittee() string {
+    return r.Committee
+}
+
+// GetActStatus returns the "활동상태" value.
+func (r *Nqfvrbsdafrmuzixe) GetActStatus() string {
+    return r.ActStatus
+}
+
+// GetBillId returns the "의안ID" value.
+func (r *Nqfvrbsdafrmuzixe) GetBillId() string {
+    return r.BillId
+}
+
+// GetLinkUrl returns the "링크URL" value.
+func (r *Nqfvrbsdafrmuzixe) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// GetCommitteeId returns the "소관위원회ID" value.
+func (r *Nqfvrbsdafrmuzixe) GetCommitteeId() string {
+    return r.CommitteeId
+}
+
+// NqfvrbsdafrmuzixeBuilder is a builder for 날짜별 의정활동.
+type NqfvrbsdafrmuzixeBuilder struct {
+    BaseAPIRequester[*NqfvrbsdafrmuzixeParams, Nqfvrbsdafrmuzixe]
+}
+
+// Next increments the page index.
+func (b *NqfvrbsdafrmuzixeBuilder) Next() *NqfvrbsdafrmuzixeBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NqfvrbsdafrmuzixeBuilder) PageIndex(index int) *NqfvrbsdafrmuzixeBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NqfvrbsdafrmuzixeBuilder) PageSize(size int) *NqfvrbsdafrmuzixeBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Dt sets the 일자 parameter.
+func (b *NqfvrbsdafrmuzixeBuilder) Dt(value string) *NqfvrbsdafrmuzixeBuilder {
+    b.params.Dt = value
+    return b
+}
+
+// BillKind sets the 의안구분 parameter.
+func (b *NqfvrbsdafrmuzixeBuilder) BillKind(value string) *NqfvrbsdafrmuzixeBuilder {
+    b.params.BillKind = value
+    return b
+}
+
+// Age sets the 대수 parameter.
+func (b *NqfvrbsdafrmuzixeBuilder) Age(value string) *NqfvrbsdafrmuzixeBuilder {
+    b.params.Age = value
+    return b
+}
+
+// BillNo sets the 의안번호 parameter.
+func (b *NqfvrbsdafrmuzixeBuilder) BillNo(value string) *NqfvrbsdafrmuzixeBuilder {
+    b.params.BillNo = value
+    return b
+}
+
+// BillNm sets the 의안명 parameter.
+func (b *NqfvrbsdafrmuzixeBuilder) BillNm(value string) *NqfvrbsdafrmuzixeBuilder {
+    b.params.BillNm = value
+    return b
+}
+
+// Stage sets the 단계 parameter.
+func (b *NqfvrbsdafrmuzixeBuilder) Stage(value string) *NqfvrbsdafrmuzixeBuilder {
+    b.params.Stage = value
+    return b
+}
+
+// DtlStage sets the 세부단계 parameter.
+func (b *NqfvrbsdafrmuzixeBuilder) DtlStage(value string) *NqfvrbsdafrmuzixeBuilder {
+    b.params.DtlStage = value
+    return b
+}
+
+// Committee sets the 소관위원회 parameter.
+func (b *NqfvrbsdafrmuzixeBuilder) Committee(value string) *NqfvrbsdafrmuzixeBuilder {
+    b.params.Committee = value
+    return b
+}
+
+// ActStatus sets the 활동상태 parameter.
+func (b *NqfvrbsdafrmuzixeBuilder) ActStatus(value string) *NqfvrbsdafrmuzixeBuilder {
+    b.params.ActStatus = value
+    return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *NqfvrbsdafrmuzixeBuilder) BillId(value string) *NqfvrbsdafrmuzixeBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// CommitteeId sets the 소관위원회ID parameter.
+func (b *NqfvrbsdafrmuzixeBuilder) CommitteeId(value string) *NqfvrbsdafrmuzixeBuilder {
+    b.params.CommitteeId = value
+    return b
+}
+
+// Fetch calls the 날짜별 의정활동 API.
+func (b *NqfvrbsdafrmuzixeBuilder) Fetch(ctx context.Context) (Response[Nqfvrbsdafrmuzixe], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNqfvrbsdafrmuzixeBulkJson fetches data from the 날짜별 의정활동 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNqfvrbsdafrmuzixeBulkJson(
-    ctx context.Context,
-) (Response[Nqfvrbsdafrmuzixe], error) {
+func (b *NqfvrbsdafrmuzixeBuilder) FetchBulkJson(ctx context.Context) (Response[Nqfvrbsdafrmuzixe], error) {
     return fetchBulkJson[Nqfvrbsdafrmuzixe](
         ctx,
-        c,
+        b.client,
         O8U5BW001076JT16522InfId,
         "1",
-        NqfvrbsdafrmuzixeParams{},
+        *b.params,
     )
+}
+
+// NewNqfvrbsdafrmuzixeBuilder creates a new NqfvrbsdafrmuzixeBuilder
+func (c *Client) NewNqfvrbsdafrmuzixeBuilder() *NqfvrbsdafrmuzixeBuilder {
+    return &NqfvrbsdafrmuzixeBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NqfvrbsdafrmuzixeParams, Nqfvrbsdafrmuzixe]{
+            client: c,
+            params: &NqfvrbsdafrmuzixeParams{},
+            apiResKey: "nqfvrbsdafrmuzixe",
+        },
+    }
 }

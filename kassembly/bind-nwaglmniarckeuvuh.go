@@ -37,6 +37,24 @@ type NwaglmniarckeuvuhParams struct {
     CtrMth string `query:"CTR_MTH" db:"ctr_mth"`
 }
 
+func (p *NwaglmniarckeuvuhParams) Next()               { p.Index += 1 }
+func (p *NwaglmniarckeuvuhParams) PageIndex(index int) { p.Index = index }
+func (p *NwaglmniarckeuvuhParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NwaglmniarckeuvuhParams as URL query parameters.
+func (p *NwaglmniarckeuvuhParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.CtrNm != "" {
+        params.Add("CTR_NM", p.CtrNm)
+    }
+    if p.CtrOjNm != "" {
+        params.Add("CTR_OJ_NM", p.CtrOjNm)
+    }
+    if p.CtrMth != "" {
+        params.Add("CTR_MTH", p.CtrMth)
+    }
+}
+
 // Nwaglmniarckeuvuh is a result struct for 국회사무처 1억원 이상 계약 현황.
 // API : 국회사무처 1억원 이상 공사·물품 용역 계약현황 정보를 제공합니다. 
 type Nwaglmniarckeuvuh struct {
@@ -53,46 +71,97 @@ type Nwaglmniarckeuvuh struct {
     CtrMth string `json:"CTR_MTH" db:"ctr_mth"`
 }
 
-// Encode encodes NwaglmniarckeuvuhParams as URL query parameters.
-func (p *NwaglmniarckeuvuhParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.CtrNm != "" {
-        params.Add("CTR_NM", p.CtrNm)
-    }
-    if p.CtrOjNm != "" {
-        params.Add("CTR_OJ_NM", p.CtrOjNm)
-    }
-    if p.CtrMth != "" {
-        params.Add("CTR_MTH", p.CtrMth)
-    }
+// GetCtrRdt returns the "계약일자" value.
+func (r *Nwaglmniarckeuvuh) GetCtrRdt() string {
+    return r.CtrRdt
 }
 
-// FetchNwaglmniarckeuvuh calls the 국회사무처 1억원 이상 계약 현황 API.
-func (c *KAssembly) FetchNwaglmniarckeuvuh(
-    ctx context.Context,
-    params *NwaglmniarckeuvuhParams,
-) (Response[Nwaglmniarckeuvuh], error) {
-    return fetchApi[Nwaglmniarckeuvuh](ctx, c, "nwaglmniarckeuvuh", params)
+// GetCtrNm returns the "계약건명" value.
+func (r *Nwaglmniarckeuvuh) GetCtrNm() string {
+    return r.CtrNm
 }
 
-// IsValid checks the validity of NwaglmniarckeuvuhParams.
-func (p *NwaglmniarckeuvuhParams) IsValid() bool {
-    return true
+// GetCtrAmt returns the "계약금액" value.
+func (r *Nwaglmniarckeuvuh) GetCtrAmt() string {
+    return r.CtrAmt
 }
 
-// FetchNwaglmniarckeuvuhBulkJson fetches data from the 국회사무처 1억원 이상 계약 현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetCtrOjNm returns the "계약상대자" value.
+func (r *Nwaglmniarckeuvuh) GetCtrOjNm() string {
+    return r.CtrOjNm
+}
+
+// GetCtrMth returns the "계약방법" value.
+func (r *Nwaglmniarckeuvuh) GetCtrMth() string {
+    return r.CtrMth
+}
+
+// NwaglmniarckeuvuhBuilder is a builder for 국회사무처 1억원 이상 계약 현황.
+type NwaglmniarckeuvuhBuilder struct {
+    BaseAPIRequester[*NwaglmniarckeuvuhParams, Nwaglmniarckeuvuh]
+}
+
+// Next increments the page index.
+func (b *NwaglmniarckeuvuhBuilder) Next() *NwaglmniarckeuvuhBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NwaglmniarckeuvuhBuilder) PageIndex(index int) *NwaglmniarckeuvuhBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NwaglmniarckeuvuhBuilder) PageSize(size int) *NwaglmniarckeuvuhBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// CtrNm sets the 계약건명 parameter.
+func (b *NwaglmniarckeuvuhBuilder) CtrNm(value string) *NwaglmniarckeuvuhBuilder {
+    b.params.CtrNm = value
+    return b
+}
+
+// CtrOjNm sets the 계약상대자 parameter.
+func (b *NwaglmniarckeuvuhBuilder) CtrOjNm(value string) *NwaglmniarckeuvuhBuilder {
+    b.params.CtrOjNm = value
+    return b
+}
+
+// CtrMth sets the 계약방법 parameter.
+func (b *NwaglmniarckeuvuhBuilder) CtrMth(value string) *NwaglmniarckeuvuhBuilder {
+    b.params.CtrMth = value
+    return b
+}
+
+// Fetch calls the 국회사무처 1억원 이상 계약 현황 API.
+func (b *NwaglmniarckeuvuhBuilder) Fetch(ctx context.Context) (Response[Nwaglmniarckeuvuh], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNwaglmniarckeuvuhBulkJson fetches data from the 국회사무처 1억원 이상 계약 현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNwaglmniarckeuvuhBulkJson(
-    ctx context.Context,
-) (Response[Nwaglmniarckeuvuh], error) {
+func (b *NwaglmniarckeuvuhBuilder) FetchBulkJson(ctx context.Context) (Response[Nwaglmniarckeuvuh], error) {
     return fetchBulkJson[Nwaglmniarckeuvuh](
         ctx,
-        c,
+        b.client,
         O2PLAU000882CD18776InfId,
         "1",
-        NwaglmniarckeuvuhParams{},
+        *b.params,
     )
+}
+
+// NewNwaglmniarckeuvuhBuilder creates a new NwaglmniarckeuvuhBuilder
+func (c *Client) NewNwaglmniarckeuvuhBuilder() *NwaglmniarckeuvuhBuilder {
+    return &NwaglmniarckeuvuhBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NwaglmniarckeuvuhParams, Nwaglmniarckeuvuh]{
+            client: c,
+            params: &NwaglmniarckeuvuhParams{},
+            apiResKey: "nwaglmniarckeuvuh",
+        },
+    }
 }

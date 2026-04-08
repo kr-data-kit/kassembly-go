@@ -38,6 +38,24 @@ type NwutmjsuayhwupoxcParams struct {
     JbtpNm string `query:"JBTP_NM" db:"jbtp_nm"`
 }
 
+func (p *NwutmjsuayhwupoxcParams) Next()               { p.Index += 1 }
+func (p *NwutmjsuayhwupoxcParams) PageIndex(index int) { p.Index = index }
+func (p *NwutmjsuayhwupoxcParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NwutmjsuayhwupoxcParams as URL query parameters.
+func (p *NwutmjsuayhwupoxcParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Yr != "" {
+        params.Add("YR", p.Yr)
+    }
+    if p.JgrdNm != "" {
+        params.Add("JGRD_NM", p.JgrdNm)
+    }
+    if p.JbtpNm != "" {
+        params.Add("JBTP_NM", p.JbtpNm)
+    }
+}
+
 // Nwutmjsuayhwupoxc is a result struct for 국회채용_종합현황.
 // API : 국회 채용과 관련된 년도별, 직급별 채용인원 및 경쟁률 정보를 제공합니다. 
 type Nwutmjsuayhwupoxc struct {
@@ -54,46 +72,97 @@ type Nwutmjsuayhwupoxc struct {
     CmptRt string `json:"CMPT_RT" db:"cmpt_rt"`
 }
 
-// Encode encodes NwutmjsuayhwupoxcParams as URL query parameters.
-func (p *NwutmjsuayhwupoxcParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Yr != "" {
-        params.Add("YR", p.Yr)
-    }
-    if p.JgrdNm != "" {
-        params.Add("JGRD_NM", p.JgrdNm)
-    }
-    if p.JbtpNm != "" {
-        params.Add("JBTP_NM", p.JbtpNm)
-    }
+// GetYr returns the "연도" value.
+func (r *Nwutmjsuayhwupoxc) GetYr() string {
+    return r.Yr
 }
 
-// FetchNwutmjsuayhwupoxc calls the 국회채용_종합현황 API.
-func (c *KAssembly) FetchNwutmjsuayhwupoxc(
-    ctx context.Context,
-    params *NwutmjsuayhwupoxcParams,
-) (Response[Nwutmjsuayhwupoxc], error) {
-    return fetchApi[Nwutmjsuayhwupoxc](ctx, c, "nwutmjsuayhwupoxc", params)
+// GetJgrdNm returns the "직급" value.
+func (r *Nwutmjsuayhwupoxc) GetJgrdNm() string {
+    return r.JgrdNm
 }
 
-// IsValid checks the validity of NwutmjsuayhwupoxcParams.
-func (p *NwutmjsuayhwupoxcParams) IsValid() bool {
-    return true
+// GetJbtpNm returns the "직류" value.
+func (r *Nwutmjsuayhwupoxc) GetJbtpNm() string {
+    return r.JbtpNm
 }
 
-// FetchNwutmjsuayhwupoxcBulkJson fetches data from the 국회채용_종합현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetAdptNop returns the "채용인원" value.
+func (r *Nwutmjsuayhwupoxc) GetAdptNop() string {
+    return r.AdptNop
+}
+
+// GetCmptRt returns the "경쟁률" value.
+func (r *Nwutmjsuayhwupoxc) GetCmptRt() string {
+    return r.CmptRt
+}
+
+// NwutmjsuayhwupoxcBuilder is a builder for 국회채용_종합현황.
+type NwutmjsuayhwupoxcBuilder struct {
+    BaseAPIRequester[*NwutmjsuayhwupoxcParams, Nwutmjsuayhwupoxc]
+}
+
+// Next increments the page index.
+func (b *NwutmjsuayhwupoxcBuilder) Next() *NwutmjsuayhwupoxcBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NwutmjsuayhwupoxcBuilder) PageIndex(index int) *NwutmjsuayhwupoxcBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NwutmjsuayhwupoxcBuilder) PageSize(size int) *NwutmjsuayhwupoxcBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Yr sets the 연도 parameter.
+func (b *NwutmjsuayhwupoxcBuilder) Yr(value string) *NwutmjsuayhwupoxcBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// JgrdNm sets the 직급 parameter.
+func (b *NwutmjsuayhwupoxcBuilder) JgrdNm(value string) *NwutmjsuayhwupoxcBuilder {
+    b.params.JgrdNm = value
+    return b
+}
+
+// JbtpNm sets the 직류 parameter.
+func (b *NwutmjsuayhwupoxcBuilder) JbtpNm(value string) *NwutmjsuayhwupoxcBuilder {
+    b.params.JbtpNm = value
+    return b
+}
+
+// Fetch calls the 국회채용_종합현황 API.
+func (b *NwutmjsuayhwupoxcBuilder) Fetch(ctx context.Context) (Response[Nwutmjsuayhwupoxc], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNwutmjsuayhwupoxcBulkJson fetches data from the 국회채용_종합현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNwutmjsuayhwupoxcBulkJson(
-    ctx context.Context,
-) (Response[Nwutmjsuayhwupoxc], error) {
+func (b *NwutmjsuayhwupoxcBuilder) FetchBulkJson(ctx context.Context) (Response[Nwutmjsuayhwupoxc], error) {
     return fetchBulkJson[Nwutmjsuayhwupoxc](
         ctx,
-        c,
+        b.client,
         O6PTDW000886NN18676InfId,
         "1",
-        NwutmjsuayhwupoxcParams{},
+        *b.params,
     )
+}
+
+// NewNwutmjsuayhwupoxcBuilder creates a new NwutmjsuayhwupoxcBuilder
+func (c *Client) NewNwutmjsuayhwupoxcBuilder() *NwutmjsuayhwupoxcBuilder {
+    return &NwutmjsuayhwupoxcBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NwutmjsuayhwupoxcParams, Nwutmjsuayhwupoxc]{
+            client: c,
+            params: &NwutmjsuayhwupoxcParams{},
+            apiResKey: "nwutmjsuayhwupoxc",
+        },
+    }
 }

@@ -42,22 +42,9 @@ type NjlyptmbatwuwjtxfParams struct {
     Content string `query:"CONTENT" db:"content"`
 }
 
-// Njlyptmbatwuwjtxf is a result struct for 의사일정공지.
-// API : 국회의 의사일정 공지 정보를 제공합니다. 
-type Njlyptmbatwuwjtxf struct {
-    // NoticeTitle : 제목
-    NoticeTitle string `json:"NOTICE_TITLE" db:"notice_title"`
-    // DeptName : 부서명
-    DeptName string `json:"DEPT_NAME" db:"dept_name"`
-    // WriteDate : 작성일
-    WriteDate string `json:"WRITE_DATE" db:"write_date"`
-    // Content : 내용
-    Content string `json:"CONTENT" db:"content"`
-    // PdfFileUrl : PDF_FILE_URL
-    PdfFileUrl string `json:"PDF_FILE_URL" db:"pdf_file_url"`
-    // AttachFileUrl : 첨부파일경로
-    AttachFileUrl string `json:"ATTACH_FILE_URL" db:"attach_file_url"`
-}
+func (p *NjlyptmbatwuwjtxfParams) Next()               { p.Index += 1 }
+func (p *NjlyptmbatwuwjtxfParams) PageIndex(index int) { p.Index = index }
+func (p *NjlyptmbatwuwjtxfParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NjlyptmbatwuwjtxfParams as URL query parameters.
 func (p *NjlyptmbatwuwjtxfParams) Encode(params *url.Values) {
@@ -76,32 +63,125 @@ func (p *NjlyptmbatwuwjtxfParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNjlyptmbatwuwjtxf calls the 의사일정공지 API.
-func (c *KAssembly) FetchNjlyptmbatwuwjtxf(
-    ctx context.Context,
-    params *NjlyptmbatwuwjtxfParams,
-) (Response[Njlyptmbatwuwjtxf], error) {
-    return fetchApi[Njlyptmbatwuwjtxf](ctx, c, "njlyptmbatwuwjtxf", params)
+// Njlyptmbatwuwjtxf is a result struct for 의사일정공지.
+// API : 국회의 의사일정 공지 정보를 제공합니다. 
+type Njlyptmbatwuwjtxf struct {
+    // NoticeTitle : 제목
+    NoticeTitle string `json:"NOTICE_TITLE" db:"notice_title"`
+    // DeptName : 부서명
+    DeptName string `json:"DEPT_NAME" db:"dept_name"`
+    // WriteDate : 작성일
+    WriteDate string `json:"WRITE_DATE" db:"write_date"`
+    // Content : 내용
+    Content string `json:"CONTENT" db:"content"`
+    // PdfFileUrl : PDF_FILE_URL
+    PdfFileUrl string `json:"PDF_FILE_URL" db:"pdf_file_url"`
+    // AttachFileUrl : 첨부파일경로
+    AttachFileUrl string `json:"ATTACH_FILE_URL" db:"attach_file_url"`
 }
 
-// IsValid checks the validity of NjlyptmbatwuwjtxfParams.
-func (p *NjlyptmbatwuwjtxfParams) IsValid() bool {
-    return true
+// GetNoticeTitle returns the "제목" value.
+func (r *Njlyptmbatwuwjtxf) GetNoticeTitle() string {
+    return r.NoticeTitle
 }
 
-// FetchNjlyptmbatwuwjtxfBulkJson fetches data from the 의사일정공지 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDeptName returns the "부서명" value.
+func (r *Njlyptmbatwuwjtxf) GetDeptName() string {
+    return r.DeptName
+}
+
+// GetWriteDate returns the "작성일" value.
+func (r *Njlyptmbatwuwjtxf) GetWriteDate() string {
+    return r.WriteDate
+}
+
+// GetContent returns the "내용" value.
+func (r *Njlyptmbatwuwjtxf) GetContent() string {
+    return r.Content
+}
+
+// GetPdfFileUrl returns the "PDF_FILE_URL" value.
+func (r *Njlyptmbatwuwjtxf) GetPdfFileUrl() string {
+    return r.PdfFileUrl
+}
+
+// GetAttachFileUrl returns the "첨부파일경로" value.
+func (r *Njlyptmbatwuwjtxf) GetAttachFileUrl() string {
+    return r.AttachFileUrl
+}
+
+// NjlyptmbatwuwjtxfBuilder is a builder for 의사일정공지.
+type NjlyptmbatwuwjtxfBuilder struct {
+    BaseAPIRequester[*NjlyptmbatwuwjtxfParams, Njlyptmbatwuwjtxf]
+}
+
+// Next increments the page index.
+func (b *NjlyptmbatwuwjtxfBuilder) Next() *NjlyptmbatwuwjtxfBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NjlyptmbatwuwjtxfBuilder) PageIndex(index int) *NjlyptmbatwuwjtxfBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NjlyptmbatwuwjtxfBuilder) PageSize(size int) *NjlyptmbatwuwjtxfBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// NoticeTitle sets the 제목 parameter.
+func (b *NjlyptmbatwuwjtxfBuilder) NoticeTitle(value string) *NjlyptmbatwuwjtxfBuilder {
+    b.params.NoticeTitle = value
+    return b
+}
+
+// DeptName sets the 부서명 parameter.
+func (b *NjlyptmbatwuwjtxfBuilder) DeptName(value string) *NjlyptmbatwuwjtxfBuilder {
+    b.params.DeptName = value
+    return b
+}
+
+// WriteDate sets the 작성일 parameter.
+func (b *NjlyptmbatwuwjtxfBuilder) WriteDate(value string) *NjlyptmbatwuwjtxfBuilder {
+    b.params.WriteDate = value
+    return b
+}
+
+// Content sets the 내용 parameter.
+func (b *NjlyptmbatwuwjtxfBuilder) Content(value string) *NjlyptmbatwuwjtxfBuilder {
+    b.params.Content = value
+    return b
+}
+
+// Fetch calls the 의사일정공지 API.
+func (b *NjlyptmbatwuwjtxfBuilder) Fetch(ctx context.Context) (Response[Njlyptmbatwuwjtxf], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNjlyptmbatwuwjtxfBulkJson fetches data from the 의사일정공지 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNjlyptmbatwuwjtxfBulkJson(
-    ctx context.Context,
-) (Response[Njlyptmbatwuwjtxf], error) {
+func (b *NjlyptmbatwuwjtxfBuilder) FetchBulkJson(ctx context.Context) (Response[Njlyptmbatwuwjtxf], error) {
     return fetchBulkJson[Njlyptmbatwuwjtxf](
         ctx,
-        c,
+        b.client,
         OAB4WY0009432M10546InfId,
         "1",
-        NjlyptmbatwuwjtxfParams{},
+        *b.params,
     )
+}
+
+// NewNjlyptmbatwuwjtxfBuilder creates a new NjlyptmbatwuwjtxfBuilder
+func (c *Client) NewNjlyptmbatwuwjtxfBuilder() *NjlyptmbatwuwjtxfBuilder {
+    return &NjlyptmbatwuwjtxfBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NjlyptmbatwuwjtxfParams, Njlyptmbatwuwjtxf]{
+            client: c,
+            params: &NjlyptmbatwuwjtxfParams{},
+            apiResKey: "njlyptmbatwuwjtxf",
+        },
+    }
 }

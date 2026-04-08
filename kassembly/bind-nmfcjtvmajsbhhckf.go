@@ -42,20 +42,9 @@ type NmfcjtvmajsbhhckfParams struct {
     PublishDt string `query:"PUBLISH_DT" db:"publish_dt"`
 }
 
-// Nmfcjtvmajsbhhckf is a result struct for 국회의원 의정보고서.
-// API : 국회도서관에서 제공하는 국회의원 의정보고서 원문 열람 및 파일입니다.
-type Nmfcjtvmajsbhhckf struct {
-    // Title : 제목
-    Title string `json:"TITLE" db:"title"`
-    // Publisher : 발행처
-    Publisher string `json:"PUBLISHER" db:"publisher"`
-    // DetailViewUrl : 상세보기URL
-    DetailViewUrl string `json:"DETAIL_VIEW_URL" db:"detail_view_url"`
-    // UpdateDt : 수정일
-    UpdateDt string `json:"UPDATE_DT" db:"update_dt"`
-    // PublishDt : 발행년
-    PublishDt string `json:"PUBLISH_DT" db:"publish_dt"`
-}
+func (p *NmfcjtvmajsbhhckfParams) Next()               { p.Index += 1 }
+func (p *NmfcjtvmajsbhhckfParams) PageIndex(index int) { p.Index = index }
+func (p *NmfcjtvmajsbhhckfParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NmfcjtvmajsbhhckfParams as URL query parameters.
 func (p *NmfcjtvmajsbhhckfParams) Encode(params *url.Values) {
@@ -74,32 +63,118 @@ func (p *NmfcjtvmajsbhhckfParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNmfcjtvmajsbhhckf calls the 국회의원 의정보고서 API.
-func (c *KAssembly) FetchNmfcjtvmajsbhhckf(
-    ctx context.Context,
-    params *NmfcjtvmajsbhhckfParams,
-) (Response[Nmfcjtvmajsbhhckf], error) {
-    return fetchApi[Nmfcjtvmajsbhhckf](ctx, c, "nmfcjtvmajsbhhckf", params)
+// Nmfcjtvmajsbhhckf is a result struct for 국회의원 의정보고서.
+// API : 국회도서관에서 제공하는 국회의원 의정보고서 원문 열람 및 파일입니다.
+type Nmfcjtvmajsbhhckf struct {
+    // Title : 제목
+    Title string `json:"TITLE" db:"title"`
+    // Publisher : 발행처
+    Publisher string `json:"PUBLISHER" db:"publisher"`
+    // DetailViewUrl : 상세보기URL
+    DetailViewUrl string `json:"DETAIL_VIEW_URL" db:"detail_view_url"`
+    // UpdateDt : 수정일
+    UpdateDt string `json:"UPDATE_DT" db:"update_dt"`
+    // PublishDt : 발행년
+    PublishDt string `json:"PUBLISH_DT" db:"publish_dt"`
 }
 
-// IsValid checks the validity of NmfcjtvmajsbhhckfParams.
-func (p *NmfcjtvmajsbhhckfParams) IsValid() bool {
-    return true
+// GetTitle returns the "제목" value.
+func (r *Nmfcjtvmajsbhhckf) GetTitle() string {
+    return r.Title
 }
 
-// FetchNmfcjtvmajsbhhckfBulkJson fetches data from the 국회의원 의정보고서 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetPublisher returns the "발행처" value.
+func (r *Nmfcjtvmajsbhhckf) GetPublisher() string {
+    return r.Publisher
+}
+
+// GetDetailViewUrl returns the "상세보기URL" value.
+func (r *Nmfcjtvmajsbhhckf) GetDetailViewUrl() string {
+    return r.DetailViewUrl
+}
+
+// GetUpdateDt returns the "수정일" value.
+func (r *Nmfcjtvmajsbhhckf) GetUpdateDt() string {
+    return r.UpdateDt
+}
+
+// GetPublishDt returns the "발행년" value.
+func (r *Nmfcjtvmajsbhhckf) GetPublishDt() string {
+    return r.PublishDt
+}
+
+// NmfcjtvmajsbhhckfBuilder is a builder for 국회의원 의정보고서.
+type NmfcjtvmajsbhhckfBuilder struct {
+    BaseAPIRequester[*NmfcjtvmajsbhhckfParams, Nmfcjtvmajsbhhckf]
+}
+
+// Next increments the page index.
+func (b *NmfcjtvmajsbhhckfBuilder) Next() *NmfcjtvmajsbhhckfBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NmfcjtvmajsbhhckfBuilder) PageIndex(index int) *NmfcjtvmajsbhhckfBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NmfcjtvmajsbhhckfBuilder) PageSize(size int) *NmfcjtvmajsbhhckfBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Title sets the 제목 parameter.
+func (b *NmfcjtvmajsbhhckfBuilder) Title(value string) *NmfcjtvmajsbhhckfBuilder {
+    b.params.Title = value
+    return b
+}
+
+// Publisher sets the 발행처 parameter.
+func (b *NmfcjtvmajsbhhckfBuilder) Publisher(value string) *NmfcjtvmajsbhhckfBuilder {
+    b.params.Publisher = value
+    return b
+}
+
+// UpdateDt sets the 수정일 parameter.
+func (b *NmfcjtvmajsbhhckfBuilder) UpdateDt(value string) *NmfcjtvmajsbhhckfBuilder {
+    b.params.UpdateDt = value
+    return b
+}
+
+// PublishDt sets the 발행년 parameter.
+func (b *NmfcjtvmajsbhhckfBuilder) PublishDt(value string) *NmfcjtvmajsbhhckfBuilder {
+    b.params.PublishDt = value
+    return b
+}
+
+// Fetch calls the 국회의원 의정보고서 API.
+func (b *NmfcjtvmajsbhhckfBuilder) Fetch(ctx context.Context) (Response[Nmfcjtvmajsbhhckf], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNmfcjtvmajsbhhckfBulkJson fetches data from the 국회의원 의정보고서 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNmfcjtvmajsbhhckfBulkJson(
-    ctx context.Context,
-) (Response[Nmfcjtvmajsbhhckf], error) {
+func (b *NmfcjtvmajsbhhckfBuilder) FetchBulkJson(ctx context.Context) (Response[Nmfcjtvmajsbhhckf], error) {
     return fetchBulkJson[Nmfcjtvmajsbhhckf](
         ctx,
-        c,
+        b.client,
         O927U9001135M913005InfId,
         "1",
-        NmfcjtvmajsbhhckfParams{},
+        *b.params,
     )
+}
+
+// NewNmfcjtvmajsbhhckfBuilder creates a new NmfcjtvmajsbhhckfBuilder
+func (c *Client) NewNmfcjtvmajsbhhckfBuilder() *NmfcjtvmajsbhhckfBuilder {
+    return &NmfcjtvmajsbhhckfBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NmfcjtvmajsbhhckfParams, Nmfcjtvmajsbhhckf]{
+            client: c,
+            params: &NmfcjtvmajsbhhckfParams{},
+            apiResKey: "nmfcjtvmajsbhhckf",
+        },
+    }
 }

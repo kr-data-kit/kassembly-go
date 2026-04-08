@@ -52,6 +52,36 @@ type NjzofberazvhjnchaParams struct {
     ActvNm string `query:"ACTV_NM" db:"actv_nm"`
 }
 
+func (p *NjzofberazvhjnchaParams) Next()               { p.Index += 1 }
+func (p *NjzofberazvhjnchaParams) PageIndex(index int) { p.Index = index }
+func (p *NjzofberazvhjnchaParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NjzofberazvhjnchaParams as URL query parameters.
+func (p *NjzofberazvhjnchaParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.FsclYy != "" {
+        params.Add("FSCL_YY", p.FsclYy)
+    }
+    if p.ExeDate != "" {
+        params.Add("EXE_DATE", p.ExeDate)
+    }
+    if p.FsclNm != "" {
+        params.Add("FSCL_NM", p.FsclNm)
+    }
+    if p.FldNm != "" {
+        params.Add("FLD_NM", p.FldNm)
+    }
+    if p.SectNm != "" {
+        params.Add("SECT_NM", p.SectNm)
+    }
+    if p.PgmNm != "" {
+        params.Add("PGM_NM", p.PgmNm)
+    }
+    if p.ActvNm != "" {
+        params.Add("ACTV_NM", p.ActvNm)
+    }
+}
+
 // Njzofberazvhjncha is a result struct for 지출집행현황(세부사업별).
 // API : 국회 세부사업별 지출집행 현황 정보를 제공합니다. (13월: 연이월액 등 포함)
 type Njzofberazvhjncha struct {
@@ -83,61 +113,161 @@ type Njzofberazvhjncha struct {
     ThismAggrEpNamt string `json:"THISM_AGGR_EP_NAMT" db:"thism_aggr_ep_namt"`
 }
 
-// Encode encodes NjzofberazvhjnchaParams as URL query parameters.
-func (p *NjzofberazvhjnchaParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.FsclYy != "" {
-        params.Add("FSCL_YY", p.FsclYy)
-    }
-    if p.ExeDate != "" {
-        params.Add("EXE_DATE", p.ExeDate)
-    }
-    if p.FsclNm != "" {
-        params.Add("FSCL_NM", p.FsclNm)
-    }
-    if p.FldNm != "" {
-        params.Add("FLD_NM", p.FldNm)
-    }
-    if p.SectNm != "" {
-        params.Add("SECT_NM", p.SectNm)
-    }
-    if p.PgmNm != "" {
-        params.Add("PGM_NM", p.PgmNm)
-    }
-    if p.ActvNm != "" {
-        params.Add("ACTV_NM", p.ActvNm)
-    }
+// GetFsclYy returns the "회계년도" value.
+func (r *Njzofberazvhjncha) GetFsclYy() string {
+    return r.FsclYy
 }
 
-// FetchNjzofberazvhjncha calls the 지출집행현황(세부사업별) API.
-func (c *KAssembly) FetchNjzofberazvhjncha(
-    ctx context.Context,
-    params *NjzofberazvhjnchaParams,
-) (Response[Njzofberazvhjncha], error) {
-    return fetchApi[Njzofberazvhjncha](ctx, c, "njzofberazvhjncha", params)
+// GetExeDate returns the "집행일" value.
+func (r *Njzofberazvhjncha) GetExeDate() string {
+    return r.ExeDate
 }
 
-// IsValid checks the validity of NjzofberazvhjnchaParams.
-func (p *NjzofberazvhjnchaParams) IsValid() bool {
-    if p.FsclYy == "" {
-        return false
-    }
-    return true
+// GetFsclNm returns the "회계명" value.
+func (r *Njzofberazvhjncha) GetFsclNm() string {
+    return r.FsclNm
 }
 
-// FetchNjzofberazvhjnchaBulkJson fetches data from the 지출집행현황(세부사업별) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetFldNm returns the "분야명" value.
+func (r *Njzofberazvhjncha) GetFldNm() string {
+    return r.FldNm
+}
+
+// GetSectNm returns the "부문명" value.
+func (r *Njzofberazvhjncha) GetSectNm() string {
+    return r.SectNm
+}
+
+// GetPgmNm returns the "프로그램명" value.
+func (r *Njzofberazvhjncha) GetPgmNm() string {
+    return r.PgmNm
+}
+
+// GetActvNm returns the "단위사업명" value.
+func (r *Njzofberazvhjncha) GetActvNm() string {
+    return r.ActvNm
+}
+
+// GetSactvNm returns the "세부사업명" value.
+func (r *Njzofberazvhjncha) GetSactvNm() string {
+    return r.SactvNm
+}
+
+// GetAnexpBdgamt returns the "세출예산액" value.
+func (r *Njzofberazvhjncha) GetAnexpBdgamt() string {
+    return r.AnexpBdgamt
+}
+
+// GetAnexpBdgCamt returns the "세출예산현액" value.
+func (r *Njzofberazvhjncha) GetAnexpBdgCamt() string {
+    return r.AnexpBdgCamt
+}
+
+// GetEpAmt returns the "지출금액" value.
+func (r *Njzofberazvhjncha) GetEpAmt() string {
+    return r.EpAmt
+}
+
+// GetThismAggrEpAmt returns the "연간누계지출금액" value.
+func (r *Njzofberazvhjncha) GetThismAggrEpAmt() string {
+    return r.ThismAggrEpAmt
+}
+
+// GetThismAggrEpNamt returns the "당월누계지출순계금액" value.
+func (r *Njzofberazvhjncha) GetThismAggrEpNamt() string {
+    return r.ThismAggrEpNamt
+}
+
+// NjzofberazvhjnchaBuilder is a builder for 지출집행현황(세부사업별).
+type NjzofberazvhjnchaBuilder struct {
+    BaseAPIRequester[*NjzofberazvhjnchaParams, Njzofberazvhjncha]
+}
+
+// Next increments the page index.
+func (b *NjzofberazvhjnchaBuilder) Next() *NjzofberazvhjnchaBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NjzofberazvhjnchaBuilder) PageIndex(index int) *NjzofberazvhjnchaBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NjzofberazvhjnchaBuilder) PageSize(size int) *NjzofberazvhjnchaBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// FsclYy sets the 회계년도 parameter.
+func (b *NjzofberazvhjnchaBuilder) FsclYy(value string) *NjzofberazvhjnchaBuilder {
+    b.params.FsclYy = value
+    return b
+}
+
+// ExeDate sets the 집행일 parameter.
+func (b *NjzofberazvhjnchaBuilder) ExeDate(value string) *NjzofberazvhjnchaBuilder {
+    b.params.ExeDate = value
+    return b
+}
+
+// FsclNm sets the 회계명 parameter.
+func (b *NjzofberazvhjnchaBuilder) FsclNm(value string) *NjzofberazvhjnchaBuilder {
+    b.params.FsclNm = value
+    return b
+}
+
+// FldNm sets the 분야명 parameter.
+func (b *NjzofberazvhjnchaBuilder) FldNm(value string) *NjzofberazvhjnchaBuilder {
+    b.params.FldNm = value
+    return b
+}
+
+// SectNm sets the 부문명 parameter.
+func (b *NjzofberazvhjnchaBuilder) SectNm(value string) *NjzofberazvhjnchaBuilder {
+    b.params.SectNm = value
+    return b
+}
+
+// PgmNm sets the 프로그램명 parameter.
+func (b *NjzofberazvhjnchaBuilder) PgmNm(value string) *NjzofberazvhjnchaBuilder {
+    b.params.PgmNm = value
+    return b
+}
+
+// ActvNm sets the 단위사업명 parameter.
+func (b *NjzofberazvhjnchaBuilder) ActvNm(value string) *NjzofberazvhjnchaBuilder {
+    b.params.ActvNm = value
+    return b
+}
+
+// Fetch calls the 지출집행현황(세부사업별) API.
+func (b *NjzofberazvhjnchaBuilder) Fetch(ctx context.Context) (Response[Njzofberazvhjncha], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNjzofberazvhjnchaBulkJson fetches data from the 지출집행현황(세부사업별) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNjzofberazvhjnchaBulkJson(
-    ctx context.Context,
-) (Response[Njzofberazvhjncha], error) {
+func (b *NjzofberazvhjnchaBuilder) FetchBulkJson(ctx context.Context) (Response[Njzofberazvhjncha], error) {
     return fetchBulkJson[Njzofberazvhjncha](
         ctx,
-        c,
+        b.client,
         O8D9RF000933S512258InfId,
         "1",
-        NjzofberazvhjnchaParams{},
+        *b.params,
     )
+}
+
+// NewNjzofberazvhjnchaBuilder creates a new NjzofberazvhjnchaBuilder
+func (c *Client) NewNjzofberazvhjnchaBuilder() *NjzofberazvhjnchaBuilder {
+    return &NjzofberazvhjnchaBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NjzofberazvhjnchaParams, Njzofberazvhjncha]{
+            client: c,
+            params: &NjzofberazvhjnchaParams{},
+            apiResKey: "njzofberazvhjncha",
+        },
+    }
 }

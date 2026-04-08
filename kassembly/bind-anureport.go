@@ -35,6 +35,21 @@ type ANUREPORTParams struct {
     Writer string `query:"WRITER" db:"writer"`
 }
 
+func (p *ANUREPORTParams) Next()               { p.Index += 1 }
+func (p *ANUREPORTParams) PageIndex(index int) { p.Index = index }
+func (p *ANUREPORTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes ANUREPORTParams as URL query parameters.
+func (p *ANUREPORTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Title != "" {
+        params.Add("TITLE", p.Title)
+    }
+    if p.Writer != "" {
+        params.Add("WRITER", p.Writer)
+    }
+}
+
 // ANUREPORT is a result struct for 국회미래연구원 연차보고서.
 // API : 국회미래연구원의 연도별 연구사업, 주요활동, 연구사업 방향 등을 제공합니다.
 type ANUREPORT struct {
@@ -48,43 +63,86 @@ type ANUREPORT struct {
     DetailUrl string `json:"DETAIL_URL" db:"detail_url"`
 }
 
-// Encode encodes ANUREPORTParams as URL query parameters.
-func (p *ANUREPORTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Title != "" {
-        params.Add("TITLE", p.Title)
-    }
-    if p.Writer != "" {
-        params.Add("WRITER", p.Writer)
-    }
+// GetTitle returns the "제목" value.
+func (r *ANUREPORT) GetTitle() string {
+    return r.Title
 }
 
-// FetchANUREPORT calls the 국회미래연구원 연차보고서 API.
-func (c *KAssembly) FetchANUREPORT(
-    ctx context.Context,
-    params *ANUREPORTParams,
-) (Response[ANUREPORT], error) {
-    return fetchApi[ANUREPORT](ctx, c, "ANUREPORT", params)
+// GetWriter returns the "작성자" value.
+func (r *ANUREPORT) GetWriter() string {
+    return r.Writer
 }
 
-// IsValid checks the validity of ANUREPORTParams.
-func (p *ANUREPORTParams) IsValid() bool {
-    return true
+// GetRegDttm returns the "작성일" value.
+func (r *ANUREPORT) GetRegDttm() string {
+    return r.RegDttm
 }
 
-// FetchANUREPORTBulkJson fetches data from the 국회미래연구원 연차보고서 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDetailUrl returns the "상세 URL" value.
+func (r *ANUREPORT) GetDetailUrl() string {
+    return r.DetailUrl
+}
+
+// ANUREPORTBuilder is a builder for 국회미래연구원 연차보고서.
+type ANUREPORTBuilder struct {
+    BaseAPIRequester[*ANUREPORTParams, ANUREPORT]
+}
+
+// Next increments the page index.
+func (b *ANUREPORTBuilder) Next() *ANUREPORTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *ANUREPORTBuilder) PageIndex(index int) *ANUREPORTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *ANUREPORTBuilder) PageSize(size int) *ANUREPORTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Title sets the 제목 parameter.
+func (b *ANUREPORTBuilder) Title(value string) *ANUREPORTBuilder {
+    b.params.Title = value
+    return b
+}
+
+// Writer sets the 작성자 parameter.
+func (b *ANUREPORTBuilder) Writer(value string) *ANUREPORTBuilder {
+    b.params.Writer = value
+    return b
+}
+
+// Fetch calls the 국회미래연구원 연차보고서 API.
+func (b *ANUREPORTBuilder) Fetch(ctx context.Context) (Response[ANUREPORT], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchANUREPORTBulkJson fetches data from the 국회미래연구원 연차보고서 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchANUREPORTBulkJson(
-    ctx context.Context,
-) (Response[ANUREPORT], error) {
+func (b *ANUREPORTBuilder) FetchBulkJson(ctx context.Context) (Response[ANUREPORT], error) {
     return fetchBulkJson[ANUREPORT](
         ctx,
-        c,
+        b.client,
         OX4XHR001211RB17826InfId,
         "1",
-        ANUREPORTParams{},
+        *b.params,
     )
+}
+
+// NewANUREPORTBuilder creates a new ANUREPORTBuilder
+func (c *Client) NewANUREPORTBuilder() *ANUREPORTBuilder {
+    return &ANUREPORTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*ANUREPORTParams, ANUREPORT]{
+            client: c,
+            params: &ANUREPORTParams{},
+            apiResKey: "ANUREPORT",
+        },
+    }
 }

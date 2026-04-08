@@ -34,6 +34,18 @@ type PTTINFODETAILParams struct {
     PttId string `query:"PTT_ID" db:"ptt_id"`
 }
 
+func (p *PTTINFODETAILParams) Next()               { p.Index += 1 }
+func (p *PTTINFODETAILParams) PageIndex(index int) { p.Index = index }
+func (p *PTTINFODETAILParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes PTTINFODETAILParams as URL query parameters.
+func (p *PTTINFODETAILParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.PttId != "" {
+        params.Add("PTT_ID", p.PttId)
+    }
+}
+
 // PTTINFODETAIL is a result struct for 청원 상세정보.
 // API : 청원 상세정보를 제공합니다.
 type PTTINFODETAIL struct {
@@ -83,43 +95,170 @@ type PTTINFODETAIL struct {
     AchvRatio string `json:"ACHV_RATIO" db:"achv_ratio"`
 }
 
-// Encode encodes PTTINFODETAILParams as URL query parameters.
-func (p *PTTINFODETAILParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.PttId != "" {
-        params.Add("PTT_ID", p.PttId)
-    }
+// GetPttId returns the "청원ID" value.
+func (r *PTTINFODETAIL) GetPttId() string {
+    return r.PttId
 }
 
-// FetchPTTINFODETAIL calls the 청원 상세정보 API.
-func (c *KAssembly) FetchPTTINFODETAIL(
-    ctx context.Context,
-    params *PTTINFODETAILParams,
-) (Response[PTTINFODETAIL], error) {
-    return fetchApi[PTTINFODETAIL](ctx, c, "PTTINFODETAIL", params)
+// GetPttNo returns the "청원번호" value.
+func (r *PTTINFODETAIL) GetPttNo() string {
+    return r.PttNo
 }
 
-// IsValid checks the validity of PTTINFODETAILParams.
-func (p *PTTINFODETAILParams) IsValid() bool {
-    if p.PttId == "" {
-        return false
-    }
-    return true
+// GetPttNm returns the "청원명" value.
+func (r *PTTINFODETAIL) GetPttNm() string {
+    return r.PttNm
 }
 
-// FetchPTTINFODETAILBulkJson fetches data from the 청원 상세정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetPttKind returns the "청원종류" value.
+func (r *PTTINFODETAIL) GetPttKind() string {
+    return r.PttKind
+}
+
+// GetPttrNm returns the "청원자명" value.
+func (r *PTTINFODETAIL) GetPttrNm() string {
+    return r.PttrNm
+}
+
+// GetIntdAsblmNm returns the "소개의원명" value.
+func (r *PTTINFODETAIL) GetIntdAsblmNm() string {
+    return r.IntdAsblmNm
+}
+
+// GetCitznAgmCnt returns the "국민동의건수" value.
+func (r *PTTINFODETAIL) GetCitznAgmCnt() string {
+    return r.CitznAgmCnt
+}
+
+// GetRcpDt returns the "접수일" value.
+func (r *PTTINFODETAIL) GetRcpDt() string {
+    return r.RcpDt
+}
+
+// GetJrcmitNm returns the "소관위원회명" value.
+func (r *PTTINFODETAIL) GetJrcmitNm() string {
+    return r.JrcmitNm
+}
+
+// GetJrcmitCmmtDt returns the "소관위원회 회부일" value.
+func (r *PTTINFODETAIL) GetJrcmitCmmtDt() string {
+    return r.JrcmitCmmtDt
+}
+
+// GetJrcmitPrsntDt returns the "소관위원회 상정일" value.
+func (r *PTTINFODETAIL) GetJrcmitPrsntDt() string {
+    return r.JrcmitPrsntDt
+}
+
+// GetJrcmitProcDt returns the "소관위원회 처리일" value.
+func (r *PTTINFODETAIL) GetJrcmitProcDt() string {
+    return r.JrcmitProcDt
+}
+
+// GetJrcmitProcRslt returns the "소관위원회 처리결과" value.
+func (r *PTTINFODETAIL) GetJrcmitProcRslt() string {
+    return r.JrcmitProcRslt
+}
+
+// GetRgsPrsntDt returns the "본회의 심의 상정일" value.
+func (r *PTTINFODETAIL) GetRgsPrsntDt() string {
+    return r.RgsPrsntDt
+}
+
+// GetRgsRslnDt returns the "본회의 심의 의결일" value.
+func (r *PTTINFODETAIL) GetRgsRslnDt() string {
+    return r.RgsRslnDt
+}
+
+// GetRgsConfNm returns the "본회의 심의 회의명" value.
+func (r *PTTINFODETAIL) GetRgsConfNm() string {
+    return r.RgsConfNm
+}
+
+// GetRgsConfRslt returns the "본회의 심의결과" value.
+func (r *PTTINFODETAIL) GetRgsConfRslt() string {
+    return r.RgsConfRslt
+}
+
+// GetGvrnTrsfDt returns the "정부 이송일" value.
+func (r *PTTINFODETAIL) GetGvrnTrsfDt() string {
+    return r.GvrnTrsfDt
+}
+
+// GetGvrnOcNm returns the "정부 부처명" value.
+func (r *PTTINFODETAIL) GetGvrnOcNm() string {
+    return r.GvrnOcNm
+}
+
+// GetGvrnRsltDt returns the "정부처리결과 보고일" value.
+func (r *PTTINFODETAIL) GetGvrnRsltDt() string {
+    return r.GvrnRsltDt
+}
+
+// GetProcNtcDt returns the "처리 통지일" value.
+func (r *PTTINFODETAIL) GetProcNtcDt() string {
+    return r.ProcNtcDt
+}
+
+// GetAchvRatio returns the "달성도" value.
+func (r *PTTINFODETAIL) GetAchvRatio() string {
+    return r.AchvRatio
+}
+
+// PTTINFODETAILBuilder is a builder for 청원 상세정보.
+type PTTINFODETAILBuilder struct {
+    BaseAPIRequester[*PTTINFODETAILParams, PTTINFODETAIL]
+}
+
+// Next increments the page index.
+func (b *PTTINFODETAILBuilder) Next() *PTTINFODETAILBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *PTTINFODETAILBuilder) PageIndex(index int) *PTTINFODETAILBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *PTTINFODETAILBuilder) PageSize(size int) *PTTINFODETAILBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// PttId sets the 청원ID parameter.
+func (b *PTTINFODETAILBuilder) PttId(value string) *PTTINFODETAILBuilder {
+    b.params.PttId = value
+    return b
+}
+
+// Fetch calls the 청원 상세정보 API.
+func (b *PTTINFODETAILBuilder) Fetch(ctx context.Context) (Response[PTTINFODETAIL], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchPTTINFODETAILBulkJson fetches data from the 청원 상세정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchPTTINFODETAILBulkJson(
-    ctx context.Context,
-) (Response[PTTINFODETAIL], error) {
+func (b *PTTINFODETAILBuilder) FetchBulkJson(ctx context.Context) (Response[PTTINFODETAIL], error) {
     return fetchBulkJson[PTTINFODETAIL](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11489InfId,
         "1",
-        PTTINFODETAILParams{},
+        *b.params,
     )
+}
+
+// NewPTTINFODETAILBuilder creates a new PTTINFODETAILBuilder
+func (c *Client) NewPTTINFODETAILBuilder() *PTTINFODETAILBuilder {
+    return &PTTINFODETAILBuilder{
+        BaseAPIRequester: BaseAPIRequester[*PTTINFODETAILParams, PTTINFODETAIL]{
+            client: c,
+            params: &PTTINFODETAILParams{},
+            apiResKey: "PTTINFODETAIL",
+        },
+    }
 }

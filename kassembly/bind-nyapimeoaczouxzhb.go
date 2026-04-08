@@ -36,6 +36,21 @@ type NyapimeoaczouxzhbParams struct {
     Insertdt string `query:"INSERTDT" db:"insertdt"`
 }
 
+func (p *NyapimeoaczouxzhbParams) Next()               { p.Index += 1 }
+func (p *NyapimeoaczouxzhbParams) PageIndex(index int) { p.Index = index }
+func (p *NyapimeoaczouxzhbParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NyapimeoaczouxzhbParams as URL query parameters.
+func (p *NyapimeoaczouxzhbParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Booknm != "" {
+        params.Add("BOOKNM", p.Booknm)
+    }
+    if p.Insertdt != "" {
+        params.Add("INSERTDT", p.Insertdt)
+    }
+}
+
 // Nyapimeoaczouxzhb is a result struct for 국회입법조사처 세미나·간담회.
 // API : 국회입법조사처 정치행정, 경제산업, 사회문화와 관련된 세미나 및 간담회 보고서 정보를 제공합니다. 
 type Nyapimeoaczouxzhb struct {
@@ -49,43 +64,86 @@ type Nyapimeoaczouxzhb struct {
     Insertdt string `json:"INSERTDT" db:"insertdt"`
 }
 
-// Encode encodes NyapimeoaczouxzhbParams as URL query parameters.
-func (p *NyapimeoaczouxzhbParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Booknm != "" {
-        params.Add("BOOKNM", p.Booknm)
-    }
-    if p.Insertdt != "" {
-        params.Add("INSERTDT", p.Insertdt)
-    }
+// GetPdffileurl returns the "PDF파일URL" value.
+func (r *Nyapimeoaczouxzhb) GetPdffileurl() string {
+    return r.Pdffileurl
 }
 
-// FetchNyapimeoaczouxzhb calls the 국회입법조사처 세미나·간담회 API.
-func (c *KAssembly) FetchNyapimeoaczouxzhb(
-    ctx context.Context,
-    params *NyapimeoaczouxzhbParams,
-) (Response[Nyapimeoaczouxzhb], error) {
-    return fetchApi[Nyapimeoaczouxzhb](ctx, c, "nyapimeoaczouxzhb", params)
+// GetViewerurl returns the "뷰어URL" value.
+func (r *Nyapimeoaczouxzhb) GetViewerurl() string {
+    return r.Viewerurl
 }
 
-// IsValid checks the validity of NyapimeoaczouxzhbParams.
-func (p *NyapimeoaczouxzhbParams) IsValid() bool {
-    return true
+// GetBooknm returns the "자료명" value.
+func (r *Nyapimeoaczouxzhb) GetBooknm() string {
+    return r.Booknm
 }
 
-// FetchNyapimeoaczouxzhbBulkJson fetches data from the 국회입법조사처 세미나·간담회 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetInsertdt returns the "등록일자" value.
+func (r *Nyapimeoaczouxzhb) GetInsertdt() string {
+    return r.Insertdt
+}
+
+// NyapimeoaczouxzhbBuilder is a builder for 국회입법조사처 세미나·간담회.
+type NyapimeoaczouxzhbBuilder struct {
+    BaseAPIRequester[*NyapimeoaczouxzhbParams, Nyapimeoaczouxzhb]
+}
+
+// Next increments the page index.
+func (b *NyapimeoaczouxzhbBuilder) Next() *NyapimeoaczouxzhbBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NyapimeoaczouxzhbBuilder) PageIndex(index int) *NyapimeoaczouxzhbBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NyapimeoaczouxzhbBuilder) PageSize(size int) *NyapimeoaczouxzhbBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Booknm sets the 자료명 parameter.
+func (b *NyapimeoaczouxzhbBuilder) Booknm(value string) *NyapimeoaczouxzhbBuilder {
+    b.params.Booknm = value
+    return b
+}
+
+// Insertdt sets the 등록일자 parameter.
+func (b *NyapimeoaczouxzhbBuilder) Insertdt(value string) *NyapimeoaczouxzhbBuilder {
+    b.params.Insertdt = value
+    return b
+}
+
+// Fetch calls the 국회입법조사처 세미나·간담회 API.
+func (b *NyapimeoaczouxzhbBuilder) Fetch(ctx context.Context) (Response[Nyapimeoaczouxzhb], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNyapimeoaczouxzhbBulkJson fetches data from the 국회입법조사처 세미나·간담회 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNyapimeoaczouxzhbBulkJson(
-    ctx context.Context,
-) (Response[Nyapimeoaczouxzhb], error) {
+func (b *NyapimeoaczouxzhbBuilder) FetchBulkJson(ctx context.Context) (Response[Nyapimeoaczouxzhb], error) {
     return fetchBulkJson[Nyapimeoaczouxzhb](
         ctx,
-        c,
+        b.client,
         OEEG26001115LX11448InfId,
         "1",
-        NyapimeoaczouxzhbParams{},
+        *b.params,
     )
+}
+
+// NewNyapimeoaczouxzhbBuilder creates a new NyapimeoaczouxzhbBuilder
+func (c *Client) NewNyapimeoaczouxzhbBuilder() *NyapimeoaczouxzhbBuilder {
+    return &NyapimeoaczouxzhbBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NyapimeoaczouxzhbParams, Nyapimeoaczouxzhb]{
+            client: c,
+            params: &NyapimeoaczouxzhbParams{},
+            apiResKey: "nyapimeoaczouxzhb",
+        },
+    }
 }

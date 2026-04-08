@@ -40,18 +40,9 @@ type NrbcmchtaaqktsbjfParams struct {
     Subject string `query:"SUBJECT" db:"subject"`
 }
 
-// Nrbcmchtaaqktsbjf is a result struct for 예산정책연구.
-// API : NABO 예산정책연구 는 예산 · 결산 · 기금 분석, 경제 및 조세 · 재정정책 분석, 주요 재정사업 평가 등과 관련한 이론 및 정책 논문을 발굴 · 게재하고 있으며, 2018년 10월 한국연구재단 등재학술지로 선정되었습니다.
-type Nrbcmchtaaqktsbjf struct {
-    // RegDate : 발간일
-    RegDate string `json:"REG_DATE" db:"reg_date"`
-    // DepartmentName : 부서명
-    DepartmentName string `json:"DEPARTMENT_NAME" db:"department_name"`
-    // Subject : 보고서명
-    Subject string `json:"SUBJECT" db:"subject"`
-    // LinkUrl : 링크 주소
-    LinkUrl string `json:"LINK_URL" db:"link_url"`
-}
+func (p *NrbcmchtaaqktsbjfParams) Next()               { p.Index += 1 }
+func (p *NrbcmchtaaqktsbjfParams) PageIndex(index int) { p.Index = index }
+func (p *NrbcmchtaaqktsbjfParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NrbcmchtaaqktsbjfParams as URL query parameters.
 func (p *NrbcmchtaaqktsbjfParams) Encode(params *url.Values) {
@@ -67,32 +58,105 @@ func (p *NrbcmchtaaqktsbjfParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNrbcmchtaaqktsbjf calls the 예산정책연구 API.
-func (c *KAssembly) FetchNrbcmchtaaqktsbjf(
-    ctx context.Context,
-    params *NrbcmchtaaqktsbjfParams,
-) (Response[Nrbcmchtaaqktsbjf], error) {
-    return fetchApi[Nrbcmchtaaqktsbjf](ctx, c, "nrbcmchtaaqktsbjf", params)
+// Nrbcmchtaaqktsbjf is a result struct for 예산정책연구.
+// API : NABO 예산정책연구 는 예산 · 결산 · 기금 분석, 경제 및 조세 · 재정정책 분석, 주요 재정사업 평가 등과 관련한 이론 및 정책 논문을 발굴 · 게재하고 있으며, 2018년 10월 한국연구재단 등재학술지로 선정되었습니다.
+type Nrbcmchtaaqktsbjf struct {
+    // RegDate : 발간일
+    RegDate string `json:"REG_DATE" db:"reg_date"`
+    // DepartmentName : 부서명
+    DepartmentName string `json:"DEPARTMENT_NAME" db:"department_name"`
+    // Subject : 보고서명
+    Subject string `json:"SUBJECT" db:"subject"`
+    // LinkUrl : 링크 주소
+    LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// IsValid checks the validity of NrbcmchtaaqktsbjfParams.
-func (p *NrbcmchtaaqktsbjfParams) IsValid() bool {
-    return true
+// GetRegDate returns the "발간일" value.
+func (r *Nrbcmchtaaqktsbjf) GetRegDate() string {
+    return r.RegDate
 }
 
-// FetchNrbcmchtaaqktsbjfBulkJson fetches data from the 예산정책연구 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDepartmentName returns the "부서명" value.
+func (r *Nrbcmchtaaqktsbjf) GetDepartmentName() string {
+    return r.DepartmentName
+}
+
+// GetSubject returns the "보고서명" value.
+func (r *Nrbcmchtaaqktsbjf) GetSubject() string {
+    return r.Subject
+}
+
+// GetLinkUrl returns the "링크 주소" value.
+func (r *Nrbcmchtaaqktsbjf) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NrbcmchtaaqktsbjfBuilder is a builder for 예산정책연구.
+type NrbcmchtaaqktsbjfBuilder struct {
+    BaseAPIRequester[*NrbcmchtaaqktsbjfParams, Nrbcmchtaaqktsbjf]
+}
+
+// Next increments the page index.
+func (b *NrbcmchtaaqktsbjfBuilder) Next() *NrbcmchtaaqktsbjfBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NrbcmchtaaqktsbjfBuilder) PageIndex(index int) *NrbcmchtaaqktsbjfBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NrbcmchtaaqktsbjfBuilder) PageSize(size int) *NrbcmchtaaqktsbjfBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// RegDate sets the 발간일 parameter.
+func (b *NrbcmchtaaqktsbjfBuilder) RegDate(value string) *NrbcmchtaaqktsbjfBuilder {
+    b.params.RegDate = value
+    return b
+}
+
+// DepartmentName sets the 부서명 parameter.
+func (b *NrbcmchtaaqktsbjfBuilder) DepartmentName(value string) *NrbcmchtaaqktsbjfBuilder {
+    b.params.DepartmentName = value
+    return b
+}
+
+// Subject sets the 보고서명 parameter.
+func (b *NrbcmchtaaqktsbjfBuilder) Subject(value string) *NrbcmchtaaqktsbjfBuilder {
+    b.params.Subject = value
+    return b
+}
+
+// Fetch calls the 예산정책연구 API.
+func (b *NrbcmchtaaqktsbjfBuilder) Fetch(ctx context.Context) (Response[Nrbcmchtaaqktsbjf], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNrbcmchtaaqktsbjfBulkJson fetches data from the 예산정책연구 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNrbcmchtaaqktsbjfBulkJson(
-    ctx context.Context,
-) (Response[Nrbcmchtaaqktsbjf], error) {
+func (b *NrbcmchtaaqktsbjfBuilder) FetchBulkJson(ctx context.Context) (Response[Nrbcmchtaaqktsbjf], error) {
     return fetchBulkJson[Nrbcmchtaaqktsbjf](
         ctx,
-        c,
+        b.client,
         OCROAA001181NA17461InfId,
         "1",
-        NrbcmchtaaqktsbjfParams{},
+        *b.params,
     )
+}
+
+// NewNrbcmchtaaqktsbjfBuilder creates a new NrbcmchtaaqktsbjfBuilder
+func (c *Client) NewNrbcmchtaaqktsbjfBuilder() *NrbcmchtaaqktsbjfBuilder {
+    return &NrbcmchtaaqktsbjfBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NrbcmchtaaqktsbjfParams, Nrbcmchtaaqktsbjf]{
+            client: c,
+            params: &NrbcmchtaaqktsbjfParams{},
+            apiResKey: "nrbcmchtaaqktsbjf",
+        },
+    }
 }

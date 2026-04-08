@@ -36,16 +36,9 @@ type NvnqdhtcagefwecadParams struct {
     InstNm string `query:"INST_NM" db:"inst_nm"`
 }
 
-// Nvnqdhtcagefwecad is a result struct for 의원연맹별 보조금 예산.
-// API : 의원연맹별 보조금 예산 정보를 제공합니다. 
-type Nvnqdhtcagefwecad struct {
-    // Yr : 년도
-    Yr string `json:"YR" db:"yr"`
-    // InstNm : 기관명
-    InstNm string `json:"INST_NM" db:"inst_nm"`
-    // BdgTamt : 예산총액
-    BdgTamt string `json:"BDG_TAMT" db:"bdg_tamt"`
-}
+func (p *NvnqdhtcagefwecadParams) Next()               { p.Index += 1 }
+func (p *NvnqdhtcagefwecadParams) PageIndex(index int) { p.Index = index }
+func (p *NvnqdhtcagefwecadParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NvnqdhtcagefwecadParams as URL query parameters.
 func (p *NvnqdhtcagefwecadParams) Encode(params *url.Values) {
@@ -58,32 +51,92 @@ func (p *NvnqdhtcagefwecadParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNvnqdhtcagefwecad calls the 의원연맹별 보조금 예산 API.
-func (c *KAssembly) FetchNvnqdhtcagefwecad(
-    ctx context.Context,
-    params *NvnqdhtcagefwecadParams,
-) (Response[Nvnqdhtcagefwecad], error) {
-    return fetchApi[Nvnqdhtcagefwecad](ctx, c, "nvnqdhtcagefwecad", params)
+// Nvnqdhtcagefwecad is a result struct for 의원연맹별 보조금 예산.
+// API : 의원연맹별 보조금 예산 정보를 제공합니다. 
+type Nvnqdhtcagefwecad struct {
+    // Yr : 년도
+    Yr string `json:"YR" db:"yr"`
+    // InstNm : 기관명
+    InstNm string `json:"INST_NM" db:"inst_nm"`
+    // BdgTamt : 예산총액
+    BdgTamt string `json:"BDG_TAMT" db:"bdg_tamt"`
 }
 
-// IsValid checks the validity of NvnqdhtcagefwecadParams.
-func (p *NvnqdhtcagefwecadParams) IsValid() bool {
-    return true
+// GetYr returns the "년도" value.
+func (r *Nvnqdhtcagefwecad) GetYr() string {
+    return r.Yr
 }
 
-// FetchNvnqdhtcagefwecadBulkJson fetches data from the 의원연맹별 보조금 예산 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetInstNm returns the "기관명" value.
+func (r *Nvnqdhtcagefwecad) GetInstNm() string {
+    return r.InstNm
+}
+
+// GetBdgTamt returns the "예산총액" value.
+func (r *Nvnqdhtcagefwecad) GetBdgTamt() string {
+    return r.BdgTamt
+}
+
+// NvnqdhtcagefwecadBuilder is a builder for 의원연맹별 보조금 예산.
+type NvnqdhtcagefwecadBuilder struct {
+    BaseAPIRequester[*NvnqdhtcagefwecadParams, Nvnqdhtcagefwecad]
+}
+
+// Next increments the page index.
+func (b *NvnqdhtcagefwecadBuilder) Next() *NvnqdhtcagefwecadBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NvnqdhtcagefwecadBuilder) PageIndex(index int) *NvnqdhtcagefwecadBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NvnqdhtcagefwecadBuilder) PageSize(size int) *NvnqdhtcagefwecadBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Yr sets the 년도 parameter.
+func (b *NvnqdhtcagefwecadBuilder) Yr(value string) *NvnqdhtcagefwecadBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// InstNm sets the 기관명 parameter.
+func (b *NvnqdhtcagefwecadBuilder) InstNm(value string) *NvnqdhtcagefwecadBuilder {
+    b.params.InstNm = value
+    return b
+}
+
+// Fetch calls the 의원연맹별 보조금 예산 API.
+func (b *NvnqdhtcagefwecadBuilder) Fetch(ctx context.Context) (Response[Nvnqdhtcagefwecad], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNvnqdhtcagefwecadBulkJson fetches data from the 의원연맹별 보조금 예산 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNvnqdhtcagefwecadBulkJson(
-    ctx context.Context,
-) (Response[Nvnqdhtcagefwecad], error) {
+func (b *NvnqdhtcagefwecadBuilder) FetchBulkJson(ctx context.Context) (Response[Nvnqdhtcagefwecad], error) {
     return fetchBulkJson[Nvnqdhtcagefwecad](
         ctx,
-        c,
+        b.client,
         ONVQB00009257H12418InfId,
         "1",
-        NvnqdhtcagefwecadParams{},
+        *b.params,
     )
+}
+
+// NewNvnqdhtcagefwecadBuilder creates a new NvnqdhtcagefwecadBuilder
+func (c *Client) NewNvnqdhtcagefwecadBuilder() *NvnqdhtcagefwecadBuilder {
+    return &NvnqdhtcagefwecadBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NvnqdhtcagefwecadParams, Nvnqdhtcagefwecad]{
+            client: c,
+            params: &NvnqdhtcagefwecadParams{},
+            apiResKey: "nvnqdhtcagefwecad",
+        },
+    }
 }

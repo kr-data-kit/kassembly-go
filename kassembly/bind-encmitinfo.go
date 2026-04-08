@@ -37,6 +37,21 @@ type ENCMITINFOParams struct {
     CmitNm string `query:"CMIT_NM" db:"cmit_nm"`
 }
 
+func (p *ENCMITINFOParams) Next()               { p.Index += 1 }
+func (p *ENCMITINFOParams) PageIndex(index int) { p.Index = index }
+func (p *ENCMITINFOParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes ENCMITINFOParams as URL query parameters.
+func (p *ENCMITINFOParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.CmitDivCd != "" {
+        params.Add("CMIT_DIV_CD", p.CmitDivCd)
+    }
+    if p.CmitNm != "" {
+        params.Add("CMIT_NM", p.CmitNm)
+    }
+}
+
 // ENCMITINFO is a result struct for (영문)위원회 정보.
 // API : (영문)위원회 정보를 제공합니다.
 type ENCMITINFO struct {
@@ -54,43 +69,96 @@ type ENCMITINFO struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes ENCMITINFOParams as URL query parameters.
-func (p *ENCMITINFOParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.CmitDivCd != "" {
-        params.Add("CMIT_DIV_CD", p.CmitDivCd)
-    }
-    if p.CmitNm != "" {
-        params.Add("CMIT_NM", p.CmitNm)
-    }
+// GetCmitDivCd returns the "위원회구분코드" value.
+func (r *ENCMITINFO) GetCmitDivCd() string {
+    return r.CmitDivCd
 }
 
-// FetchENCMITINFO calls the (영문)위원회 정보 API.
-func (c *KAssembly) FetchENCMITINFO(
-    ctx context.Context,
-    params *ENCMITINFOParams,
-) (Response[ENCMITINFO], error) {
-    return fetchApi[ENCMITINFO](ctx, c, "ENCMITINFO", params)
+// GetCmitNm returns the "위원회명" value.
+func (r *ENCMITINFO) GetCmitNm() string {
+    return r.CmitNm
 }
 
-// IsValid checks the validity of ENCMITINFOParams.
-func (p *ENCMITINFOParams) IsValid() bool {
-    return true
+// GetCrmnNm returns the "위원장명" value.
+func (r *ENCMITINFO) GetCrmnNm() string {
+    return r.CrmnNm
 }
 
-// FetchENCMITINFOBulkJson fetches data from the (영문)위원회 정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetCmtmPsnum returns the "위원회 의원정수" value.
+func (r *ENCMITINFO) GetCmtmPsnum() string {
+    return r.CmtmPsnum
+}
+
+// GetCmtmCnt returns the "현위원수" value.
+func (r *ENCMITINFO) GetCmtmCnt() string {
+    return r.CmtmCnt
+}
+
+// GetLinkUrl returns the "링크 URL" value.
+func (r *ENCMITINFO) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// ENCMITINFOBuilder is a builder for (영문)위원회 정보.
+type ENCMITINFOBuilder struct {
+    BaseAPIRequester[*ENCMITINFOParams, ENCMITINFO]
+}
+
+// Next increments the page index.
+func (b *ENCMITINFOBuilder) Next() *ENCMITINFOBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *ENCMITINFOBuilder) PageIndex(index int) *ENCMITINFOBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *ENCMITINFOBuilder) PageSize(size int) *ENCMITINFOBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// CmitDivCd sets the 위원회구분코드 parameter.
+func (b *ENCMITINFOBuilder) CmitDivCd(value string) *ENCMITINFOBuilder {
+    b.params.CmitDivCd = value
+    return b
+}
+
+// CmitNm sets the 위원회명 parameter.
+func (b *ENCMITINFOBuilder) CmitNm(value string) *ENCMITINFOBuilder {
+    b.params.CmitNm = value
+    return b
+}
+
+// Fetch calls the (영문)위원회 정보 API.
+func (b *ENCMITINFOBuilder) Fetch(ctx context.Context) (Response[ENCMITINFO], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchENCMITINFOBulkJson fetches data from the (영문)위원회 정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchENCMITINFOBulkJson(
-    ctx context.Context,
-) (Response[ENCMITINFO], error) {
+func (b *ENCMITINFOBuilder) FetchBulkJson(ctx context.Context) (Response[ENCMITINFO], error) {
     return fetchBulkJson[ENCMITINFO](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11449InfId,
         "1",
-        ENCMITINFOParams{},
+        *b.params,
     )
+}
+
+// NewENCMITINFOBuilder creates a new ENCMITINFOBuilder
+func (c *Client) NewENCMITINFOBuilder() *ENCMITINFOBuilder {
+    return &ENCMITINFOBuilder{
+        BaseAPIRequester: BaseAPIRequester[*ENCMITINFOParams, ENCMITINFO]{
+            client: c,
+            params: &ENCMITINFOParams{},
+            apiResKey: "ENCMITINFO",
+        },
+    }
 }

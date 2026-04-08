@@ -36,6 +36,21 @@ type NdbehlnaagkjdvmduParams struct {
     Insertdt string `query:"INSERTDT" db:"insertdt"`
 }
 
+func (p *NdbehlnaagkjdvmduParams) Next()               { p.Index += 1 }
+func (p *NdbehlnaagkjdvmduParams) PageIndex(index int) { p.Index = index }
+func (p *NdbehlnaagkjdvmduParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NdbehlnaagkjdvmduParams as URL query parameters.
+func (p *NdbehlnaagkjdvmduParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Booknm != "" {
+        params.Add("BOOKNM", p.Booknm)
+    }
+    if p.Insertdt != "" {
+        params.Add("INSERTDT", p.Insertdt)
+    }
+}
+
 // Ndbehlnaagkjdvmdu is a result struct for 국회입법조사처 알림지(홍보책자).
 // API : 국회입법조사처 홍보책자인 홍보리플릿과, 홍보브로셔를 국문, 영문으로 제공합니다. 
 type Ndbehlnaagkjdvmdu struct {
@@ -49,43 +64,86 @@ type Ndbehlnaagkjdvmdu struct {
     Insertdt string `json:"INSERTDT" db:"insertdt"`
 }
 
-// Encode encodes NdbehlnaagkjdvmduParams as URL query parameters.
-func (p *NdbehlnaagkjdvmduParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Booknm != "" {
-        params.Add("BOOKNM", p.Booknm)
-    }
-    if p.Insertdt != "" {
-        params.Add("INSERTDT", p.Insertdt)
-    }
+// GetPdffileurl returns the "PDF파일URL" value.
+func (r *Ndbehlnaagkjdvmdu) GetPdffileurl() string {
+    return r.Pdffileurl
 }
 
-// FetchNdbehlnaagkjdvmdu calls the 국회입법조사처 알림지(홍보책자) API.
-func (c *KAssembly) FetchNdbehlnaagkjdvmdu(
-    ctx context.Context,
-    params *NdbehlnaagkjdvmduParams,
-) (Response[Ndbehlnaagkjdvmdu], error) {
-    return fetchApi[Ndbehlnaagkjdvmdu](ctx, c, "ndbehlnaagkjdvmdu", params)
+// GetViewerurl returns the "뷰어URL" value.
+func (r *Ndbehlnaagkjdvmdu) GetViewerurl() string {
+    return r.Viewerurl
 }
 
-// IsValid checks the validity of NdbehlnaagkjdvmduParams.
-func (p *NdbehlnaagkjdvmduParams) IsValid() bool {
-    return true
+// GetBooknm returns the "자료명" value.
+func (r *Ndbehlnaagkjdvmdu) GetBooknm() string {
+    return r.Booknm
 }
 
-// FetchNdbehlnaagkjdvmduBulkJson fetches data from the 국회입법조사처 알림지(홍보책자) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetInsertdt returns the "등록일자" value.
+func (r *Ndbehlnaagkjdvmdu) GetInsertdt() string {
+    return r.Insertdt
+}
+
+// NdbehlnaagkjdvmduBuilder is a builder for 국회입법조사처 알림지(홍보책자).
+type NdbehlnaagkjdvmduBuilder struct {
+    BaseAPIRequester[*NdbehlnaagkjdvmduParams, Ndbehlnaagkjdvmdu]
+}
+
+// Next increments the page index.
+func (b *NdbehlnaagkjdvmduBuilder) Next() *NdbehlnaagkjdvmduBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NdbehlnaagkjdvmduBuilder) PageIndex(index int) *NdbehlnaagkjdvmduBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NdbehlnaagkjdvmduBuilder) PageSize(size int) *NdbehlnaagkjdvmduBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Booknm sets the 자료명 parameter.
+func (b *NdbehlnaagkjdvmduBuilder) Booknm(value string) *NdbehlnaagkjdvmduBuilder {
+    b.params.Booknm = value
+    return b
+}
+
+// Insertdt sets the 등록일자 parameter.
+func (b *NdbehlnaagkjdvmduBuilder) Insertdt(value string) *NdbehlnaagkjdvmduBuilder {
+    b.params.Insertdt = value
+    return b
+}
+
+// Fetch calls the 국회입법조사처 알림지(홍보책자) API.
+func (b *NdbehlnaagkjdvmduBuilder) Fetch(ctx context.Context) (Response[Ndbehlnaagkjdvmdu], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNdbehlnaagkjdvmduBulkJson fetches data from the 국회입법조사처 알림지(홍보책자) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNdbehlnaagkjdvmduBulkJson(
-    ctx context.Context,
-) (Response[Ndbehlnaagkjdvmdu], error) {
+func (b *NdbehlnaagkjdvmduBuilder) FetchBulkJson(ctx context.Context) (Response[Ndbehlnaagkjdvmdu], error) {
     return fetchBulkJson[Ndbehlnaagkjdvmdu](
         ctx,
-        c,
+        b.client,
         O575RS001118PF15881InfId,
         "1",
-        NdbehlnaagkjdvmduParams{},
+        *b.params,
     )
+}
+
+// NewNdbehlnaagkjdvmduBuilder creates a new NdbehlnaagkjdvmduBuilder
+func (c *Client) NewNdbehlnaagkjdvmduBuilder() *NdbehlnaagkjdvmduBuilder {
+    return &NdbehlnaagkjdvmduBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NdbehlnaagkjdvmduParams, Ndbehlnaagkjdvmdu]{
+            client: c,
+            params: &NdbehlnaagkjdvmduParams{},
+            apiResKey: "ndbehlnaagkjdvmdu",
+        },
+    }
 }

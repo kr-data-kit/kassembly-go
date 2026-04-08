@@ -44,6 +44,30 @@ type NfcoioopazrwmjrgsParams struct {
     Location string `query:"LOCATION" db:"location"`
 }
 
+func (p *NfcoioopazrwmjrgsParams) Next()               { p.Index += 1 }
+func (p *NfcoioopazrwmjrgsParams) PageIndex(index int) { p.Index = index }
+func (p *NfcoioopazrwmjrgsParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NfcoioopazrwmjrgsParams as URL query parameters.
+func (p *NfcoioopazrwmjrgsParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Title != "" {
+        params.Add("TITLE", p.Title)
+    }
+    if p.Description != "" {
+        params.Add("DESCRIPTION", p.Description)
+    }
+    if p.Sdate != "" {
+        params.Add("SDATE", p.Sdate)
+    }
+    if p.Name != "" {
+        params.Add("NAME", p.Name)
+    }
+    if p.Location != "" {
+        params.Add("LOCATION", p.Location)
+    }
+}
+
 // Nfcoioopazrwmjrgs is a result struct for 국회의원 세미나 일정.
 // API : 국회도서관에서 제공하는 국회 세미나 일정 정보입니다.
 type Nfcoioopazrwmjrgs struct {
@@ -67,52 +91,129 @@ type Nfcoioopazrwmjrgs struct {
     Phone string `json:"PHONE" db:"phone"`
 }
 
-// Encode encodes NfcoioopazrwmjrgsParams as URL query parameters.
-func (p *NfcoioopazrwmjrgsParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Title != "" {
-        params.Add("TITLE", p.Title)
-    }
-    if p.Description != "" {
-        params.Add("DESCRIPTION", p.Description)
-    }
-    if p.Sdate != "" {
-        params.Add("SDATE", p.Sdate)
-    }
-    if p.Name != "" {
-        params.Add("NAME", p.Name)
-    }
-    if p.Location != "" {
-        params.Add("LOCATION", p.Location)
-    }
+// GetTitle returns the "제목" value.
+func (r *Nfcoioopazrwmjrgs) GetTitle() string {
+    return r.Title
 }
 
-// FetchNfcoioopazrwmjrgs calls the 국회의원 세미나 일정 API.
-func (c *KAssembly) FetchNfcoioopazrwmjrgs(
-    ctx context.Context,
-    params *NfcoioopazrwmjrgsParams,
-) (Response[Nfcoioopazrwmjrgs], error) {
-    return fetchApi[Nfcoioopazrwmjrgs](ctx, c, "nfcoioopazrwmjrgs", params)
+// GetLink returns the "의원실링크" value.
+func (r *Nfcoioopazrwmjrgs) GetLink() string {
+    return r.Link
 }
 
-// IsValid checks the validity of NfcoioopazrwmjrgsParams.
-func (p *NfcoioopazrwmjrgsParams) IsValid() bool {
-    return true
+// GetDescription returns the "설명" value.
+func (r *Nfcoioopazrwmjrgs) GetDescription() string {
+    return r.Description
 }
 
-// FetchNfcoioopazrwmjrgsBulkJson fetches data from the 국회의원 세미나 일정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetSdate returns the "개최일" value.
+func (r *Nfcoioopazrwmjrgs) GetSdate() string {
+    return r.Sdate
+}
+
+// GetStime returns the "개최시간" value.
+func (r *Nfcoioopazrwmjrgs) GetStime() string {
+    return r.Stime
+}
+
+// GetName returns the "주최기관" value.
+func (r *Nfcoioopazrwmjrgs) GetName() string {
+    return r.Name
+}
+
+// GetLocation returns the "개최장소" value.
+func (r *Nfcoioopazrwmjrgs) GetLocation() string {
+    return r.Location
+}
+
+// GetImglink returns the "이미지주소" value.
+func (r *Nfcoioopazrwmjrgs) GetImglink() string {
+    return r.Imglink
+}
+
+// GetPhone returns the "문의전화번호" value.
+func (r *Nfcoioopazrwmjrgs) GetPhone() string {
+    return r.Phone
+}
+
+// NfcoioopazrwmjrgsBuilder is a builder for 국회의원 세미나 일정.
+type NfcoioopazrwmjrgsBuilder struct {
+    BaseAPIRequester[*NfcoioopazrwmjrgsParams, Nfcoioopazrwmjrgs]
+}
+
+// Next increments the page index.
+func (b *NfcoioopazrwmjrgsBuilder) Next() *NfcoioopazrwmjrgsBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NfcoioopazrwmjrgsBuilder) PageIndex(index int) *NfcoioopazrwmjrgsBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NfcoioopazrwmjrgsBuilder) PageSize(size int) *NfcoioopazrwmjrgsBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Title sets the 제목 parameter.
+func (b *NfcoioopazrwmjrgsBuilder) Title(value string) *NfcoioopazrwmjrgsBuilder {
+    b.params.Title = value
+    return b
+}
+
+// Description sets the 설명 parameter.
+func (b *NfcoioopazrwmjrgsBuilder) Description(value string) *NfcoioopazrwmjrgsBuilder {
+    b.params.Description = value
+    return b
+}
+
+// Sdate sets the 개최일 parameter.
+func (b *NfcoioopazrwmjrgsBuilder) Sdate(value string) *NfcoioopazrwmjrgsBuilder {
+    b.params.Sdate = value
+    return b
+}
+
+// Name sets the 주최기관 parameter.
+func (b *NfcoioopazrwmjrgsBuilder) Name(value string) *NfcoioopazrwmjrgsBuilder {
+    b.params.Name = value
+    return b
+}
+
+// Location sets the 개최장소 parameter.
+func (b *NfcoioopazrwmjrgsBuilder) Location(value string) *NfcoioopazrwmjrgsBuilder {
+    b.params.Location = value
+    return b
+}
+
+// Fetch calls the 국회의원 세미나 일정 API.
+func (b *NfcoioopazrwmjrgsBuilder) Fetch(ctx context.Context) (Response[Nfcoioopazrwmjrgs], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNfcoioopazrwmjrgsBulkJson fetches data from the 국회의원 세미나 일정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNfcoioopazrwmjrgsBulkJson(
-    ctx context.Context,
-) (Response[Nfcoioopazrwmjrgs], error) {
+func (b *NfcoioopazrwmjrgsBuilder) FetchBulkJson(ctx context.Context) (Response[Nfcoioopazrwmjrgs], error) {
     return fetchBulkJson[Nfcoioopazrwmjrgs](
         ctx,
-        c,
+        b.client,
         O67B1I001080WL10254InfId,
         "1",
-        NfcoioopazrwmjrgsParams{},
+        *b.params,
     )
+}
+
+// NewNfcoioopazrwmjrgsBuilder creates a new NfcoioopazrwmjrgsBuilder
+func (c *Client) NewNfcoioopazrwmjrgsBuilder() *NfcoioopazrwmjrgsBuilder {
+    return &NfcoioopazrwmjrgsBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NfcoioopazrwmjrgsParams, Nfcoioopazrwmjrgs]{
+            client: c,
+            params: &NfcoioopazrwmjrgsParams{},
+            apiResKey: "nfcoioopazrwmjrgs",
+        },
+    }
 }

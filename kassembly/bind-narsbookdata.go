@@ -33,6 +33,18 @@ type NARSBOOKDATAParams struct {
     Booknm string `query:"BOOKNM" db:"booknm"`
 }
 
+func (p *NARSBOOKDATAParams) Next()               { p.Index += 1 }
+func (p *NARSBOOKDATAParams) PageIndex(index int) { p.Index = index }
+func (p *NARSBOOKDATAParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NARSBOOKDATAParams as URL query parameters.
+func (p *NARSBOOKDATAParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Booknm != "" {
+        params.Add("BOOKNM", p.Booknm)
+    }
+}
+
 // NARSBOOKDATA is a result struct for 국회입법조사처 연구보고서(외국입법·정책 분석).
 // API : 국회입법조사처 외국입법·정책 분석 관련 연구보고서 정보를 제공합니다.
 type NARSBOOKDATA struct {
@@ -58,40 +70,110 @@ type NARSBOOKDATA struct {
     Insertdt string `json:"INSERTDT" db:"insertdt"`
 }
 
-// Encode encodes NARSBOOKDATAParams as URL query parameters.
-func (p *NARSBOOKDATAParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Booknm != "" {
-        params.Add("BOOKNM", p.Booknm)
-    }
+// GetDataSeqceNo returns the "데이터수집번호" value.
+func (r *NARSBOOKDATA) GetDataSeqceNo() string {
+    return r.DataSeqceNo
 }
 
-// FetchNARSBOOKDATA calls the 국회입법조사처 연구보고서(외국입법·정책 분석) API.
-func (c *KAssembly) FetchNARSBOOKDATA(
-    ctx context.Context,
-    params *NARSBOOKDATAParams,
-) (Response[NARSBOOKDATA], error) {
-    return fetchApi[NARSBOOKDATA](ctx, c, "NARSBOOKDATA", params)
+// GetDataid returns the "데이터ID" value.
+func (r *NARSBOOKDATA) GetDataid() string {
+    return r.Dataid
 }
 
-// IsValid checks the validity of NARSBOOKDATAParams.
-func (p *NARSBOOKDATAParams) IsValid() bool {
-    return true
+// GetPdffilenm returns the "다운로드" value.
+func (r *NARSBOOKDATA) GetPdffilenm() string {
+    return r.Pdffilenm
 }
 
-// FetchNARSBOOKDATABulkJson fetches data from the 국회입법조사처 연구보고서(외국입법·정책 분석) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetPdffileurl returns the "PDF파일URL" value.
+func (r *NARSBOOKDATA) GetPdffileurl() string {
+    return r.Pdffileurl
+}
+
+// GetDirectview returns the "바로보기" value.
+func (r *NARSBOOKDATA) GetDirectview() string {
+    return r.Directview
+}
+
+// GetViewerurl returns the "뷰어URL" value.
+func (r *NARSBOOKDATA) GetViewerurl() string {
+    return r.Viewerurl
+}
+
+// GetDivnm returns the "구분명" value.
+func (r *NARSBOOKDATA) GetDivnm() string {
+    return r.Divnm
+}
+
+// GetDivcd returns the "구분코드" value.
+func (r *NARSBOOKDATA) GetDivcd() string {
+    return r.Divcd
+}
+
+// GetBooknm returns the "자료명" value.
+func (r *NARSBOOKDATA) GetBooknm() string {
+    return r.Booknm
+}
+
+// GetInsertdt returns the "등록일자" value.
+func (r *NARSBOOKDATA) GetInsertdt() string {
+    return r.Insertdt
+}
+
+// NARSBOOKDATABuilder is a builder for 국회입법조사처 연구보고서(외국입법·정책 분석).
+type NARSBOOKDATABuilder struct {
+    BaseAPIRequester[*NARSBOOKDATAParams, NARSBOOKDATA]
+}
+
+// Next increments the page index.
+func (b *NARSBOOKDATABuilder) Next() *NARSBOOKDATABuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NARSBOOKDATABuilder) PageIndex(index int) *NARSBOOKDATABuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NARSBOOKDATABuilder) PageSize(size int) *NARSBOOKDATABuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Booknm sets the 자료명 parameter.
+func (b *NARSBOOKDATABuilder) Booknm(value string) *NARSBOOKDATABuilder {
+    b.params.Booknm = value
+    return b
+}
+
+// Fetch calls the 국회입법조사처 연구보고서(외국입법·정책 분석) API.
+func (b *NARSBOOKDATABuilder) Fetch(ctx context.Context) (Response[NARSBOOKDATA], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNARSBOOKDATABulkJson fetches data from the 국회입법조사처 연구보고서(외국입법·정책 분석) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNARSBOOKDATABulkJson(
-    ctx context.Context,
-) (Response[NARSBOOKDATA], error) {
+func (b *NARSBOOKDATABuilder) FetchBulkJson(ctx context.Context) (Response[NARSBOOKDATA], error) {
     return fetchBulkJson[NARSBOOKDATA](
         ctx,
-        c,
+        b.client,
         OQEXW00012074114927InfId,
         "1",
-        NARSBOOKDATAParams{},
+        *b.params,
     )
+}
+
+// NewNARSBOOKDATABuilder creates a new NARSBOOKDATABuilder
+func (c *Client) NewNARSBOOKDATABuilder() *NARSBOOKDATABuilder {
+    return &NARSBOOKDATABuilder{
+        BaseAPIRequester: BaseAPIRequester[*NARSBOOKDATAParams, NARSBOOKDATA]{
+            client: c,
+            params: &NARSBOOKDATAParams{},
+            apiResKey: "NARSBOOKDATA",
+        },
+    }
 }

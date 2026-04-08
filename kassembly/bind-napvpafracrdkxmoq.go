@@ -55,32 +55,9 @@ type NapvpafracrdkxmoqParams struct {
     HrDeptCd string `query:"HR_DEPT_CD" db:"hr_dept_cd"`
 }
 
-// Napvpafracrdkxmoq is a result struct for 위원회별 공청회 일정.
-// API : 위원회별 공청회 일정 정보를 제공합니다. 
-type Napvpafracrdkxmoq struct {
-    // MeetingDate : 회의일자
-    MeetingDate string `json:"MEETING_DATE" db:"meeting_date"`
-    // MeetingTime : 시간
-    MeetingTime string `json:"MEETING_TIME" db:"meeting_time"`
-    // Sess : 회기
-    Sess string `json:"SESS" db:"sess"`
-    // Degree : 차수
-    Degree string `json:"DEGREE" db:"degree"`
-    // Title : 구분
-    Title string `json:"TITLE" db:"title"`
-    // CommitteeName : 위원회 명
-    CommitteeName string `json:"COMMITTEE_NAME" db:"committee_name"`
-    // LinkUrl2 : 상세_URL
-    LinkUrl2 string `json:"LINK_URL2" db:"link_url2"`
-    // UnitCd : 대수
-    UnitCd string `json:"UNIT_CD" db:"unit_cd"`
-    // UnitNm : 대수
-    UnitNm string `json:"UNIT_NM" db:"unit_nm"`
-    // HrDeptCd : 위원회코드
-    HrDeptCd string `json:"HR_DEPT_CD" db:"hr_dept_cd"`
-    // Angun : 안건
-    Angun string `json:"ANGUN" db:"angun"`
-}
+func (p *NapvpafracrdkxmoqParams) Next()               { p.Index += 1 }
+func (p *NapvpafracrdkxmoqParams) PageIndex(index int) { p.Index = index }
+func (p *NapvpafracrdkxmoqParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NapvpafracrdkxmoqParams as URL query parameters.
 func (p *NapvpafracrdkxmoqParams) Encode(params *url.Values) {
@@ -111,35 +88,184 @@ func (p *NapvpafracrdkxmoqParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNapvpafracrdkxmoq calls the 위원회별 공청회 일정 API.
-func (c *KAssembly) FetchNapvpafracrdkxmoq(
-    ctx context.Context,
-    params *NapvpafracrdkxmoqParams,
-) (Response[Napvpafracrdkxmoq], error) {
-    return fetchApi[Napvpafracrdkxmoq](ctx, c, "napvpafracrdkxmoq", params)
+// Napvpafracrdkxmoq is a result struct for 위원회별 공청회 일정.
+// API : 위원회별 공청회 일정 정보를 제공합니다. 
+type Napvpafracrdkxmoq struct {
+    // MeetingDate : 회의일자
+    MeetingDate string `json:"MEETING_DATE" db:"meeting_date"`
+    // MeetingTime : 시간
+    MeetingTime string `json:"MEETING_TIME" db:"meeting_time"`
+    // Sess : 회기
+    Sess string `json:"SESS" db:"sess"`
+    // Degree : 차수
+    Degree string `json:"DEGREE" db:"degree"`
+    // Title : 구분
+    Title string `json:"TITLE" db:"title"`
+    // CommitteeName : 위원회 명
+    CommitteeName string `json:"COMMITTEE_NAME" db:"committee_name"`
+    // LinkUrl2 : 상세_URL
+    LinkUrl2 string `json:"LINK_URL2" db:"link_url2"`
+    // UnitCd : 대수
+    UnitCd string `json:"UNIT_CD" db:"unit_cd"`
+    // UnitNm : 대수
+    UnitNm string `json:"UNIT_NM" db:"unit_nm"`
+    // HrDeptCd : 위원회코드
+    HrDeptCd string `json:"HR_DEPT_CD" db:"hr_dept_cd"`
+    // Angun : 안건
+    Angun string `json:"ANGUN" db:"angun"`
 }
 
-// IsValid checks the validity of NapvpafracrdkxmoqParams.
-func (p *NapvpafracrdkxmoqParams) IsValid() bool {
-    if p.UnitCd == "" {
-        return false
-    }
-    return true
+// GetMeetingDate returns the "회의일자" value.
+func (r *Napvpafracrdkxmoq) GetMeetingDate() string {
+    return r.MeetingDate
 }
 
-// FetchNapvpafracrdkxmoqBulkJson fetches data from the 위원회별 공청회 일정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetMeetingTime returns the "시간" value.
+func (r *Napvpafracrdkxmoq) GetMeetingTime() string {
+    return r.MeetingTime
+}
+
+// GetSess returns the "회기" value.
+func (r *Napvpafracrdkxmoq) GetSess() string {
+    return r.Sess
+}
+
+// GetDegree returns the "차수" value.
+func (r *Napvpafracrdkxmoq) GetDegree() string {
+    return r.Degree
+}
+
+// GetTitle returns the "구분" value.
+func (r *Napvpafracrdkxmoq) GetTitle() string {
+    return r.Title
+}
+
+// GetCommitteeName returns the "위원회 명" value.
+func (r *Napvpafracrdkxmoq) GetCommitteeName() string {
+    return r.CommitteeName
+}
+
+// GetLinkUrl2 returns the "상세_URL" value.
+func (r *Napvpafracrdkxmoq) GetLinkUrl2() string {
+    return r.LinkUrl2
+}
+
+// GetUnitCd returns the "대수" value.
+func (r *Napvpafracrdkxmoq) GetUnitCd() string {
+    return r.UnitCd
+}
+
+// GetUnitNm returns the "대수" value.
+func (r *Napvpafracrdkxmoq) GetUnitNm() string {
+    return r.UnitNm
+}
+
+// GetHrDeptCd returns the "위원회코드" value.
+func (r *Napvpafracrdkxmoq) GetHrDeptCd() string {
+    return r.HrDeptCd
+}
+
+// GetAngun returns the "안건" value.
+func (r *Napvpafracrdkxmoq) GetAngun() string {
+    return r.Angun
+}
+
+// NapvpafracrdkxmoqBuilder is a builder for 위원회별 공청회 일정.
+type NapvpafracrdkxmoqBuilder struct {
+    BaseAPIRequester[*NapvpafracrdkxmoqParams, Napvpafracrdkxmoq]
+}
+
+// Next increments the page index.
+func (b *NapvpafracrdkxmoqBuilder) Next() *NapvpafracrdkxmoqBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NapvpafracrdkxmoqBuilder) PageIndex(index int) *NapvpafracrdkxmoqBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NapvpafracrdkxmoqBuilder) PageSize(size int) *NapvpafracrdkxmoqBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// MeetingDate sets the 회의일자 parameter.
+func (b *NapvpafracrdkxmoqBuilder) MeetingDate(value string) *NapvpafracrdkxmoqBuilder {
+    b.params.MeetingDate = value
+    return b
+}
+
+// MeetingTime sets the 시간 parameter.
+func (b *NapvpafracrdkxmoqBuilder) MeetingTime(value string) *NapvpafracrdkxmoqBuilder {
+    b.params.MeetingTime = value
+    return b
+}
+
+// Sess sets the 회기 parameter.
+func (b *NapvpafracrdkxmoqBuilder) Sess(value string) *NapvpafracrdkxmoqBuilder {
+    b.params.Sess = value
+    return b
+}
+
+// Degree sets the 차수 parameter.
+func (b *NapvpafracrdkxmoqBuilder) Degree(value string) *NapvpafracrdkxmoqBuilder {
+    b.params.Degree = value
+    return b
+}
+
+// Title sets the 구분 parameter.
+func (b *NapvpafracrdkxmoqBuilder) Title(value string) *NapvpafracrdkxmoqBuilder {
+    b.params.Title = value
+    return b
+}
+
+// CommitteeName sets the 위원회 명 parameter.
+func (b *NapvpafracrdkxmoqBuilder) CommitteeName(value string) *NapvpafracrdkxmoqBuilder {
+    b.params.CommitteeName = value
+    return b
+}
+
+// UnitCd sets the 대수 parameter.
+func (b *NapvpafracrdkxmoqBuilder) UnitCd(value string) *NapvpafracrdkxmoqBuilder {
+    b.params.UnitCd = value
+    return b
+}
+
+// HrDeptCd sets the 위원회코드 parameter.
+func (b *NapvpafracrdkxmoqBuilder) HrDeptCd(value string) *NapvpafracrdkxmoqBuilder {
+    b.params.HrDeptCd = value
+    return b
+}
+
+// Fetch calls the 위원회별 공청회 일정 API.
+func (b *NapvpafracrdkxmoqBuilder) Fetch(ctx context.Context) (Response[Napvpafracrdkxmoq], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNapvpafracrdkxmoqBulkJson fetches data from the 위원회별 공청회 일정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNapvpafracrdkxmoqBulkJson(
-    ctx context.Context,
-) (Response[Napvpafracrdkxmoq], error) {
+func (b *NapvpafracrdkxmoqBuilder) FetchBulkJson(ctx context.Context) (Response[Napvpafracrdkxmoq], error) {
     return fetchBulkJson[Napvpafracrdkxmoq](
         ctx,
-        c,
+        b.client,
         OKBFLN000963SS13091InfId,
         "1",
-        NapvpafracrdkxmoqParams{},
+        *b.params,
     )
+}
+
+// NewNapvpafracrdkxmoqBuilder creates a new NapvpafracrdkxmoqBuilder
+func (c *Client) NewNapvpafracrdkxmoqBuilder() *NapvpafracrdkxmoqBuilder {
+    return &NapvpafracrdkxmoqBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NapvpafracrdkxmoqParams, Napvpafracrdkxmoq]{
+            client: c,
+            params: &NapvpafracrdkxmoqParams{},
+            apiResKey: "napvpafracrdkxmoq",
+        },
+    }
 }

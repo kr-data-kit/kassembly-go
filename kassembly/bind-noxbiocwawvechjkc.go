@@ -35,6 +35,21 @@ type NoxbiocwawvechjkcParams struct {
     VBody string `query:"V_BODY" db:"v_body"`
 }
 
+func (p *NoxbiocwawvechjkcParams) Next()               { p.Index += 1 }
+func (p *NoxbiocwawvechjkcParams) PageIndex(index int) { p.Index = index }
+func (p *NoxbiocwawvechjkcParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NoxbiocwawvechjkcParams as URL query parameters.
+func (p *NoxbiocwawvechjkcParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.VTitle != "" {
+        params.Add("V_TITLE", p.VTitle)
+    }
+    if p.VBody != "" {
+        params.Add("V_BODY", p.VBody)
+    }
+}
+
 // Noxbiocwawvechjkc is a result struct for 국회뉴스ON_국회동향기타.
 // API : 바르고 공정한 국회소식인 국회뉴스ON의 "국회동향기타" 와 관련된 뉴스 정보를 제공합니다. 
 type Noxbiocwawvechjkc struct {
@@ -50,43 +65,91 @@ type Noxbiocwawvechjkc struct {
     VBody string `json:"V_BODY" db:"v_body"`
 }
 
-// Encode encodes NoxbiocwawvechjkcParams as URL query parameters.
-func (p *NoxbiocwawvechjkcParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.VTitle != "" {
-        params.Add("V_TITLE", p.VTitle)
-    }
-    if p.VBody != "" {
-        params.Add("V_BODY", p.VBody)
-    }
+// GetVTitle returns the "제목" value.
+func (r *Noxbiocwawvechjkc) GetVTitle() string {
+    return r.VTitle
 }
 
-// FetchNoxbiocwawvechjkc calls the 국회뉴스ON_국회동향기타 API.
-func (c *KAssembly) FetchNoxbiocwawvechjkc(
-    ctx context.Context,
-    params *NoxbiocwawvechjkcParams,
-) (Response[Noxbiocwawvechjkc], error) {
-    return fetchApi[Noxbiocwawvechjkc](ctx, c, "noxbiocwawvechjkc", params)
+// GetUrlLink returns the "기사 URL" value.
+func (r *Noxbiocwawvechjkc) GetUrlLink() string {
+    return r.UrlLink
 }
 
-// IsValid checks the validity of NoxbiocwawvechjkcParams.
-func (p *NoxbiocwawvechjkcParams) IsValid() bool {
-    return true
+// GetDateLastmodified returns the "최종수정일" value.
+func (r *Noxbiocwawvechjkc) GetDateLastmodified() string {
+    return r.DateLastmodified
 }
 
-// FetchNoxbiocwawvechjkcBulkJson fetches data from the 국회뉴스ON_국회동향기타 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDateReleased returns the "기사작성일" value.
+func (r *Noxbiocwawvechjkc) GetDateReleased() string {
+    return r.DateReleased
+}
+
+// GetVBody returns the "기사내용" value.
+func (r *Noxbiocwawvechjkc) GetVBody() string {
+    return r.VBody
+}
+
+// NoxbiocwawvechjkcBuilder is a builder for 국회뉴스ON_국회동향기타.
+type NoxbiocwawvechjkcBuilder struct {
+    BaseAPIRequester[*NoxbiocwawvechjkcParams, Noxbiocwawvechjkc]
+}
+
+// Next increments the page index.
+func (b *NoxbiocwawvechjkcBuilder) Next() *NoxbiocwawvechjkcBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NoxbiocwawvechjkcBuilder) PageIndex(index int) *NoxbiocwawvechjkcBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NoxbiocwawvechjkcBuilder) PageSize(size int) *NoxbiocwawvechjkcBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// VTitle sets the 제목 parameter.
+func (b *NoxbiocwawvechjkcBuilder) VTitle(value string) *NoxbiocwawvechjkcBuilder {
+    b.params.VTitle = value
+    return b
+}
+
+// VBody sets the 기사내용 parameter.
+func (b *NoxbiocwawvechjkcBuilder) VBody(value string) *NoxbiocwawvechjkcBuilder {
+    b.params.VBody = value
+    return b
+}
+
+// Fetch calls the 국회뉴스ON_국회동향기타 API.
+func (b *NoxbiocwawvechjkcBuilder) Fetch(ctx context.Context) (Response[Noxbiocwawvechjkc], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNoxbiocwawvechjkcBulkJson fetches data from the 국회뉴스ON_국회동향기타 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNoxbiocwawvechjkcBulkJson(
-    ctx context.Context,
-) (Response[Noxbiocwawvechjkc], error) {
+func (b *NoxbiocwawvechjkcBuilder) FetchBulkJson(ctx context.Context) (Response[Noxbiocwawvechjkc], error) {
     return fetchBulkJson[Noxbiocwawvechjkc](
         ctx,
-        c,
+        b.client,
         OU29AR0009890A11079InfId,
         "1",
-        NoxbiocwawvechjkcParams{},
+        *b.params,
     )
+}
+
+// NewNoxbiocwawvechjkcBuilder creates a new NoxbiocwawvechjkcBuilder
+func (c *Client) NewNoxbiocwawvechjkcBuilder() *NoxbiocwawvechjkcBuilder {
+    return &NoxbiocwawvechjkcBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NoxbiocwawvechjkcParams, Noxbiocwawvechjkc]{
+            client: c,
+            params: &NoxbiocwawvechjkcParams{},
+            apiResKey: "noxbiocwawvechjkc",
+        },
+    }
 }

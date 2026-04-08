@@ -39,6 +39,24 @@ type NpbzvuwvasdqldskmParams struct {
     Person string `query:"PERSON" db:"person"`
 }
 
+func (p *NpbzvuwvasdqldskmParams) Next()               { p.Index += 1 }
+func (p *NpbzvuwvasdqldskmParams) PageIndex(index int) { p.Index = index }
+func (p *NpbzvuwvasdqldskmParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NpbzvuwvasdqldskmParams as URL query parameters.
+func (p *NpbzvuwvasdqldskmParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.TakingDate != "" {
+        params.Add("TAKING_DATE", p.TakingDate)
+    }
+    if p.Title != "" {
+        params.Add("TITLE", p.Title)
+    }
+    if p.Person != "" {
+        params.Add("PERSON", p.Person)
+    }
+}
+
 // Npbzvuwvasdqldskm is a result struct for 국회의원 기자회견.
 // API : 국회의원 기자회견과 관련된 영상자료 정보를 제공합니다. 
 type Npbzvuwvasdqldskm struct {
@@ -56,49 +74,102 @@ type Npbzvuwvasdqldskm struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes NpbzvuwvasdqldskmParams as URL query parameters.
-func (p *NpbzvuwvasdqldskmParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.TakingDate != "" {
-        params.Add("TAKING_DATE", p.TakingDate)
-    }
-    if p.Title != "" {
-        params.Add("TITLE", p.Title)
-    }
-    if p.Person != "" {
-        params.Add("PERSON", p.Person)
-    }
+// GetTakingDate returns the "회견일" value.
+func (r *Npbzvuwvasdqldskm) GetTakingDate() string {
+    return r.TakingDate
 }
 
-// FetchNpbzvuwvasdqldskm calls the 국회의원 기자회견 API.
-func (c *KAssembly) FetchNpbzvuwvasdqldskm(
-    ctx context.Context,
-    params *NpbzvuwvasdqldskmParams,
-) (Response[Npbzvuwvasdqldskm], error) {
-    return fetchApi[Npbzvuwvasdqldskm](ctx, c, "npbzvuwvasdqldskm", params)
+// GetOpenTime returns the "회견시각" value.
+func (r *Npbzvuwvasdqldskm) GetOpenTime() string {
+    return r.OpenTime
 }
 
-// IsValid checks the validity of NpbzvuwvasdqldskmParams.
-func (p *NpbzvuwvasdqldskmParams) IsValid() bool {
-    if p.TakingDate == "" {
-        return false
-    }
-    return true
+// GetTitle returns the "제목" value.
+func (r *Npbzvuwvasdqldskm) GetTitle() string {
+    return r.Title
 }
 
-// FetchNpbzvuwvasdqldskmBulkJson fetches data from the 국회의원 기자회견 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetPerson returns the "발언자" value.
+func (r *Npbzvuwvasdqldskm) GetPerson() string {
+    return r.Person
+}
+
+// GetRecTime returns the "재생시간" value.
+func (r *Npbzvuwvasdqldskm) GetRecTime() string {
+    return r.RecTime
+}
+
+// GetLinkUrl returns the "영상 바로보기" value.
+func (r *Npbzvuwvasdqldskm) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NpbzvuwvasdqldskmBuilder is a builder for 국회의원 기자회견.
+type NpbzvuwvasdqldskmBuilder struct {
+    BaseAPIRequester[*NpbzvuwvasdqldskmParams, Npbzvuwvasdqldskm]
+}
+
+// Next increments the page index.
+func (b *NpbzvuwvasdqldskmBuilder) Next() *NpbzvuwvasdqldskmBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NpbzvuwvasdqldskmBuilder) PageIndex(index int) *NpbzvuwvasdqldskmBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NpbzvuwvasdqldskmBuilder) PageSize(size int) *NpbzvuwvasdqldskmBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// TakingDate sets the 회견일 parameter.
+func (b *NpbzvuwvasdqldskmBuilder) TakingDate(value string) *NpbzvuwvasdqldskmBuilder {
+    b.params.TakingDate = value
+    return b
+}
+
+// Title sets the 제목 parameter.
+func (b *NpbzvuwvasdqldskmBuilder) Title(value string) *NpbzvuwvasdqldskmBuilder {
+    b.params.Title = value
+    return b
+}
+
+// Person sets the 발언자 parameter.
+func (b *NpbzvuwvasdqldskmBuilder) Person(value string) *NpbzvuwvasdqldskmBuilder {
+    b.params.Person = value
+    return b
+}
+
+// Fetch calls the 국회의원 기자회견 API.
+func (b *NpbzvuwvasdqldskmBuilder) Fetch(ctx context.Context) (Response[Npbzvuwvasdqldskm], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNpbzvuwvasdqldskmBulkJson fetches data from the 국회의원 기자회견 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNpbzvuwvasdqldskmBulkJson(
-    ctx context.Context,
-) (Response[Npbzvuwvasdqldskm], error) {
+func (b *NpbzvuwvasdqldskmBuilder) FetchBulkJson(ctx context.Context) (Response[Npbzvuwvasdqldskm], error) {
     return fetchBulkJson[Npbzvuwvasdqldskm](
         ctx,
-        c,
+        b.client,
         OZY6M30010164K11655InfId,
         "1",
-        NpbzvuwvasdqldskmParams{},
+        *b.params,
     )
+}
+
+// NewNpbzvuwvasdqldskmBuilder creates a new NpbzvuwvasdqldskmBuilder
+func (c *Client) NewNpbzvuwvasdqldskmBuilder() *NpbzvuwvasdqldskmBuilder {
+    return &NpbzvuwvasdqldskmBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NpbzvuwvasdqldskmParams, Npbzvuwvasdqldskm]{
+            client: c,
+            params: &NpbzvuwvasdqldskmParams{},
+            apiResKey: "npbzvuwvasdqldskm",
+        },
+    }
 }

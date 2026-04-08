@@ -33,6 +33,18 @@ type VCONFDETAILParams struct {
     ConfId string `query:"CONF_ID" db:"conf_id"`
 }
 
+func (p *VCONFDETAILParams) Next()               { p.Index += 1 }
+func (p *VCONFDETAILParams) PageIndex(index int) { p.Index = index }
+func (p *VCONFDETAILParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes VCONFDETAILParams as URL query parameters.
+func (p *VCONFDETAILParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.ConfId != "" {
+        params.Add("CONF_ID", p.ConfId)
+    }
+}
+
 // VCONFDETAIL is a result struct for 회의록별 상세정보.
 // API : 회의록별 상세정보를 제공합니다.
 type VCONFDETAIL struct {
@@ -78,43 +90,160 @@ type VCONFDETAIL struct {
     DownUrl string `json:"DOWN_URL" db:"down_url"`
 }
 
-// Encode encodes VCONFDETAILParams as URL query parameters.
-func (p *VCONFDETAILParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.ConfId != "" {
-        params.Add("CONF_ID", p.ConfId)
-    }
+// GetConfId returns the "회의ID" value.
+func (r *VCONFDETAIL) GetConfId() string {
+    return r.ConfId
 }
 
-// FetchVCONFDETAIL calls the 회의록별 상세정보 API.
-func (c *KAssembly) FetchVCONFDETAIL(
-    ctx context.Context,
-    params *VCONFDETAILParams,
-) (Response[VCONFDETAIL], error) {
-    return fetchApi[VCONFDETAIL](ctx, c, "VCONFDETAIL", params)
+// GetEraco returns the "대수" value.
+func (r *VCONFDETAIL) GetEraco() string {
+    return r.Eraco
 }
 
-// IsValid checks the validity of VCONFDETAILParams.
-func (p *VCONFDETAILParams) IsValid() bool {
-    if p.ConfId == "" {
-        return false
-    }
-    return true
+// GetSess returns the "회기" value.
+func (r *VCONFDETAIL) GetSess() string {
+    return r.Sess
 }
 
-// FetchVCONFDETAILBulkJson fetches data from the 회의록별 상세정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDgr returns the "차수" value.
+func (r *VCONFDETAIL) GetDgr() string {
+    return r.Dgr
+}
+
+// GetConfDt returns the "회의일자" value.
+func (r *VCONFDETAIL) GetConfDt() string {
+    return r.ConfDt
+}
+
+// GetConfKnd returns the "회의종류" value.
+func (r *VCONFDETAIL) GetConfKnd() string {
+    return r.ConfKnd
+}
+
+// GetCmitNm returns the "위원회명" value.
+func (r *VCONFDETAIL) GetCmitNm() string {
+    return r.CmitNm
+}
+
+// GetSbCmitNm returns the "소위원회명" value.
+func (r *VCONFDETAIL) GetSbCmitNm() string {
+    return r.SbCmitNm
+}
+
+// GetConfPlc returns the "회의장소" value.
+func (r *VCONFDETAIL) GetConfPlc() string {
+    return r.ConfPlc
+}
+
+// GetBgPtm returns the "시작시간" value.
+func (r *VCONFDETAIL) GetBgPtm() string {
+    return r.BgPtm
+}
+
+// GetEdPtm returns the "종료시간" value.
+func (r *VCONFDETAIL) GetEdPtm() string {
+    return r.EdPtm
+}
+
+// GetConfPtm returns the "회의시간" value.
+func (r *VCONFDETAIL) GetConfPtm() string {
+    return r.ConfPtm
+}
+
+// GetHrHrgYn returns the "인사청문회여부" value.
+func (r *VCONFDETAIL) GetHrHrgYn() string {
+    return r.HrHrgYn
+}
+
+// GetPbhrgYn returns the "공청회여부" value.
+func (r *VCONFDETAIL) GetPbhrgYn() string {
+    return r.PbhrgYn
+}
+
+// GetHrgYn returns the "청문회여부" value.
+func (r *VCONFDETAIL) GetHrgYn() string {
+    return r.HrgYn
+}
+
+// GetSitgYn returns the "연석회의여부" value.
+func (r *VCONFDETAIL) GetSitgYn() string {
+    return r.SitgYn
+}
+
+// GetRmndSphYn returns the "대통령위임연설여부" value.
+func (r *VCONFDETAIL) GetRmndSphYn() string {
+    return r.RmndSphYn
+}
+
+// GetRdjmSphYn returns the "대통령시정연설여부" value.
+func (r *VCONFDETAIL) GetRdjmSphYn() string {
+    return r.RdjmSphYn
+}
+
+// GetFrngusSphYn returns the "외빈연설여부" value.
+func (r *VCONFDETAIL) GetFrngusSphYn() string {
+    return r.FrngusSphYn
+}
+
+// GetDownUrl returns the "다운로드 URL" value.
+func (r *VCONFDETAIL) GetDownUrl() string {
+    return r.DownUrl
+}
+
+// VCONFDETAILBuilder is a builder for 회의록별 상세정보.
+type VCONFDETAILBuilder struct {
+    BaseAPIRequester[*VCONFDETAILParams, VCONFDETAIL]
+}
+
+// Next increments the page index.
+func (b *VCONFDETAILBuilder) Next() *VCONFDETAILBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *VCONFDETAILBuilder) PageIndex(index int) *VCONFDETAILBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *VCONFDETAILBuilder) PageSize(size int) *VCONFDETAILBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ConfId sets the 회의ID parameter.
+func (b *VCONFDETAILBuilder) ConfId(value string) *VCONFDETAILBuilder {
+    b.params.ConfId = value
+    return b
+}
+
+// Fetch calls the 회의록별 상세정보 API.
+func (b *VCONFDETAILBuilder) Fetch(ctx context.Context) (Response[VCONFDETAIL], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchVCONFDETAILBulkJson fetches data from the 회의록별 상세정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchVCONFDETAILBulkJson(
-    ctx context.Context,
-) (Response[VCONFDETAIL], error) {
+func (b *VCONFDETAILBuilder) FetchBulkJson(ctx context.Context) (Response[VCONFDETAIL], error) {
     return fetchBulkJson[VCONFDETAIL](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11520InfId,
         "1",
-        VCONFDETAILParams{},
+        *b.params,
     )
+}
+
+// NewVCONFDETAILBuilder creates a new VCONFDETAILBuilder
+func (c *Client) NewVCONFDETAILBuilder() *VCONFDETAILBuilder {
+    return &VCONFDETAILBuilder{
+        BaseAPIRequester: BaseAPIRequester[*VCONFDETAILParams, VCONFDETAIL]{
+            client: c,
+            params: &VCONFDETAILParams{},
+            apiResKey: "VCONFDETAIL",
+        },
+    }
 }

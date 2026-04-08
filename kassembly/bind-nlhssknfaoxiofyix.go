@@ -36,6 +36,21 @@ type NlhssknfaoxiofyixParams struct {
     JbtpNm string `query:"JBTP_NM" db:"jbtp_nm"`
 }
 
+func (p *NlhssknfaoxiofyixParams) Next()               { p.Index += 1 }
+func (p *NlhssknfaoxiofyixParams) PageIndex(index int) { p.Index = index }
+func (p *NlhssknfaoxiofyixParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NlhssknfaoxiofyixParams as URL query parameters.
+func (p *NlhssknfaoxiofyixParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Yr != "" {
+        params.Add("YR", p.Yr)
+    }
+    if p.JbtpNm != "" {
+        params.Add("JBTP_NM", p.JbtpNm)
+    }
+}
+
 // Nlhssknfaoxiofyix is a result struct for 8급 공개경쟁 채용현황.
 // API : 연도별 8급 채용 직류별 채용인원 및 경쟁률 정보를 제공합니다. 
 type Nlhssknfaoxiofyix struct {
@@ -49,43 +64,86 @@ type Nlhssknfaoxiofyix struct {
     CmptRt string `json:"CMPT_RT" db:"cmpt_rt"`
 }
 
-// Encode encodes NlhssknfaoxiofyixParams as URL query parameters.
-func (p *NlhssknfaoxiofyixParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Yr != "" {
-        params.Add("YR", p.Yr)
-    }
-    if p.JbtpNm != "" {
-        params.Add("JBTP_NM", p.JbtpNm)
-    }
+// GetYr returns the "연도" value.
+func (r *Nlhssknfaoxiofyix) GetYr() string {
+    return r.Yr
 }
 
-// FetchNlhssknfaoxiofyix calls the 8급 공개경쟁 채용현황 API.
-func (c *KAssembly) FetchNlhssknfaoxiofyix(
-    ctx context.Context,
-    params *NlhssknfaoxiofyixParams,
-) (Response[Nlhssknfaoxiofyix], error) {
-    return fetchApi[Nlhssknfaoxiofyix](ctx, c, "nlhssknfaoxiofyix", params)
+// GetJbtpNm returns the "직류" value.
+func (r *Nlhssknfaoxiofyix) GetJbtpNm() string {
+    return r.JbtpNm
 }
 
-// IsValid checks the validity of NlhssknfaoxiofyixParams.
-func (p *NlhssknfaoxiofyixParams) IsValid() bool {
-    return true
+// GetAdptNop returns the "채용인원" value.
+func (r *Nlhssknfaoxiofyix) GetAdptNop() string {
+    return r.AdptNop
 }
 
-// FetchNlhssknfaoxiofyixBulkJson fetches data from the 8급 공개경쟁 채용현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetCmptRt returns the "경쟁률" value.
+func (r *Nlhssknfaoxiofyix) GetCmptRt() string {
+    return r.CmptRt
+}
+
+// NlhssknfaoxiofyixBuilder is a builder for 8급 공개경쟁 채용현황.
+type NlhssknfaoxiofyixBuilder struct {
+    BaseAPIRequester[*NlhssknfaoxiofyixParams, Nlhssknfaoxiofyix]
+}
+
+// Next increments the page index.
+func (b *NlhssknfaoxiofyixBuilder) Next() *NlhssknfaoxiofyixBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NlhssknfaoxiofyixBuilder) PageIndex(index int) *NlhssknfaoxiofyixBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NlhssknfaoxiofyixBuilder) PageSize(size int) *NlhssknfaoxiofyixBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Yr sets the 연도 parameter.
+func (b *NlhssknfaoxiofyixBuilder) Yr(value string) *NlhssknfaoxiofyixBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// JbtpNm sets the 직류 parameter.
+func (b *NlhssknfaoxiofyixBuilder) JbtpNm(value string) *NlhssknfaoxiofyixBuilder {
+    b.params.JbtpNm = value
+    return b
+}
+
+// Fetch calls the 8급 공개경쟁 채용현황 API.
+func (b *NlhssknfaoxiofyixBuilder) Fetch(ctx context.Context) (Response[Nlhssknfaoxiofyix], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNlhssknfaoxiofyixBulkJson fetches data from the 8급 공개경쟁 채용현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNlhssknfaoxiofyixBulkJson(
-    ctx context.Context,
-) (Response[Nlhssknfaoxiofyix], error) {
+func (b *NlhssknfaoxiofyixBuilder) FetchBulkJson(ctx context.Context) (Response[Nlhssknfaoxiofyix], error) {
     return fetchBulkJson[Nlhssknfaoxiofyix](
         ctx,
-        c,
+        b.client,
         O04X68000884BE13083InfId,
         "1",
-        NlhssknfaoxiofyixParams{},
+        *b.params,
     )
+}
+
+// NewNlhssknfaoxiofyixBuilder creates a new NlhssknfaoxiofyixBuilder
+func (c *Client) NewNlhssknfaoxiofyixBuilder() *NlhssknfaoxiofyixBuilder {
+    return &NlhssknfaoxiofyixBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NlhssknfaoxiofyixParams, Nlhssknfaoxiofyix]{
+            client: c,
+            params: &NlhssknfaoxiofyixParams{},
+            apiResKey: "nlhssknfaoxiofyix",
+        },
+    }
 }

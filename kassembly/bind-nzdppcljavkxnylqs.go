@@ -39,18 +39,9 @@ type NzdppcljavkxnylqsParams struct {
     CompContent string `query:"COMP_CONTENT" db:"comp_content"`
 }
 
-// Nzdppcljavkxnylqs is a result struct for NATV 뉴스_토론회/세미나.
-// API : 국회방송국에서 제공하는 "토론회/세미나" 뉴스 정보를 제공합니다. 
-type Nzdppcljavkxnylqs struct {
-    // CompMainTitle : 제목
-    CompMainTitle string `json:"COMP_MAIN_TITLE" db:"comp_main_title"`
-    // RegDate : 등록일자
-    RegDate string `json:"REG_DATE" db:"reg_date"`
-    // CompContent : 내용
-    CompContent string `json:"COMP_CONTENT" db:"comp_content"`
-    // LinkUrl : 상세보기
-    LinkUrl string `json:"LINK_URL" db:"link_url"`
-}
+func (p *NzdppcljavkxnylqsParams) Next()               { p.Index += 1 }
+func (p *NzdppcljavkxnylqsParams) PageIndex(index int) { p.Index = index }
+func (p *NzdppcljavkxnylqsParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NzdppcljavkxnylqsParams as URL query parameters.
 func (p *NzdppcljavkxnylqsParams) Encode(params *url.Values) {
@@ -66,32 +57,105 @@ func (p *NzdppcljavkxnylqsParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNzdppcljavkxnylqs calls the NATV 뉴스_토론회/세미나 API.
-func (c *KAssembly) FetchNzdppcljavkxnylqs(
-    ctx context.Context,
-    params *NzdppcljavkxnylqsParams,
-) (Response[Nzdppcljavkxnylqs], error) {
-    return fetchApi[Nzdppcljavkxnylqs](ctx, c, "nzdppcljavkxnylqs", params)
+// Nzdppcljavkxnylqs is a result struct for NATV 뉴스_토론회/세미나.
+// API : 국회방송국에서 제공하는 "토론회/세미나" 뉴스 정보를 제공합니다. 
+type Nzdppcljavkxnylqs struct {
+    // CompMainTitle : 제목
+    CompMainTitle string `json:"COMP_MAIN_TITLE" db:"comp_main_title"`
+    // RegDate : 등록일자
+    RegDate string `json:"REG_DATE" db:"reg_date"`
+    // CompContent : 내용
+    CompContent string `json:"COMP_CONTENT" db:"comp_content"`
+    // LinkUrl : 상세보기
+    LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// IsValid checks the validity of NzdppcljavkxnylqsParams.
-func (p *NzdppcljavkxnylqsParams) IsValid() bool {
-    return true
+// GetCompMainTitle returns the "제목" value.
+func (r *Nzdppcljavkxnylqs) GetCompMainTitle() string {
+    return r.CompMainTitle
 }
 
-// FetchNzdppcljavkxnylqsBulkJson fetches data from the NATV 뉴스_토론회/세미나 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetRegDate returns the "등록일자" value.
+func (r *Nzdppcljavkxnylqs) GetRegDate() string {
+    return r.RegDate
+}
+
+// GetCompContent returns the "내용" value.
+func (r *Nzdppcljavkxnylqs) GetCompContent() string {
+    return r.CompContent
+}
+
+// GetLinkUrl returns the "상세보기" value.
+func (r *Nzdppcljavkxnylqs) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NzdppcljavkxnylqsBuilder is a builder for NATV 뉴스_토론회/세미나.
+type NzdppcljavkxnylqsBuilder struct {
+    BaseAPIRequester[*NzdppcljavkxnylqsParams, Nzdppcljavkxnylqs]
+}
+
+// Next increments the page index.
+func (b *NzdppcljavkxnylqsBuilder) Next() *NzdppcljavkxnylqsBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NzdppcljavkxnylqsBuilder) PageIndex(index int) *NzdppcljavkxnylqsBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NzdppcljavkxnylqsBuilder) PageSize(size int) *NzdppcljavkxnylqsBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// CompMainTitle sets the 제목 parameter.
+func (b *NzdppcljavkxnylqsBuilder) CompMainTitle(value string) *NzdppcljavkxnylqsBuilder {
+    b.params.CompMainTitle = value
+    return b
+}
+
+// RegDate sets the 등록일자 parameter.
+func (b *NzdppcljavkxnylqsBuilder) RegDate(value string) *NzdppcljavkxnylqsBuilder {
+    b.params.RegDate = value
+    return b
+}
+
+// CompContent sets the 내용 parameter.
+func (b *NzdppcljavkxnylqsBuilder) CompContent(value string) *NzdppcljavkxnylqsBuilder {
+    b.params.CompContent = value
+    return b
+}
+
+// Fetch calls the NATV 뉴스_토론회/세미나 API.
+func (b *NzdppcljavkxnylqsBuilder) Fetch(ctx context.Context) (Response[Nzdppcljavkxnylqs], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNzdppcljavkxnylqsBulkJson fetches data from the NATV 뉴스_토론회/세미나 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNzdppcljavkxnylqsBulkJson(
-    ctx context.Context,
-) (Response[Nzdppcljavkxnylqs], error) {
+func (b *NzdppcljavkxnylqsBuilder) FetchBulkJson(ctx context.Context) (Response[Nzdppcljavkxnylqs], error) {
     return fetchBulkJson[Nzdppcljavkxnylqs](
         ctx,
-        c,
+        b.client,
         OVRNQQ001062CO16787InfId,
         "1",
-        NzdppcljavkxnylqsParams{},
+        *b.params,
     )
+}
+
+// NewNzdppcljavkxnylqsBuilder creates a new NzdppcljavkxnylqsBuilder
+func (c *Client) NewNzdppcljavkxnylqsBuilder() *NzdppcljavkxnylqsBuilder {
+    return &NzdppcljavkxnylqsBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NzdppcljavkxnylqsParams, Nzdppcljavkxnylqs]{
+            client: c,
+            params: &NzdppcljavkxnylqsParams{},
+            apiResKey: "nzdppcljavkxnylqs",
+        },
+    }
 }

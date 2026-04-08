@@ -33,6 +33,18 @@ type NgnldmexasfdsgjaaParams struct {
     VTitle string `query:"V_TITLE" db:"v_title"`
 }
 
+func (p *NgnldmexasfdsgjaaParams) Next()               { p.Index += 1 }
+func (p *NgnldmexasfdsgjaaParams) PageIndex(index int) { p.Index = index }
+func (p *NgnldmexasfdsgjaaParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NgnldmexasfdsgjaaParams as URL query parameters.
+func (p *NgnldmexasfdsgjaaParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.VTitle != "" {
+        params.Add("V_TITLE", p.VTitle)
+    }
+}
+
 // Ngnldmexasfdsgjaa is a result struct for 국회뉴스ON_상임위·본회의.
 // API : 바르고 공정한 국회소식인 국회뉴스ON의 "상임위·본회의" 와 관련된 뉴스 정보를 제공합니다. 
 type Ngnldmexasfdsgjaa struct {
@@ -48,40 +60,85 @@ type Ngnldmexasfdsgjaa struct {
     VBody string `json:"V_BODY" db:"v_body"`
 }
 
-// Encode encodes NgnldmexasfdsgjaaParams as URL query parameters.
-func (p *NgnldmexasfdsgjaaParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.VTitle != "" {
-        params.Add("V_TITLE", p.VTitle)
-    }
+// GetVTitle returns the "제목" value.
+func (r *Ngnldmexasfdsgjaa) GetVTitle() string {
+    return r.VTitle
 }
 
-// FetchNgnldmexasfdsgjaa calls the 국회뉴스ON_상임위·본회의 API.
-func (c *KAssembly) FetchNgnldmexasfdsgjaa(
-    ctx context.Context,
-    params *NgnldmexasfdsgjaaParams,
-) (Response[Ngnldmexasfdsgjaa], error) {
-    return fetchApi[Ngnldmexasfdsgjaa](ctx, c, "ngnldmexasfdsgjaa", params)
+// GetUrlLink returns the "기사 URL" value.
+func (r *Ngnldmexasfdsgjaa) GetUrlLink() string {
+    return r.UrlLink
 }
 
-// IsValid checks the validity of NgnldmexasfdsgjaaParams.
-func (p *NgnldmexasfdsgjaaParams) IsValid() bool {
-    return true
+// GetDateLastmodified returns the "최종수정일" value.
+func (r *Ngnldmexasfdsgjaa) GetDateLastmodified() string {
+    return r.DateLastmodified
 }
 
-// FetchNgnldmexasfdsgjaaBulkJson fetches data from the 국회뉴스ON_상임위·본회의 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDateReleased returns the "기사작성일" value.
+func (r *Ngnldmexasfdsgjaa) GetDateReleased() string {
+    return r.DateReleased
+}
+
+// GetVBody returns the "기사내용" value.
+func (r *Ngnldmexasfdsgjaa) GetVBody() string {
+    return r.VBody
+}
+
+// NgnldmexasfdsgjaaBuilder is a builder for 국회뉴스ON_상임위·본회의.
+type NgnldmexasfdsgjaaBuilder struct {
+    BaseAPIRequester[*NgnldmexasfdsgjaaParams, Ngnldmexasfdsgjaa]
+}
+
+// Next increments the page index.
+func (b *NgnldmexasfdsgjaaBuilder) Next() *NgnldmexasfdsgjaaBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NgnldmexasfdsgjaaBuilder) PageIndex(index int) *NgnldmexasfdsgjaaBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NgnldmexasfdsgjaaBuilder) PageSize(size int) *NgnldmexasfdsgjaaBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// VTitle sets the 제목 parameter.
+func (b *NgnldmexasfdsgjaaBuilder) VTitle(value string) *NgnldmexasfdsgjaaBuilder {
+    b.params.VTitle = value
+    return b
+}
+
+// Fetch calls the 국회뉴스ON_상임위·본회의 API.
+func (b *NgnldmexasfdsgjaaBuilder) Fetch(ctx context.Context) (Response[Ngnldmexasfdsgjaa], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNgnldmexasfdsgjaaBulkJson fetches data from the 국회뉴스ON_상임위·본회의 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNgnldmexasfdsgjaaBulkJson(
-    ctx context.Context,
-) (Response[Ngnldmexasfdsgjaa], error) {
+func (b *NgnldmexasfdsgjaaBuilder) FetchBulkJson(ctx context.Context) (Response[Ngnldmexasfdsgjaa], error) {
     return fetchBulkJson[Ngnldmexasfdsgjaa](
         ctx,
-        c,
+        b.client,
         OQ0WH1000975M912523InfId,
         "1",
-        NgnldmexasfdsgjaaParams{},
+        *b.params,
     )
+}
+
+// NewNgnldmexasfdsgjaaBuilder creates a new NgnldmexasfdsgjaaBuilder
+func (c *Client) NewNgnldmexasfdsgjaaBuilder() *NgnldmexasfdsgjaaBuilder {
+    return &NgnldmexasfdsgjaaBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NgnldmexasfdsgjaaParams, Ngnldmexasfdsgjaa]{
+            client: c,
+            params: &NgnldmexasfdsgjaaParams{},
+            apiResKey: "ngnldmexasfdsgjaa",
+        },
+    }
 }

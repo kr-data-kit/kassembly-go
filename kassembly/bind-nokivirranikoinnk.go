@@ -37,6 +37,21 @@ type NokivirranikoinnkParams struct {
     GclElecDiv string `query:"GCL_ELEC_DIV" db:"gcl_elec_div"`
 }
 
+func (p *NokivirranikoinnkParams) Next()               { p.Index += 1 }
+func (p *NokivirranikoinnkParams) PageIndex(index int) { p.Index = index }
+func (p *NokivirranikoinnkParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NokivirranikoinnkParams as URL query parameters.
+func (p *NokivirranikoinnkParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+    if p.GclElecDiv != "" {
+        params.Add("GCL_ELEC_DIV", p.GclElecDiv)
+    }
+}
+
 // Nokivirranikoinnk is a result struct for 역대 국회 선거일, 의원정수, 임기정보.
 // API : 역대 국회의 선거일, 의원정수, 임기 정보를 제공합니다.
 type Nokivirranikoinnk struct {
@@ -58,43 +73,106 @@ type Nokivirranikoinnk struct {
     Rmk string `json:"RMK" db:"rmk"`
 }
 
-// Encode encodes NokivirranikoinnkParams as URL query parameters.
-func (p *NokivirranikoinnkParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
-    if p.GclElecDiv != "" {
-        params.Add("GCL_ELEC_DIV", p.GclElecDiv)
-    }
+// GetEraco returns the "대수" value.
+func (r *Nokivirranikoinnk) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchNokivirranikoinnk calls the 역대 국회 선거일, 의원정수, 임기정보 API.
-func (c *KAssembly) FetchNokivirranikoinnk(
-    ctx context.Context,
-    params *NokivirranikoinnkParams,
-) (Response[Nokivirranikoinnk], error) {
-    return fetchApi[Nokivirranikoinnk](ctx, c, "nokivirranikoinnk", params)
+// GetGclElecDiv returns the "대별선거구분" value.
+func (r *Nokivirranikoinnk) GetGclElecDiv() string {
+    return r.GclElecDiv
 }
 
-// IsValid checks the validity of NokivirranikoinnkParams.
-func (p *NokivirranikoinnkParams) IsValid() bool {
-    return true
+// GetElecDe returns the "선거일" value.
+func (r *Nokivirranikoinnk) GetElecDe() string {
+    return r.ElecDe
 }
 
-// FetchNokivirranikoinnkBulkJson fetches data from the 역대 국회 선거일, 의원정수, 임기정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetAsblmPsnum returns the "의원정수" value.
+func (r *Nokivirranikoinnk) GetAsblmPsnum() string {
+    return r.AsblmPsnum
+}
+
+// GetTermBg returns the "임기시작" value.
+func (r *Nokivirranikoinnk) GetTermBg() string {
+    return r.TermBg
+}
+
+// GetTermEd returns the "임기종료" value.
+func (r *Nokivirranikoinnk) GetTermEd() string {
+    return r.TermEd
+}
+
+// GetProd returns the "기간" value.
+func (r *Nokivirranikoinnk) GetProd() string {
+    return r.Prod
+}
+
+// GetRmk returns the "비고" value.
+func (r *Nokivirranikoinnk) GetRmk() string {
+    return r.Rmk
+}
+
+// NokivirranikoinnkBuilder is a builder for 역대 국회 선거일, 의원정수, 임기정보.
+type NokivirranikoinnkBuilder struct {
+    BaseAPIRequester[*NokivirranikoinnkParams, Nokivirranikoinnk]
+}
+
+// Next increments the page index.
+func (b *NokivirranikoinnkBuilder) Next() *NokivirranikoinnkBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NokivirranikoinnkBuilder) PageIndex(index int) *NokivirranikoinnkBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NokivirranikoinnkBuilder) PageSize(size int) *NokivirranikoinnkBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *NokivirranikoinnkBuilder) Eraco(value string) *NokivirranikoinnkBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// GclElecDiv sets the 대별선거구분 parameter.
+func (b *NokivirranikoinnkBuilder) GclElecDiv(value string) *NokivirranikoinnkBuilder {
+    b.params.GclElecDiv = value
+    return b
+}
+
+// Fetch calls the 역대 국회 선거일, 의원정수, 임기정보 API.
+func (b *NokivirranikoinnkBuilder) Fetch(ctx context.Context) (Response[Nokivirranikoinnk], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNokivirranikoinnkBulkJson fetches data from the 역대 국회 선거일, 의원정수, 임기정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNokivirranikoinnkBulkJson(
-    ctx context.Context,
-) (Response[Nokivirranikoinnk], error) {
+func (b *NokivirranikoinnkBuilder) FetchBulkJson(ctx context.Context) (Response[Nokivirranikoinnk], error) {
     return fetchBulkJson[Nokivirranikoinnk](
         ctx,
-        c,
+        b.client,
         OLFZV7001148O518934InfId,
         "1",
-        NokivirranikoinnkParams{},
+        *b.params,
     )
+}
+
+// NewNokivirranikoinnkBuilder creates a new NokivirranikoinnkBuilder
+func (c *Client) NewNokivirranikoinnkBuilder() *NokivirranikoinnkBuilder {
+    return &NokivirranikoinnkBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NokivirranikoinnkParams, Nokivirranikoinnk]{
+            client: c,
+            params: &NokivirranikoinnkParams{},
+            apiResKey: "nokivirranikoinnk",
+        },
+    }
 }

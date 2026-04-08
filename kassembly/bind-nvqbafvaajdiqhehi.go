@@ -55,32 +55,9 @@ type NvqbafvaajdiqhehiParams struct {
     PassGubun string `query:"PASS_GUBUN" db:"pass_gubun"`
 }
 
-// Nvqbafvaajdiqhehi is a result struct for 청원 계류현황.
-// API : 의원소개청원과 국민동의청원의 계류현황 정보를 제공합니다.
-type Nvqbafvaajdiqhehi struct {
-    // BillNo : 청원번호
-    BillNo string `json:"BILL_NO" db:"bill_no"`
-    // BillId : 의안ID
-    BillId string `json:"BILL_ID" db:"bill_id"`
-    // Age : 대
-    Age string `json:"AGE" db:"age"`
-    // BillName : 청원명
-    BillName string `json:"BILL_NAME" db:"bill_name"`
-    // Proposer : 청원인
-    Proposer string `json:"PROPOSER" db:"proposer"`
-    // Approver : 소개의원
-    Approver string `json:"APPROVER" db:"approver"`
-    // ProposeDt : 접수일자
-    ProposeDt string `json:"PROPOSE_DT" db:"propose_dt"`
-    // CurrCommitteeId : 소관위코드
-    CurrCommitteeId string `json:"CURR_COMMITTEE_ID" db:"curr_committee_id"`
-    // CurrCommittee : 소관위
-    CurrCommittee string `json:"CURR_COMMITTEE" db:"curr_committee"`
-    // CommitteeDt : 위원회회부일
-    CommitteeDt string `json:"COMMITTEE_DT" db:"committee_dt"`
-    // LinkUrl : 상세보기URL
-    LinkUrl string `json:"LINK_URL" db:"link_url"`
-}
+func (p *NvqbafvaajdiqhehiParams) Next()               { p.Index += 1 }
+func (p *NvqbafvaajdiqhehiParams) PageIndex(index int) { p.Index = index }
+func (p *NvqbafvaajdiqhehiParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NvqbafvaajdiqhehiParams as URL query parameters.
 func (p *NvqbafvaajdiqhehiParams) Encode(params *url.Values) {
@@ -111,32 +88,184 @@ func (p *NvqbafvaajdiqhehiParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNvqbafvaajdiqhehi calls the 청원 계류현황 API.
-func (c *KAssembly) FetchNvqbafvaajdiqhehi(
-    ctx context.Context,
-    params *NvqbafvaajdiqhehiParams,
-) (Response[Nvqbafvaajdiqhehi], error) {
-    return fetchApi[Nvqbafvaajdiqhehi](ctx, c, "nvqbafvaajdiqhehi", params)
+// Nvqbafvaajdiqhehi is a result struct for 청원 계류현황.
+// API : 의원소개청원과 국민동의청원의 계류현황 정보를 제공합니다.
+type Nvqbafvaajdiqhehi struct {
+    // BillNo : 청원번호
+    BillNo string `json:"BILL_NO" db:"bill_no"`
+    // BillId : 의안ID
+    BillId string `json:"BILL_ID" db:"bill_id"`
+    // Age : 대
+    Age string `json:"AGE" db:"age"`
+    // BillName : 청원명
+    BillName string `json:"BILL_NAME" db:"bill_name"`
+    // Proposer : 청원인
+    Proposer string `json:"PROPOSER" db:"proposer"`
+    // Approver : 소개의원
+    Approver string `json:"APPROVER" db:"approver"`
+    // ProposeDt : 접수일자
+    ProposeDt string `json:"PROPOSE_DT" db:"propose_dt"`
+    // CurrCommitteeId : 소관위코드
+    CurrCommitteeId string `json:"CURR_COMMITTEE_ID" db:"curr_committee_id"`
+    // CurrCommittee : 소관위
+    CurrCommittee string `json:"CURR_COMMITTEE" db:"curr_committee"`
+    // CommitteeDt : 위원회회부일
+    CommitteeDt string `json:"COMMITTEE_DT" db:"committee_dt"`
+    // LinkUrl : 상세보기URL
+    LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// IsValid checks the validity of NvqbafvaajdiqhehiParams.
-func (p *NvqbafvaajdiqhehiParams) IsValid() bool {
-    return true
+// GetBillNo returns the "청원번호" value.
+func (r *Nvqbafvaajdiqhehi) GetBillNo() string {
+    return r.BillNo
 }
 
-// FetchNvqbafvaajdiqhehiBulkJson fetches data from the 청원 계류현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBillId returns the "의안ID" value.
+func (r *Nvqbafvaajdiqhehi) GetBillId() string {
+    return r.BillId
+}
+
+// GetAge returns the "대" value.
+func (r *Nvqbafvaajdiqhehi) GetAge() string {
+    return r.Age
+}
+
+// GetBillName returns the "청원명" value.
+func (r *Nvqbafvaajdiqhehi) GetBillName() string {
+    return r.BillName
+}
+
+// GetProposer returns the "청원인" value.
+func (r *Nvqbafvaajdiqhehi) GetProposer() string {
+    return r.Proposer
+}
+
+// GetApprover returns the "소개의원" value.
+func (r *Nvqbafvaajdiqhehi) GetApprover() string {
+    return r.Approver
+}
+
+// GetProposeDt returns the "접수일자" value.
+func (r *Nvqbafvaajdiqhehi) GetProposeDt() string {
+    return r.ProposeDt
+}
+
+// GetCurrCommitteeId returns the "소관위코드" value.
+func (r *Nvqbafvaajdiqhehi) GetCurrCommitteeId() string {
+    return r.CurrCommitteeId
+}
+
+// GetCurrCommittee returns the "소관위" value.
+func (r *Nvqbafvaajdiqhehi) GetCurrCommittee() string {
+    return r.CurrCommittee
+}
+
+// GetCommitteeDt returns the "위원회회부일" value.
+func (r *Nvqbafvaajdiqhehi) GetCommitteeDt() string {
+    return r.CommitteeDt
+}
+
+// GetLinkUrl returns the "상세보기URL" value.
+func (r *Nvqbafvaajdiqhehi) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NvqbafvaajdiqhehiBuilder is a builder for 청원 계류현황.
+type NvqbafvaajdiqhehiBuilder struct {
+    BaseAPIRequester[*NvqbafvaajdiqhehiParams, Nvqbafvaajdiqhehi]
+}
+
+// Next increments the page index.
+func (b *NvqbafvaajdiqhehiBuilder) Next() *NvqbafvaajdiqhehiBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NvqbafvaajdiqhehiBuilder) PageIndex(index int) *NvqbafvaajdiqhehiBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NvqbafvaajdiqhehiBuilder) PageSize(size int) *NvqbafvaajdiqhehiBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillNo sets the 청원번호 parameter.
+func (b *NvqbafvaajdiqhehiBuilder) BillNo(value string) *NvqbafvaajdiqhehiBuilder {
+    b.params.BillNo = value
+    return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *NvqbafvaajdiqhehiBuilder) BillId(value string) *NvqbafvaajdiqhehiBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// BillName sets the 청원명 parameter.
+func (b *NvqbafvaajdiqhehiBuilder) BillName(value string) *NvqbafvaajdiqhehiBuilder {
+    b.params.BillName = value
+    return b
+}
+
+// Proposer sets the 청원인 parameter.
+func (b *NvqbafvaajdiqhehiBuilder) Proposer(value string) *NvqbafvaajdiqhehiBuilder {
+    b.params.Proposer = value
+    return b
+}
+
+// Approver sets the 소개의원 parameter.
+func (b *NvqbafvaajdiqhehiBuilder) Approver(value string) *NvqbafvaajdiqhehiBuilder {
+    b.params.Approver = value
+    return b
+}
+
+// CurrCommitteeId sets the 소관위코드 parameter.
+func (b *NvqbafvaajdiqhehiBuilder) CurrCommitteeId(value string) *NvqbafvaajdiqhehiBuilder {
+    b.params.CurrCommitteeId = value
+    return b
+}
+
+// CurrCommittee sets the 소관위 parameter.
+func (b *NvqbafvaajdiqhehiBuilder) CurrCommittee(value string) *NvqbafvaajdiqhehiBuilder {
+    b.params.CurrCommittee = value
+    return b
+}
+
+// PassGubun sets the 의안구분 parameter.
+func (b *NvqbafvaajdiqhehiBuilder) PassGubun(value string) *NvqbafvaajdiqhehiBuilder {
+    b.params.PassGubun = value
+    return b
+}
+
+// Fetch calls the 청원 계류현황 API.
+func (b *NvqbafvaajdiqhehiBuilder) Fetch(ctx context.Context) (Response[Nvqbafvaajdiqhehi], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNvqbafvaajdiqhehiBulkJson fetches data from the 청원 계류현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNvqbafvaajdiqhehiBulkJson(
-    ctx context.Context,
-) (Response[Nvqbafvaajdiqhehi], error) {
+func (b *NvqbafvaajdiqhehiBuilder) FetchBulkJson(ctx context.Context) (Response[Nvqbafvaajdiqhehi], error) {
     return fetchBulkJson[Nvqbafvaajdiqhehi](
         ctx,
-        c,
+        b.client,
         OTICJI000959B917394InfId,
         "1",
-        NvqbafvaajdiqhehiParams{},
+        *b.params,
     )
+}
+
+// NewNvqbafvaajdiqhehiBuilder creates a new NvqbafvaajdiqhehiBuilder
+func (c *Client) NewNvqbafvaajdiqhehiBuilder() *NvqbafvaajdiqhehiBuilder {
+    return &NvqbafvaajdiqhehiBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NvqbafvaajdiqhehiParams, Nvqbafvaajdiqhehi]{
+            client: c,
+            params: &NvqbafvaajdiqhehiParams{},
+            apiResKey: "nvqbafvaajdiqhehi",
+        },
+    }
 }

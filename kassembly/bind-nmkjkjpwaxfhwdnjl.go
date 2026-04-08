@@ -34,6 +34,18 @@ type NmkjkjpwaxfhwdnjlParams struct {
     Eraco string `query:"ERACO" db:"eraco"`
 }
 
+func (p *NmkjkjpwaxfhwdnjlParams) Next()               { p.Index += 1 }
+func (p *NmkjkjpwaxfhwdnjlParams) PageIndex(index int) { p.Index = index }
+func (p *NmkjkjpwaxfhwdnjlParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NmkjkjpwaxfhwdnjlParams as URL query parameters.
+func (p *NmkjkjpwaxfhwdnjlParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+}
+
 // Nmkjkjpwaxfhwdnjl is a result struct for 역대 여성 국회의원 현황.
 // API : 역대 국회의 여성 국회의원의 지역구, 전국구 당선 정보를 제공합니다.
 type Nmkjkjpwaxfhwdnjl struct {
@@ -53,40 +65,95 @@ type Nmkjkjpwaxfhwdnjl struct {
     Rmk string `json:"RMK" db:"rmk"`
 }
 
-// Encode encodes NmkjkjpwaxfhwdnjlParams as URL query parameters.
-func (p *NmkjkjpwaxfhwdnjlParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
+// GetEraco returns the "대수" value.
+func (r *Nmkjkjpwaxfhwdnjl) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchNmkjkjpwaxfhwdnjl calls the 역대 여성 국회의원 현황 API.
-func (c *KAssembly) FetchNmkjkjpwaxfhwdnjl(
-    ctx context.Context,
-    params *NmkjkjpwaxfhwdnjlParams,
-) (Response[Nmkjkjpwaxfhwdnjl], error) {
-    return fetchApi[Nmkjkjpwaxfhwdnjl](ctx, c, "nmkjkjpwaxfhwdnjl", params)
+// GetLcstFmlawmkct returns the "지역구여성의원수" value.
+func (r *Nmkjkjpwaxfhwdnjl) GetLcstFmlawmkct() string {
+    return r.LcstFmlawmkct
 }
 
-// IsValid checks the validity of NmkjkjpwaxfhwdnjlParams.
-func (p *NmkjkjpwaxfhwdnjlParams) IsValid() bool {
-    return true
+// GetLcstFmlawmknm returns the "지역구여성의원명" value.
+func (r *Nmkjkjpwaxfhwdnjl) GetLcstFmlawmknm() string {
+    return r.LcstFmlawmknm
 }
 
-// FetchNmkjkjpwaxfhwdnjlBulkJson fetches data from the 역대 여성 국회의원 현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetNationFmlawmkct returns the "전국구여성의원수" value.
+func (r *Nmkjkjpwaxfhwdnjl) GetNationFmlawmkct() string {
+    return r.NationFmlawmkct
+}
+
+// GetNationFmlawmknm returns the "전국구여성의원명" value.
+func (r *Nmkjkjpwaxfhwdnjl) GetNationFmlawmknm() string {
+    return r.NationFmlawmknm
+}
+
+// GetSum returns the "합계" value.
+func (r *Nmkjkjpwaxfhwdnjl) GetSum() string {
+    return r.Sum
+}
+
+// GetRmk returns the "비고" value.
+func (r *Nmkjkjpwaxfhwdnjl) GetRmk() string {
+    return r.Rmk
+}
+
+// NmkjkjpwaxfhwdnjlBuilder is a builder for 역대 여성 국회의원 현황.
+type NmkjkjpwaxfhwdnjlBuilder struct {
+    BaseAPIRequester[*NmkjkjpwaxfhwdnjlParams, Nmkjkjpwaxfhwdnjl]
+}
+
+// Next increments the page index.
+func (b *NmkjkjpwaxfhwdnjlBuilder) Next() *NmkjkjpwaxfhwdnjlBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NmkjkjpwaxfhwdnjlBuilder) PageIndex(index int) *NmkjkjpwaxfhwdnjlBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NmkjkjpwaxfhwdnjlBuilder) PageSize(size int) *NmkjkjpwaxfhwdnjlBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *NmkjkjpwaxfhwdnjlBuilder) Eraco(value string) *NmkjkjpwaxfhwdnjlBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// Fetch calls the 역대 여성 국회의원 현황 API.
+func (b *NmkjkjpwaxfhwdnjlBuilder) Fetch(ctx context.Context) (Response[Nmkjkjpwaxfhwdnjl], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNmkjkjpwaxfhwdnjlBulkJson fetches data from the 역대 여성 국회의원 현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNmkjkjpwaxfhwdnjlBulkJson(
-    ctx context.Context,
-) (Response[Nmkjkjpwaxfhwdnjl], error) {
+func (b *NmkjkjpwaxfhwdnjlBuilder) FetchBulkJson(ctx context.Context) (Response[Nmkjkjpwaxfhwdnjl], error) {
     return fetchBulkJson[Nmkjkjpwaxfhwdnjl](
         ctx,
-        c,
+        b.client,
         O9RY2V0011518716129InfId,
         "1",
-        NmkjkjpwaxfhwdnjlParams{},
+        *b.params,
     )
+}
+
+// NewNmkjkjpwaxfhwdnjlBuilder creates a new NmkjkjpwaxfhwdnjlBuilder
+func (c *Client) NewNmkjkjpwaxfhwdnjlBuilder() *NmkjkjpwaxfhwdnjlBuilder {
+    return &NmkjkjpwaxfhwdnjlBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NmkjkjpwaxfhwdnjlParams, Nmkjkjpwaxfhwdnjl]{
+            client: c,
+            params: &NmkjkjpwaxfhwdnjlParams{},
+            apiResKey: "nmkjkjpwaxfhwdnjl",
+        },
+    }
 }

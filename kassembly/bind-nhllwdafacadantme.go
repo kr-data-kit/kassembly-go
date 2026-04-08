@@ -37,17 +37,9 @@ type NhllwdafacadantmeParams struct {
     Year string `query:"YEAR" db:"year"`
 }
 
-// Nhllwdafacadantme is a result struct for 연도별 연구단체 건수.
-// API : 대별, 연도별 연구단체수 현황 정보를 제공합니다.
-type Nhllwdafacadantme struct {
-    // Gubun : 구분
-    Gubun string `json:"GUBUN" db:"gubun"`
-    // Year : 연도
-    Year string `json:"YEAR" db:"year"`
-    // GroupCnt : 단체수
-    // (Unit : (개))
-    GroupCnt string `json:"GROUP_CNT" db:"group_cnt"`
-}
+func (p *NhllwdafacadantmeParams) Next()               { p.Index += 1 }
+func (p *NhllwdafacadantmeParams) PageIndex(index int) { p.Index = index }
+func (p *NhllwdafacadantmeParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NhllwdafacadantmeParams as URL query parameters.
 func (p *NhllwdafacadantmeParams) Encode(params *url.Values) {
@@ -60,32 +52,93 @@ func (p *NhllwdafacadantmeParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNhllwdafacadantme calls the 연도별 연구단체 건수 API.
-func (c *KAssembly) FetchNhllwdafacadantme(
-    ctx context.Context,
-    params *NhllwdafacadantmeParams,
-) (Response[Nhllwdafacadantme], error) {
-    return fetchApi[Nhllwdafacadantme](ctx, c, "nhllwdafacadantme", params)
+// Nhllwdafacadantme is a result struct for 연도별 연구단체 건수.
+// API : 대별, 연도별 연구단체수 현황 정보를 제공합니다.
+type Nhllwdafacadantme struct {
+    // Gubun : 구분
+    Gubun string `json:"GUBUN" db:"gubun"`
+    // Year : 연도
+    Year string `json:"YEAR" db:"year"`
+    // GroupCnt : 단체수
+    // (Unit : (개))
+    GroupCnt string `json:"GROUP_CNT" db:"group_cnt"`
 }
 
-// IsValid checks the validity of NhllwdafacadantmeParams.
-func (p *NhllwdafacadantmeParams) IsValid() bool {
-    return true
+// GetGubun returns the "구분" value.
+func (r *Nhllwdafacadantme) GetGubun() string {
+    return r.Gubun
 }
 
-// FetchNhllwdafacadantmeBulkJson fetches data from the 연도별 연구단체 건수 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetYear returns the "연도" value.
+func (r *Nhllwdafacadantme) GetYear() string {
+    return r.Year
+}
+
+// GetGroupCnt returns the "단체수" value.
+func (r *Nhllwdafacadantme) GetGroupCnt() string {
+    return r.GroupCnt
+}
+
+// NhllwdafacadantmeBuilder is a builder for 연도별 연구단체 건수.
+type NhllwdafacadantmeBuilder struct {
+    BaseAPIRequester[*NhllwdafacadantmeParams, Nhllwdafacadantme]
+}
+
+// Next increments the page index.
+func (b *NhllwdafacadantmeBuilder) Next() *NhllwdafacadantmeBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NhllwdafacadantmeBuilder) PageIndex(index int) *NhllwdafacadantmeBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NhllwdafacadantmeBuilder) PageSize(size int) *NhllwdafacadantmeBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Gubun sets the 구분 parameter.
+func (b *NhllwdafacadantmeBuilder) Gubun(value string) *NhllwdafacadantmeBuilder {
+    b.params.Gubun = value
+    return b
+}
+
+// Year sets the 연도 parameter.
+func (b *NhllwdafacadantmeBuilder) Year(value string) *NhllwdafacadantmeBuilder {
+    b.params.Year = value
+    return b
+}
+
+// Fetch calls the 연도별 연구단체 건수 API.
+func (b *NhllwdafacadantmeBuilder) Fetch(ctx context.Context) (Response[Nhllwdafacadantme], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNhllwdafacadantmeBulkJson fetches data from the 연도별 연구단체 건수 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNhllwdafacadantmeBulkJson(
-    ctx context.Context,
-) (Response[Nhllwdafacadantme], error) {
+func (b *NhllwdafacadantmeBuilder) FetchBulkJson(ctx context.Context) (Response[Nhllwdafacadantme], error) {
     return fetchBulkJson[Nhllwdafacadantme](
         ctx,
-        c,
+        b.client,
         OC0RRQ000852J210654InfId,
         "1",
-        NhllwdafacadantmeParams{},
+        *b.params,
     )
+}
+
+// NewNhllwdafacadantmeBuilder creates a new NhllwdafacadantmeBuilder
+func (c *Client) NewNhllwdafacadantmeBuilder() *NhllwdafacadantmeBuilder {
+    return &NhllwdafacadantmeBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NhllwdafacadantmeParams, Nhllwdafacadantme]{
+            client: c,
+            params: &NhllwdafacadantmeParams{},
+            apiResKey: "nhllwdafacadantme",
+        },
+    }
 }

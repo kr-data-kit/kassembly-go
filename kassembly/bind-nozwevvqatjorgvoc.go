@@ -37,6 +37,21 @@ type NozwevvqatjorgvocParams struct {
     Subject string `query:"SUBJECT" db:"subject"`
 }
 
+func (p *NozwevvqatjorgvocParams) Next()               { p.Index += 1 }
+func (p *NozwevvqatjorgvocParams) PageIndex(index int) { p.Index = index }
+func (p *NozwevvqatjorgvocParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NozwevvqatjorgvocParams as URL query parameters.
+func (p *NozwevvqatjorgvocParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.DepartmentName != "" {
+        params.Add("DEPARTMENT_NAME", p.DepartmentName)
+    }
+    if p.Subject != "" {
+        params.Add("SUBJECT", p.Subject)
+    }
+}
+
 // Nozwevvqatjorgvoc is a result struct for 국회예산정책처 홍보물.
 // API : 국회예산정책처 홍보물 입니다.
 type Nozwevvqatjorgvoc struct {
@@ -50,43 +65,86 @@ type Nozwevvqatjorgvoc struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes NozwevvqatjorgvocParams as URL query parameters.
-func (p *NozwevvqatjorgvocParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.DepartmentName != "" {
-        params.Add("DEPARTMENT_NAME", p.DepartmentName)
-    }
-    if p.Subject != "" {
-        params.Add("SUBJECT", p.Subject)
-    }
+// GetRegDate returns the "발간일" value.
+func (r *Nozwevvqatjorgvoc) GetRegDate() string {
+    return r.RegDate
 }
 
-// FetchNozwevvqatjorgvoc calls the 국회예산정책처 홍보물 API.
-func (c *KAssembly) FetchNozwevvqatjorgvoc(
-    ctx context.Context,
-    params *NozwevvqatjorgvocParams,
-) (Response[Nozwevvqatjorgvoc], error) {
-    return fetchApi[Nozwevvqatjorgvoc](ctx, c, "nozwevvqatjorgvoc", params)
+// GetDepartmentName returns the "부서명" value.
+func (r *Nozwevvqatjorgvoc) GetDepartmentName() string {
+    return r.DepartmentName
 }
 
-// IsValid checks the validity of NozwevvqatjorgvocParams.
-func (p *NozwevvqatjorgvocParams) IsValid() bool {
-    return true
+// GetSubject returns the "제목" value.
+func (r *Nozwevvqatjorgvoc) GetSubject() string {
+    return r.Subject
 }
 
-// FetchNozwevvqatjorgvocBulkJson fetches data from the 국회예산정책처 홍보물 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetLinkUrl returns the "링크 주소" value.
+func (r *Nozwevvqatjorgvoc) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NozwevvqatjorgvocBuilder is a builder for 국회예산정책처 홍보물.
+type NozwevvqatjorgvocBuilder struct {
+    BaseAPIRequester[*NozwevvqatjorgvocParams, Nozwevvqatjorgvoc]
+}
+
+// Next increments the page index.
+func (b *NozwevvqatjorgvocBuilder) Next() *NozwevvqatjorgvocBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NozwevvqatjorgvocBuilder) PageIndex(index int) *NozwevvqatjorgvocBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NozwevvqatjorgvocBuilder) PageSize(size int) *NozwevvqatjorgvocBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// DepartmentName sets the 부서명 parameter.
+func (b *NozwevvqatjorgvocBuilder) DepartmentName(value string) *NozwevvqatjorgvocBuilder {
+    b.params.DepartmentName = value
+    return b
+}
+
+// Subject sets the 제목 parameter.
+func (b *NozwevvqatjorgvocBuilder) Subject(value string) *NozwevvqatjorgvocBuilder {
+    b.params.Subject = value
+    return b
+}
+
+// Fetch calls the 국회예산정책처 홍보물 API.
+func (b *NozwevvqatjorgvocBuilder) Fetch(ctx context.Context) (Response[Nozwevvqatjorgvoc], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNozwevvqatjorgvocBulkJson fetches data from the 국회예산정책처 홍보물 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNozwevvqatjorgvocBulkJson(
-    ctx context.Context,
-) (Response[Nozwevvqatjorgvoc], error) {
+func (b *NozwevvqatjorgvocBuilder) FetchBulkJson(ctx context.Context) (Response[Nozwevvqatjorgvoc], error) {
     return fetchBulkJson[Nozwevvqatjorgvoc](
         ctx,
-        c,
+        b.client,
         OUSZ4M0011845C16071InfId,
         "1",
-        NozwevvqatjorgvocParams{},
+        *b.params,
     )
+}
+
+// NewNozwevvqatjorgvocBuilder creates a new NozwevvqatjorgvocBuilder
+func (c *Client) NewNozwevvqatjorgvocBuilder() *NozwevvqatjorgvocBuilder {
+    return &NozwevvqatjorgvocBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NozwevvqatjorgvocParams, Nozwevvqatjorgvoc]{
+            client: c,
+            params: &NozwevvqatjorgvocParams{},
+            apiResKey: "nozwevvqatjorgvoc",
+        },
+    }
 }

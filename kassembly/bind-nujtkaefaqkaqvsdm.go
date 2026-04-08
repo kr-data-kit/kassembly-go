@@ -36,6 +36,21 @@ type NujtkaefaqkaqvsdmParams struct {
     JbtpNm string `query:"JBTP_NM" db:"jbtp_nm"`
 }
 
+func (p *NujtkaefaqkaqvsdmParams) Next()               { p.Index += 1 }
+func (p *NujtkaefaqkaqvsdmParams) PageIndex(index int) { p.Index = index }
+func (p *NujtkaefaqkaqvsdmParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NujtkaefaqkaqvsdmParams as URL query parameters.
+func (p *NujtkaefaqkaqvsdmParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Yr != "" {
+        params.Add("YR", p.Yr)
+    }
+    if p.JbtpNm != "" {
+        params.Add("JBTP_NM", p.JbtpNm)
+    }
+}
+
 // Nujtkaefaqkaqvsdm is a result struct for 입법고시(5급) 채용현황.
 // API : 연도별 입법고시(5급) 채용 직류별 채용인원 및 경쟁률 정보를 제공합니다. 
 type Nujtkaefaqkaqvsdm struct {
@@ -49,43 +64,86 @@ type Nujtkaefaqkaqvsdm struct {
     CmptRt string `json:"CMPT_RT" db:"cmpt_rt"`
 }
 
-// Encode encodes NujtkaefaqkaqvsdmParams as URL query parameters.
-func (p *NujtkaefaqkaqvsdmParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Yr != "" {
-        params.Add("YR", p.Yr)
-    }
-    if p.JbtpNm != "" {
-        params.Add("JBTP_NM", p.JbtpNm)
-    }
+// GetYr returns the "연도" value.
+func (r *Nujtkaefaqkaqvsdm) GetYr() string {
+    return r.Yr
 }
 
-// FetchNujtkaefaqkaqvsdm calls the 입법고시(5급) 채용현황 API.
-func (c *KAssembly) FetchNujtkaefaqkaqvsdm(
-    ctx context.Context,
-    params *NujtkaefaqkaqvsdmParams,
-) (Response[Nujtkaefaqkaqvsdm], error) {
-    return fetchApi[Nujtkaefaqkaqvsdm](ctx, c, "nujtkaefaqkaqvsdm", params)
+// GetJbtpNm returns the "직류" value.
+func (r *Nujtkaefaqkaqvsdm) GetJbtpNm() string {
+    return r.JbtpNm
 }
 
-// IsValid checks the validity of NujtkaefaqkaqvsdmParams.
-func (p *NujtkaefaqkaqvsdmParams) IsValid() bool {
-    return true
+// GetAdptNop returns the "채용인원" value.
+func (r *Nujtkaefaqkaqvsdm) GetAdptNop() string {
+    return r.AdptNop
 }
 
-// FetchNujtkaefaqkaqvsdmBulkJson fetches data from the 입법고시(5급) 채용현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetCmptRt returns the "경쟁률" value.
+func (r *Nujtkaefaqkaqvsdm) GetCmptRt() string {
+    return r.CmptRt
+}
+
+// NujtkaefaqkaqvsdmBuilder is a builder for 입법고시(5급) 채용현황.
+type NujtkaefaqkaqvsdmBuilder struct {
+    BaseAPIRequester[*NujtkaefaqkaqvsdmParams, Nujtkaefaqkaqvsdm]
+}
+
+// Next increments the page index.
+func (b *NujtkaefaqkaqvsdmBuilder) Next() *NujtkaefaqkaqvsdmBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NujtkaefaqkaqvsdmBuilder) PageIndex(index int) *NujtkaefaqkaqvsdmBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NujtkaefaqkaqvsdmBuilder) PageSize(size int) *NujtkaefaqkaqvsdmBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Yr sets the 연도 parameter.
+func (b *NujtkaefaqkaqvsdmBuilder) Yr(value string) *NujtkaefaqkaqvsdmBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// JbtpNm sets the 직류 parameter.
+func (b *NujtkaefaqkaqvsdmBuilder) JbtpNm(value string) *NujtkaefaqkaqvsdmBuilder {
+    b.params.JbtpNm = value
+    return b
+}
+
+// Fetch calls the 입법고시(5급) 채용현황 API.
+func (b *NujtkaefaqkaqvsdmBuilder) Fetch(ctx context.Context) (Response[Nujtkaefaqkaqvsdm], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNujtkaefaqkaqvsdmBulkJson fetches data from the 입법고시(5급) 채용현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNujtkaefaqkaqvsdmBulkJson(
-    ctx context.Context,
-) (Response[Nujtkaefaqkaqvsdm], error) {
+func (b *NujtkaefaqkaqvsdmBuilder) FetchBulkJson(ctx context.Context) (Response[Nujtkaefaqkaqvsdm], error) {
     return fetchBulkJson[Nujtkaefaqkaqvsdm](
         ctx,
-        c,
+        b.client,
         OAIEX00008855613861InfId,
         "1",
-        NujtkaefaqkaqvsdmParams{},
+        *b.params,
     )
+}
+
+// NewNujtkaefaqkaqvsdmBuilder creates a new NujtkaefaqkaqvsdmBuilder
+func (c *Client) NewNujtkaefaqkaqvsdmBuilder() *NujtkaefaqkaqvsdmBuilder {
+    return &NujtkaefaqkaqvsdmBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NujtkaefaqkaqvsdmParams, Nujtkaefaqkaqvsdm]{
+            client: c,
+            params: &NujtkaefaqkaqvsdmParams{},
+            apiResKey: "nujtkaefaqkaqvsdm",
+        },
+    }
 }

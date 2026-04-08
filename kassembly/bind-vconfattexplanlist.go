@@ -35,6 +35,21 @@ type VCONFATTEXPLANLISTParams struct {
     Eraco string `query:"ERACO" db:"eraco"`
 }
 
+func (p *VCONFATTEXPLANLISTParams) Next()               { p.Index += 1 }
+func (p *VCONFATTEXPLANLISTParams) PageIndex(index int) { p.Index = index }
+func (p *VCONFATTEXPLANLISTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes VCONFATTEXPLANLISTParams as URL query parameters.
+func (p *VCONFATTEXPLANLISTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.ConfId != "" {
+        params.Add("CONF_ID", p.ConfId)
+    }
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+}
+
 // VCONFATTEXPLANLIST is a result struct for 제안설명서 목록.
 // API : 제안설명서 목록 정보를 제공합니다.
 type VCONFATTEXPLANLIST struct {
@@ -52,43 +67,96 @@ type VCONFATTEXPLANLIST struct {
     DownUrl string `json:"DOWN_URL" db:"down_url"`
 }
 
-// Encode encodes VCONFATTEXPLANLISTParams as URL query parameters.
-func (p *VCONFATTEXPLANLISTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.ConfId != "" {
-        params.Add("CONF_ID", p.ConfId)
-    }
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
+// GetConfId returns the "회의ID" value.
+func (r *VCONFATTEXPLANLIST) GetConfId() string {
+    return r.ConfId
 }
 
-// FetchVCONFATTEXPLANLIST calls the 제안설명서 목록 API.
-func (c *KAssembly) FetchVCONFATTEXPLANLIST(
-    ctx context.Context,
-    params *VCONFATTEXPLANLISTParams,
-) (Response[VCONFATTEXPLANLIST], error) {
-    return fetchApi[VCONFATTEXPLANLIST](ctx, c, "VCONFATTEXPLANLIST", params)
+// GetEraco returns the "대수" value.
+func (r *VCONFATTEXPLANLIST) GetEraco() string {
+    return r.Eraco
 }
 
-// IsValid checks the validity of VCONFATTEXPLANLISTParams.
-func (p *VCONFATTEXPLANLISTParams) IsValid() bool {
-    return true
+// GetSess returns the "회기" value.
+func (r *VCONFATTEXPLANLIST) GetSess() string {
+    return r.Sess
 }
 
-// FetchVCONFATTEXPLANLISTBulkJson fetches data from the 제안설명서 목록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDgr returns the "차수" value.
+func (r *VCONFATTEXPLANLIST) GetDgr() string {
+    return r.Dgr
+}
+
+// GetFileCn returns the "파일설명" value.
+func (r *VCONFATTEXPLANLIST) GetFileCn() string {
+    return r.FileCn
+}
+
+// GetDownUrl returns the "다운URL" value.
+func (r *VCONFATTEXPLANLIST) GetDownUrl() string {
+    return r.DownUrl
+}
+
+// VCONFATTEXPLANLISTBuilder is a builder for 제안설명서 목록.
+type VCONFATTEXPLANLISTBuilder struct {
+    BaseAPIRequester[*VCONFATTEXPLANLISTParams, VCONFATTEXPLANLIST]
+}
+
+// Next increments the page index.
+func (b *VCONFATTEXPLANLISTBuilder) Next() *VCONFATTEXPLANLISTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *VCONFATTEXPLANLISTBuilder) PageIndex(index int) *VCONFATTEXPLANLISTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *VCONFATTEXPLANLISTBuilder) PageSize(size int) *VCONFATTEXPLANLISTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ConfId sets the 회의ID parameter.
+func (b *VCONFATTEXPLANLISTBuilder) ConfId(value string) *VCONFATTEXPLANLISTBuilder {
+    b.params.ConfId = value
+    return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *VCONFATTEXPLANLISTBuilder) Eraco(value string) *VCONFATTEXPLANLISTBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// Fetch calls the 제안설명서 목록 API.
+func (b *VCONFATTEXPLANLISTBuilder) Fetch(ctx context.Context) (Response[VCONFATTEXPLANLIST], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchVCONFATTEXPLANLISTBulkJson fetches data from the 제안설명서 목록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchVCONFATTEXPLANLISTBulkJson(
-    ctx context.Context,
-) (Response[VCONFATTEXPLANLIST], error) {
+func (b *VCONFATTEXPLANLISTBuilder) FetchBulkJson(ctx context.Context) (Response[VCONFATTEXPLANLIST], error) {
     return fetchBulkJson[VCONFATTEXPLANLIST](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11522InfId,
         "1",
-        VCONFATTEXPLANLISTParams{},
+        *b.params,
     )
+}
+
+// NewVCONFATTEXPLANLISTBuilder creates a new VCONFATTEXPLANLISTBuilder
+func (c *Client) NewVCONFATTEXPLANLISTBuilder() *VCONFATTEXPLANLISTBuilder {
+    return &VCONFATTEXPLANLISTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*VCONFATTEXPLANLISTParams, VCONFATTEXPLANLIST]{
+            client: c,
+            params: &VCONFATTEXPLANLISTParams{},
+            apiResKey: "VCONFATTEXPLANLIST",
+        },
+    }
 }

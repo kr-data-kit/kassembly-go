@@ -34,6 +34,18 @@ type BILLCNTCMITParams struct {
     Eraco string `query:"ERACO" db:"eraco"`
 }
 
+func (p *BILLCNTCMITParams) Next()               { p.Index += 1 }
+func (p *BILLCNTCMITParams) PageIndex(index int) { p.Index = index }
+func (p *BILLCNTCMITParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes BILLCNTCMITParams as URL query parameters.
+func (p *BILLCNTCMITParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+}
+
 // BILLCNTCMIT is a result struct for 처리 의안통계(위원회별).
 // API : 처리 의안통계(위원회별) 정보를 제공합니다.
 type BILLCNTCMIT struct {
@@ -47,43 +59,80 @@ type BILLCNTCMIT struct {
     RsvtCnt string `json:"RSVT_CNT" db:"rsvt_cnt"`
 }
 
-// Encode encodes BILLCNTCMITParams as URL query parameters.
-func (p *BILLCNTCMITParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
+// GetCmitNm returns the "위원회명" value.
+func (r *BILLCNTCMIT) GetCmitNm() string {
+    return r.CmitNm
 }
 
-// FetchBILLCNTCMIT calls the 처리 의안통계(위원회별) API.
-func (c *KAssembly) FetchBILLCNTCMIT(
-    ctx context.Context,
-    params *BILLCNTCMITParams,
-) (Response[BILLCNTCMIT], error) {
-    return fetchApi[BILLCNTCMIT](ctx, c, "BILLCNTCMIT", params)
+// GetRcpCnt returns the "접수건수" value.
+func (r *BILLCNTCMIT) GetRcpCnt() string {
+    return r.RcpCnt
 }
 
-// IsValid checks the validity of BILLCNTCMITParams.
-func (p *BILLCNTCMITParams) IsValid() bool {
-    if p.Eraco == "" {
-        return false
-    }
-    return true
+// GetProcCnt returns the "처리건수" value.
+func (r *BILLCNTCMIT) GetProcCnt() string {
+    return r.ProcCnt
 }
 
-// FetchBILLCNTCMITBulkJson fetches data from the 처리 의안통계(위원회별) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetRsvtCnt returns the "보류건수" value.
+func (r *BILLCNTCMIT) GetRsvtCnt() string {
+    return r.RsvtCnt
+}
+
+// BILLCNTCMITBuilder is a builder for 처리 의안통계(위원회별).
+type BILLCNTCMITBuilder struct {
+    BaseAPIRequester[*BILLCNTCMITParams, BILLCNTCMIT]
+}
+
+// Next increments the page index.
+func (b *BILLCNTCMITBuilder) Next() *BILLCNTCMITBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *BILLCNTCMITBuilder) PageIndex(index int) *BILLCNTCMITBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *BILLCNTCMITBuilder) PageSize(size int) *BILLCNTCMITBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *BILLCNTCMITBuilder) Eraco(value string) *BILLCNTCMITBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// Fetch calls the 처리 의안통계(위원회별) API.
+func (b *BILLCNTCMITBuilder) Fetch(ctx context.Context) (Response[BILLCNTCMIT], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchBILLCNTCMITBulkJson fetches data from the 처리 의안통계(위원회별) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchBILLCNTCMITBulkJson(
-    ctx context.Context,
-) (Response[BILLCNTCMIT], error) {
+func (b *BILLCNTCMITBuilder) FetchBulkJson(ctx context.Context) (Response[BILLCNTCMIT], error) {
     return fetchBulkJson[BILLCNTCMIT](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11472InfId,
         "1",
-        BILLCNTCMITParams{},
+        *b.params,
     )
+}
+
+// NewBILLCNTCMITBuilder creates a new BILLCNTCMITBuilder
+func (c *Client) NewBILLCNTCMITBuilder() *BILLCNTCMITBuilder {
+    return &BILLCNTCMITBuilder{
+        BaseAPIRequester: BaseAPIRequester[*BILLCNTCMITParams, BILLCNTCMIT]{
+            client: c,
+            params: &BILLCNTCMITParams{},
+            apiResKey: "BILLCNTCMIT",
+        },
+    }
 }

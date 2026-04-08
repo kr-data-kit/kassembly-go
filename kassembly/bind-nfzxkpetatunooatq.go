@@ -43,20 +43,9 @@ type NfzxkpetatunooatqParams struct {
     EtcChar11 string `query:"ETC_CHAR11" db:"etc_char11"`
 }
 
-// Nfzxkpetatunooatq is a result struct for 국회문화극장 영화 일정.
-// API : 국회에서 주최하는 영화 상영 관련 정보를 제공합니다. 
-type Nfzxkpetatunooatq struct {
-    // ArticleTitle : 제목
-    ArticleTitle string `json:"ARTICLE_TITLE" db:"article_title"`
-    // ReDt : 관람예약
-    ReDt string `json:"RE_DT" db:"re_dt"`
-    // Dt : 일시
-    Dt string `json:"DT" db:"dt"`
-    // EtcChar11 : 장소
-    EtcChar11 string `json:"ETC_CHAR11" db:"etc_char11"`
-    // LinkUrl : 링크주소
-    LinkUrl string `json:"LINK_URL" db:"link_url"`
-}
+func (p *NfzxkpetatunooatqParams) Next()               { p.Index += 1 }
+func (p *NfzxkpetatunooatqParams) PageIndex(index int) { p.Index = index }
+func (p *NfzxkpetatunooatqParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NfzxkpetatunooatqParams as URL query parameters.
 func (p *NfzxkpetatunooatqParams) Encode(params *url.Values) {
@@ -75,32 +64,118 @@ func (p *NfzxkpetatunooatqParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNfzxkpetatunooatq calls the 국회문화극장 영화 일정 API.
-func (c *KAssembly) FetchNfzxkpetatunooatq(
-    ctx context.Context,
-    params *NfzxkpetatunooatqParams,
-) (Response[Nfzxkpetatunooatq], error) {
-    return fetchApi[Nfzxkpetatunooatq](ctx, c, "nfzxkpetatunooatq", params)
+// Nfzxkpetatunooatq is a result struct for 국회문화극장 영화 일정.
+// API : 국회에서 주최하는 영화 상영 관련 정보를 제공합니다. 
+type Nfzxkpetatunooatq struct {
+    // ArticleTitle : 제목
+    ArticleTitle string `json:"ARTICLE_TITLE" db:"article_title"`
+    // ReDt : 관람예약
+    ReDt string `json:"RE_DT" db:"re_dt"`
+    // Dt : 일시
+    Dt string `json:"DT" db:"dt"`
+    // EtcChar11 : 장소
+    EtcChar11 string `json:"ETC_CHAR11" db:"etc_char11"`
+    // LinkUrl : 링크주소
+    LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// IsValid checks the validity of NfzxkpetatunooatqParams.
-func (p *NfzxkpetatunooatqParams) IsValid() bool {
-    return true
+// GetArticleTitle returns the "제목" value.
+func (r *Nfzxkpetatunooatq) GetArticleTitle() string {
+    return r.ArticleTitle
 }
 
-// FetchNfzxkpetatunooatqBulkJson fetches data from the 국회문화극장 영화 일정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetReDt returns the "관람예약" value.
+func (r *Nfzxkpetatunooatq) GetReDt() string {
+    return r.ReDt
+}
+
+// GetDt returns the "일시" value.
+func (r *Nfzxkpetatunooatq) GetDt() string {
+    return r.Dt
+}
+
+// GetEtcChar11 returns the "장소" value.
+func (r *Nfzxkpetatunooatq) GetEtcChar11() string {
+    return r.EtcChar11
+}
+
+// GetLinkUrl returns the "링크주소" value.
+func (r *Nfzxkpetatunooatq) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NfzxkpetatunooatqBuilder is a builder for 국회문화극장 영화 일정.
+type NfzxkpetatunooatqBuilder struct {
+    BaseAPIRequester[*NfzxkpetatunooatqParams, Nfzxkpetatunooatq]
+}
+
+// Next increments the page index.
+func (b *NfzxkpetatunooatqBuilder) Next() *NfzxkpetatunooatqBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NfzxkpetatunooatqBuilder) PageIndex(index int) *NfzxkpetatunooatqBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NfzxkpetatunooatqBuilder) PageSize(size int) *NfzxkpetatunooatqBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ArticleTitle sets the 제목 parameter.
+func (b *NfzxkpetatunooatqBuilder) ArticleTitle(value string) *NfzxkpetatunooatqBuilder {
+    b.params.ArticleTitle = value
+    return b
+}
+
+// ReDt sets the 관람예약 parameter.
+func (b *NfzxkpetatunooatqBuilder) ReDt(value string) *NfzxkpetatunooatqBuilder {
+    b.params.ReDt = value
+    return b
+}
+
+// Dt sets the 일시 parameter.
+func (b *NfzxkpetatunooatqBuilder) Dt(value string) *NfzxkpetatunooatqBuilder {
+    b.params.Dt = value
+    return b
+}
+
+// EtcChar11 sets the 장소 parameter.
+func (b *NfzxkpetatunooatqBuilder) EtcChar11(value string) *NfzxkpetatunooatqBuilder {
+    b.params.EtcChar11 = value
+    return b
+}
+
+// Fetch calls the 국회문화극장 영화 일정 API.
+func (b *NfzxkpetatunooatqBuilder) Fetch(ctx context.Context) (Response[Nfzxkpetatunooatq], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNfzxkpetatunooatqBulkJson fetches data from the 국회문화극장 영화 일정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNfzxkpetatunooatqBulkJson(
-    ctx context.Context,
-) (Response[Nfzxkpetatunooatq], error) {
+func (b *NfzxkpetatunooatqBuilder) FetchBulkJson(ctx context.Context) (Response[Nfzxkpetatunooatq], error) {
     return fetchBulkJson[Nfzxkpetatunooatq](
         ctx,
-        c,
+        b.client,
         OCFWMF000949MH18411InfId,
         "1",
-        NfzxkpetatunooatqParams{},
+        *b.params,
     )
+}
+
+// NewNfzxkpetatunooatqBuilder creates a new NfzxkpetatunooatqBuilder
+func (c *Client) NewNfzxkpetatunooatqBuilder() *NfzxkpetatunooatqBuilder {
+    return &NfzxkpetatunooatqBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NfzxkpetatunooatqParams, Nfzxkpetatunooatq]{
+            client: c,
+            params: &NfzxkpetatunooatqParams{},
+            apiResKey: "nfzxkpetatunooatq",
+        },
+    }
 }

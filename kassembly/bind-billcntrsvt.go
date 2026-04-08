@@ -31,6 +31,15 @@ type BILLCNTRSVTParams struct {
     CommonParams
 }
 
+func (p *BILLCNTRSVTParams) Next()               { p.Index += 1 }
+func (p *BILLCNTRSVTParams) PageIndex(index int) { p.Index = index }
+func (p *BILLCNTRSVTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes BILLCNTRSVTParams as URL query parameters.
+func (p *BILLCNTRSVTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+}
+
 // BILLCNTRSVT is a result struct for 계류의안 통계.
 // API : 계류의안 통계 정보를 제공합니다.
 type BILLCNTRSVT struct {
@@ -70,37 +79,139 @@ type BILLCNTRSVT struct {
     CmitBySum string `json:"CMIT_BY_SUM" db:"cmit_by_sum"`
 }
 
-// Encode encodes BILLCNTRSVTParams as URL query parameters.
-func (p *BILLCNTRSVTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
+// GetCmitNm returns the "위원회명" value.
+func (r *BILLCNTRSVT) GetCmitNm() string {
+    return r.CmitNm
 }
 
-// FetchBILLCNTRSVT calls the 계류의안 통계 API.
-func (c *KAssembly) FetchBILLCNTRSVT(
-    ctx context.Context,
-    params *BILLCNTRSVTParams,
-) (Response[BILLCNTRSVT], error) {
-    return fetchApi[BILLCNTRSVT](ctx, c, "BILLCNTRSVT", params)
+// GetConstiRfbilCnt returns the "헌법개정안건수" value.
+func (r *BILLCNTRSVT) GetConstiRfbilCnt() string {
+    return r.ConstiRfbilCnt
 }
 
-// IsValid checks the validity of BILLCNTRSVTParams.
-func (p *BILLCNTRSVTParams) IsValid() bool {
-    return true
+// GetDrfbdCnt returns the "예산안건수" value.
+func (r *BILLCNTRSVT) GetDrfbdCnt() string {
+    return r.DrfbdCnt
 }
 
-// FetchBILLCNTRSVTBulkJson fetches data from the 계류의안 통계 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetStlCnt returns the "결산건수" value.
+func (r *BILLCNTRSVT) GetStlCnt() string {
+    return r.StlCnt
+}
+
+// GetLgslbAsblmPrpsrCnt returns the "법률안의원발의건수" value.
+func (r *BILLCNTRSVT) GetLgslbAsblmPrpsrCnt() string {
+    return r.LgslbAsblmPrpsrCnt
+}
+
+// GetLgslbGvrnPrpsrCnt returns the "법률안정부발의건수" value.
+func (r *BILLCNTRSVT) GetLgslbGvrnPrpsrCnt() string {
+    return r.LgslbGvrnPrpsrCnt
+}
+
+// GetLgslbSum returns the "법률안합계" value.
+func (r *BILLCNTRSVT) GetLgslbSum() string {
+    return r.LgslbSum
+}
+
+// GetAgmbCnt returns the "동의안건수" value.
+func (r *BILLCNTRSVT) GetAgmbCnt() string {
+    return r.AgmbCnt
+}
+
+// GetRslnbCnt returns the "결의안건수" value.
+func (r *BILLCNTRSVT) GetRslnbCnt() string {
+    return r.RslnbCnt
+}
+
+// GetPrpstbCnt returns the "건의안건수" value.
+func (r *BILLCNTRSVT) GetPrpstbCnt() string {
+    return r.PrpstbCnt
+}
+
+// GetRulbCnt returns the "규칙안 건수" value.
+func (r *BILLCNTRSVT) GetRulbCnt() string {
+    return r.RulbCnt
+}
+
+// GetElctbCnt returns the "선출안 건수" value.
+func (r *BILLCNTRSVT) GetElctbCnt() string {
+    return r.ElctbCnt
+}
+
+// GetImptAgmCnt returns the "중요동의 건수" value.
+func (r *BILLCNTRSVT) GetImptAgmCnt() string {
+    return r.ImptAgmCnt
+}
+
+// GetCmtmDscpCnt returns the "의원징계 건수" value.
+func (r *BILLCNTRSVT) GetCmtmDscpCnt() string {
+    return r.CmtmDscpCnt
+}
+
+// GetCmtmQlfInscCnt returns the "의원자격심사 건수" value.
+func (r *BILLCNTRSVT) GetCmtmQlfInscCnt() string {
+    return r.CmtmQlfInscCnt
+}
+
+// GetEtcCnt returns the "기타건수" value.
+func (r *BILLCNTRSVT) GetEtcCnt() string {
+    return r.EtcCnt
+}
+
+// GetCmitBySum returns the "위원회별합계" value.
+func (r *BILLCNTRSVT) GetCmitBySum() string {
+    return r.CmitBySum
+}
+
+// BILLCNTRSVTBuilder is a builder for 계류의안 통계.
+type BILLCNTRSVTBuilder struct {
+    BaseAPIRequester[*BILLCNTRSVTParams, BILLCNTRSVT]
+}
+
+// Next increments the page index.
+func (b *BILLCNTRSVTBuilder) Next() *BILLCNTRSVTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *BILLCNTRSVTBuilder) PageIndex(index int) *BILLCNTRSVTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *BILLCNTRSVTBuilder) PageSize(size int) *BILLCNTRSVTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Fetch calls the 계류의안 통계 API.
+func (b *BILLCNTRSVTBuilder) Fetch(ctx context.Context) (Response[BILLCNTRSVT], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchBILLCNTRSVTBulkJson fetches data from the 계류의안 통계 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchBILLCNTRSVTBulkJson(
-    ctx context.Context,
-) (Response[BILLCNTRSVT], error) {
+func (b *BILLCNTRSVTBuilder) FetchBulkJson(ctx context.Context) (Response[BILLCNTRSVT], error) {
     return fetchBulkJson[BILLCNTRSVT](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11479InfId,
         "1",
-        BILLCNTRSVTParams{},
+        *b.params,
     )
+}
+
+// NewBILLCNTRSVTBuilder creates a new BILLCNTRSVTBuilder
+func (c *Client) NewBILLCNTRSVTBuilder() *BILLCNTRSVTBuilder {
+    return &BILLCNTRSVTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*BILLCNTRSVTParams, BILLCNTRSVT]{
+            client: c,
+            params: &BILLCNTRSVTParams{},
+            apiResKey: "BILLCNTRSVT",
+        },
+    }
 }

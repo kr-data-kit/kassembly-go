@@ -32,6 +32,23 @@ type BUDGETJUDGEParams struct {
     // Eraco : 대수
     // (Reference : ERACO='제16대')
     Eraco string `query:"ERACO" db:"eraco"`
+    // BillId : 의안ID
+    BillId string `query:"BILL_ID" db:"bill_id"`
+}
+
+func (p *BUDGETJUDGEParams) Next()               { p.Index += 1 }
+func (p *BUDGETJUDGEParams) PageIndex(index int) { p.Index = index }
+func (p *BUDGETJUDGEParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes BUDGETJUDGEParams as URL query parameters.
+func (p *BUDGETJUDGEParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
 }
 
 // BUDGETJUDGE is a result struct for 예결산 심사정보.
@@ -61,42 +78,135 @@ type BUDGETJUDGE struct {
     BdgProcRslt string `json:"BDG_PROC_RSLT" db:"bdg_proc_rslt"`
     // LinkUrl : 링크URL
     LinkUrl string `json:"LINK_URL" db:"link_url"`
+    // HwpUrl : 문서URL
+    HwpUrl string `json:"HWP_URL" db:"hwp_url"`
 }
 
-// Encode encodes BUDGETJUDGEParams as URL query parameters.
-func (p *BUDGETJUDGEParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
+// GetEraco returns the "대수" value.
+func (r *BUDGETJUDGE) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchBUDGETJUDGE calls the 예결산 심사정보 API.
-func (c *KAssembly) FetchBUDGETJUDGE(
-    ctx context.Context,
-    params *BUDGETJUDGEParams,
-) (Response[BUDGETJUDGE], error) {
-    return fetchApi[BUDGETJUDGE](ctx, c, "BUDGETJUDGE", params)
+// GetBillId returns the "의안ID" value.
+func (r *BUDGETJUDGE) GetBillId() string {
+    return r.BillId
 }
 
-// IsValid checks the validity of BUDGETJUDGEParams.
-func (p *BUDGETJUDGEParams) IsValid() bool {
-    return true
+// GetBillNo returns the "의안번호" value.
+func (r *BUDGETJUDGE) GetBillNo() string {
+    return r.BillNo
 }
 
-// FetchBUDGETJUDGEBulkJson fetches data from the 예결산 심사정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBillNm returns the "의안명" value.
+func (r *BUDGETJUDGE) GetBillNm() string {
+    return r.BillNm
+}
+
+// GetPpsrKind returns the "제안자구분" value.
+func (r *BUDGETJUDGE) GetPpsrKind() string {
+    return r.PpsrKind
+}
+
+// GetPpslDt returns the "제안일" value.
+func (r *BUDGETJUDGE) GetPpslDt() string {
+    return r.PpslDt
+}
+
+// GetBdgCmitNm returns the "예결위심사 위원회명" value.
+func (r *BUDGETJUDGE) GetBdgCmitNm() string {
+    return r.BdgCmitNm
+}
+
+// GetBdgCmmtDt returns the "예결위심사 회부일" value.
+func (r *BUDGETJUDGE) GetBdgCmmtDt() string {
+    return r.BdgCmmtDt
+}
+
+// GetBdgPrsntDt returns the "예결위심사 상정일" value.
+func (r *BUDGETJUDGE) GetBdgPrsntDt() string {
+    return r.BdgPrsntDt
+}
+
+// GetBdgRslnDt returns the "예결위심사 의결일" value.
+func (r *BUDGETJUDGE) GetBdgRslnDt() string {
+    return r.BdgRslnDt
+}
+
+// GetBdgProcRslt returns the "예결위심사 처리결과" value.
+func (r *BUDGETJUDGE) GetBdgProcRslt() string {
+    return r.BdgProcRslt
+}
+
+// GetLinkUrl returns the "링크URL" value.
+func (r *BUDGETJUDGE) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// GetHwpUrl returns the "문서URL" value.
+func (r *BUDGETJUDGE) GetHwpUrl() string {
+    return r.HwpUrl
+}
+
+// BUDGETJUDGEBuilder is a builder for 예결산 심사정보.
+type BUDGETJUDGEBuilder struct {
+    BaseAPIRequester[*BUDGETJUDGEParams, BUDGETJUDGE]
+}
+
+// Next increments the page index.
+func (b *BUDGETJUDGEBuilder) Next() *BUDGETJUDGEBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *BUDGETJUDGEBuilder) PageIndex(index int) *BUDGETJUDGEBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *BUDGETJUDGEBuilder) PageSize(size int) *BUDGETJUDGEBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *BUDGETJUDGEBuilder) Eraco(value string) *BUDGETJUDGEBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *BUDGETJUDGEBuilder) BillId(value string) *BUDGETJUDGEBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// Fetch calls the 예결산 심사정보 API.
+func (b *BUDGETJUDGEBuilder) Fetch(ctx context.Context) (Response[BUDGETJUDGE], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchBUDGETJUDGEBulkJson fetches data from the 예결산 심사정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchBUDGETJUDGEBulkJson(
-    ctx context.Context,
-) (Response[BUDGETJUDGE], error) {
+func (b *BUDGETJUDGEBuilder) FetchBulkJson(ctx context.Context) (Response[BUDGETJUDGE], error) {
     return fetchBulkJson[BUDGETJUDGE](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11468InfId,
         "1",
-        BUDGETJUDGEParams{},
+        *b.params,
     )
+}
+
+// NewBUDGETJUDGEBuilder creates a new BUDGETJUDGEBuilder
+func (c *Client) NewBUDGETJUDGEBuilder() *BUDGETJUDGEBuilder {
+    return &BUDGETJUDGEBuilder{
+        BaseAPIRequester: BaseAPIRequester[*BUDGETJUDGEParams, BUDGETJUDGE]{
+            client: c,
+            params: &BUDGETJUDGEParams{},
+            apiResKey: "BUDGETJUDGE",
+        },
+    }
 }

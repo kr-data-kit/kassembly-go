@@ -33,6 +33,18 @@ type BPMBILLSUMMARYParams struct {
     BillNo string `query:"BILL_NO" db:"bill_no"`
 }
 
+func (p *BPMBILLSUMMARYParams) Next()               { p.Index += 1 }
+func (p *BPMBILLSUMMARYParams) PageIndex(index int) { p.Index = index }
+func (p *BPMBILLSUMMARYParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes BPMBILLSUMMARYParams as URL query parameters.
+func (p *BPMBILLSUMMARYParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.BillNo != "" {
+        params.Add("BILL_NO", p.BillNo)
+    }
+}
+
 // BPMBILLSUMMARY is a result struct for 법률안 제안이유 및 주요내용.
 // API : 법률안 주요내용
 type BPMBILLSUMMARY struct {
@@ -48,27 +60,79 @@ type BPMBILLSUMMARY struct {
     Age string `json:"AGE" db:"age"`
 }
 
-// Encode encodes BPMBILLSUMMARYParams as URL query parameters.
-func (p *BPMBILLSUMMARYParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.BillNo != "" {
-        params.Add("BILL_NO", p.BillNo)
+// GetBillNo returns the "의안번호" value.
+func (r *BPMBILLSUMMARY) GetBillNo() string {
+    return r.BillNo
+}
+
+// GetBillName returns the "의안명" value.
+func (r *BPMBILLSUMMARY) GetBillName() string {
+    return r.BillName
+}
+
+// GetBillId returns the "의안ID" value.
+func (r *BPMBILLSUMMARY) GetBillId() string {
+    return r.BillId
+}
+
+// GetSummary returns the "주요내용" value.
+func (r *BPMBILLSUMMARY) GetSummary() string {
+    return r.Summary
+}
+
+// GetAge returns the "대수" value.
+func (r *BPMBILLSUMMARY) GetAge() string {
+    return r.Age
+}
+
+// BPMBILLSUMMARYBuilder is a builder for 법률안 제안이유 및 주요내용.
+type BPMBILLSUMMARYBuilder struct {
+    BaseAPIRequester[*BPMBILLSUMMARYParams, BPMBILLSUMMARY]
+}
+
+// Next increments the page index.
+func (b *BPMBILLSUMMARYBuilder) Next() *BPMBILLSUMMARYBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *BPMBILLSUMMARYBuilder) PageIndex(index int) *BPMBILLSUMMARYBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *BPMBILLSUMMARYBuilder) PageSize(size int) *BPMBILLSUMMARYBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillNo sets the 의안번호 parameter.
+func (b *BPMBILLSUMMARYBuilder) BillNo(value string) *BPMBILLSUMMARYBuilder {
+    b.params.BillNo = value
+    return b
+}
+
+// Fetch calls the 법률안 제안이유 및 주요내용 API.
+func (b *BPMBILLSUMMARYBuilder) Fetch(ctx context.Context) (Response[BPMBILLSUMMARY], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchBPMBILLSUMMARYBulkJson fetches data from the 법률안 제안이유 및 주요내용 API using the bulk JSON endpoint.
+// Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
+// Avoid frequent use on very large datasets to prevent performance and stability issues.
+func (b *BPMBILLSUMMARYBuilder) FetchBulkJson(ctx context.Context) (Response[BPMBILLSUMMARY], error) {
+    return b.BaseAPIRequester.FetchBulkJson(ctx)
+}
+
+// NewBPMBILLSUMMARYBuilder creates a new BPMBILLSUMMARYBuilder
+func (c *Client) NewBPMBILLSUMMARYBuilder() *BPMBILLSUMMARYBuilder {
+    return &BPMBILLSUMMARYBuilder{
+        BaseAPIRequester: BaseAPIRequester[*BPMBILLSUMMARYParams, BPMBILLSUMMARY]{
+            client: c,
+            params: &BPMBILLSUMMARYParams{},
+            apiResKey: "BPMBILLSUMMARY",
+        },
     }
 }
-
-// FetchBPMBILLSUMMARY calls the 법률안 제안이유 및 주요내용 API.
-func (c *KAssembly) FetchBPMBILLSUMMARY(
-    ctx context.Context,
-    params *BPMBILLSUMMARYParams,
-) (Response[BPMBILLSUMMARY], error) {
-    return fetchApi[BPMBILLSUMMARY](ctx, c, "BPMBILLSUMMARY", params)
-}
-
-// IsValid checks the validity of BPMBILLSUMMARYParams.
-func (p *BPMBILLSUMMARYParams) IsValid() bool {
-    if p.BillNo == "" {
-        return false
-    }
-    return true
-}
-

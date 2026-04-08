@@ -37,6 +37,21 @@ type NjwcdwalactbvidalParams struct {
     CategoryNm string `query:"CATEGORY_NM" db:"category_nm"`
 }
 
+func (p *NjwcdwalactbvidalParams) Next()               { p.Index += 1 }
+func (p *NjwcdwalactbvidalParams) PageIndex(index int) { p.Index = index }
+func (p *NjwcdwalactbvidalParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NjwcdwalactbvidalParams as URL query parameters.
+func (p *NjwcdwalactbvidalParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.ArticleTitle != "" {
+        params.Add("ARTICLE_TITLE", p.ArticleTitle)
+    }
+    if p.CategoryNm != "" {
+        params.Add("CATEGORY_NM", p.CategoryNm)
+    }
+}
+
 // Njwcdwalactbvidal is a result struct for 행정입법 분석연구.
 // API : 국회사무처에서 행정입법(대통령령, 총리령, 부령 등)에 대해 분석ㆍ연구한 자료를 제공합니다.
 type Njwcdwalactbvidal struct {
@@ -52,43 +67,91 @@ type Njwcdwalactbvidal struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes NjwcdwalactbvidalParams as URL query parameters.
-func (p *NjwcdwalactbvidalParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.ArticleTitle != "" {
-        params.Add("ARTICLE_TITLE", p.ArticleTitle)
-    }
-    if p.CategoryNm != "" {
-        params.Add("CATEGORY_NM", p.CategoryNm)
-    }
+// GetArticleTitle returns the "제목" value.
+func (r *Njwcdwalactbvidal) GetArticleTitle() string {
+    return r.ArticleTitle
 }
 
-// FetchNjwcdwalactbvidal calls the 행정입법 분석연구 API.
-func (c *KAssembly) FetchNjwcdwalactbvidal(
-    ctx context.Context,
-    params *NjwcdwalactbvidalParams,
-) (Response[Njwcdwalactbvidal], error) {
-    return fetchApi[Njwcdwalactbvidal](ctx, c, "njwcdwalactbvidal", params)
+// GetWriterNm returns the "작성자" value.
+func (r *Njwcdwalactbvidal) GetWriterNm() string {
+    return r.WriterNm
 }
 
-// IsValid checks the validity of NjwcdwalactbvidalParams.
-func (p *NjwcdwalactbvidalParams) IsValid() bool {
-    return true
+// GetCategoryNm returns the "구분" value.
+func (r *Njwcdwalactbvidal) GetCategoryNm() string {
+    return r.CategoryNm
 }
 
-// FetchNjwcdwalactbvidalBulkJson fetches data from the 행정입법 분석연구 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetCreateDt returns the "등록일" value.
+func (r *Njwcdwalactbvidal) GetCreateDt() string {
+    return r.CreateDt
+}
+
+// GetLinkUrl returns the "상세보기URL" value.
+func (r *Njwcdwalactbvidal) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NjwcdwalactbvidalBuilder is a builder for 행정입법 분석연구.
+type NjwcdwalactbvidalBuilder struct {
+    BaseAPIRequester[*NjwcdwalactbvidalParams, Njwcdwalactbvidal]
+}
+
+// Next increments the page index.
+func (b *NjwcdwalactbvidalBuilder) Next() *NjwcdwalactbvidalBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NjwcdwalactbvidalBuilder) PageIndex(index int) *NjwcdwalactbvidalBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NjwcdwalactbvidalBuilder) PageSize(size int) *NjwcdwalactbvidalBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ArticleTitle sets the 제목 parameter.
+func (b *NjwcdwalactbvidalBuilder) ArticleTitle(value string) *NjwcdwalactbvidalBuilder {
+    b.params.ArticleTitle = value
+    return b
+}
+
+// CategoryNm sets the 구분 parameter.
+func (b *NjwcdwalactbvidalBuilder) CategoryNm(value string) *NjwcdwalactbvidalBuilder {
+    b.params.CategoryNm = value
+    return b
+}
+
+// Fetch calls the 행정입법 분석연구 API.
+func (b *NjwcdwalactbvidalBuilder) Fetch(ctx context.Context) (Response[Njwcdwalactbvidal], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNjwcdwalactbvidalBulkJson fetches data from the 행정입법 분석연구 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNjwcdwalactbvidalBulkJson(
-    ctx context.Context,
-) (Response[Njwcdwalactbvidal], error) {
+func (b *NjwcdwalactbvidalBuilder) FetchBulkJson(ctx context.Context) (Response[Njwcdwalactbvidal], error) {
     return fetchBulkJson[Njwcdwalactbvidal](
         ctx,
-        c,
+        b.client,
         OMYCKJ0011621210030InfId,
         "1",
-        NjwcdwalactbvidalParams{},
+        *b.params,
     )
+}
+
+// NewNjwcdwalactbvidalBuilder creates a new NjwcdwalactbvidalBuilder
+func (c *Client) NewNjwcdwalactbvidalBuilder() *NjwcdwalactbvidalBuilder {
+    return &NjwcdwalactbvidalBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NjwcdwalactbvidalParams, Njwcdwalactbvidal]{
+            client: c,
+            params: &NjwcdwalactbvidalParams{},
+            apiResKey: "njwcdwalactbvidal",
+        },
+    }
 }

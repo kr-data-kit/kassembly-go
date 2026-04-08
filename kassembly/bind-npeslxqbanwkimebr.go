@@ -41,6 +41,27 @@ type NpeslxqbanwkimebrParams struct {
     EssentialPerson string `query:"ESSENTIAL_PERSON" db:"essential_person"`
 }
 
+func (p *NpeslxqbanwkimebrParams) Next()               { p.Index += 1 }
+func (p *NpeslxqbanwkimebrParams) PageIndex(index int) { p.Index = index }
+func (p *NpeslxqbanwkimebrParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NpeslxqbanwkimebrParams as URL query parameters.
+func (p *NpeslxqbanwkimebrParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Ct1 != "" {
+        params.Add("CT1", p.Ct1)
+    }
+    if p.TakingDate != "" {
+        params.Add("TAKING_DATE", p.TakingDate)
+    }
+    if p.Title != "" {
+        params.Add("TITLE", p.Title)
+    }
+    if p.EssentialPerson != "" {
+        params.Add("ESSENTIAL_PERSON", p.EssentialPerson)
+    }
+}
+
 // Npeslxqbanwkimebr is a result struct for 국회의원 영상회의록(발언영상).
 // API : 국회의원별 발언영상 정보를 제공합니다. 
 type Npeslxqbanwkimebr struct {
@@ -62,55 +83,118 @@ type Npeslxqbanwkimebr struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes NpeslxqbanwkimebrParams as URL query parameters.
-func (p *NpeslxqbanwkimebrParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Ct1 != "" {
-        params.Add("CT1", p.Ct1)
-    }
-    if p.TakingDate != "" {
-        params.Add("TAKING_DATE", p.TakingDate)
-    }
-    if p.Title != "" {
-        params.Add("TITLE", p.Title)
-    }
-    if p.EssentialPerson != "" {
-        params.Add("ESSENTIAL_PERSON", p.EssentialPerson)
-    }
+// GetCt1 returns the "대수" value.
+func (r *Npeslxqbanwkimebr) GetCt1() string {
+    return r.Ct1
 }
 
-// FetchNpeslxqbanwkimebr calls the 국회의원 영상회의록(발언영상) API.
-func (c *KAssembly) FetchNpeslxqbanwkimebr(
-    ctx context.Context,
-    params *NpeslxqbanwkimebrParams,
-) (Response[Npeslxqbanwkimebr], error) {
-    return fetchApi[Npeslxqbanwkimebr](ctx, c, "npeslxqbanwkimebr", params)
+// GetCt2 returns the "회" value.
+func (r *Npeslxqbanwkimebr) GetCt2() string {
+    return r.Ct2
 }
 
-// IsValid checks the validity of NpeslxqbanwkimebrParams.
-func (p *NpeslxqbanwkimebrParams) IsValid() bool {
-    if p.Ct1 == "" {
-        return false
-    }
-    if p.TakingDate == "" {
-        return false
-    }
-    return true
+// GetCt3 returns the "차" value.
+func (r *Npeslxqbanwkimebr) GetCt3() string {
+    return r.Ct3
 }
 
-// FetchNpeslxqbanwkimebrBulkJson fetches data from the 국회의원 영상회의록(발언영상) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetTakingDate returns the "회의일자" value.
+func (r *Npeslxqbanwkimebr) GetTakingDate() string {
+    return r.TakingDate
+}
+
+// GetTitle returns the "회의제목" value.
+func (r *Npeslxqbanwkimebr) GetTitle() string {
+    return r.Title
+}
+
+// GetEssentialPerson returns the "발언자" value.
+func (r *Npeslxqbanwkimebr) GetEssentialPerson() string {
+    return r.EssentialPerson
+}
+
+// GetRecTime returns the "재생시간" value.
+func (r *Npeslxqbanwkimebr) GetRecTime() string {
+    return r.RecTime
+}
+
+// GetLinkUrl returns the "링크주소" value.
+func (r *Npeslxqbanwkimebr) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NpeslxqbanwkimebrBuilder is a builder for 국회의원 영상회의록(발언영상).
+type NpeslxqbanwkimebrBuilder struct {
+    BaseAPIRequester[*NpeslxqbanwkimebrParams, Npeslxqbanwkimebr]
+}
+
+// Next increments the page index.
+func (b *NpeslxqbanwkimebrBuilder) Next() *NpeslxqbanwkimebrBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NpeslxqbanwkimebrBuilder) PageIndex(index int) *NpeslxqbanwkimebrBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NpeslxqbanwkimebrBuilder) PageSize(size int) *NpeslxqbanwkimebrBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Ct1 sets the 대수 parameter.
+func (b *NpeslxqbanwkimebrBuilder) Ct1(value string) *NpeslxqbanwkimebrBuilder {
+    b.params.Ct1 = value
+    return b
+}
+
+// TakingDate sets the 회의일자 parameter.
+func (b *NpeslxqbanwkimebrBuilder) TakingDate(value string) *NpeslxqbanwkimebrBuilder {
+    b.params.TakingDate = value
+    return b
+}
+
+// Title sets the 회의제목 parameter.
+func (b *NpeslxqbanwkimebrBuilder) Title(value string) *NpeslxqbanwkimebrBuilder {
+    b.params.Title = value
+    return b
+}
+
+// EssentialPerson sets the 발언자 parameter.
+func (b *NpeslxqbanwkimebrBuilder) EssentialPerson(value string) *NpeslxqbanwkimebrBuilder {
+    b.params.EssentialPerson = value
+    return b
+}
+
+// Fetch calls the 국회의원 영상회의록(발언영상) API.
+func (b *NpeslxqbanwkimebrBuilder) Fetch(ctx context.Context) (Response[Npeslxqbanwkimebr], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNpeslxqbanwkimebrBulkJson fetches data from the 국회의원 영상회의록(발언영상) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNpeslxqbanwkimebrBulkJson(
-    ctx context.Context,
-) (Response[Npeslxqbanwkimebr], error) {
+func (b *NpeslxqbanwkimebrBuilder) FetchBulkJson(ctx context.Context) (Response[Npeslxqbanwkimebr], error) {
     return fetchBulkJson[Npeslxqbanwkimebr](
         ctx,
-        c,
+        b.client,
         O3VTTM0010223D15681InfId,
         "1",
-        NpeslxqbanwkimebrParams{},
+        *b.params,
     )
+}
+
+// NewNpeslxqbanwkimebrBuilder creates a new NpeslxqbanwkimebrBuilder
+func (c *Client) NewNpeslxqbanwkimebrBuilder() *NpeslxqbanwkimebrBuilder {
+    return &NpeslxqbanwkimebrBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NpeslxqbanwkimebrParams, Npeslxqbanwkimebr]{
+            client: c,
+            params: &NpeslxqbanwkimebrParams{},
+            apiResKey: "npeslxqbanwkimebr",
+        },
+    }
 }

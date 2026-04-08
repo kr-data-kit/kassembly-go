@@ -31,6 +31,15 @@ type BILLSESSPRODParams struct {
     CommonParams
 }
 
+func (p *BILLSESSPRODParams) Next()               { p.Index += 1 }
+func (p *BILLSESSPRODParams) PageIndex(index int) { p.Index = index }
+func (p *BILLSESSPRODParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes BILLSESSPRODParams as URL query parameters.
+func (p *BILLSESSPRODParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+}
+
 // BILLSESSPROD is a result struct for 회기정보.
 // API : 회기정보를 제공합니다.
 type BILLSESSPROD struct {
@@ -44,37 +53,74 @@ type BILLSESSPROD struct {
     SessEdDt string `json:"SESS_ED_DT" db:"sess_ed_dt"`
 }
 
-// Encode encodes BILLSESSPRODParams as URL query parameters.
-func (p *BILLSESSPRODParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
+// GetEraco returns the "대수" value.
+func (r *BILLSESSPROD) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchBILLSESSPROD calls the 회기정보 API.
-func (c *KAssembly) FetchBILLSESSPROD(
-    ctx context.Context,
-    params *BILLSESSPRODParams,
-) (Response[BILLSESSPROD], error) {
-    return fetchApi[BILLSESSPROD](ctx, c, "BILLSESSPROD", params)
+// GetSess returns the "회기" value.
+func (r *BILLSESSPROD) GetSess() string {
+    return r.Sess
 }
 
-// IsValid checks the validity of BILLSESSPRODParams.
-func (p *BILLSESSPRODParams) IsValid() bool {
-    return true
+// GetSessBgDt returns the "회기시작일" value.
+func (r *BILLSESSPROD) GetSessBgDt() string {
+    return r.SessBgDt
 }
 
-// FetchBILLSESSPRODBulkJson fetches data from the 회기정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetSessEdDt returns the "회기종료일" value.
+func (r *BILLSESSPROD) GetSessEdDt() string {
+    return r.SessEdDt
+}
+
+// BILLSESSPRODBuilder is a builder for 회기정보.
+type BILLSESSPRODBuilder struct {
+    BaseAPIRequester[*BILLSESSPRODParams, BILLSESSPROD]
+}
+
+// Next increments the page index.
+func (b *BILLSESSPRODBuilder) Next() *BILLSESSPRODBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *BILLSESSPRODBuilder) PageIndex(index int) *BILLSESSPRODBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *BILLSESSPRODBuilder) PageSize(size int) *BILLSESSPRODBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Fetch calls the 회기정보 API.
+func (b *BILLSESSPRODBuilder) Fetch(ctx context.Context) (Response[BILLSESSPROD], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchBILLSESSPRODBulkJson fetches data from the 회기정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchBILLSESSPRODBulkJson(
-    ctx context.Context,
-) (Response[BILLSESSPROD], error) {
+func (b *BILLSESSPRODBuilder) FetchBulkJson(ctx context.Context) (Response[BILLSESSPROD], error) {
     return fetchBulkJson[BILLSESSPROD](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11470InfId,
         "1",
-        BILLSESSPRODParams{},
+        *b.params,
     )
+}
+
+// NewBILLSESSPRODBuilder creates a new BILLSESSPRODBuilder
+func (c *Client) NewBILLSESSPRODBuilder() *BILLSESSPRODBuilder {
+    return &BILLSESSPRODBuilder{
+        BaseAPIRequester: BaseAPIRequester[*BILLSESSPRODParams, BILLSESSPROD]{
+            client: c,
+            params: &BILLSESSPRODParams{},
+            apiResKey: "BILLSESSPROD",
+        },
+    }
 }

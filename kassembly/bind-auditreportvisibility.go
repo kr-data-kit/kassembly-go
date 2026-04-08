@@ -35,6 +35,21 @@ type AUDITREPORTVISIBILITYParams struct {
     RptTtl string `query:"RPT_TTL" db:"rpt_ttl"`
 }
 
+func (p *AUDITREPORTVISIBILITYParams) Next()               { p.Index += 1 }
+func (p *AUDITREPORTVISIBILITYParams) PageIndex(index int) { p.Index = index }
+func (p *AUDITREPORTVISIBILITYParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes AUDITREPORTVISIBILITYParams as URL query parameters.
+func (p *AUDITREPORTVISIBILITYParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.RptYr != "" {
+        params.Add("RPT_YR", p.RptYr)
+    }
+    if p.RptTtl != "" {
+        params.Add("RPT_TTL", p.RptTtl)
+    }
+}
+
 // AUDITREPORTVISIBILITY is a result struct for 시정 및 처리 요구사항에 대한 결과보고서.
 // API : 시정 및 처리 요구사항에 대한 결과보고서의 정보를 제공합니다.
 type AUDITREPORTVISIBILITY struct {
@@ -50,43 +65,91 @@ type AUDITREPORTVISIBILITY struct {
     HwpDwldUrl string `json:"HWP_DWLD_URL" db:"hwp_dwld_url"`
 }
 
-// Encode encodes AUDITREPORTVISIBILITYParams as URL query parameters.
-func (p *AUDITREPORTVISIBILITYParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.RptYr != "" {
-        params.Add("RPT_YR", p.RptYr)
-    }
-    if p.RptTtl != "" {
-        params.Add("RPT_TTL", p.RptTtl)
-    }
+// GetRptYr returns the "보고서 년도" value.
+func (r *AUDITREPORTVISIBILITY) GetRptYr() string {
+    return r.RptYr
 }
 
-// FetchAUDITREPORTVISIBILITY calls the 시정 및 처리 요구사항에 대한 결과보고서 API.
-func (c *KAssembly) FetchAUDITREPORTVISIBILITY(
-    ctx context.Context,
-    params *AUDITREPORTVISIBILITYParams,
-) (Response[AUDITREPORTVISIBILITY], error) {
-    return fetchApi[AUDITREPORTVISIBILITY](ctx, c, "AUDITREPORTVISIBILITY", params)
+// GetCmitNm returns the "위원회명" value.
+func (r *AUDITREPORTVISIBILITY) GetCmitNm() string {
+    return r.CmitNm
 }
 
-// IsValid checks the validity of AUDITREPORTVISIBILITYParams.
-func (p *AUDITREPORTVISIBILITYParams) IsValid() bool {
-    return true
+// GetRptTtl returns the "보고서 제목" value.
+func (r *AUDITREPORTVISIBILITY) GetRptTtl() string {
+    return r.RptTtl
 }
 
-// FetchAUDITREPORTVISIBILITYBulkJson fetches data from the 시정 및 처리 요구사항에 대한 결과보고서 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetPdfDwldUrl returns the "PDF 다운 URL" value.
+func (r *AUDITREPORTVISIBILITY) GetPdfDwldUrl() string {
+    return r.PdfDwldUrl
+}
+
+// GetHwpDwldUrl returns the "HWP 다운 URL" value.
+func (r *AUDITREPORTVISIBILITY) GetHwpDwldUrl() string {
+    return r.HwpDwldUrl
+}
+
+// AUDITREPORTVISIBILITYBuilder is a builder for 시정 및 처리 요구사항에 대한 결과보고서.
+type AUDITREPORTVISIBILITYBuilder struct {
+    BaseAPIRequester[*AUDITREPORTVISIBILITYParams, AUDITREPORTVISIBILITY]
+}
+
+// Next increments the page index.
+func (b *AUDITREPORTVISIBILITYBuilder) Next() *AUDITREPORTVISIBILITYBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *AUDITREPORTVISIBILITYBuilder) PageIndex(index int) *AUDITREPORTVISIBILITYBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *AUDITREPORTVISIBILITYBuilder) PageSize(size int) *AUDITREPORTVISIBILITYBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// RptYr sets the 보고서 년도 parameter.
+func (b *AUDITREPORTVISIBILITYBuilder) RptYr(value string) *AUDITREPORTVISIBILITYBuilder {
+    b.params.RptYr = value
+    return b
+}
+
+// RptTtl sets the 보고서 제목 parameter.
+func (b *AUDITREPORTVISIBILITYBuilder) RptTtl(value string) *AUDITREPORTVISIBILITYBuilder {
+    b.params.RptTtl = value
+    return b
+}
+
+// Fetch calls the 시정 및 처리 요구사항에 대한 결과보고서 API.
+func (b *AUDITREPORTVISIBILITYBuilder) Fetch(ctx context.Context) (Response[AUDITREPORTVISIBILITY], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchAUDITREPORTVISIBILITYBulkJson fetches data from the 시정 및 처리 요구사항에 대한 결과보고서 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchAUDITREPORTVISIBILITYBulkJson(
-    ctx context.Context,
-) (Response[AUDITREPORTVISIBILITY], error) {
+func (b *AUDITREPORTVISIBILITYBuilder) FetchBulkJson(ctx context.Context) (Response[AUDITREPORTVISIBILITY], error) {
     return fetchBulkJson[AUDITREPORTVISIBILITY](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11416InfId,
         "1",
-        AUDITREPORTVISIBILITYParams{},
+        *b.params,
     )
+}
+
+// NewAUDITREPORTVISIBILITYBuilder creates a new AUDITREPORTVISIBILITYBuilder
+func (c *Client) NewAUDITREPORTVISIBILITYBuilder() *AUDITREPORTVISIBILITYBuilder {
+    return &AUDITREPORTVISIBILITYBuilder{
+        BaseAPIRequester: BaseAPIRequester[*AUDITREPORTVISIBILITYParams, AUDITREPORTVISIBILITY]{
+            client: c,
+            params: &AUDITREPORTVISIBILITYParams{},
+            apiResKey: "AUDITREPORTVISIBILITY",
+        },
+    }
 }

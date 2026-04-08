@@ -34,6 +34,18 @@ type PTTRCPParams struct {
     Eraco string `query:"ERACO" db:"eraco"`
 }
 
+func (p *PTTRCPParams) Next()               { p.Index += 1 }
+func (p *PTTRCPParams) PageIndex(index int) { p.Index = index }
+func (p *PTTRCPParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes PTTRCPParams as URL query parameters.
+func (p *PTTRCPParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+}
+
 // PTTRCP is a result struct for 청원 접수목록.
 // API : 청원 접수목록을 제공합니다.
 type PTTRCP struct {
@@ -59,43 +71,110 @@ type PTTRCP struct {
     PttKind string `json:"PTT_KIND" db:"ptt_kind"`
 }
 
-// Encode encodes PTTRCPParams as URL query parameters.
-func (p *PTTRCPParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
+// GetCitznAgmCnt returns the "국민동의건수" value.
+func (r *PTTRCP) GetCitznAgmCnt() string {
+    return r.CitznAgmCnt
 }
 
-// FetchPTTRCP calls the 청원 접수목록 API.
-func (c *KAssembly) FetchPTTRCP(
-    ctx context.Context,
-    params *PTTRCPParams,
-) (Response[PTTRCP], error) {
-    return fetchApi[PTTRCP](ctx, c, "PTTRCP", params)
+// GetEraco returns the "대수" value.
+func (r *PTTRCP) GetEraco() string {
+    return r.Eraco
 }
 
-// IsValid checks the validity of PTTRCPParams.
-func (p *PTTRCPParams) IsValid() bool {
-    if p.Eraco == "" {
-        return false
-    }
-    return true
+// GetLinkUrl returns the "링크URL" value.
+func (r *PTTRCP) GetLinkUrl() string {
+    return r.LinkUrl
 }
 
-// FetchPTTRCPBulkJson fetches data from the 청원 접수목록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetIntdAsblmNm returns the "소개의원명" value.
+func (r *PTTRCP) GetIntdAsblmNm() string {
+    return r.IntdAsblmNm
+}
+
+// GetRcpDt returns the "접수일" value.
+func (r *PTTRCP) GetRcpDt() string {
+    return r.RcpDt
+}
+
+// GetPttId returns the "청원ID" value.
+func (r *PTTRCP) GetPttId() string {
+    return r.PttId
+}
+
+// GetPttNm returns the "청원명" value.
+func (r *PTTRCP) GetPttNm() string {
+    return r.PttNm
+}
+
+// GetPttNo returns the "청원번호" value.
+func (r *PTTRCP) GetPttNo() string {
+    return r.PttNo
+}
+
+// GetPttrNm returns the "청원자명" value.
+func (r *PTTRCP) GetPttrNm() string {
+    return r.PttrNm
+}
+
+// GetPttKind returns the "청원종류" value.
+func (r *PTTRCP) GetPttKind() string {
+    return r.PttKind
+}
+
+// PTTRCPBuilder is a builder for 청원 접수목록.
+type PTTRCPBuilder struct {
+    BaseAPIRequester[*PTTRCPParams, PTTRCP]
+}
+
+// Next increments the page index.
+func (b *PTTRCPBuilder) Next() *PTTRCPBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *PTTRCPBuilder) PageIndex(index int) *PTTRCPBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *PTTRCPBuilder) PageSize(size int) *PTTRCPBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *PTTRCPBuilder) Eraco(value string) *PTTRCPBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// Fetch calls the 청원 접수목록 API.
+func (b *PTTRCPBuilder) Fetch(ctx context.Context) (Response[PTTRCP], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchPTTRCPBulkJson fetches data from the 청원 접수목록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchPTTRCPBulkJson(
-    ctx context.Context,
-) (Response[PTTRCP], error) {
+func (b *PTTRCPBuilder) FetchBulkJson(ctx context.Context) (Response[PTTRCP], error) {
     return fetchBulkJson[PTTRCP](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11482InfId,
         "1",
-        PTTRCPParams{},
+        *b.params,
     )
+}
+
+// NewPTTRCPBuilder creates a new PTTRCPBuilder
+func (c *Client) NewPTTRCPBuilder() *PTTRCPBuilder {
+    return &PTTRCPBuilder{
+        BaseAPIRequester: BaseAPIRequester[*PTTRCPParams, PTTRCP]{
+            client: c,
+            params: &PTTRCPParams{},
+            apiResKey: "PTTRCP",
+        },
+    }
 }

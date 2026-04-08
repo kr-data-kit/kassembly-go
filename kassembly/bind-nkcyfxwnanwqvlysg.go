@@ -37,6 +37,21 @@ type NkcyfxwnanwqvlysgParams struct {
     Subject string `query:"SUBJECT" db:"subject"`
 }
 
+func (p *NkcyfxwnanwqvlysgParams) Next()               { p.Index += 1 }
+func (p *NkcyfxwnanwqvlysgParams) PageIndex(index int) { p.Index = index }
+func (p *NkcyfxwnanwqvlysgParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NkcyfxwnanwqvlysgParams as URL query parameters.
+func (p *NkcyfxwnanwqvlysgParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.DepartmentName != "" {
+        params.Add("DEPARTMENT_NAME", p.DepartmentName)
+    }
+    if p.Subject != "" {
+        params.Add("SUBJECT", p.Subject)
+    }
+}
+
 // Nkcyfxwnanwqvlysg is a result struct for 국회예산정책처 연차보고서.
 // API : 국회예산정책처 연차보고서 정보를 제공합니다.
 type Nkcyfxwnanwqvlysg struct {
@@ -52,43 +67,91 @@ type Nkcyfxwnanwqvlysg struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes NkcyfxwnanwqvlysgParams as URL query parameters.
-func (p *NkcyfxwnanwqvlysgParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.DepartmentName != "" {
-        params.Add("DEPARTMENT_NAME", p.DepartmentName)
-    }
-    if p.Subject != "" {
-        params.Add("SUBJECT", p.Subject)
-    }
+// GetRegDate returns the "발간일" value.
+func (r *Nkcyfxwnanwqvlysg) GetRegDate() string {
+    return r.RegDate
 }
 
-// FetchNkcyfxwnanwqvlysg calls the 국회예산정책처 연차보고서 API.
-func (c *KAssembly) FetchNkcyfxwnanwqvlysg(
-    ctx context.Context,
-    params *NkcyfxwnanwqvlysgParams,
-) (Response[Nkcyfxwnanwqvlysg], error) {
-    return fetchApi[Nkcyfxwnanwqvlysg](ctx, c, "nkcyfxwnanwqvlysg", params)
+// GetDepartmentName returns the "부서명" value.
+func (r *Nkcyfxwnanwqvlysg) GetDepartmentName() string {
+    return r.DepartmentName
 }
 
-// IsValid checks the validity of NkcyfxwnanwqvlysgParams.
-func (p *NkcyfxwnanwqvlysgParams) IsValid() bool {
-    return true
+// GetEtcCate2 returns the "분야" value.
+func (r *Nkcyfxwnanwqvlysg) GetEtcCate2() string {
+    return r.EtcCate2
 }
 
-// FetchNkcyfxwnanwqvlysgBulkJson fetches data from the 국회예산정책처 연차보고서 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetSubject returns the "보고서명" value.
+func (r *Nkcyfxwnanwqvlysg) GetSubject() string {
+    return r.Subject
+}
+
+// GetLinkUrl returns the "링크 주소" value.
+func (r *Nkcyfxwnanwqvlysg) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NkcyfxwnanwqvlysgBuilder is a builder for 국회예산정책처 연차보고서.
+type NkcyfxwnanwqvlysgBuilder struct {
+    BaseAPIRequester[*NkcyfxwnanwqvlysgParams, Nkcyfxwnanwqvlysg]
+}
+
+// Next increments the page index.
+func (b *NkcyfxwnanwqvlysgBuilder) Next() *NkcyfxwnanwqvlysgBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NkcyfxwnanwqvlysgBuilder) PageIndex(index int) *NkcyfxwnanwqvlysgBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NkcyfxwnanwqvlysgBuilder) PageSize(size int) *NkcyfxwnanwqvlysgBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// DepartmentName sets the 부서명 parameter.
+func (b *NkcyfxwnanwqvlysgBuilder) DepartmentName(value string) *NkcyfxwnanwqvlysgBuilder {
+    b.params.DepartmentName = value
+    return b
+}
+
+// Subject sets the 보고서명 parameter.
+func (b *NkcyfxwnanwqvlysgBuilder) Subject(value string) *NkcyfxwnanwqvlysgBuilder {
+    b.params.Subject = value
+    return b
+}
+
+// Fetch calls the 국회예산정책처 연차보고서 API.
+func (b *NkcyfxwnanwqvlysgBuilder) Fetch(ctx context.Context) (Response[Nkcyfxwnanwqvlysg], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNkcyfxwnanwqvlysgBulkJson fetches data from the 국회예산정책처 연차보고서 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNkcyfxwnanwqvlysgBulkJson(
-    ctx context.Context,
-) (Response[Nkcyfxwnanwqvlysg], error) {
+func (b *NkcyfxwnanwqvlysgBuilder) FetchBulkJson(ctx context.Context) (Response[Nkcyfxwnanwqvlysg], error) {
     return fetchBulkJson[Nkcyfxwnanwqvlysg](
         ctx,
-        c,
+        b.client,
         O0KGG20011857W15853InfId,
         "1",
-        NkcyfxwnanwqvlysgParams{},
+        *b.params,
     )
+}
+
+// NewNkcyfxwnanwqvlysgBuilder creates a new NkcyfxwnanwqvlysgBuilder
+func (c *Client) NewNkcyfxwnanwqvlysgBuilder() *NkcyfxwnanwqvlysgBuilder {
+    return &NkcyfxwnanwqvlysgBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NkcyfxwnanwqvlysgParams, Nkcyfxwnanwqvlysg]{
+            client: c,
+            params: &NkcyfxwnanwqvlysgParams{},
+            apiResKey: "nkcyfxwnanwqvlysg",
+        },
+    }
 }

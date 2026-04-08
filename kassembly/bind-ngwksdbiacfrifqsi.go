@@ -33,6 +33,18 @@ type NgwksdbiacfrifqsiParams struct {
     VTitle string `query:"V_TITLE" db:"v_title"`
 }
 
+func (p *NgwksdbiacfrifqsiParams) Next()               { p.Index += 1 }
+func (p *NgwksdbiacfrifqsiParams) PageIndex(index int) { p.Index = index }
+func (p *NgwksdbiacfrifqsiParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NgwksdbiacfrifqsiParams as URL query parameters.
+func (p *NgwksdbiacfrifqsiParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.VTitle != "" {
+        params.Add("V_TITLE", p.VTitle)
+    }
+}
+
 // Ngwksdbiacfrifqsi is a result struct for 국회뉴스ON_그건 이렇습니다.
 // API : 바르고 공정한 국회소식인 국회뉴스ON의 "그건 이렇습니다" 와 관련된 뉴스 정보를 제공합니다. 
 type Ngwksdbiacfrifqsi struct {
@@ -48,40 +60,85 @@ type Ngwksdbiacfrifqsi struct {
     VBody string `json:"V_BODY" db:"v_body"`
 }
 
-// Encode encodes NgwksdbiacfrifqsiParams as URL query parameters.
-func (p *NgwksdbiacfrifqsiParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.VTitle != "" {
-        params.Add("V_TITLE", p.VTitle)
-    }
+// GetVTitle returns the "제목" value.
+func (r *Ngwksdbiacfrifqsi) GetVTitle() string {
+    return r.VTitle
 }
 
-// FetchNgwksdbiacfrifqsi calls the 국회뉴스ON_그건 이렇습니다 API.
-func (c *KAssembly) FetchNgwksdbiacfrifqsi(
-    ctx context.Context,
-    params *NgwksdbiacfrifqsiParams,
-) (Response[Ngwksdbiacfrifqsi], error) {
-    return fetchApi[Ngwksdbiacfrifqsi](ctx, c, "ngwksdbiacfrifqsi", params)
+// GetUrlLink returns the "기사 URL" value.
+func (r *Ngwksdbiacfrifqsi) GetUrlLink() string {
+    return r.UrlLink
 }
 
-// IsValid checks the validity of NgwksdbiacfrifqsiParams.
-func (p *NgwksdbiacfrifqsiParams) IsValid() bool {
-    return true
+// GetDateLastmodified returns the "최종수정일" value.
+func (r *Ngwksdbiacfrifqsi) GetDateLastmodified() string {
+    return r.DateLastmodified
 }
 
-// FetchNgwksdbiacfrifqsiBulkJson fetches data from the 국회뉴스ON_그건 이렇습니다 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDateReleased returns the "기사작성일" value.
+func (r *Ngwksdbiacfrifqsi) GetDateReleased() string {
+    return r.DateReleased
+}
+
+// GetVBody returns the "기사내용" value.
+func (r *Ngwksdbiacfrifqsi) GetVBody() string {
+    return r.VBody
+}
+
+// NgwksdbiacfrifqsiBuilder is a builder for 국회뉴스ON_그건 이렇습니다.
+type NgwksdbiacfrifqsiBuilder struct {
+    BaseAPIRequester[*NgwksdbiacfrifqsiParams, Ngwksdbiacfrifqsi]
+}
+
+// Next increments the page index.
+func (b *NgwksdbiacfrifqsiBuilder) Next() *NgwksdbiacfrifqsiBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NgwksdbiacfrifqsiBuilder) PageIndex(index int) *NgwksdbiacfrifqsiBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NgwksdbiacfrifqsiBuilder) PageSize(size int) *NgwksdbiacfrifqsiBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// VTitle sets the 제목 parameter.
+func (b *NgwksdbiacfrifqsiBuilder) VTitle(value string) *NgwksdbiacfrifqsiBuilder {
+    b.params.VTitle = value
+    return b
+}
+
+// Fetch calls the 국회뉴스ON_그건 이렇습니다 API.
+func (b *NgwksdbiacfrifqsiBuilder) Fetch(ctx context.Context) (Response[Ngwksdbiacfrifqsi], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNgwksdbiacfrifqsiBulkJson fetches data from the 국회뉴스ON_그건 이렇습니다 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNgwksdbiacfrifqsiBulkJson(
-    ctx context.Context,
-) (Response[Ngwksdbiacfrifqsi], error) {
+func (b *NgwksdbiacfrifqsiBuilder) FetchBulkJson(ctx context.Context) (Response[Ngwksdbiacfrifqsi], error) {
     return fetchBulkJson[Ngwksdbiacfrifqsi](
         ctx,
-        c,
+        b.client,
         OOG5NZ000976EC12112InfId,
         "1",
-        NgwksdbiacfrifqsiParams{},
+        *b.params,
     )
+}
+
+// NewNgwksdbiacfrifqsiBuilder creates a new NgwksdbiacfrifqsiBuilder
+func (c *Client) NewNgwksdbiacfrifqsiBuilder() *NgwksdbiacfrifqsiBuilder {
+    return &NgwksdbiacfrifqsiBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NgwksdbiacfrifqsiParams, Ngwksdbiacfrifqsi]{
+            client: c,
+            params: &NgwksdbiacfrifqsiParams{},
+            apiResKey: "ngwksdbiacfrifqsi",
+        },
+    }
 }

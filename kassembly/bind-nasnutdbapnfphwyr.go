@@ -45,26 +45,9 @@ type NasnutdbapnfphwyrParams struct {
     UnitNm string `query:"UNIT_NM" db:"unit_nm"`
 }
 
-// Nasnutdbapnfphwyr is a result struct for 국회의원 직무상 국외활동 신고 내역.
-// API : 국회의원의 직무상 국외활동신고서 제출 정보를 제공합니다.
-type Nasnutdbapnfphwyr struct {
-    // UnitCd : 대별코드
-    UnitCd string `json:"UNIT_CD" db:"unit_cd"`
-    // Pn : 성명
-    Pn string `json:"PN" db:"pn"`
-    // PurpRson : 목적사유
-    PurpRson string `json:"PURP_RSON" db:"purp_rson"`
-    // SchDys : 일정
-    SchDys string `json:"SCH_DYS" db:"sch_dys"`
-    // DstnNm : 목적지
-    DstnNm string `json:"DSTN_NM" db:"dstn_nm"`
-    // ExpnsSupptInstNm : 경비지원기관
-    ExpnsSupptInstNm string `json:"EXPNS_SUPPT_INST_NM" db:"expns_suppt_inst_nm"`
-    // ReportYn : 결과보고서
-    ReportYn string `json:"REPORT_YN" db:"report_yn"`
-    // UnitNm : 대
-    UnitNm string `json:"UNIT_NM" db:"unit_nm"`
-}
+func (p *NasnutdbapnfphwyrParams) Next()               { p.Index += 1 }
+func (p *NasnutdbapnfphwyrParams) PageIndex(index int) { p.Index = index }
+func (p *NasnutdbapnfphwyrParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NasnutdbapnfphwyrParams as URL query parameters.
 func (p *NasnutdbapnfphwyrParams) Encode(params *url.Values) {
@@ -86,32 +69,145 @@ func (p *NasnutdbapnfphwyrParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNasnutdbapnfphwyr calls the 국회의원 직무상 국외활동 신고 내역 API.
-func (c *KAssembly) FetchNasnutdbapnfphwyr(
-    ctx context.Context,
-    params *NasnutdbapnfphwyrParams,
-) (Response[Nasnutdbapnfphwyr], error) {
-    return fetchApi[Nasnutdbapnfphwyr](ctx, c, "nasnutdbapnfphwyr", params)
+// Nasnutdbapnfphwyr is a result struct for 국회의원 직무상 국외활동 신고 내역.
+// API : 국회의원의 직무상 국외활동신고서 제출 정보를 제공합니다.
+type Nasnutdbapnfphwyr struct {
+    // UnitCd : 대별코드
+    UnitCd string `json:"UNIT_CD" db:"unit_cd"`
+    // Pn : 성명
+    Pn string `json:"PN" db:"pn"`
+    // PurpRson : 목적사유
+    PurpRson string `json:"PURP_RSON" db:"purp_rson"`
+    // SchDys : 일정
+    SchDys string `json:"SCH_DYS" db:"sch_dys"`
+    // DstnNm : 목적지
+    DstnNm string `json:"DSTN_NM" db:"dstn_nm"`
+    // ExpnsSupptInstNm : 경비지원기관
+    ExpnsSupptInstNm string `json:"EXPNS_SUPPT_INST_NM" db:"expns_suppt_inst_nm"`
+    // ReportYn : 결과보고서
+    ReportYn string `json:"REPORT_YN" db:"report_yn"`
+    // UnitNm : 대
+    UnitNm string `json:"UNIT_NM" db:"unit_nm"`
 }
 
-// IsValid checks the validity of NasnutdbapnfphwyrParams.
-func (p *NasnutdbapnfphwyrParams) IsValid() bool {
-    return true
+// GetUnitCd returns the "대별코드" value.
+func (r *Nasnutdbapnfphwyr) GetUnitCd() string {
+    return r.UnitCd
 }
 
-// FetchNasnutdbapnfphwyrBulkJson fetches data from the 국회의원 직무상 국외활동 신고 내역 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetPn returns the "성명" value.
+func (r *Nasnutdbapnfphwyr) GetPn() string {
+    return r.Pn
+}
+
+// GetPurpRson returns the "목적사유" value.
+func (r *Nasnutdbapnfphwyr) GetPurpRson() string {
+    return r.PurpRson
+}
+
+// GetSchDys returns the "일정" value.
+func (r *Nasnutdbapnfphwyr) GetSchDys() string {
+    return r.SchDys
+}
+
+// GetDstnNm returns the "목적지" value.
+func (r *Nasnutdbapnfphwyr) GetDstnNm() string {
+    return r.DstnNm
+}
+
+// GetExpnsSupptInstNm returns the "경비지원기관" value.
+func (r *Nasnutdbapnfphwyr) GetExpnsSupptInstNm() string {
+    return r.ExpnsSupptInstNm
+}
+
+// GetReportYn returns the "결과보고서" value.
+func (r *Nasnutdbapnfphwyr) GetReportYn() string {
+    return r.ReportYn
+}
+
+// GetUnitNm returns the "대" value.
+func (r *Nasnutdbapnfphwyr) GetUnitNm() string {
+    return r.UnitNm
+}
+
+// NasnutdbapnfphwyrBuilder is a builder for 국회의원 직무상 국외활동 신고 내역.
+type NasnutdbapnfphwyrBuilder struct {
+    BaseAPIRequester[*NasnutdbapnfphwyrParams, Nasnutdbapnfphwyr]
+}
+
+// Next increments the page index.
+func (b *NasnutdbapnfphwyrBuilder) Next() *NasnutdbapnfphwyrBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NasnutdbapnfphwyrBuilder) PageIndex(index int) *NasnutdbapnfphwyrBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NasnutdbapnfphwyrBuilder) PageSize(size int) *NasnutdbapnfphwyrBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// UnitCd sets the 대별코드 parameter.
+func (b *NasnutdbapnfphwyrBuilder) UnitCd(value string) *NasnutdbapnfphwyrBuilder {
+    b.params.UnitCd = value
+    return b
+}
+
+// Pn sets the 성명 parameter.
+func (b *NasnutdbapnfphwyrBuilder) Pn(value string) *NasnutdbapnfphwyrBuilder {
+    b.params.Pn = value
+    return b
+}
+
+// SchDys sets the 일정 parameter.
+func (b *NasnutdbapnfphwyrBuilder) SchDys(value string) *NasnutdbapnfphwyrBuilder {
+    b.params.SchDys = value
+    return b
+}
+
+// DstnNm sets the 목적지 parameter.
+func (b *NasnutdbapnfphwyrBuilder) DstnNm(value string) *NasnutdbapnfphwyrBuilder {
+    b.params.DstnNm = value
+    return b
+}
+
+// UnitNm sets the 대 parameter.
+func (b *NasnutdbapnfphwyrBuilder) UnitNm(value string) *NasnutdbapnfphwyrBuilder {
+    b.params.UnitNm = value
+    return b
+}
+
+// Fetch calls the 국회의원 직무상 국외활동 신고 내역 API.
+func (b *NasnutdbapnfphwyrBuilder) Fetch(ctx context.Context) (Response[Nasnutdbapnfphwyr], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNasnutdbapnfphwyrBulkJson fetches data from the 국회의원 직무상 국외활동 신고 내역 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNasnutdbapnfphwyrBulkJson(
-    ctx context.Context,
-) (Response[Nasnutdbapnfphwyr], error) {
+func (b *NasnutdbapnfphwyrBuilder) FetchBulkJson(ctx context.Context) (Response[Nasnutdbapnfphwyr], error) {
     return fetchBulkJson[Nasnutdbapnfphwyr](
         ctx,
-        c,
+        b.client,
         O87UNV000897E818234InfId,
         "1",
-        NasnutdbapnfphwyrParams{},
+        *b.params,
     )
+}
+
+// NewNasnutdbapnfphwyrBuilder creates a new NasnutdbapnfphwyrBuilder
+func (c *Client) NewNasnutdbapnfphwyrBuilder() *NasnutdbapnfphwyrBuilder {
+    return &NasnutdbapnfphwyrBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NasnutdbapnfphwyrParams, Nasnutdbapnfphwyr]{
+            client: c,
+            params: &NasnutdbapnfphwyrParams{},
+            apiResKey: "nasnutdbapnfphwyr",
+        },
+    }
 }

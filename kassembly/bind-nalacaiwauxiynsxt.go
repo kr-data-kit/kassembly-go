@@ -37,6 +37,21 @@ type NalacaiwauxiynsxtParams struct {
     OpbFlNm string `query:"OPB_FL_NM" db:"opb_fl_nm"`
 }
 
+func (p *NalacaiwauxiynsxtParams) Next()               { p.Index += 1 }
+func (p *NalacaiwauxiynsxtParams) PageIndex(index int) { p.Index = index }
+func (p *NalacaiwauxiynsxtParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NalacaiwauxiynsxtParams as URL query parameters.
+func (p *NalacaiwauxiynsxtParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.PrdcYmNm != "" {
+        params.Add("PRDC_YM_NM", p.PrdcYmNm)
+    }
+    if p.OpbFlNm != "" {
+        params.Add("OPB_FL_NM", p.OpbFlNm)
+    }
+}
+
 // Nalacaiwauxiynsxt is a result struct for 국회사무처 업무추진비 집행현황.
 // API : 국회사무처 총·차장 및 실·국장급 부서장 업무추진비 집행내역을 공개합니다. 
 type Nalacaiwauxiynsxt struct {
@@ -54,43 +69,96 @@ type Nalacaiwauxiynsxt struct {
     FileId string `json:"FILE_ID" db:"file_id"`
 }
 
-// Encode encodes NalacaiwauxiynsxtParams as URL query parameters.
-func (p *NalacaiwauxiynsxtParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.PrdcYmNm != "" {
-        params.Add("PRDC_YM_NM", p.PrdcYmNm)
-    }
-    if p.OpbFlNm != "" {
-        params.Add("OPB_FL_NM", p.OpbFlNm)
-    }
+// GetPrdcYmNm returns the "생산년월" value.
+func (r *Nalacaiwauxiynsxt) GetPrdcYmNm() string {
+    return r.PrdcYmNm
 }
 
-// FetchNalacaiwauxiynsxt calls the 국회사무처 업무추진비 집행현황 API.
-func (c *KAssembly) FetchNalacaiwauxiynsxt(
-    ctx context.Context,
-    params *NalacaiwauxiynsxtParams,
-) (Response[Nalacaiwauxiynsxt], error) {
-    return fetchApi[Nalacaiwauxiynsxt](ctx, c, "nalacaiwauxiynsxt", params)
+// GetOpbFlNm returns the "공개파일명" value.
+func (r *Nalacaiwauxiynsxt) GetOpbFlNm() string {
+    return r.OpbFlNm
 }
 
-// IsValid checks the validity of NalacaiwauxiynsxtParams.
-func (p *NalacaiwauxiynsxtParams) IsValid() bool {
-    return true
+// GetInstCd returns the "기관코드" value.
+func (r *Nalacaiwauxiynsxt) GetInstCd() string {
+    return r.InstCd
 }
 
-// FetchNalacaiwauxiynsxtBulkJson fetches data from the 국회사무처 업무추진비 집행현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetInstNm returns the "기관명" value.
+func (r *Nalacaiwauxiynsxt) GetInstNm() string {
+    return r.InstNm
+}
+
+// GetOpbFlPh returns the "공개파일경로" value.
+func (r *Nalacaiwauxiynsxt) GetOpbFlPh() string {
+    return r.OpbFlPh
+}
+
+// GetFileId returns the "파일ID" value.
+func (r *Nalacaiwauxiynsxt) GetFileId() string {
+    return r.FileId
+}
+
+// NalacaiwauxiynsxtBuilder is a builder for 국회사무처 업무추진비 집행현황.
+type NalacaiwauxiynsxtBuilder struct {
+    BaseAPIRequester[*NalacaiwauxiynsxtParams, Nalacaiwauxiynsxt]
+}
+
+// Next increments the page index.
+func (b *NalacaiwauxiynsxtBuilder) Next() *NalacaiwauxiynsxtBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NalacaiwauxiynsxtBuilder) PageIndex(index int) *NalacaiwauxiynsxtBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NalacaiwauxiynsxtBuilder) PageSize(size int) *NalacaiwauxiynsxtBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// PrdcYmNm sets the 생산년월 parameter.
+func (b *NalacaiwauxiynsxtBuilder) PrdcYmNm(value string) *NalacaiwauxiynsxtBuilder {
+    b.params.PrdcYmNm = value
+    return b
+}
+
+// OpbFlNm sets the 공개파일명 parameter.
+func (b *NalacaiwauxiynsxtBuilder) OpbFlNm(value string) *NalacaiwauxiynsxtBuilder {
+    b.params.OpbFlNm = value
+    return b
+}
+
+// Fetch calls the 국회사무처 업무추진비 집행현황 API.
+func (b *NalacaiwauxiynsxtBuilder) Fetch(ctx context.Context) (Response[Nalacaiwauxiynsxt], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNalacaiwauxiynsxtBulkJson fetches data from the 국회사무처 업무추진비 집행현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNalacaiwauxiynsxtBulkJson(
-    ctx context.Context,
-) (Response[Nalacaiwauxiynsxt], error) {
+func (b *NalacaiwauxiynsxtBuilder) FetchBulkJson(ctx context.Context) (Response[Nalacaiwauxiynsxt], error) {
     return fetchBulkJson[Nalacaiwauxiynsxt](
         ctx,
-        c,
+        b.client,
         OU9HJK001126JG15339InfId,
         "1",
-        NalacaiwauxiynsxtParams{},
+        *b.params,
     )
+}
+
+// NewNalacaiwauxiynsxtBuilder creates a new NalacaiwauxiynsxtBuilder
+func (c *Client) NewNalacaiwauxiynsxtBuilder() *NalacaiwauxiynsxtBuilder {
+    return &NalacaiwauxiynsxtBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NalacaiwauxiynsxtParams, Nalacaiwauxiynsxt]{
+            client: c,
+            params: &NalacaiwauxiynsxtParams{},
+            apiResKey: "nalacaiwauxiynsxt",
+        },
+    }
 }

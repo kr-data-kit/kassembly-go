@@ -33,6 +33,18 @@ type NzkdlzgoadvnlcubtParams struct {
     Title string `query:"TITLE" db:"title"`
 }
 
+func (p *NzkdlzgoadvnlcubtParams) Next()               { p.Index += 1 }
+func (p *NzkdlzgoadvnlcubtParams) PageIndex(index int) { p.Index = index }
+func (p *NzkdlzgoadvnlcubtParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NzkdlzgoadvnlcubtParams as URL query parameters.
+func (p *NzkdlzgoadvnlcubtParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Title != "" {
+        params.Add("TITLE", p.Title)
+    }
+}
+
 // Nzkdlzgoadvnlcubt is a result struct for 국회도서관 정책연구용역 보고서.
 // API : 국회도서관 정책연구용역 보고서 입니다.
 type Nzkdlzgoadvnlcubt struct {
@@ -44,40 +56,75 @@ type Nzkdlzgoadvnlcubt struct {
     RegDate string `json:"REG_DATE" db:"reg_date"`
 }
 
-// Encode encodes NzkdlzgoadvnlcubtParams as URL query parameters.
-func (p *NzkdlzgoadvnlcubtParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Title != "" {
-        params.Add("TITLE", p.Title)
-    }
+// GetTitle returns the "제목" value.
+func (r *Nzkdlzgoadvnlcubt) GetTitle() string {
+    return r.Title
 }
 
-// FetchNzkdlzgoadvnlcubt calls the 국회도서관 정책연구용역 보고서 API.
-func (c *KAssembly) FetchNzkdlzgoadvnlcubt(
-    ctx context.Context,
-    params *NzkdlzgoadvnlcubtParams,
-) (Response[Nzkdlzgoadvnlcubt], error) {
-    return fetchApi[Nzkdlzgoadvnlcubt](ctx, c, "nzkdlzgoadvnlcubt", params)
+// GetSysattach1 returns the "파일링크" value.
+func (r *Nzkdlzgoadvnlcubt) GetSysattach1() string {
+    return r.Sysattach1
 }
 
-// IsValid checks the validity of NzkdlzgoadvnlcubtParams.
-func (p *NzkdlzgoadvnlcubtParams) IsValid() bool {
-    return true
+// GetRegDate returns the "등록일자" value.
+func (r *Nzkdlzgoadvnlcubt) GetRegDate() string {
+    return r.RegDate
 }
 
-// FetchNzkdlzgoadvnlcubtBulkJson fetches data from the 국회도서관 정책연구용역 보고서 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// NzkdlzgoadvnlcubtBuilder is a builder for 국회도서관 정책연구용역 보고서.
+type NzkdlzgoadvnlcubtBuilder struct {
+    BaseAPIRequester[*NzkdlzgoadvnlcubtParams, Nzkdlzgoadvnlcubt]
+}
+
+// Next increments the page index.
+func (b *NzkdlzgoadvnlcubtBuilder) Next() *NzkdlzgoadvnlcubtBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NzkdlzgoadvnlcubtBuilder) PageIndex(index int) *NzkdlzgoadvnlcubtBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NzkdlzgoadvnlcubtBuilder) PageSize(size int) *NzkdlzgoadvnlcubtBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Title sets the 제목 parameter.
+func (b *NzkdlzgoadvnlcubtBuilder) Title(value string) *NzkdlzgoadvnlcubtBuilder {
+    b.params.Title = value
+    return b
+}
+
+// Fetch calls the 국회도서관 정책연구용역 보고서 API.
+func (b *NzkdlzgoadvnlcubtBuilder) Fetch(ctx context.Context) (Response[Nzkdlzgoadvnlcubt], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNzkdlzgoadvnlcubtBulkJson fetches data from the 국회도서관 정책연구용역 보고서 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNzkdlzgoadvnlcubtBulkJson(
-    ctx context.Context,
-) (Response[Nzkdlzgoadvnlcubt], error) {
+func (b *NzkdlzgoadvnlcubtBuilder) FetchBulkJson(ctx context.Context) (Response[Nzkdlzgoadvnlcubt], error) {
     return fetchBulkJson[Nzkdlzgoadvnlcubt](
         ctx,
-        c,
+        b.client,
         OD0T6I001156CA16296InfId,
         "1",
-        NzkdlzgoadvnlcubtParams{},
+        *b.params,
     )
+}
+
+// NewNzkdlzgoadvnlcubtBuilder creates a new NzkdlzgoadvnlcubtBuilder
+func (c *Client) NewNzkdlzgoadvnlcubtBuilder() *NzkdlzgoadvnlcubtBuilder {
+    return &NzkdlzgoadvnlcubtBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NzkdlzgoadvnlcubtParams, Nzkdlzgoadvnlcubt]{
+            client: c,
+            params: &NzkdlzgoadvnlcubtParams{},
+            apiResKey: "nzkdlzgoadvnlcubt",
+        },
+    }
 }

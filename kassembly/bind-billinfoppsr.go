@@ -34,6 +34,18 @@ type BILLINFOPPSRParams struct {
     BillId string `query:"BILL_ID" db:"bill_id"`
 }
 
+func (p *BILLINFOPPSRParams) Next()               { p.Index += 1 }
+func (p *BILLINFOPPSRParams) PageIndex(index int) { p.Index = index }
+func (p *BILLINFOPPSRParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes BILLINFOPPSRParams as URL query parameters.
+func (p *BILLINFOPPSRParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+}
+
 // BILLINFOPPSR is a result struct for 의안 제안자정보.
 // API : 의안 제안자 정보를 제공합니다.
 type BILLINFOPPSR struct {
@@ -65,43 +77,119 @@ type BILLINFOPPSR struct {
     NassCd string `json:"NASS_CD" db:"nass_cd"`
 }
 
-// Encode encodes BILLINFOPPSRParams as URL query parameters.
-func (p *BILLINFOPPSRParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
+// GetEraco returns the "대수" value.
+func (r *BILLINFOPPSR) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchBILLINFOPPSR calls the 의안 제안자정보 API.
-func (c *KAssembly) FetchBILLINFOPPSR(
-    ctx context.Context,
-    params *BILLINFOPPSRParams,
-) (Response[BILLINFOPPSR], error) {
-    return fetchApi[BILLINFOPPSR](ctx, c, "BILLINFOPPSR", params)
+// GetBillId returns the "의안ID" value.
+func (r *BILLINFOPPSR) GetBillId() string {
+    return r.BillId
 }
 
-// IsValid checks the validity of BILLINFOPPSRParams.
-func (p *BILLINFOPPSRParams) IsValid() bool {
-    if p.BillId == "" {
-        return false
-    }
-    return true
+// GetBillNo returns the "의안번호" value.
+func (r *BILLINFOPPSR) GetBillNo() string {
+    return r.BillNo
 }
 
-// FetchBILLINFOPPSRBulkJson fetches data from the 의안 제안자정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBillNm returns the "의안명" value.
+func (r *BILLINFOPPSR) GetBillNm() string {
+    return r.BillNm
+}
+
+// GetPpslDt returns the "제안일" value.
+func (r *BILLINFOPPSR) GetPpslDt() string {
+    return r.PpslDt
+}
+
+// GetPpsrKind returns the "제안자구분" value.
+func (r *BILLINFOPPSR) GetPpsrKind() string {
+    return r.PpsrKind
+}
+
+// GetPpsrCn returns the "제안자설명" value.
+func (r *BILLINFOPPSR) GetPpsrCn() string {
+    return r.PpsrCn
+}
+
+// GetPpsrPolyNm returns the "제안자정당명" value.
+func (r *BILLINFOPPSR) GetPpsrPolyNm() string {
+    return r.PpsrPolyNm
+}
+
+// GetPpsrNm returns the "제안자명" value.
+func (r *BILLINFOPPSR) GetPpsrNm() string {
+    return r.PpsrNm
+}
+
+// GetPpsrChNm returns the "제안자한자명" value.
+func (r *BILLINFOPPSR) GetPpsrChNm() string {
+    return r.PpsrChNm
+}
+
+// GetRepDiv returns the "대표발의 구분" value.
+func (r *BILLINFOPPSR) GetRepDiv() string {
+    return r.RepDiv
+}
+
+// GetPpsrRole returns the "역할" value.
+func (r *BILLINFOPPSR) GetPpsrRole() string {
+    return r.PpsrRole
+}
+
+// GetNassCd returns the "국회의원코드" value.
+func (r *BILLINFOPPSR) GetNassCd() string {
+    return r.NassCd
+}
+
+// BILLINFOPPSRBuilder is a builder for 의안 제안자정보.
+type BILLINFOPPSRBuilder struct {
+    BaseAPIRequester[*BILLINFOPPSRParams, BILLINFOPPSR]
+}
+
+// Next increments the page index.
+func (b *BILLINFOPPSRBuilder) Next() *BILLINFOPPSRBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *BILLINFOPPSRBuilder) PageIndex(index int) *BILLINFOPPSRBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *BILLINFOPPSRBuilder) PageSize(size int) *BILLINFOPPSRBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *BILLINFOPPSRBuilder) BillId(value string) *BILLINFOPPSRBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// Fetch calls the 의안 제안자정보 API.
+func (b *BILLINFOPPSRBuilder) Fetch(ctx context.Context) (Response[BILLINFOPPSR], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchBILLINFOPPSRBulkJson fetches data from the 의안 제안자정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchBILLINFOPPSRBulkJson(
-    ctx context.Context,
-) (Response[BILLINFOPPSR], error) {
-    return fetchBulkJson[BILLINFOPPSR](
-        ctx,
-        c,
-        OOWY4R001216HX11460InfId,
-        "1",
-        BILLINFOPPSRParams{},
-    )
+func (b *BILLINFOPPSRBuilder) FetchBulkJson(ctx context.Context) (Response[BILLINFOPPSR], error) {
+    return b.BaseAPIRequester.FetchBulkJson(ctx)
+}
+
+// NewBILLINFOPPSRBuilder creates a new BILLINFOPPSRBuilder
+func (c *Client) NewBILLINFOPPSRBuilder() *BILLINFOPPSRBuilder {
+    return &BILLINFOPPSRBuilder{
+        BaseAPIRequester: BaseAPIRequester[*BILLINFOPPSRParams, BILLINFOPPSR]{
+            client: c,
+            params: &BILLINFOPPSRParams{},
+            apiResKey: "BILLINFOPPSR",
+        },
+    }
 }

@@ -34,6 +34,18 @@ type CHILDRENGREATBILLParams struct {
     BrdiTtl string `query:"BRDI_TTL" db:"brdi_ttl"`
 }
 
+func (p *CHILDRENGREATBILLParams) Next()               { p.Index += 1 }
+func (p *CHILDRENGREATBILLParams) PageIndex(index int) { p.Index = index }
+func (p *CHILDRENGREATBILLParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes CHILDRENGREATBILLParams as URL query parameters.
+func (p *CHILDRENGREATBILLParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.BrdiTtl != "" {
+        params.Add("BRDI_TTL", p.BrdiTtl)
+    }
+}
+
 // CHILDRENGREATBILL is a result struct for 어린이국회 우수법률안 소개.
 // API : 어린이국회 우수법률안 소개의 정보를 제공합니다.
 type CHILDRENGREATBILL struct {
@@ -45,40 +57,75 @@ type CHILDRENGREATBILL struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes CHILDRENGREATBILLParams as URL query parameters.
-func (p *CHILDRENGREATBILLParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.BrdiTtl != "" {
-        params.Add("BRDI_TTL", p.BrdiTtl)
-    }
+// GetBrdiTtl returns the "게시물 제목" value.
+func (r *CHILDRENGREATBILL) GetBrdiTtl() string {
+    return r.BrdiTtl
 }
 
-// FetchCHILDRENGREATBILL calls the 어린이국회 우수법률안 소개 API.
-func (c *KAssembly) FetchCHILDRENGREATBILL(
-    ctx context.Context,
-    params *CHILDRENGREATBILLParams,
-) (Response[CHILDRENGREATBILL], error) {
-    return fetchApi[CHILDRENGREATBILL](ctx, c, "CHILDRENGREATBILL", params)
+// GetWrtDt returns the "작성일" value.
+func (r *CHILDRENGREATBILL) GetWrtDt() string {
+    return r.WrtDt
 }
 
-// IsValid checks the validity of CHILDRENGREATBILLParams.
-func (p *CHILDRENGREATBILLParams) IsValid() bool {
-    return true
+// GetLinkUrl returns the "링크 URL" value.
+func (r *CHILDRENGREATBILL) GetLinkUrl() string {
+    return r.LinkUrl
 }
 
-// FetchCHILDRENGREATBILLBulkJson fetches data from the 어린이국회 우수법률안 소개 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// CHILDRENGREATBILLBuilder is a builder for 어린이국회 우수법률안 소개.
+type CHILDRENGREATBILLBuilder struct {
+    BaseAPIRequester[*CHILDRENGREATBILLParams, CHILDRENGREATBILL]
+}
+
+// Next increments the page index.
+func (b *CHILDRENGREATBILLBuilder) Next() *CHILDRENGREATBILLBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *CHILDRENGREATBILLBuilder) PageIndex(index int) *CHILDRENGREATBILLBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *CHILDRENGREATBILLBuilder) PageSize(size int) *CHILDRENGREATBILLBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BrdiTtl sets the 게시물 제목 parameter.
+func (b *CHILDRENGREATBILLBuilder) BrdiTtl(value string) *CHILDRENGREATBILLBuilder {
+    b.params.BrdiTtl = value
+    return b
+}
+
+// Fetch calls the 어린이국회 우수법률안 소개 API.
+func (b *CHILDRENGREATBILLBuilder) Fetch(ctx context.Context) (Response[CHILDRENGREATBILL], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchCHILDRENGREATBILLBulkJson fetches data from the 어린이국회 우수법률안 소개 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchCHILDRENGREATBILLBulkJson(
-    ctx context.Context,
-) (Response[CHILDRENGREATBILL], error) {
+func (b *CHILDRENGREATBILLBuilder) FetchBulkJson(ctx context.Context) (Response[CHILDRENGREATBILL], error) {
     return fetchBulkJson[CHILDRENGREATBILL](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11420InfId,
         "1",
-        CHILDRENGREATBILLParams{},
+        *b.params,
     )
+}
+
+// NewCHILDRENGREATBILLBuilder creates a new CHILDRENGREATBILLBuilder
+func (c *Client) NewCHILDRENGREATBILLBuilder() *CHILDRENGREATBILLBuilder {
+    return &CHILDRENGREATBILLBuilder{
+        BaseAPIRequester: BaseAPIRequester[*CHILDRENGREATBILLParams, CHILDRENGREATBILL]{
+            client: c,
+            params: &CHILDRENGREATBILLParams{},
+            apiResKey: "CHILDRENGREATBILL",
+        },
+    }
 }

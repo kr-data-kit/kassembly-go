@@ -35,6 +35,21 @@ type VCONFATTATBLISTParams struct {
     Eraco string `query:"ERACO" db:"eraco"`
 }
 
+func (p *VCONFATTATBLISTParams) Next()               { p.Index += 1 }
+func (p *VCONFATTATBLISTParams) PageIndex(index int) { p.Index = index }
+func (p *VCONFATTATBLISTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes VCONFATTATBLISTParams as URL query parameters.
+func (p *VCONFATTATBLISTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.ConfId != "" {
+        params.Add("CONF_ID", p.ConfId)
+    }
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+}
+
 // VCONFATTATBLIST is a result struct for 시정조치 결과보고서 목록.
 // API : 시정조치 결과보고서 목록 정보를 제공합니다.
 type VCONFATTATBLIST struct {
@@ -52,43 +67,96 @@ type VCONFATTATBLIST struct {
     DownUrl string `json:"DOWN_URL" db:"down_url"`
 }
 
-// Encode encodes VCONFATTATBLISTParams as URL query parameters.
-func (p *VCONFATTATBLISTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.ConfId != "" {
-        params.Add("CONF_ID", p.ConfId)
-    }
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
+// GetConfId returns the "회의ID" value.
+func (r *VCONFATTATBLIST) GetConfId() string {
+    return r.ConfId
 }
 
-// FetchVCONFATTATBLIST calls the 시정조치 결과보고서 목록 API.
-func (c *KAssembly) FetchVCONFATTATBLIST(
-    ctx context.Context,
-    params *VCONFATTATBLISTParams,
-) (Response[VCONFATTATBLIST], error) {
-    return fetchApi[VCONFATTATBLIST](ctx, c, "VCONFATTATBLIST", params)
+// GetEraco returns the "대수" value.
+func (r *VCONFATTATBLIST) GetEraco() string {
+    return r.Eraco
 }
 
-// IsValid checks the validity of VCONFATTATBLISTParams.
-func (p *VCONFATTATBLISTParams) IsValid() bool {
-    return true
+// GetSess returns the "회기" value.
+func (r *VCONFATTATBLIST) GetSess() string {
+    return r.Sess
 }
 
-// FetchVCONFATTATBLISTBulkJson fetches data from the 시정조치 결과보고서 목록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDgr returns the "차수" value.
+func (r *VCONFATTATBLIST) GetDgr() string {
+    return r.Dgr
+}
+
+// GetFileCn returns the "파일설명" value.
+func (r *VCONFATTATBLIST) GetFileCn() string {
+    return r.FileCn
+}
+
+// GetDownUrl returns the "다운URL" value.
+func (r *VCONFATTATBLIST) GetDownUrl() string {
+    return r.DownUrl
+}
+
+// VCONFATTATBLISTBuilder is a builder for 시정조치 결과보고서 목록.
+type VCONFATTATBLISTBuilder struct {
+    BaseAPIRequester[*VCONFATTATBLISTParams, VCONFATTATBLIST]
+}
+
+// Next increments the page index.
+func (b *VCONFATTATBLISTBuilder) Next() *VCONFATTATBLISTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *VCONFATTATBLISTBuilder) PageIndex(index int) *VCONFATTATBLISTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *VCONFATTATBLISTBuilder) PageSize(size int) *VCONFATTATBLISTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ConfId sets the 회의ID parameter.
+func (b *VCONFATTATBLISTBuilder) ConfId(value string) *VCONFATTATBLISTBuilder {
+    b.params.ConfId = value
+    return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *VCONFATTATBLISTBuilder) Eraco(value string) *VCONFATTATBLISTBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// Fetch calls the 시정조치 결과보고서 목록 API.
+func (b *VCONFATTATBLISTBuilder) Fetch(ctx context.Context) (Response[VCONFATTATBLIST], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchVCONFATTATBLISTBulkJson fetches data from the 시정조치 결과보고서 목록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchVCONFATTATBLISTBulkJson(
-    ctx context.Context,
-) (Response[VCONFATTATBLIST], error) {
+func (b *VCONFATTATBLISTBuilder) FetchBulkJson(ctx context.Context) (Response[VCONFATTATBLIST], error) {
     return fetchBulkJson[VCONFATTATBLIST](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11523InfId,
         "1",
-        VCONFATTATBLISTParams{},
+        *b.params,
     )
+}
+
+// NewVCONFATTATBLISTBuilder creates a new VCONFATTATBLISTBuilder
+func (c *Client) NewVCONFATTATBLISTBuilder() *VCONFATTATBLISTBuilder {
+    return &VCONFATTATBLISTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*VCONFATTATBLISTParams, VCONFATTATBLIST]{
+            client: c,
+            params: &VCONFATTATBLISTParams{},
+            apiResKey: "VCONFATTATBLIST",
+        },
+    }
 }

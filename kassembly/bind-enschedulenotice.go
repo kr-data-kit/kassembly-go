@@ -37,6 +37,21 @@ type ENSCHEDULENOTICEParams struct {
     SchDt string `query:"SCH_DT" db:"sch_dt"`
 }
 
+func (p *ENSCHEDULENOTICEParams) Next()               { p.Index += 1 }
+func (p *ENSCHEDULENOTICEParams) PageIndex(index int) { p.Index = index }
+func (p *ENSCHEDULENOTICEParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes ENSCHEDULENOTICEParams as URL query parameters.
+func (p *ENSCHEDULENOTICEParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.ConfSchDiv != "" {
+        params.Add("CONF_SCH_DIV", p.ConfSchDiv)
+    }
+    if p.SchDt != "" {
+        params.Add("SCH_DT", p.SchDt)
+    }
+}
+
 // ENSCHEDULENOTICE is a result struct for (영문)국회일정.
 // API : (영문)국회일정 정보를 제공합니다.
 type ENSCHEDULENOTICE struct {
@@ -54,43 +69,96 @@ type ENSCHEDULENOTICE struct {
     CmitNm string `json:"CMIT_NM" db:"cmit_nm"`
 }
 
-// Encode encodes ENSCHEDULENOTICEParams as URL query parameters.
-func (p *ENSCHEDULENOTICEParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.ConfSchDiv != "" {
-        params.Add("CONF_SCH_DIV", p.ConfSchDiv)
-    }
-    if p.SchDt != "" {
-        params.Add("SCH_DT", p.SchDt)
-    }
+// GetConfSchDiv returns the "회의일정 구분" value.
+func (r *ENSCHEDULENOTICE) GetConfSchDiv() string {
+    return r.ConfSchDiv
 }
 
-// FetchENSCHEDULENOTICE calls the (영문)국회일정 API.
-func (c *KAssembly) FetchENSCHEDULENOTICE(
-    ctx context.Context,
-    params *ENSCHEDULENOTICEParams,
-) (Response[ENSCHEDULENOTICE], error) {
-    return fetchApi[ENSCHEDULENOTICE](ctx, c, "ENSCHEDULENOTICE", params)
+// GetSess returns the "회기" value.
+func (r *ENSCHEDULENOTICE) GetSess() string {
+    return r.Sess
 }
 
-// IsValid checks the validity of ENSCHEDULENOTICEParams.
-func (p *ENSCHEDULENOTICEParams) IsValid() bool {
-    return true
+// GetDgr returns the "차수" value.
+func (r *ENSCHEDULENOTICE) GetDgr() string {
+    return r.Dgr
 }
 
-// FetchENSCHEDULENOTICEBulkJson fetches data from the (영문)국회일정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetSchDt returns the "일자" value.
+func (r *ENSCHEDULENOTICE) GetSchDt() string {
+    return r.SchDt
+}
+
+// GetSchTm returns the "시간" value.
+func (r *ENSCHEDULENOTICE) GetSchTm() string {
+    return r.SchTm
+}
+
+// GetCmitNm returns the "위원회명" value.
+func (r *ENSCHEDULENOTICE) GetCmitNm() string {
+    return r.CmitNm
+}
+
+// ENSCHEDULENOTICEBuilder is a builder for (영문)국회일정.
+type ENSCHEDULENOTICEBuilder struct {
+    BaseAPIRequester[*ENSCHEDULENOTICEParams, ENSCHEDULENOTICE]
+}
+
+// Next increments the page index.
+func (b *ENSCHEDULENOTICEBuilder) Next() *ENSCHEDULENOTICEBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *ENSCHEDULENOTICEBuilder) PageIndex(index int) *ENSCHEDULENOTICEBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *ENSCHEDULENOTICEBuilder) PageSize(size int) *ENSCHEDULENOTICEBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ConfSchDiv sets the 회의일정 구분 parameter.
+func (b *ENSCHEDULENOTICEBuilder) ConfSchDiv(value string) *ENSCHEDULENOTICEBuilder {
+    b.params.ConfSchDiv = value
+    return b
+}
+
+// SchDt sets the 일자 parameter.
+func (b *ENSCHEDULENOTICEBuilder) SchDt(value string) *ENSCHEDULENOTICEBuilder {
+    b.params.SchDt = value
+    return b
+}
+
+// Fetch calls the (영문)국회일정 API.
+func (b *ENSCHEDULENOTICEBuilder) Fetch(ctx context.Context) (Response[ENSCHEDULENOTICE], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchENSCHEDULENOTICEBulkJson fetches data from the (영문)국회일정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchENSCHEDULENOTICEBulkJson(
-    ctx context.Context,
-) (Response[ENSCHEDULENOTICE], error) {
+func (b *ENSCHEDULENOTICEBuilder) FetchBulkJson(ctx context.Context) (Response[ENSCHEDULENOTICE], error) {
     return fetchBulkJson[ENSCHEDULENOTICE](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11451InfId,
         "1",
-        ENSCHEDULENOTICEParams{},
+        *b.params,
     )
+}
+
+// NewENSCHEDULENOTICEBuilder creates a new ENSCHEDULENOTICEBuilder
+func (c *Client) NewENSCHEDULENOTICEBuilder() *ENSCHEDULENOTICEBuilder {
+    return &ENSCHEDULENOTICEBuilder{
+        BaseAPIRequester: BaseAPIRequester[*ENSCHEDULENOTICEParams, ENSCHEDULENOTICE]{
+            client: c,
+            params: &ENSCHEDULENOTICEParams{},
+            apiResKey: "ENSCHEDULENOTICE",
+        },
+    }
 }

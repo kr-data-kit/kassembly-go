@@ -33,6 +33,18 @@ type NyazvvwaarapcotdpParams struct {
     VTitle string `query:"V_TITLE" db:"v_title"`
 }
 
+func (p *NyazvvwaarapcotdpParams) Next()               { p.Index += 1 }
+func (p *NyazvvwaarapcotdpParams) PageIndex(index int) { p.Index = index }
+func (p *NyazvvwaarapcotdpParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NyazvvwaarapcotdpParams as URL query parameters.
+func (p *NyazvvwaarapcotdpParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.VTitle != "" {
+        params.Add("V_TITLE", p.VTitle)
+    }
+}
+
 // Nyazvvwaarapcotdp is a result struct for 국회뉴스ON_발행물 및 보고서.
 // API : 바르고 공정한 국회소식인 국회뉴스ON의 "발행물 및 보고서" 와 관련된 뉴스 정보를 제공합니다. 
 type Nyazvvwaarapcotdp struct {
@@ -48,40 +60,85 @@ type Nyazvvwaarapcotdp struct {
     VBody string `json:"V_BODY" db:"v_body"`
 }
 
-// Encode encodes NyazvvwaarapcotdpParams as URL query parameters.
-func (p *NyazvvwaarapcotdpParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.VTitle != "" {
-        params.Add("V_TITLE", p.VTitle)
-    }
+// GetVTitle returns the "제목" value.
+func (r *Nyazvvwaarapcotdp) GetVTitle() string {
+    return r.VTitle
 }
 
-// FetchNyazvvwaarapcotdp calls the 국회뉴스ON_발행물 및 보고서 API.
-func (c *KAssembly) FetchNyazvvwaarapcotdp(
-    ctx context.Context,
-    params *NyazvvwaarapcotdpParams,
-) (Response[Nyazvvwaarapcotdp], error) {
-    return fetchApi[Nyazvvwaarapcotdp](ctx, c, "nyazvvwaarapcotdp", params)
+// GetUrlLink returns the "기사 URL" value.
+func (r *Nyazvvwaarapcotdp) GetUrlLink() string {
+    return r.UrlLink
 }
 
-// IsValid checks the validity of NyazvvwaarapcotdpParams.
-func (p *NyazvvwaarapcotdpParams) IsValid() bool {
-    return true
+// GetDateLastmodified returns the "최종수정일" value.
+func (r *Nyazvvwaarapcotdp) GetDateLastmodified() string {
+    return r.DateLastmodified
 }
 
-// FetchNyazvvwaarapcotdpBulkJson fetches data from the 국회뉴스ON_발행물 및 보고서 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDateReleased returns the "기사작성일" value.
+func (r *Nyazvvwaarapcotdp) GetDateReleased() string {
+    return r.DateReleased
+}
+
+// GetVBody returns the "기사내용" value.
+func (r *Nyazvvwaarapcotdp) GetVBody() string {
+    return r.VBody
+}
+
+// NyazvvwaarapcotdpBuilder is a builder for 국회뉴스ON_발행물 및 보고서.
+type NyazvvwaarapcotdpBuilder struct {
+    BaseAPIRequester[*NyazvvwaarapcotdpParams, Nyazvvwaarapcotdp]
+}
+
+// Next increments the page index.
+func (b *NyazvvwaarapcotdpBuilder) Next() *NyazvvwaarapcotdpBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NyazvvwaarapcotdpBuilder) PageIndex(index int) *NyazvvwaarapcotdpBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NyazvvwaarapcotdpBuilder) PageSize(size int) *NyazvvwaarapcotdpBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// VTitle sets the 제목 parameter.
+func (b *NyazvvwaarapcotdpBuilder) VTitle(value string) *NyazvvwaarapcotdpBuilder {
+    b.params.VTitle = value
+    return b
+}
+
+// Fetch calls the 국회뉴스ON_발행물 및 보고서 API.
+func (b *NyazvvwaarapcotdpBuilder) Fetch(ctx context.Context) (Response[Nyazvvwaarapcotdp], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNyazvvwaarapcotdpBulkJson fetches data from the 국회뉴스ON_발행물 및 보고서 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNyazvvwaarapcotdpBulkJson(
-    ctx context.Context,
-) (Response[Nyazvvwaarapcotdp], error) {
+func (b *NyazvvwaarapcotdpBuilder) FetchBulkJson(ctx context.Context) (Response[Nyazvvwaarapcotdp], error) {
     return fetchBulkJson[Nyazvvwaarapcotdp](
         ctx,
-        c,
+        b.client,
         O01TEW000977U011862InfId,
         "1",
-        NyazvvwaarapcotdpParams{},
+        *b.params,
     )
+}
+
+// NewNyazvvwaarapcotdpBuilder creates a new NyazvvwaarapcotdpBuilder
+func (c *Client) NewNyazvvwaarapcotdpBuilder() *NyazvvwaarapcotdpBuilder {
+    return &NyazvvwaarapcotdpBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NyazvvwaarapcotdpParams, Nyazvvwaarapcotdp]{
+            client: c,
+            params: &NyazvvwaarapcotdpParams{},
+            apiResKey: "nyazvvwaarapcotdp",
+        },
+    }
 }

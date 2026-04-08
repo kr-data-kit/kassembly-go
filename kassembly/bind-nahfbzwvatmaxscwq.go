@@ -47,24 +47,9 @@ type NahfbzwvatmaxscwqParams struct {
     PsitNm string `query:"PSIT_NM" db:"psit_nm"`
 }
 
-// Nahfbzwvatmaxscwq is a result struct for 국회의원 겸직 결정 내역.
-// API : 국회의원 겸직기관, 직위, 결정 내용 등 겸직 결정 내역 정보를 제공합니다.
-type Nahfbzwvatmaxscwq struct {
-    // OrdNum : 대수
-    OrdNum string `json:"ORD_NUM" db:"ord_num"`
-    // Yr : 연도
-    Yr string `json:"YR" db:"yr"`
-    // OpbDay : 공개날짜
-    OpbDay string `json:"OPB_DAY" db:"opb_day"`
-    // Pn : 성명
-    Pn string `json:"PN" db:"pn"`
-    // CcofInstNm : 겸직기관명
-    CcofInstNm string `json:"CCOF_INST_NM" db:"ccof_inst_nm"`
-    // PsitNm : 직위
-    PsitNm string `json:"PSIT_NM" db:"psit_nm"`
-    // CcofPsbYnCd : 결정 내용
-    CcofPsbYnCd string `json:"CCOF_PSB_YN_CD" db:"ccof_psb_yn_cd"`
-}
+func (p *NahfbzwvatmaxscwqParams) Next()               { p.Index += 1 }
+func (p *NahfbzwvatmaxscwqParams) PageIndex(index int) { p.Index = index }
+func (p *NahfbzwvatmaxscwqParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NahfbzwvatmaxscwqParams as URL query parameters.
 func (p *NahfbzwvatmaxscwqParams) Encode(params *url.Values) {
@@ -89,32 +74,144 @@ func (p *NahfbzwvatmaxscwqParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNahfbzwvatmaxscwq calls the 국회의원 겸직 결정 내역 API.
-func (c *KAssembly) FetchNahfbzwvatmaxscwq(
-    ctx context.Context,
-    params *NahfbzwvatmaxscwqParams,
-) (Response[Nahfbzwvatmaxscwq], error) {
-    return fetchApi[Nahfbzwvatmaxscwq](ctx, c, "nahfbzwvatmaxscwq", params)
+// Nahfbzwvatmaxscwq is a result struct for 국회의원 겸직 결정 내역.
+// API : 국회의원 겸직기관, 직위, 결정 내용 등 겸직 결정 내역 정보를 제공합니다.
+type Nahfbzwvatmaxscwq struct {
+    // OrdNum : 대수
+    OrdNum string `json:"ORD_NUM" db:"ord_num"`
+    // Yr : 연도
+    Yr string `json:"YR" db:"yr"`
+    // OpbDay : 공개날짜
+    OpbDay string `json:"OPB_DAY" db:"opb_day"`
+    // Pn : 성명
+    Pn string `json:"PN" db:"pn"`
+    // CcofInstNm : 겸직기관명
+    CcofInstNm string `json:"CCOF_INST_NM" db:"ccof_inst_nm"`
+    // PsitNm : 직위
+    PsitNm string `json:"PSIT_NM" db:"psit_nm"`
+    // CcofPsbYnCd : 결정 내용
+    CcofPsbYnCd string `json:"CCOF_PSB_YN_CD" db:"ccof_psb_yn_cd"`
 }
 
-// IsValid checks the validity of NahfbzwvatmaxscwqParams.
-func (p *NahfbzwvatmaxscwqParams) IsValid() bool {
-    return true
+// GetOrdNum returns the "대수" value.
+func (r *Nahfbzwvatmaxscwq) GetOrdNum() string {
+    return r.OrdNum
 }
 
-// FetchNahfbzwvatmaxscwqBulkJson fetches data from the 국회의원 겸직 결정 내역 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetYr returns the "연도" value.
+func (r *Nahfbzwvatmaxscwq) GetYr() string {
+    return r.Yr
+}
+
+// GetOpbDay returns the "공개날짜" value.
+func (r *Nahfbzwvatmaxscwq) GetOpbDay() string {
+    return r.OpbDay
+}
+
+// GetPn returns the "성명" value.
+func (r *Nahfbzwvatmaxscwq) GetPn() string {
+    return r.Pn
+}
+
+// GetCcofInstNm returns the "겸직기관명" value.
+func (r *Nahfbzwvatmaxscwq) GetCcofInstNm() string {
+    return r.CcofInstNm
+}
+
+// GetPsitNm returns the "직위" value.
+func (r *Nahfbzwvatmaxscwq) GetPsitNm() string {
+    return r.PsitNm
+}
+
+// GetCcofPsbYnCd returns the "결정 내용" value.
+func (r *Nahfbzwvatmaxscwq) GetCcofPsbYnCd() string {
+    return r.CcofPsbYnCd
+}
+
+// NahfbzwvatmaxscwqBuilder is a builder for 국회의원 겸직 결정 내역.
+type NahfbzwvatmaxscwqBuilder struct {
+    BaseAPIRequester[*NahfbzwvatmaxscwqParams, Nahfbzwvatmaxscwq]
+}
+
+// Next increments the page index.
+func (b *NahfbzwvatmaxscwqBuilder) Next() *NahfbzwvatmaxscwqBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NahfbzwvatmaxscwqBuilder) PageIndex(index int) *NahfbzwvatmaxscwqBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NahfbzwvatmaxscwqBuilder) PageSize(size int) *NahfbzwvatmaxscwqBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// OrdNum sets the 대수 parameter.
+func (b *NahfbzwvatmaxscwqBuilder) OrdNum(value string) *NahfbzwvatmaxscwqBuilder {
+    b.params.OrdNum = value
+    return b
+}
+
+// Yr sets the 연도 parameter.
+func (b *NahfbzwvatmaxscwqBuilder) Yr(value string) *NahfbzwvatmaxscwqBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// OpbDay sets the 공개날짜 parameter.
+func (b *NahfbzwvatmaxscwqBuilder) OpbDay(value string) *NahfbzwvatmaxscwqBuilder {
+    b.params.OpbDay = value
+    return b
+}
+
+// Pn sets the 성명 parameter.
+func (b *NahfbzwvatmaxscwqBuilder) Pn(value string) *NahfbzwvatmaxscwqBuilder {
+    b.params.Pn = value
+    return b
+}
+
+// CcofInstNm sets the 겸직기관명 parameter.
+func (b *NahfbzwvatmaxscwqBuilder) CcofInstNm(value string) *NahfbzwvatmaxscwqBuilder {
+    b.params.CcofInstNm = value
+    return b
+}
+
+// PsitNm sets the 직위 parameter.
+func (b *NahfbzwvatmaxscwqBuilder) PsitNm(value string) *NahfbzwvatmaxscwqBuilder {
+    b.params.PsitNm = value
+    return b
+}
+
+// Fetch calls the 국회의원 겸직 결정 내역 API.
+func (b *NahfbzwvatmaxscwqBuilder) Fetch(ctx context.Context) (Response[Nahfbzwvatmaxscwq], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNahfbzwvatmaxscwqBulkJson fetches data from the 국회의원 겸직 결정 내역 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNahfbzwvatmaxscwqBulkJson(
-    ctx context.Context,
-) (Response[Nahfbzwvatmaxscwq], error) {
+func (b *NahfbzwvatmaxscwqBuilder) FetchBulkJson(ctx context.Context) (Response[Nahfbzwvatmaxscwq], error) {
     return fetchBulkJson[Nahfbzwvatmaxscwq](
         ctx,
-        c,
+        b.client,
         OHAC6C000892WC13765InfId,
         "1",
-        NahfbzwvatmaxscwqParams{},
+        *b.params,
     )
+}
+
+// NewNahfbzwvatmaxscwqBuilder creates a new NahfbzwvatmaxscwqBuilder
+func (c *Client) NewNahfbzwvatmaxscwqBuilder() *NahfbzwvatmaxscwqBuilder {
+    return &NahfbzwvatmaxscwqBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NahfbzwvatmaxscwqParams, Nahfbzwvatmaxscwq]{
+            client: c,
+            params: &NahfbzwvatmaxscwqParams{},
+            apiResKey: "nahfbzwvatmaxscwq",
+        },
+    }
 }

@@ -37,6 +37,21 @@ type NegjnychalvyrcifvParams struct {
     Subject string `query:"SUBJECT" db:"subject"`
 }
 
+func (p *NegjnychalvyrcifvParams) Next()               { p.Index += 1 }
+func (p *NegjnychalvyrcifvParams) PageIndex(index int) { p.Index = index }
+func (p *NegjnychalvyrcifvParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NegjnychalvyrcifvParams as URL query parameters.
+func (p *NegjnychalvyrcifvParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.DepartmentName != "" {
+        params.Add("DEPARTMENT_NAME", p.DepartmentName)
+    }
+    if p.Subject != "" {
+        params.Add("SUBJECT", p.Subject)
+    }
+}
+
 // Negjnychalvyrcifv is a result struct for NABO 결산 분석.
 // API : NABO 결산분석시리즈는 결산 총괄분석 정보, 위원회별, 공공기관별 결산 분석에 대한 다양한 정보를 제공합니다.
 type Negjnychalvyrcifv struct {
@@ -50,43 +65,86 @@ type Negjnychalvyrcifv struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes NegjnychalvyrcifvParams as URL query parameters.
-func (p *NegjnychalvyrcifvParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.DepartmentName != "" {
-        params.Add("DEPARTMENT_NAME", p.DepartmentName)
-    }
-    if p.Subject != "" {
-        params.Add("SUBJECT", p.Subject)
-    }
+// GetRegDate returns the "발간일" value.
+func (r *Negjnychalvyrcifv) GetRegDate() string {
+    return r.RegDate
 }
 
-// FetchNegjnychalvyrcifv calls the NABO 결산 분석 API.
-func (c *KAssembly) FetchNegjnychalvyrcifv(
-    ctx context.Context,
-    params *NegjnychalvyrcifvParams,
-) (Response[Negjnychalvyrcifv], error) {
-    return fetchApi[Negjnychalvyrcifv](ctx, c, "negjnychalvyrcifv", params)
+// GetDepartmentName returns the "부서명" value.
+func (r *Negjnychalvyrcifv) GetDepartmentName() string {
+    return r.DepartmentName
 }
 
-// IsValid checks the validity of NegjnychalvyrcifvParams.
-func (p *NegjnychalvyrcifvParams) IsValid() bool {
-    return true
+// GetSubject returns the "보고서명" value.
+func (r *Negjnychalvyrcifv) GetSubject() string {
+    return r.Subject
 }
 
-// FetchNegjnychalvyrcifvBulkJson fetches data from the NABO 결산 분석 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetLinkUrl returns the "링크 주소" value.
+func (r *Negjnychalvyrcifv) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NegjnychalvyrcifvBuilder is a builder for NABO 결산 분석.
+type NegjnychalvyrcifvBuilder struct {
+    BaseAPIRequester[*NegjnychalvyrcifvParams, Negjnychalvyrcifv]
+}
+
+// Next increments the page index.
+func (b *NegjnychalvyrcifvBuilder) Next() *NegjnychalvyrcifvBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NegjnychalvyrcifvBuilder) PageIndex(index int) *NegjnychalvyrcifvBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NegjnychalvyrcifvBuilder) PageSize(size int) *NegjnychalvyrcifvBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// DepartmentName sets the 부서명 parameter.
+func (b *NegjnychalvyrcifvBuilder) DepartmentName(value string) *NegjnychalvyrcifvBuilder {
+    b.params.DepartmentName = value
+    return b
+}
+
+// Subject sets the 보고서명 parameter.
+func (b *NegjnychalvyrcifvBuilder) Subject(value string) *NegjnychalvyrcifvBuilder {
+    b.params.Subject = value
+    return b
+}
+
+// Fetch calls the NABO 결산 분석 API.
+func (b *NegjnychalvyrcifvBuilder) Fetch(ctx context.Context) (Response[Negjnychalvyrcifv], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNegjnychalvyrcifvBulkJson fetches data from the NABO 결산 분석 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNegjnychalvyrcifvBulkJson(
-    ctx context.Context,
-) (Response[Negjnychalvyrcifv], error) {
+func (b *NegjnychalvyrcifvBuilder) FetchBulkJson(ctx context.Context) (Response[Negjnychalvyrcifv], error) {
     return fetchBulkJson[Negjnychalvyrcifv](
         ctx,
-        c,
+        b.client,
         O5K6OC001166I215604InfId,
         "1",
-        NegjnychalvyrcifvParams{},
+        *b.params,
     )
+}
+
+// NewNegjnychalvyrcifvBuilder creates a new NegjnychalvyrcifvBuilder
+func (c *Client) NewNegjnychalvyrcifvBuilder() *NegjnychalvyrcifvBuilder {
+    return &NegjnychalvyrcifvBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NegjnychalvyrcifvParams, Negjnychalvyrcifv]{
+            client: c,
+            params: &NegjnychalvyrcifvParams{},
+            apiResKey: "negjnychalvyrcifv",
+        },
+    }
 }

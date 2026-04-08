@@ -55,32 +55,9 @@ type NbtkkkcoaffclmwocParams struct {
     OpbMth string `query:"OPB_MTH" db:"opb_mth"`
 }
 
-// Nbtkkkcoaffclmwoc is a result struct for 국회도서관 정보공개청구 처리현황 목록.
-// API : 국회도서관 정보공개청구 처리현황 정보를 제공합니다. 
-type Nbtkkkcoaffclmwoc struct {
-    // Yr : 년도
-    Yr string `json:"YR" db:"yr"`
-    // Sn : 일련번호
-    Sn string `json:"SN" db:"sn"`
-    // DemdRson : 청구사항>청구내용
-    DemdRson string `json:"DEMD_RSON" db:"demd_rson"`
-    // OpbFomNm : 청구사항>공개형태
-    OpbFomNm string `json:"OPB_FOM_NM" db:"opb_fom_nm"`
-    // ChrgDeptNm : 결정내용>담당부서
-    ChrgDeptNm string `json:"CHRG_DEPT_NM" db:"chrg_dept_nm"`
-    // DcsDiv : 결정내용>결정구분
-    DcsDiv string `json:"DCS_DIV" db:"dcs_div"`
-    // OpbRson : 결정내용>공개내용
-    OpbRson string `json:"OPB_RSON" db:"opb_rson"`
-    // ClsdRson : 결정내용>비공개(부분공개) 내용 및 사유
-    ClsdRson string `json:"CLSD_RSON" db:"clsd_rson"`
-    // DcsNtcDt : 결정내용>결정통지일자
-    DcsNtcDt string `json:"DCS_NTC_DT" db:"dcs_ntc_dt"`
-    // OpbDt : 처리사항>공개일자
-    OpbDt string `json:"OPB_DT" db:"opb_dt"`
-    // OpbMth : 처리사항>공개방법
-    OpbMth string `json:"OPB_MTH" db:"opb_mth"`
-}
+func (p *NbtkkkcoaffclmwocParams) Next()               { p.Index += 1 }
+func (p *NbtkkkcoaffclmwocParams) PageIndex(index int) { p.Index = index }
+func (p *NbtkkkcoaffclmwocParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NbtkkkcoaffclmwocParams as URL query parameters.
 func (p *NbtkkkcoaffclmwocParams) Encode(params *url.Values) {
@@ -114,32 +91,190 @@ func (p *NbtkkkcoaffclmwocParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNbtkkkcoaffclmwoc calls the 국회도서관 정보공개청구 처리현황 목록 API.
-func (c *KAssembly) FetchNbtkkkcoaffclmwoc(
-    ctx context.Context,
-    params *NbtkkkcoaffclmwocParams,
-) (Response[Nbtkkkcoaffclmwoc], error) {
-    return fetchApi[Nbtkkkcoaffclmwoc](ctx, c, "nbtkkkcoaffclmwoc", params)
+// Nbtkkkcoaffclmwoc is a result struct for 국회도서관 정보공개청구 처리현황 목록.
+// API : 국회도서관 정보공개청구 처리현황 정보를 제공합니다. 
+type Nbtkkkcoaffclmwoc struct {
+    // Yr : 년도
+    Yr string `json:"YR" db:"yr"`
+    // Sn : 일련번호
+    Sn string `json:"SN" db:"sn"`
+    // DemdRson : 청구사항>청구내용
+    DemdRson string `json:"DEMD_RSON" db:"demd_rson"`
+    // OpbFomNm : 청구사항>공개형태
+    OpbFomNm string `json:"OPB_FOM_NM" db:"opb_fom_nm"`
+    // ChrgDeptNm : 결정내용>담당부서
+    ChrgDeptNm string `json:"CHRG_DEPT_NM" db:"chrg_dept_nm"`
+    // DcsDiv : 결정내용>결정구분
+    DcsDiv string `json:"DCS_DIV" db:"dcs_div"`
+    // OpbRson : 결정내용>공개내용
+    OpbRson string `json:"OPB_RSON" db:"opb_rson"`
+    // ClsdRson : 결정내용>비공개(부분공개) 내용 및 사유
+    ClsdRson string `json:"CLSD_RSON" db:"clsd_rson"`
+    // DcsNtcDt : 결정내용>결정통지일자
+    DcsNtcDt string `json:"DCS_NTC_DT" db:"dcs_ntc_dt"`
+    // OpbDt : 처리사항>공개일자
+    OpbDt string `json:"OPB_DT" db:"opb_dt"`
+    // OpbMth : 처리사항>공개방법
+    OpbMth string `json:"OPB_MTH" db:"opb_mth"`
 }
 
-// IsValid checks the validity of NbtkkkcoaffclmwocParams.
-func (p *NbtkkkcoaffclmwocParams) IsValid() bool {
-    return true
+// GetYr returns the "년도" value.
+func (r *Nbtkkkcoaffclmwoc) GetYr() string {
+    return r.Yr
 }
 
-// FetchNbtkkkcoaffclmwocBulkJson fetches data from the 국회도서관 정보공개청구 처리현황 목록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetSn returns the "일련번호" value.
+func (r *Nbtkkkcoaffclmwoc) GetSn() string {
+    return r.Sn
+}
+
+// GetDemdRson returns the "청구사항>청구내용" value.
+func (r *Nbtkkkcoaffclmwoc) GetDemdRson() string {
+    return r.DemdRson
+}
+
+// GetOpbFomNm returns the "청구사항>공개형태" value.
+func (r *Nbtkkkcoaffclmwoc) GetOpbFomNm() string {
+    return r.OpbFomNm
+}
+
+// GetChrgDeptNm returns the "결정내용>담당부서" value.
+func (r *Nbtkkkcoaffclmwoc) GetChrgDeptNm() string {
+    return r.ChrgDeptNm
+}
+
+// GetDcsDiv returns the "결정내용>결정구분" value.
+func (r *Nbtkkkcoaffclmwoc) GetDcsDiv() string {
+    return r.DcsDiv
+}
+
+// GetOpbRson returns the "결정내용>공개내용" value.
+func (r *Nbtkkkcoaffclmwoc) GetOpbRson() string {
+    return r.OpbRson
+}
+
+// GetClsdRson returns the "결정내용>비공개(부분공개) 내용 및 사유" value.
+func (r *Nbtkkkcoaffclmwoc) GetClsdRson() string {
+    return r.ClsdRson
+}
+
+// GetDcsNtcDt returns the "결정내용>결정통지일자" value.
+func (r *Nbtkkkcoaffclmwoc) GetDcsNtcDt() string {
+    return r.DcsNtcDt
+}
+
+// GetOpbDt returns the "처리사항>공개일자" value.
+func (r *Nbtkkkcoaffclmwoc) GetOpbDt() string {
+    return r.OpbDt
+}
+
+// GetOpbMth returns the "처리사항>공개방법" value.
+func (r *Nbtkkkcoaffclmwoc) GetOpbMth() string {
+    return r.OpbMth
+}
+
+// NbtkkkcoaffclmwocBuilder is a builder for 국회도서관 정보공개청구 처리현황 목록.
+type NbtkkkcoaffclmwocBuilder struct {
+    BaseAPIRequester[*NbtkkkcoaffclmwocParams, Nbtkkkcoaffclmwoc]
+}
+
+// Next increments the page index.
+func (b *NbtkkkcoaffclmwocBuilder) Next() *NbtkkkcoaffclmwocBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NbtkkkcoaffclmwocBuilder) PageIndex(index int) *NbtkkkcoaffclmwocBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NbtkkkcoaffclmwocBuilder) PageSize(size int) *NbtkkkcoaffclmwocBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Yr sets the 년도 parameter.
+func (b *NbtkkkcoaffclmwocBuilder) Yr(value string) *NbtkkkcoaffclmwocBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// Sn sets the 일련번호 parameter.
+func (b *NbtkkkcoaffclmwocBuilder) Sn(value string) *NbtkkkcoaffclmwocBuilder {
+    b.params.Sn = value
+    return b
+}
+
+// DemdRson sets the 청구사항>청구내용 parameter.
+func (b *NbtkkkcoaffclmwocBuilder) DemdRson(value string) *NbtkkkcoaffclmwocBuilder {
+    b.params.DemdRson = value
+    return b
+}
+
+// OpbFomNm sets the 청구사항>공개형태 parameter.
+func (b *NbtkkkcoaffclmwocBuilder) OpbFomNm(value string) *NbtkkkcoaffclmwocBuilder {
+    b.params.OpbFomNm = value
+    return b
+}
+
+// ChrgDeptNm sets the 결정내용>담당부서 parameter.
+func (b *NbtkkkcoaffclmwocBuilder) ChrgDeptNm(value string) *NbtkkkcoaffclmwocBuilder {
+    b.params.ChrgDeptNm = value
+    return b
+}
+
+// DcsDiv sets the 결정내용>결정구분 parameter.
+func (b *NbtkkkcoaffclmwocBuilder) DcsDiv(value string) *NbtkkkcoaffclmwocBuilder {
+    b.params.DcsDiv = value
+    return b
+}
+
+// OpbRson sets the 결정내용>공개내용 parameter.
+func (b *NbtkkkcoaffclmwocBuilder) OpbRson(value string) *NbtkkkcoaffclmwocBuilder {
+    b.params.OpbRson = value
+    return b
+}
+
+// ClsdRson sets the 결정내용>비공개(부분공개) 내용 및 사유 parameter.
+func (b *NbtkkkcoaffclmwocBuilder) ClsdRson(value string) *NbtkkkcoaffclmwocBuilder {
+    b.params.ClsdRson = value
+    return b
+}
+
+// OpbMth sets the 처리사항>공개방법 parameter.
+func (b *NbtkkkcoaffclmwocBuilder) OpbMth(value string) *NbtkkkcoaffclmwocBuilder {
+    b.params.OpbMth = value
+    return b
+}
+
+// Fetch calls the 국회도서관 정보공개청구 처리현황 목록 API.
+func (b *NbtkkkcoaffclmwocBuilder) Fetch(ctx context.Context) (Response[Nbtkkkcoaffclmwoc], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNbtkkkcoaffclmwocBulkJson fetches data from the 국회도서관 정보공개청구 처리현황 목록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNbtkkkcoaffclmwocBulkJson(
-    ctx context.Context,
-) (Response[Nbtkkkcoaffclmwoc], error) {
+func (b *NbtkkkcoaffclmwocBuilder) FetchBulkJson(ctx context.Context) (Response[Nbtkkkcoaffclmwoc], error) {
     return fetchBulkJson[Nbtkkkcoaffclmwoc](
         ctx,
-        c,
+        b.client,
         OXN4AR0009078I18280InfId,
         "1",
-        NbtkkkcoaffclmwocParams{},
+        *b.params,
     )
+}
+
+// NewNbtkkkcoaffclmwocBuilder creates a new NbtkkkcoaffclmwocBuilder
+func (c *Client) NewNbtkkkcoaffclmwocBuilder() *NbtkkkcoaffclmwocBuilder {
+    return &NbtkkkcoaffclmwocBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NbtkkkcoaffclmwocParams, Nbtkkkcoaffclmwoc]{
+            client: c,
+            params: &NbtkkkcoaffclmwocParams{},
+            apiResKey: "nbtkkkcoaffclmwoc",
+        },
+    }
 }

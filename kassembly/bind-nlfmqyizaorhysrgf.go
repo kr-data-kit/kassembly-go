@@ -36,6 +36,21 @@ type NlfmqyizaorhysrgfParams struct {
     Insertdt string `query:"INSERTDT" db:"insertdt"`
 }
 
+func (p *NlfmqyizaorhysrgfParams) Next()               { p.Index += 1 }
+func (p *NlfmqyizaorhysrgfParams) PageIndex(index int) { p.Index = index }
+func (p *NlfmqyizaorhysrgfParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NlfmqyizaorhysrgfParams as URL query parameters.
+func (p *NlfmqyizaorhysrgfParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Booknm != "" {
+        params.Add("BOOKNM", p.Booknm)
+    }
+    if p.Insertdt != "" {
+        params.Add("INSERTDT", p.Insertdt)
+    }
+}
+
 // Nlfmqyizaorhysrgf is a result struct for 국회입법조사처 연구보고서(국정감사관련(보고서)).
 // API : 국회입법조사처 국정감사 관련 연구보고서 정보를 제공합니다. 
 type Nlfmqyizaorhysrgf struct {
@@ -49,43 +64,86 @@ type Nlfmqyizaorhysrgf struct {
     Insertdt string `json:"INSERTDT" db:"insertdt"`
 }
 
-// Encode encodes NlfmqyizaorhysrgfParams as URL query parameters.
-func (p *NlfmqyizaorhysrgfParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Booknm != "" {
-        params.Add("BOOKNM", p.Booknm)
-    }
-    if p.Insertdt != "" {
-        params.Add("INSERTDT", p.Insertdt)
-    }
+// GetPdffileurl returns the "PDF파일URL" value.
+func (r *Nlfmqyizaorhysrgf) GetPdffileurl() string {
+    return r.Pdffileurl
 }
 
-// FetchNlfmqyizaorhysrgf calls the 국회입법조사처 연구보고서(국정감사관련(보고서)) API.
-func (c *KAssembly) FetchNlfmqyizaorhysrgf(
-    ctx context.Context,
-    params *NlfmqyizaorhysrgfParams,
-) (Response[Nlfmqyizaorhysrgf], error) {
-    return fetchApi[Nlfmqyizaorhysrgf](ctx, c, "nlfmqyizaorhysrgf", params)
+// GetViewerurl returns the "뷰어URL" value.
+func (r *Nlfmqyizaorhysrgf) GetViewerurl() string {
+    return r.Viewerurl
 }
 
-// IsValid checks the validity of NlfmqyizaorhysrgfParams.
-func (p *NlfmqyizaorhysrgfParams) IsValid() bool {
-    return true
+// GetBooknm returns the "자료명" value.
+func (r *Nlfmqyizaorhysrgf) GetBooknm() string {
+    return r.Booknm
 }
 
-// FetchNlfmqyizaorhysrgfBulkJson fetches data from the 국회입법조사처 연구보고서(국정감사관련(보고서)) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetInsertdt returns the "등록일자" value.
+func (r *Nlfmqyizaorhysrgf) GetInsertdt() string {
+    return r.Insertdt
+}
+
+// NlfmqyizaorhysrgfBuilder is a builder for 국회입법조사처 연구보고서(국정감사관련(보고서)).
+type NlfmqyizaorhysrgfBuilder struct {
+    BaseAPIRequester[*NlfmqyizaorhysrgfParams, Nlfmqyizaorhysrgf]
+}
+
+// Next increments the page index.
+func (b *NlfmqyizaorhysrgfBuilder) Next() *NlfmqyizaorhysrgfBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NlfmqyizaorhysrgfBuilder) PageIndex(index int) *NlfmqyizaorhysrgfBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NlfmqyizaorhysrgfBuilder) PageSize(size int) *NlfmqyizaorhysrgfBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Booknm sets the 자료명 parameter.
+func (b *NlfmqyizaorhysrgfBuilder) Booknm(value string) *NlfmqyizaorhysrgfBuilder {
+    b.params.Booknm = value
+    return b
+}
+
+// Insertdt sets the 등록일자 parameter.
+func (b *NlfmqyizaorhysrgfBuilder) Insertdt(value string) *NlfmqyizaorhysrgfBuilder {
+    b.params.Insertdt = value
+    return b
+}
+
+// Fetch calls the 국회입법조사처 연구보고서(국정감사관련(보고서)) API.
+func (b *NlfmqyizaorhysrgfBuilder) Fetch(ctx context.Context) (Response[Nlfmqyizaorhysrgf], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNlfmqyizaorhysrgfBulkJson fetches data from the 국회입법조사처 연구보고서(국정감사관련(보고서)) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNlfmqyizaorhysrgfBulkJson(
-    ctx context.Context,
-) (Response[Nlfmqyizaorhysrgf], error) {
+func (b *NlfmqyizaorhysrgfBuilder) FetchBulkJson(ctx context.Context) (Response[Nlfmqyizaorhysrgf], error) {
     return fetchBulkJson[Nlfmqyizaorhysrgf](
         ctx,
-        c,
+        b.client,
         ORMXPX0011135N18074InfId,
         "1",
-        NlfmqyizaorhysrgfParams{},
+        *b.params,
     )
+}
+
+// NewNlfmqyizaorhysrgfBuilder creates a new NlfmqyizaorhysrgfBuilder
+func (c *Client) NewNlfmqyizaorhysrgfBuilder() *NlfmqyizaorhysrgfBuilder {
+    return &NlfmqyizaorhysrgfBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NlfmqyizaorhysrgfParams, Nlfmqyizaorhysrgf]{
+            client: c,
+            params: &NlfmqyizaorhysrgfParams{},
+            apiResKey: "nlfmqyizaorhysrgf",
+        },
+    }
 }

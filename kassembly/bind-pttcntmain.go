@@ -34,6 +34,18 @@ type PTTCNTMAINParams struct {
     Eraco string `query:"ERACO" db:"eraco"`
 }
 
+func (p *PTTCNTMAINParams) Next()               { p.Index += 1 }
+func (p *PTTCNTMAINParams) PageIndex(index int) { p.Index = index }
+func (p *PTTCNTMAINParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes PTTCNTMAINParams as URL query parameters.
+func (p *PTTCNTMAINParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+}
+
 // PTTCNTMAIN is a result struct for 청원 통계.
 // API : 청원 통계의 정보를 제공합니다.
 type PTTCNTMAIN struct {
@@ -57,43 +69,105 @@ type PTTCNTMAIN struct {
     NotFinishCnt string `json:"NOT_FINISH_CNT" db:"not_finish_cnt"`
 }
 
-// Encode encodes PTTCNTMAINParams as URL query parameters.
-func (p *PTTCNTMAINParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
+// GetEraco returns the "대수" value.
+func (r *PTTCNTMAIN) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchPTTCNTMAIN calls the 청원 통계 API.
-func (c *KAssembly) FetchPTTCNTMAIN(
-    ctx context.Context,
-    params *PTTCNTMAINParams,
-) (Response[PTTCNTMAIN], error) {
-    return fetchApi[PTTCNTMAIN](ctx, c, "PTTCNTMAIN", params)
+// GetCmitNm returns the "위원회명" value.
+func (r *PTTCNTMAIN) GetCmitNm() string {
+    return r.CmitNm
 }
 
-// IsValid checks the validity of PTTCNTMAINParams.
-func (p *PTTCNTMAINParams) IsValid() bool {
-    if p.Eraco == "" {
-        return false
-    }
-    return true
+// GetRcpCnt returns the "접수 건수" value.
+func (r *PTTCNTMAIN) GetRcpCnt() string {
+    return r.RcpCnt
 }
 
-// FetchPTTCNTMAINBulkJson fetches data from the 청원 통계 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetAcpCnt returns the "채택 건수" value.
+func (r *PTTCNTMAIN) GetAcpCnt() string {
+    return r.AcpCnt
+}
+
+// GetNotSubmitCnt returns the "본회의불부의 건수" value.
+func (r *PTTCNTMAIN) GetNotSubmitCnt() string {
+    return r.NotSubmitCnt
+}
+
+// GetWthdCnt returns the "철회 건수" value.
+func (r *PTTCNTMAIN) GetWthdCnt() string {
+    return r.WthdCnt
+}
+
+// GetDsuCnt returns the "폐기 건수" value.
+func (r *PTTCNTMAIN) GetDsuCnt() string {
+    return r.DsuCnt
+}
+
+// GetReftSubt returns the "처리건수 소계" value.
+func (r *PTTCNTMAIN) GetReftSubt() string {
+    return r.ReftSubt
+}
+
+// GetNotFinishCnt returns the "계류 건수" value.
+func (r *PTTCNTMAIN) GetNotFinishCnt() string {
+    return r.NotFinishCnt
+}
+
+// PTTCNTMAINBuilder is a builder for 청원 통계.
+type PTTCNTMAINBuilder struct {
+    BaseAPIRequester[*PTTCNTMAINParams, PTTCNTMAIN]
+}
+
+// Next increments the page index.
+func (b *PTTCNTMAINBuilder) Next() *PTTCNTMAINBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *PTTCNTMAINBuilder) PageIndex(index int) *PTTCNTMAINBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *PTTCNTMAINBuilder) PageSize(size int) *PTTCNTMAINBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *PTTCNTMAINBuilder) Eraco(value string) *PTTCNTMAINBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// Fetch calls the 청원 통계 API.
+func (b *PTTCNTMAINBuilder) Fetch(ctx context.Context) (Response[PTTCNTMAIN], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchPTTCNTMAINBulkJson fetches data from the 청원 통계 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchPTTCNTMAINBulkJson(
-    ctx context.Context,
-) (Response[PTTCNTMAIN], error) {
+func (b *PTTCNTMAINBuilder) FetchBulkJson(ctx context.Context) (Response[PTTCNTMAIN], error) {
     return fetchBulkJson[PTTCNTMAIN](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11496InfId,
         "1",
-        PTTCNTMAINParams{},
+        *b.params,
     )
+}
+
+// NewPTTCNTMAINBuilder creates a new PTTCNTMAINBuilder
+func (c *Client) NewPTTCNTMAINBuilder() *PTTCNTMAINBuilder {
+    return &PTTCNTMAINBuilder{
+        BaseAPIRequester: BaseAPIRequester[*PTTCNTMAINParams, PTTCNTMAIN]{
+            client: c,
+            params: &PTTCNTMAINParams{},
+            apiResKey: "PTTCNTMAIN",
+        },
+    }
 }

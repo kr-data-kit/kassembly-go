@@ -34,6 +34,18 @@ type EVENTSCHEDULEMUSEUMParams struct {
     ArtcTtl string `query:"ARTC_TTL" db:"artc_ttl"`
 }
 
+func (p *EVENTSCHEDULEMUSEUMParams) Next()               { p.Index += 1 }
+func (p *EVENTSCHEDULEMUSEUMParams) PageIndex(index int) { p.Index = index }
+func (p *EVENTSCHEDULEMUSEUMParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes EVENTSCHEDULEMUSEUMParams as URL query parameters.
+func (p *EVENTSCHEDULEMUSEUMParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.ArtcTtl != "" {
+        params.Add("ARTC_TTL", p.ArtcTtl)
+    }
+}
+
 // EVENTSCHEDULEMUSEUM is a result struct for 국회박물관 행사 일정.
 // API : 국회박물관 행사 일정 정보를 제공합니다.
 type EVENTSCHEDULEMUSEUM struct {
@@ -49,40 +61,85 @@ type EVENTSCHEDULEMUSEUM struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes EVENTSCHEDULEMUSEUMParams as URL query parameters.
-func (p *EVENTSCHEDULEMUSEUMParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.ArtcTtl != "" {
-        params.Add("ARTC_TTL", p.ArtcTtl)
-    }
+// GetArtcTtl returns the "행사제목" value.
+func (r *EVENTSCHEDULEMUSEUM) GetArtcTtl() string {
+    return r.ArtcTtl
 }
 
-// FetchEVENTSCHEDULEMUSEUM calls the 국회박물관 행사 일정 API.
-func (c *KAssembly) FetchEVENTSCHEDULEMUSEUM(
-    ctx context.Context,
-    params *EVENTSCHEDULEMUSEUMParams,
-) (Response[EVENTSCHEDULEMUSEUM], error) {
-    return fetchApi[EVENTSCHEDULEMUSEUM](ctx, c, "EVENTSCHEDULEMUSEUM", params)
+// GetAvdvStartDt returns the "행사 시작 일자" value.
+func (r *EVENTSCHEDULEMUSEUM) GetAvdvStartDt() string {
+    return r.AvdvStartDt
 }
 
-// IsValid checks the validity of EVENTSCHEDULEMUSEUMParams.
-func (p *EVENTSCHEDULEMUSEUMParams) IsValid() bool {
-    return true
+// GetAvdvEndDt returns the "행사 종료 일자" value.
+func (r *EVENTSCHEDULEMUSEUM) GetAvdvEndDt() string {
+    return r.AvdvEndDt
 }
 
-// FetchEVENTSCHEDULEMUSEUMBulkJson fetches data from the 국회박물관 행사 일정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetPlcNm returns the "장소명" value.
+func (r *EVENTSCHEDULEMUSEUM) GetPlcNm() string {
+    return r.PlcNm
+}
+
+// GetLinkUrl returns the "링크URL" value.
+func (r *EVENTSCHEDULEMUSEUM) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// EVENTSCHEDULEMUSEUMBuilder is a builder for 국회박물관 행사 일정.
+type EVENTSCHEDULEMUSEUMBuilder struct {
+    BaseAPIRequester[*EVENTSCHEDULEMUSEUMParams, EVENTSCHEDULEMUSEUM]
+}
+
+// Next increments the page index.
+func (b *EVENTSCHEDULEMUSEUMBuilder) Next() *EVENTSCHEDULEMUSEUMBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *EVENTSCHEDULEMUSEUMBuilder) PageIndex(index int) *EVENTSCHEDULEMUSEUMBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *EVENTSCHEDULEMUSEUMBuilder) PageSize(size int) *EVENTSCHEDULEMUSEUMBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ArtcTtl sets the 행사제목 parameter.
+func (b *EVENTSCHEDULEMUSEUMBuilder) ArtcTtl(value string) *EVENTSCHEDULEMUSEUMBuilder {
+    b.params.ArtcTtl = value
+    return b
+}
+
+// Fetch calls the 국회박물관 행사 일정 API.
+func (b *EVENTSCHEDULEMUSEUMBuilder) Fetch(ctx context.Context) (Response[EVENTSCHEDULEMUSEUM], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchEVENTSCHEDULEMUSEUMBulkJson fetches data from the 국회박물관 행사 일정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchEVENTSCHEDULEMUSEUMBulkJson(
-    ctx context.Context,
-) (Response[EVENTSCHEDULEMUSEUM], error) {
+func (b *EVENTSCHEDULEMUSEUMBuilder) FetchBulkJson(ctx context.Context) (Response[EVENTSCHEDULEMUSEUM], error) {
     return fetchBulkJson[EVENTSCHEDULEMUSEUM](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11429InfId,
         "1",
-        EVENTSCHEDULEMUSEUMParams{},
+        *b.params,
     )
+}
+
+// NewEVENTSCHEDULEMUSEUMBuilder creates a new EVENTSCHEDULEMUSEUMBuilder
+func (c *Client) NewEVENTSCHEDULEMUSEUMBuilder() *EVENTSCHEDULEMUSEUMBuilder {
+    return &EVENTSCHEDULEMUSEUMBuilder{
+        BaseAPIRequester: BaseAPIRequester[*EVENTSCHEDULEMUSEUMParams, EVENTSCHEDULEMUSEUM]{
+            client: c,
+            params: &EVENTSCHEDULEMUSEUMParams{},
+            apiResKey: "EVENTSCHEDULEMUSEUM",
+        },
+    }
 }

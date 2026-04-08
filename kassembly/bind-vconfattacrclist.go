@@ -35,6 +35,21 @@ type VCONFATTACRCLISTParams struct {
     Eraco string `query:"ERACO" db:"eraco"`
 }
 
+func (p *VCONFATTACRCLISTParams) Next()               { p.Index += 1 }
+func (p *VCONFATTACRCLISTParams) PageIndex(index int) { p.Index = index }
+func (p *VCONFATTACRCLISTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes VCONFATTACRCLISTParams as URL query parameters.
+func (p *VCONFATTACRCLISTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.ConfId != "" {
+        params.Add("CONF_ID", p.ConfId)
+    }
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+}
+
 // VCONFATTACRCLIST is a result struct for 시청각자료 목록.
 // API : 시청각자료 목록 정보를 제공합니다.
 type VCONFATTACRCLIST struct {
@@ -52,43 +67,96 @@ type VCONFATTACRCLIST struct {
     DownUrl string `json:"DOWN_URL" db:"down_url"`
 }
 
-// Encode encodes VCONFATTACRCLISTParams as URL query parameters.
-func (p *VCONFATTACRCLISTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.ConfId != "" {
-        params.Add("CONF_ID", p.ConfId)
-    }
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
+// GetConfId returns the "회의ID" value.
+func (r *VCONFATTACRCLIST) GetConfId() string {
+    return r.ConfId
 }
 
-// FetchVCONFATTACRCLIST calls the 시청각자료 목록 API.
-func (c *KAssembly) FetchVCONFATTACRCLIST(
-    ctx context.Context,
-    params *VCONFATTACRCLISTParams,
-) (Response[VCONFATTACRCLIST], error) {
-    return fetchApi[VCONFATTACRCLIST](ctx, c, "VCONFATTACRCLIST", params)
+// GetEraco returns the "대수" value.
+func (r *VCONFATTACRCLIST) GetEraco() string {
+    return r.Eraco
 }
 
-// IsValid checks the validity of VCONFATTACRCLISTParams.
-func (p *VCONFATTACRCLISTParams) IsValid() bool {
-    return true
+// GetSess returns the "회기" value.
+func (r *VCONFATTACRCLIST) GetSess() string {
+    return r.Sess
 }
 
-// FetchVCONFATTACRCLISTBulkJson fetches data from the 시청각자료 목록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDgr returns the "차수" value.
+func (r *VCONFATTACRCLIST) GetDgr() string {
+    return r.Dgr
+}
+
+// GetFileCn returns the "파일설명" value.
+func (r *VCONFATTACRCLIST) GetFileCn() string {
+    return r.FileCn
+}
+
+// GetDownUrl returns the "다운URL" value.
+func (r *VCONFATTACRCLIST) GetDownUrl() string {
+    return r.DownUrl
+}
+
+// VCONFATTACRCLISTBuilder is a builder for 시청각자료 목록.
+type VCONFATTACRCLISTBuilder struct {
+    BaseAPIRequester[*VCONFATTACRCLISTParams, VCONFATTACRCLIST]
+}
+
+// Next increments the page index.
+func (b *VCONFATTACRCLISTBuilder) Next() *VCONFATTACRCLISTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *VCONFATTACRCLISTBuilder) PageIndex(index int) *VCONFATTACRCLISTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *VCONFATTACRCLISTBuilder) PageSize(size int) *VCONFATTACRCLISTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ConfId sets the 회의ID parameter.
+func (b *VCONFATTACRCLISTBuilder) ConfId(value string) *VCONFATTACRCLISTBuilder {
+    b.params.ConfId = value
+    return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *VCONFATTACRCLISTBuilder) Eraco(value string) *VCONFATTACRCLISTBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// Fetch calls the 시청각자료 목록 API.
+func (b *VCONFATTACRCLISTBuilder) Fetch(ctx context.Context) (Response[VCONFATTACRCLIST], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchVCONFATTACRCLISTBulkJson fetches data from the 시청각자료 목록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchVCONFATTACRCLISTBulkJson(
-    ctx context.Context,
-) (Response[VCONFATTACRCLIST], error) {
+func (b *VCONFATTACRCLISTBuilder) FetchBulkJson(ctx context.Context) (Response[VCONFATTACRCLIST], error) {
     return fetchBulkJson[VCONFATTACRCLIST](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11521InfId,
         "1",
-        VCONFATTACRCLISTParams{},
+        *b.params,
     )
+}
+
+// NewVCONFATTACRCLISTBuilder creates a new VCONFATTACRCLISTBuilder
+func (c *Client) NewVCONFATTACRCLISTBuilder() *VCONFATTACRCLISTBuilder {
+    return &VCONFATTACRCLISTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*VCONFATTACRCLISTParams, VCONFATTACRCLIST]{
+            client: c,
+            params: &VCONFATTACRCLISTParams{},
+            apiResKey: "VCONFATTACRCLIST",
+        },
+    }
 }

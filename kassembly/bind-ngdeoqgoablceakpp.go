@@ -37,6 +37,21 @@ type NgdeoqgoablceakppParams struct {
     Div string `query:"DIV" db:"div"`
 }
 
+func (p *NgdeoqgoablceakppParams) Next()               { p.Index += 1 }
+func (p *NgdeoqgoablceakppParams) PageIndex(index int) { p.Index = index }
+func (p *NgdeoqgoablceakppParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NgdeoqgoablceakppParams as URL query parameters.
+func (p *NgdeoqgoablceakppParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+    if p.Div != "" {
+        params.Add("DIV", p.Div)
+    }
+}
+
 // Ngdeoqgoablceakpp is a result struct for 역대 국회의원 재선 현황.
 // API : 역대 국회의 국회의원별 당선횟수와 비율 정보를 제공합니다.
 type Ngdeoqgoablceakpp struct {
@@ -66,43 +81,126 @@ type Ngdeoqgoablceakpp struct {
     Yearpect string `json:"YEARPECT" db:"yearpect"`
 }
 
-// Encode encodes NgdeoqgoablceakppParams as URL query parameters.
-func (p *NgdeoqgoablceakppParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
-    if p.Div != "" {
-        params.Add("DIV", p.Div)
-    }
+// GetEraco returns the "대수" value.
+func (r *Ngdeoqgoablceakpp) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchNgdeoqgoablceakpp calls the 역대 국회의원 재선 현황 API.
-func (c *KAssembly) FetchNgdeoqgoablceakpp(
-    ctx context.Context,
-    params *NgdeoqgoablceakppParams,
-) (Response[Ngdeoqgoablceakpp], error) {
-    return fetchApi[Ngdeoqgoablceakpp](ctx, c, "ngdeoqgoablceakpp", params)
+// GetDiv returns the "구분" value.
+func (r *Ngdeoqgoablceakpp) GetDiv() string {
+    return r.Div
 }
 
-// IsValid checks the validity of NgdeoqgoablceakppParams.
-func (p *NgdeoqgoablceakppParams) IsValid() bool {
-    return true
+// GetNewelct returns the "초선" value.
+func (r *Ngdeoqgoablceakpp) GetNewelct() string {
+    return r.Newelct
 }
 
-// FetchNgdeoqgoablceakppBulkJson fetches data from the 역대 국회의원 재선 현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetTwoterm returns the "2선" value.
+func (r *Ngdeoqgoablceakpp) GetTwoterm() string {
+    return r.Twoterm
+}
+
+// GetThrterm returns the "3선" value.
+func (r *Ngdeoqgoablceakpp) GetThrterm() string {
+    return r.Thrterm
+}
+
+// GetFourterm returns the "4선" value.
+func (r *Ngdeoqgoablceakpp) GetFourterm() string {
+    return r.Fourterm
+}
+
+// GetFivterm returns the "5선" value.
+func (r *Ngdeoqgoablceakpp) GetFivterm() string {
+    return r.Fivterm
+}
+
+// GetSixterm returns the "6선" value.
+func (r *Ngdeoqgoablceakpp) GetSixterm() string {
+    return r.Sixterm
+}
+
+// GetSevterm returns the "7선" value.
+func (r *Ngdeoqgoablceakpp) GetSevterm() string {
+    return r.Sevterm
+}
+
+// GetEigterm returns the "8선" value.
+func (r *Ngdeoqgoablceakpp) GetEigterm() string {
+    return r.Eigterm
+}
+
+// GetNinterm returns the "9선" value.
+func (r *Ngdeoqgoablceakpp) GetNinterm() string {
+    return r.Ninterm
+}
+
+// GetYearpect returns the "연인원수" value.
+func (r *Ngdeoqgoablceakpp) GetYearpect() string {
+    return r.Yearpect
+}
+
+// NgdeoqgoablceakppBuilder is a builder for 역대 국회의원 재선 현황.
+type NgdeoqgoablceakppBuilder struct {
+    BaseAPIRequester[*NgdeoqgoablceakppParams, Ngdeoqgoablceakpp]
+}
+
+// Next increments the page index.
+func (b *NgdeoqgoablceakppBuilder) Next() *NgdeoqgoablceakppBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NgdeoqgoablceakppBuilder) PageIndex(index int) *NgdeoqgoablceakppBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NgdeoqgoablceakppBuilder) PageSize(size int) *NgdeoqgoablceakppBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *NgdeoqgoablceakppBuilder) Eraco(value string) *NgdeoqgoablceakppBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// Div sets the 구분 parameter.
+func (b *NgdeoqgoablceakppBuilder) Div(value string) *NgdeoqgoablceakppBuilder {
+    b.params.Div = value
+    return b
+}
+
+// Fetch calls the 역대 국회의원 재선 현황 API.
+func (b *NgdeoqgoablceakppBuilder) Fetch(ctx context.Context) (Response[Ngdeoqgoablceakpp], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNgdeoqgoablceakppBulkJson fetches data from the 역대 국회의원 재선 현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNgdeoqgoablceakppBulkJson(
-    ctx context.Context,
-) (Response[Ngdeoqgoablceakpp], error) {
+func (b *NgdeoqgoablceakppBuilder) FetchBulkJson(ctx context.Context) (Response[Ngdeoqgoablceakpp], error) {
     return fetchBulkJson[Ngdeoqgoablceakpp](
         ctx,
-        c,
+        b.client,
         OKDE3A001150P113085InfId,
         "1",
-        NgdeoqgoablceakppParams{},
+        *b.params,
     )
+}
+
+// NewNgdeoqgoablceakppBuilder creates a new NgdeoqgoablceakppBuilder
+func (c *Client) NewNgdeoqgoablceakppBuilder() *NgdeoqgoablceakppBuilder {
+    return &NgdeoqgoablceakppBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NgdeoqgoablceakppParams, Ngdeoqgoablceakpp]{
+            client: c,
+            params: &NgdeoqgoablceakppParams{},
+            apiResKey: "ngdeoqgoablceakpp",
+        },
+    }
 }

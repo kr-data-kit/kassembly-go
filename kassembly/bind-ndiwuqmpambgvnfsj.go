@@ -52,6 +52,36 @@ type NdiwuqmpambgvnfsjParams struct {
     CurrCommitteeId string `query:"CURR_COMMITTEE_ID" db:"curr_committee_id"`
 }
 
+func (p *NdiwuqmpambgvnfsjParams) Next()               { p.Index += 1 }
+func (p *NdiwuqmpambgvnfsjParams) PageIndex(index int) { p.Index = index }
+func (p *NdiwuqmpambgvnfsjParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NdiwuqmpambgvnfsjParams as URL query parameters.
+func (p *NdiwuqmpambgvnfsjParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+    if p.BillNo != "" {
+        params.Add("BILL_NO", p.BillNo)
+    }
+    if p.BillName != "" {
+        params.Add("BILL_NAME", p.BillName)
+    }
+    if p.Proposer != "" {
+        params.Add("PROPOSER", p.Proposer)
+    }
+    if p.CurrCommittee != "" {
+        params.Add("CURR_COMMITTEE", p.CurrCommittee)
+    }
+    if p.ProposeDt != "" {
+        params.Add("PROPOSE_DT", p.ProposeDt)
+    }
+    if p.CurrCommitteeId != "" {
+        params.Add("CURR_COMMITTEE_ID", p.CurrCommitteeId)
+    }
+}
+
 // Ndiwuqmpambgvnfsj is a result struct for 위원회 계류법률안.
 // API : 위원회별 계류 의안 정보를 제공합니다. 
 type Ndiwuqmpambgvnfsj struct {
@@ -95,61 +125,191 @@ type Ndiwuqmpambgvnfsj struct {
     CommitteeDt string `json:"COMMITTEE_DT" db:"committee_dt"`
 }
 
-// Encode encodes NdiwuqmpambgvnfsjParams as URL query parameters.
-func (p *NdiwuqmpambgvnfsjParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
-    if p.BillNo != "" {
-        params.Add("BILL_NO", p.BillNo)
-    }
-    if p.BillName != "" {
-        params.Add("BILL_NAME", p.BillName)
-    }
-    if p.Proposer != "" {
-        params.Add("PROPOSER", p.Proposer)
-    }
-    if p.CurrCommittee != "" {
-        params.Add("CURR_COMMITTEE", p.CurrCommittee)
-    }
-    if p.ProposeDt != "" {
-        params.Add("PROPOSE_DT", p.ProposeDt)
-    }
-    if p.CurrCommitteeId != "" {
-        params.Add("CURR_COMMITTEE_ID", p.CurrCommitteeId)
-    }
+// GetBillId returns the "의안ID" value.
+func (r *Ndiwuqmpambgvnfsj) GetBillId() string {
+    return r.BillId
 }
 
-// FetchNdiwuqmpambgvnfsj calls the 위원회 계류법률안 API.
-func (c *KAssembly) FetchNdiwuqmpambgvnfsj(
-    ctx context.Context,
-    params *NdiwuqmpambgvnfsjParams,
-) (Response[Ndiwuqmpambgvnfsj], error) {
-    return fetchApi[Ndiwuqmpambgvnfsj](ctx, c, "ndiwuqmpambgvnfsj", params)
+// GetBillNo returns the "의안번호" value.
+func (r *Ndiwuqmpambgvnfsj) GetBillNo() string {
+    return r.BillNo
 }
 
-// IsValid checks the validity of NdiwuqmpambgvnfsjParams.
-func (p *NdiwuqmpambgvnfsjParams) IsValid() bool {
-    if p.CurrCommittee == "" {
-        return false
-    }
-    return true
+// GetBillName returns the "의안명(한글)" value.
+func (r *Ndiwuqmpambgvnfsj) GetBillName() string {
+    return r.BillName
 }
 
-// FetchNdiwuqmpambgvnfsjBulkJson fetches data from the 위원회 계류법률안 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetProposer returns the "제안자" value.
+func (r *Ndiwuqmpambgvnfsj) GetProposer() string {
+    return r.Proposer
+}
+
+// GetCurrCommittee returns the "소관위" value.
+func (r *Ndiwuqmpambgvnfsj) GetCurrCommittee() string {
+    return r.CurrCommittee
+}
+
+// GetProposeDt returns the "제안일" value.
+func (r *Ndiwuqmpambgvnfsj) GetProposeDt() string {
+    return r.ProposeDt
+}
+
+// GetUrl returns the "링크주소" value.
+func (r *Ndiwuqmpambgvnfsj) GetUrl() string {
+    return r.Url
+}
+
+// GetLawPresentDt returns the "법사위상정일" value.
+func (r *Ndiwuqmpambgvnfsj) GetLawPresentDt() string {
+    return r.LawPresentDt
+}
+
+// GetLawProcDt returns the "법사위처리일" value.
+func (r *Ndiwuqmpambgvnfsj) GetLawProcDt() string {
+    return r.LawProcDt
+}
+
+// GetLawProcResultCd returns the "법사위처리결과" value.
+func (r *Ndiwuqmpambgvnfsj) GetLawProcResultCd() string {
+    return r.LawProcResultCd
+}
+
+// GetRstProposer returns the "대표발의자" value.
+func (r *Ndiwuqmpambgvnfsj) GetRstProposer() string {
+    return r.RstProposer
+}
+
+// GetLawSubmitDt returns the "법사위회부일" value.
+func (r *Ndiwuqmpambgvnfsj) GetLawSubmitDt() string {
+    return r.LawSubmitDt
+}
+
+// GetCmtProcResultCd returns the "소관위처리결과" value.
+func (r *Ndiwuqmpambgvnfsj) GetCmtProcResultCd() string {
+    return r.CmtProcResultCd
+}
+
+// GetCmtProcDt returns the "소관위처리일" value.
+func (r *Ndiwuqmpambgvnfsj) GetCmtProcDt() string {
+    return r.CmtProcDt
+}
+
+// GetCmtPresentDt returns the "소관위상정일" value.
+func (r *Ndiwuqmpambgvnfsj) GetCmtPresentDt() string {
+    return r.CmtPresentDt
+}
+
+// GetRstMonaCd returns the "대표발의자코드" value.
+func (r *Ndiwuqmpambgvnfsj) GetRstMonaCd() string {
+    return r.RstMonaCd
+}
+
+// GetCurrCommitteeId returns the "소관위코드" value.
+func (r *Ndiwuqmpambgvnfsj) GetCurrCommitteeId() string {
+    return r.CurrCommitteeId
+}
+
+// GetAge returns the "대(현)" value.
+func (r *Ndiwuqmpambgvnfsj) GetAge() string {
+    return r.Age
+}
+
+// GetCommitteeDt returns the "소관위회부일" value.
+func (r *Ndiwuqmpambgvnfsj) GetCommitteeDt() string {
+    return r.CommitteeDt
+}
+
+// NdiwuqmpambgvnfsjBuilder is a builder for 위원회 계류법률안.
+type NdiwuqmpambgvnfsjBuilder struct {
+    BaseAPIRequester[*NdiwuqmpambgvnfsjParams, Ndiwuqmpambgvnfsj]
+}
+
+// Next increments the page index.
+func (b *NdiwuqmpambgvnfsjBuilder) Next() *NdiwuqmpambgvnfsjBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NdiwuqmpambgvnfsjBuilder) PageIndex(index int) *NdiwuqmpambgvnfsjBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NdiwuqmpambgvnfsjBuilder) PageSize(size int) *NdiwuqmpambgvnfsjBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *NdiwuqmpambgvnfsjBuilder) BillId(value string) *NdiwuqmpambgvnfsjBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// BillNo sets the 의안번호 parameter.
+func (b *NdiwuqmpambgvnfsjBuilder) BillNo(value string) *NdiwuqmpambgvnfsjBuilder {
+    b.params.BillNo = value
+    return b
+}
+
+// BillName sets the 의안명(한글) parameter.
+func (b *NdiwuqmpambgvnfsjBuilder) BillName(value string) *NdiwuqmpambgvnfsjBuilder {
+    b.params.BillName = value
+    return b
+}
+
+// Proposer sets the 제안자 parameter.
+func (b *NdiwuqmpambgvnfsjBuilder) Proposer(value string) *NdiwuqmpambgvnfsjBuilder {
+    b.params.Proposer = value
+    return b
+}
+
+// CurrCommittee sets the 소관위 parameter.
+func (b *NdiwuqmpambgvnfsjBuilder) CurrCommittee(value string) *NdiwuqmpambgvnfsjBuilder {
+    b.params.CurrCommittee = value
+    return b
+}
+
+// ProposeDt sets the 제안일 parameter.
+func (b *NdiwuqmpambgvnfsjBuilder) ProposeDt(value string) *NdiwuqmpambgvnfsjBuilder {
+    b.params.ProposeDt = value
+    return b
+}
+
+// CurrCommitteeId sets the 소관위코드 parameter.
+func (b *NdiwuqmpambgvnfsjBuilder) CurrCommitteeId(value string) *NdiwuqmpambgvnfsjBuilder {
+    b.params.CurrCommitteeId = value
+    return b
+}
+
+// Fetch calls the 위원회 계류법률안 API.
+func (b *NdiwuqmpambgvnfsjBuilder) Fetch(ctx context.Context) (Response[Ndiwuqmpambgvnfsj], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNdiwuqmpambgvnfsjBulkJson fetches data from the 위원회 계류법률안 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNdiwuqmpambgvnfsjBulkJson(
-    ctx context.Context,
-) (Response[Ndiwuqmpambgvnfsj], error) {
+func (b *NdiwuqmpambgvnfsjBuilder) FetchBulkJson(ctx context.Context) (Response[Ndiwuqmpambgvnfsj], error) {
     return fetchBulkJson[Ndiwuqmpambgvnfsj](
         ctx,
-        c,
+        b.client,
         OY18U4001075AG16626InfId,
         "1",
-        NdiwuqmpambgvnfsjParams{},
+        *b.params,
     )
+}
+
+// NewNdiwuqmpambgvnfsjBuilder creates a new NdiwuqmpambgvnfsjBuilder
+func (c *Client) NewNdiwuqmpambgvnfsjBuilder() *NdiwuqmpambgvnfsjBuilder {
+    return &NdiwuqmpambgvnfsjBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NdiwuqmpambgvnfsjParams, Ndiwuqmpambgvnfsj]{
+            client: c,
+            params: &NdiwuqmpambgvnfsjParams{},
+            apiResKey: "ndiwuqmpambgvnfsj",
+        },
+    }
 }

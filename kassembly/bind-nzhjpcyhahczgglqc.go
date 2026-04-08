@@ -40,6 +40,24 @@ type NzhjpcyhahczgglqcParams struct {
     UpdateDt string `query:"UPDATE_DT" db:"update_dt"`
 }
 
+func (p *NzhjpcyhahczgglqcParams) Next()               { p.Index += 1 }
+func (p *NzhjpcyhahczgglqcParams) PageIndex(index int) { p.Index = index }
+func (p *NzhjpcyhahczgglqcParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NzhjpcyhahczgglqcParams as URL query parameters.
+func (p *NzhjpcyhahczgglqcParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.ArticleTitle != "" {
+        params.Add("ARTICLE_TITLE", p.ArticleTitle)
+    }
+    if p.WriterNm != "" {
+        params.Add("WRITER_NM", p.WriterNm)
+    }
+    if p.UpdateDt != "" {
+        params.Add("UPDATE_DT", p.UpdateDt)
+    }
+}
+
 // Nzhjpcyhahczgglqc is a result struct for 의회외교 실시내역.
 // API : 초청, 방문외교, 국제회의에 대한 실시 정보를 제공합니다. 
 type Nzhjpcyhahczgglqc struct {
@@ -57,46 +75,102 @@ type Nzhjpcyhahczgglqc struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes NzhjpcyhahczgglqcParams as URL query parameters.
-func (p *NzhjpcyhahczgglqcParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.ArticleTitle != "" {
-        params.Add("ARTICLE_TITLE", p.ArticleTitle)
-    }
-    if p.WriterNm != "" {
-        params.Add("WRITER_NM", p.WriterNm)
-    }
-    if p.UpdateDt != "" {
-        params.Add("UPDATE_DT", p.UpdateDt)
-    }
+// GetArticleTitle returns the "제목" value.
+func (r *Nzhjpcyhahczgglqc) GetArticleTitle() string {
+    return r.ArticleTitle
 }
 
-// FetchNzhjpcyhahczgglqc calls the 의회외교 실시내역 API.
-func (c *KAssembly) FetchNzhjpcyhahczgglqc(
-    ctx context.Context,
-    params *NzhjpcyhahczgglqcParams,
-) (Response[Nzhjpcyhahczgglqc], error) {
-    return fetchApi[Nzhjpcyhahczgglqc](ctx, c, "nzhjpcyhahczgglqc", params)
+// GetWriterNm returns the "작성자" value.
+func (r *Nzhjpcyhahczgglqc) GetWriterNm() string {
+    return r.WriterNm
 }
 
-// IsValid checks the validity of NzhjpcyhahczgglqcParams.
-func (p *NzhjpcyhahczgglqcParams) IsValid() bool {
-    return true
+// GetCategoryNm returns the "구분2" value.
+func (r *Nzhjpcyhahczgglqc) GetCategoryNm() string {
+    return r.CategoryNm
 }
 
-// FetchNzhjpcyhahczgglqcBulkJson fetches data from the 의회외교 실시내역 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetUpdateDt returns the "작성일" value.
+func (r *Nzhjpcyhahczgglqc) GetUpdateDt() string {
+    return r.UpdateDt
+}
+
+// GetMasterNm returns the "구분1" value.
+func (r *Nzhjpcyhahczgglqc) GetMasterNm() string {
+    return r.MasterNm
+}
+
+// GetLinkUrl returns the "상세보기URL" value.
+func (r *Nzhjpcyhahczgglqc) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NzhjpcyhahczgglqcBuilder is a builder for 의회외교 실시내역.
+type NzhjpcyhahczgglqcBuilder struct {
+    BaseAPIRequester[*NzhjpcyhahczgglqcParams, Nzhjpcyhahczgglqc]
+}
+
+// Next increments the page index.
+func (b *NzhjpcyhahczgglqcBuilder) Next() *NzhjpcyhahczgglqcBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NzhjpcyhahczgglqcBuilder) PageIndex(index int) *NzhjpcyhahczgglqcBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NzhjpcyhahczgglqcBuilder) PageSize(size int) *NzhjpcyhahczgglqcBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ArticleTitle sets the 제목 parameter.
+func (b *NzhjpcyhahczgglqcBuilder) ArticleTitle(value string) *NzhjpcyhahczgglqcBuilder {
+    b.params.ArticleTitle = value
+    return b
+}
+
+// WriterNm sets the 작성자 parameter.
+func (b *NzhjpcyhahczgglqcBuilder) WriterNm(value string) *NzhjpcyhahczgglqcBuilder {
+    b.params.WriterNm = value
+    return b
+}
+
+// UpdateDt sets the 작성일 parameter.
+func (b *NzhjpcyhahczgglqcBuilder) UpdateDt(value string) *NzhjpcyhahczgglqcBuilder {
+    b.params.UpdateDt = value
+    return b
+}
+
+// Fetch calls the 의회외교 실시내역 API.
+func (b *NzhjpcyhahczgglqcBuilder) Fetch(ctx context.Context) (Response[Nzhjpcyhahczgglqc], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNzhjpcyhahczgglqcBulkJson fetches data from the 의회외교 실시내역 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNzhjpcyhahczgglqcBulkJson(
-    ctx context.Context,
-) (Response[Nzhjpcyhahczgglqc], error) {
+func (b *NzhjpcyhahczgglqcBuilder) FetchBulkJson(ctx context.Context) (Response[Nzhjpcyhahczgglqc], error) {
     return fetchBulkJson[Nzhjpcyhahczgglqc](
         ctx,
-        c,
+        b.client,
         OZHI8N000955DZ17739InfId,
         "1",
-        NzhjpcyhahczgglqcParams{},
+        *b.params,
     )
+}
+
+// NewNzhjpcyhahczgglqcBuilder creates a new NzhjpcyhahczgglqcBuilder
+func (c *Client) NewNzhjpcyhahczgglqcBuilder() *NzhjpcyhahczgglqcBuilder {
+    return &NzhjpcyhahczgglqcBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NzhjpcyhahczgglqcParams, Nzhjpcyhahczgglqc]{
+            client: c,
+            params: &NzhjpcyhahczgglqcParams{},
+            apiResKey: "nzhjpcyhahczgglqc",
+        },
+    }
 }

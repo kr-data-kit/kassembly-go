@@ -34,6 +34,18 @@ type BILLJUDGEParams struct {
     Eraco string `query:"ERACO" db:"eraco"`
 }
 
+func (p *BILLJUDGEParams) Next()               { p.Index += 1 }
+func (p *BILLJUDGEParams) PageIndex(index int) { p.Index = index }
+func (p *BILLJUDGEParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes BILLJUDGEParams as URL query parameters.
+func (p *BILLJUDGEParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+}
+
 // BILLJUDGE is a result struct for 의안 심사정보(예ㆍ결산 제외).
 // API : 의안 심사정보(예ㆍ결산 제외) 정보를 제공합니다.
 type BILLJUDGE struct {
@@ -63,40 +75,120 @@ type BILLJUDGE struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes BILLJUDGEParams as URL query parameters.
-func (p *BILLJUDGEParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
+// GetEraco returns the "대수" value.
+func (r *BILLJUDGE) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchBILLJUDGE calls the 의안 심사정보(예ㆍ결산 제외) API.
-func (c *KAssembly) FetchBILLJUDGE(
-    ctx context.Context,
-    params *BILLJUDGEParams,
-) (Response[BILLJUDGE], error) {
-    return fetchApi[BILLJUDGE](ctx, c, "BILLJUDGE", params)
+// GetBillId returns the "의안ID" value.
+func (r *BILLJUDGE) GetBillId() string {
+    return r.BillId
 }
 
-// IsValid checks the validity of BILLJUDGEParams.
-func (p *BILLJUDGEParams) IsValid() bool {
-    return true
+// GetBillNo returns the "의안번호" value.
+func (r *BILLJUDGE) GetBillNo() string {
+    return r.BillNo
 }
 
-// FetchBILLJUDGEBulkJson fetches data from the 의안 심사정보(예ㆍ결산 제외) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBillNm returns the "의안명" value.
+func (r *BILLJUDGE) GetBillNm() string {
+    return r.BillNm
+}
+
+// GetPpsrKind returns the "제안자구분" value.
+func (r *BILLJUDGE) GetPpsrKind() string {
+    return r.PpsrKind
+}
+
+// GetPpslDt returns the "제안일" value.
+func (r *BILLJUDGE) GetPpslDt() string {
+    return r.PpslDt
+}
+
+// GetJrcmitNm returns the "소관위원회명" value.
+func (r *BILLJUDGE) GetJrcmitNm() string {
+    return r.JrcmitNm
+}
+
+// GetBdgCmmtDt returns the "소관위원회 회부일" value.
+func (r *BILLJUDGE) GetBdgCmmtDt() string {
+    return r.BdgCmmtDt
+}
+
+// GetJrcmitPrsntDt returns the "소관위원회 상정일" value.
+func (r *BILLJUDGE) GetJrcmitPrsntDt() string {
+    return r.JrcmitPrsntDt
+}
+
+// GetJrcmitProcDt returns the "소관위원회 처리일" value.
+func (r *BILLJUDGE) GetJrcmitProcDt() string {
+    return r.JrcmitProcDt
+}
+
+// GetJrcmitProcRslt returns the "소관위원회 처리결과" value.
+func (r *BILLJUDGE) GetJrcmitProcRslt() string {
+    return r.JrcmitProcRslt
+}
+
+// GetLinkUrl returns the "링크URL" value.
+func (r *BILLJUDGE) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// BILLJUDGEBuilder is a builder for 의안 심사정보(예ㆍ결산 제외).
+type BILLJUDGEBuilder struct {
+    BaseAPIRequester[*BILLJUDGEParams, BILLJUDGE]
+}
+
+// Next increments the page index.
+func (b *BILLJUDGEBuilder) Next() *BILLJUDGEBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *BILLJUDGEBuilder) PageIndex(index int) *BILLJUDGEBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *BILLJUDGEBuilder) PageSize(size int) *BILLJUDGEBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *BILLJUDGEBuilder) Eraco(value string) *BILLJUDGEBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// Fetch calls the 의안 심사정보(예ㆍ결산 제외) API.
+func (b *BILLJUDGEBuilder) Fetch(ctx context.Context) (Response[BILLJUDGE], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchBILLJUDGEBulkJson fetches data from the 의안 심사정보(예ㆍ결산 제외) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchBILLJUDGEBulkJson(
-    ctx context.Context,
-) (Response[BILLJUDGE], error) {
+func (b *BILLJUDGEBuilder) FetchBulkJson(ctx context.Context) (Response[BILLJUDGE], error) {
     return fetchBulkJson[BILLJUDGE](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11462InfId,
         "1",
-        BILLJUDGEParams{},
+        *b.params,
     )
+}
+
+// NewBILLJUDGEBuilder creates a new BILLJUDGEBuilder
+func (c *Client) NewBILLJUDGEBuilder() *BILLJUDGEBuilder {
+    return &BILLJUDGEBuilder{
+        BaseAPIRequester: BaseAPIRequester[*BILLJUDGEParams, BILLJUDGE]{
+            client: c,
+            params: &BILLJUDGEParams{},
+            apiResKey: "BILLJUDGE",
+        },
+    }
 }

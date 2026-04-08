@@ -35,6 +35,21 @@ type VCONFSNACONFLISTParams struct {
     CmitCd string `query:"CMIT_CD" db:"cmit_cd"`
 }
 
+func (p *VCONFSNACONFLISTParams) Next()               { p.Index += 1 }
+func (p *VCONFSNACONFLISTParams) PageIndex(index int) { p.Index = index }
+func (p *VCONFSNACONFLISTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes VCONFSNACONFLISTParams as URL query parameters.
+func (p *VCONFSNACONFLISTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+    if p.CmitCd != "" {
+        params.Add("CMIT_CD", p.CmitCd)
+    }
+}
+
 // VCONFSNACONFLIST is a result struct for 대통령시정연설 포함 회의록.
 // API : 대통령시정연설 포함 회의록 정보를 제공합니다.
 type VCONFSNACONFLIST struct {
@@ -58,46 +73,111 @@ type VCONFSNACONFLIST struct {
     DownUrl string `json:"DOWN_URL" db:"down_url"`
 }
 
-// Encode encodes VCONFSNACONFLISTParams as URL query parameters.
-func (p *VCONFSNACONFLISTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
-    if p.CmitCd != "" {
-        params.Add("CMIT_CD", p.CmitCd)
-    }
+// GetConfId returns the "회의ID" value.
+func (r *VCONFSNACONFLIST) GetConfId() string {
+    return r.ConfId
 }
 
-// FetchVCONFSNACONFLIST calls the 대통령시정연설 포함 회의록 API.
-func (c *KAssembly) FetchVCONFSNACONFLIST(
-    ctx context.Context,
-    params *VCONFSNACONFLISTParams,
-) (Response[VCONFSNACONFLIST], error) {
-    return fetchApi[VCONFSNACONFLIST](ctx, c, "VCONFSNACONFLIST", params)
+// GetEraco returns the "대수" value.
+func (r *VCONFSNACONFLIST) GetEraco() string {
+    return r.Eraco
 }
 
-// IsValid checks the validity of VCONFSNACONFLISTParams.
-func (p *VCONFSNACONFLISTParams) IsValid() bool {
-    if p.Eraco == "" {
-        return false
-    }
-    return true
+// GetSess returns the "회기" value.
+func (r *VCONFSNACONFLIST) GetSess() string {
+    return r.Sess
 }
 
-// FetchVCONFSNACONFLISTBulkJson fetches data from the 대통령시정연설 포함 회의록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDgr returns the "차수" value.
+func (r *VCONFSNACONFLIST) GetDgr() string {
+    return r.Dgr
+}
+
+// GetConfDt returns the "회의일자" value.
+func (r *VCONFSNACONFLIST) GetConfDt() string {
+    return r.ConfDt
+}
+
+// GetConfKnd returns the "회의종류" value.
+func (r *VCONFSNACONFLIST) GetConfKnd() string {
+    return r.ConfKnd
+}
+
+// GetCmitCd returns the "위원회코드" value.
+func (r *VCONFSNACONFLIST) GetCmitCd() string {
+    return r.CmitCd
+}
+
+// GetCmitNm returns the "위원회명" value.
+func (r *VCONFSNACONFLIST) GetCmitNm() string {
+    return r.CmitNm
+}
+
+// GetDownUrl returns the "다운로드 URL" value.
+func (r *VCONFSNACONFLIST) GetDownUrl() string {
+    return r.DownUrl
+}
+
+// VCONFSNACONFLISTBuilder is a builder for 대통령시정연설 포함 회의록.
+type VCONFSNACONFLISTBuilder struct {
+    BaseAPIRequester[*VCONFSNACONFLISTParams, VCONFSNACONFLIST]
+}
+
+// Next increments the page index.
+func (b *VCONFSNACONFLISTBuilder) Next() *VCONFSNACONFLISTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *VCONFSNACONFLISTBuilder) PageIndex(index int) *VCONFSNACONFLISTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *VCONFSNACONFLISTBuilder) PageSize(size int) *VCONFSNACONFLISTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *VCONFSNACONFLISTBuilder) Eraco(value string) *VCONFSNACONFLISTBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// CmitCd sets the 위원회코드 parameter.
+func (b *VCONFSNACONFLISTBuilder) CmitCd(value string) *VCONFSNACONFLISTBuilder {
+    b.params.CmitCd = value
+    return b
+}
+
+// Fetch calls the 대통령시정연설 포함 회의록 API.
+func (b *VCONFSNACONFLISTBuilder) Fetch(ctx context.Context) (Response[VCONFSNACONFLIST], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchVCONFSNACONFLISTBulkJson fetches data from the 대통령시정연설 포함 회의록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchVCONFSNACONFLISTBulkJson(
-    ctx context.Context,
-) (Response[VCONFSNACONFLIST], error) {
+func (b *VCONFSNACONFLISTBuilder) FetchBulkJson(ctx context.Context) (Response[VCONFSNACONFLIST], error) {
     return fetchBulkJson[VCONFSNACONFLIST](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11513InfId,
         "1",
-        VCONFSNACONFLISTParams{},
+        *b.params,
     )
+}
+
+// NewVCONFSNACONFLISTBuilder creates a new VCONFSNACONFLISTBuilder
+func (c *Client) NewVCONFSNACONFLISTBuilder() *VCONFSNACONFLISTBuilder {
+    return &VCONFSNACONFLISTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*VCONFSNACONFLISTParams, VCONFSNACONFLIST]{
+            client: c,
+            params: &VCONFSNACONFLISTParams{},
+            apiResKey: "VCONFSNACONFLIST",
+        },
+    }
 }

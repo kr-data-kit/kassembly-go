@@ -36,6 +36,21 @@ type NujvlukkawoxnwvmgParams struct {
     Yr string `query:"YR" db:"yr"`
 }
 
+func (p *NujvlukkawoxnwvmgParams) Next()               { p.Index += 1 }
+func (p *NujvlukkawoxnwvmgParams) PageIndex(index int) { p.Index = index }
+func (p *NujvlukkawoxnwvmgParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NujvlukkawoxnwvmgParams as URL query parameters.
+func (p *NujvlukkawoxnwvmgParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.DivNm != "" {
+        params.Add("DIV_NM", p.DivNm)
+    }
+    if p.Yr != "" {
+        params.Add("YR", p.Yr)
+    }
+}
+
 // Nujvlukkawoxnwvmg is a result struct for 국회 보유 자산(전체).
 // API : 국회 토지, 건물, 공작물, 입목죽, 무체재산과 관련된 보유 자산 정보를 제공합니다. 
 type Nujvlukkawoxnwvmg struct {
@@ -50,43 +65,86 @@ type Nujvlukkawoxnwvmg struct {
     DivNm string `json:"DIV_NM" db:"div_nm"`
 }
 
-// Encode encodes NujvlukkawoxnwvmgParams as URL query parameters.
-func (p *NujvlukkawoxnwvmgParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.DivNm != "" {
-        params.Add("DIV_NM", p.DivNm)
-    }
-    if p.Yr != "" {
-        params.Add("YR", p.Yr)
-    }
+// GetAre returns the "수량" value.
+func (r *Nujvlukkawoxnwvmg) GetAre() string {
+    return r.Are
 }
 
-// FetchNujvlukkawoxnwvmg calls the 국회 보유 자산(전체) API.
-func (c *KAssembly) FetchNujvlukkawoxnwvmg(
-    ctx context.Context,
-    params *NujvlukkawoxnwvmgParams,
-) (Response[Nujvlukkawoxnwvmg], error) {
-    return fetchApi[Nujvlukkawoxnwvmg](ctx, c, "nujvlukkawoxnwvmg", params)
+// GetAmt returns the "금액" value.
+func (r *Nujvlukkawoxnwvmg) GetAmt() string {
+    return r.Amt
 }
 
-// IsValid checks the validity of NujvlukkawoxnwvmgParams.
-func (p *NujvlukkawoxnwvmgParams) IsValid() bool {
-    return true
+// GetYr returns the "년도" value.
+func (r *Nujvlukkawoxnwvmg) GetYr() string {
+    return r.Yr
 }
 
-// FetchNujvlukkawoxnwvmgBulkJson fetches data from the 국회 보유 자산(전체) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDivNm returns the "구분" value.
+func (r *Nujvlukkawoxnwvmg) GetDivNm() string {
+    return r.DivNm
+}
+
+// NujvlukkawoxnwvmgBuilder is a builder for 국회 보유 자산(전체).
+type NujvlukkawoxnwvmgBuilder struct {
+    BaseAPIRequester[*NujvlukkawoxnwvmgParams, Nujvlukkawoxnwvmg]
+}
+
+// Next increments the page index.
+func (b *NujvlukkawoxnwvmgBuilder) Next() *NujvlukkawoxnwvmgBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NujvlukkawoxnwvmgBuilder) PageIndex(index int) *NujvlukkawoxnwvmgBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NujvlukkawoxnwvmgBuilder) PageSize(size int) *NujvlukkawoxnwvmgBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// DivNm sets the 구분 parameter.
+func (b *NujvlukkawoxnwvmgBuilder) DivNm(value string) *NujvlukkawoxnwvmgBuilder {
+    b.params.DivNm = value
+    return b
+}
+
+// Yr sets the 년도 parameter.
+func (b *NujvlukkawoxnwvmgBuilder) Yr(value string) *NujvlukkawoxnwvmgBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// Fetch calls the 국회 보유 자산(전체) API.
+func (b *NujvlukkawoxnwvmgBuilder) Fetch(ctx context.Context) (Response[Nujvlukkawoxnwvmg], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNujvlukkawoxnwvmgBulkJson fetches data from the 국회 보유 자산(전체) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNujvlukkawoxnwvmgBulkJson(
-    ctx context.Context,
-) (Response[Nujvlukkawoxnwvmg], error) {
+func (b *NujvlukkawoxnwvmgBuilder) FetchBulkJson(ctx context.Context) (Response[Nujvlukkawoxnwvmg], error) {
     return fetchBulkJson[Nujvlukkawoxnwvmg](
         ctx,
-        c,
+        b.client,
         OTL4B3000889YI11365InfId,
         "1",
-        NujvlukkawoxnwvmgParams{},
+        *b.params,
     )
+}
+
+// NewNujvlukkawoxnwvmgBuilder creates a new NujvlukkawoxnwvmgBuilder
+func (c *Client) NewNujvlukkawoxnwvmgBuilder() *NujvlukkawoxnwvmgBuilder {
+    return &NujvlukkawoxnwvmgBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NujvlukkawoxnwvmgParams, Nujvlukkawoxnwvmg]{
+            client: c,
+            params: &NujvlukkawoxnwvmgParams{},
+            apiResKey: "nujvlukkawoxnwvmg",
+        },
+    }
 }

@@ -35,6 +35,21 @@ type VCONFAPIGCONFLISTParams struct {
     CmitCd string `query:"CMIT_CD" db:"cmit_cd"`
 }
 
+func (p *VCONFAPIGCONFLISTParams) Next()               { p.Index += 1 }
+func (p *VCONFAPIGCONFLISTParams) PageIndex(index int) { p.Index = index }
+func (p *VCONFAPIGCONFLISTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes VCONFAPIGCONFLISTParams as URL query parameters.
+func (p *VCONFAPIGCONFLISTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+    if p.CmitCd != "" {
+        params.Add("CMIT_CD", p.CmitCd)
+    }
+}
+
 // VCONFAPIGCONFLIST is a result struct for 국정감사 회의록.
 // API : 국정감사 회의록 정보를 제공합니다.
 type VCONFAPIGCONFLIST struct {
@@ -58,46 +73,111 @@ type VCONFAPIGCONFLIST struct {
     DownUrl string `json:"DOWN_URL" db:"down_url"`
 }
 
-// Encode encodes VCONFAPIGCONFLISTParams as URL query parameters.
-func (p *VCONFAPIGCONFLISTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
-    if p.CmitCd != "" {
-        params.Add("CMIT_CD", p.CmitCd)
-    }
+// GetConfId returns the "회의ID" value.
+func (r *VCONFAPIGCONFLIST) GetConfId() string {
+    return r.ConfId
 }
 
-// FetchVCONFAPIGCONFLIST calls the 국정감사 회의록 API.
-func (c *KAssembly) FetchVCONFAPIGCONFLIST(
-    ctx context.Context,
-    params *VCONFAPIGCONFLISTParams,
-) (Response[VCONFAPIGCONFLIST], error) {
-    return fetchApi[VCONFAPIGCONFLIST](ctx, c, "VCONFAPIGCONFLIST", params)
+// GetEraco returns the "대수" value.
+func (r *VCONFAPIGCONFLIST) GetEraco() string {
+    return r.Eraco
 }
 
-// IsValid checks the validity of VCONFAPIGCONFLISTParams.
-func (p *VCONFAPIGCONFLISTParams) IsValid() bool {
-    if p.Eraco == "" {
-        return false
-    }
-    return true
+// GetSess returns the "회기" value.
+func (r *VCONFAPIGCONFLIST) GetSess() string {
+    return r.Sess
 }
 
-// FetchVCONFAPIGCONFLISTBulkJson fetches data from the 국정감사 회의록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDgr returns the "차수" value.
+func (r *VCONFAPIGCONFLIST) GetDgr() string {
+    return r.Dgr
+}
+
+// GetConfDt returns the "회의일자" value.
+func (r *VCONFAPIGCONFLIST) GetConfDt() string {
+    return r.ConfDt
+}
+
+// GetConfKnd returns the "회의종류" value.
+func (r *VCONFAPIGCONFLIST) GetConfKnd() string {
+    return r.ConfKnd
+}
+
+// GetCmitCd returns the "위원회코드" value.
+func (r *VCONFAPIGCONFLIST) GetCmitCd() string {
+    return r.CmitCd
+}
+
+// GetCmitNm returns the "위원회명" value.
+func (r *VCONFAPIGCONFLIST) GetCmitNm() string {
+    return r.CmitNm
+}
+
+// GetDownUrl returns the "다운로드 URL" value.
+func (r *VCONFAPIGCONFLIST) GetDownUrl() string {
+    return r.DownUrl
+}
+
+// VCONFAPIGCONFLISTBuilder is a builder for 국정감사 회의록.
+type VCONFAPIGCONFLISTBuilder struct {
+    BaseAPIRequester[*VCONFAPIGCONFLISTParams, VCONFAPIGCONFLIST]
+}
+
+// Next increments the page index.
+func (b *VCONFAPIGCONFLISTBuilder) Next() *VCONFAPIGCONFLISTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *VCONFAPIGCONFLISTBuilder) PageIndex(index int) *VCONFAPIGCONFLISTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *VCONFAPIGCONFLISTBuilder) PageSize(size int) *VCONFAPIGCONFLISTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *VCONFAPIGCONFLISTBuilder) Eraco(value string) *VCONFAPIGCONFLISTBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// CmitCd sets the 위원회코드 parameter.
+func (b *VCONFAPIGCONFLISTBuilder) CmitCd(value string) *VCONFAPIGCONFLISTBuilder {
+    b.params.CmitCd = value
+    return b
+}
+
+// Fetch calls the 국정감사 회의록 API.
+func (b *VCONFAPIGCONFLISTBuilder) Fetch(ctx context.Context) (Response[VCONFAPIGCONFLIST], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchVCONFAPIGCONFLISTBulkJson fetches data from the 국정감사 회의록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchVCONFAPIGCONFLISTBulkJson(
-    ctx context.Context,
-) (Response[VCONFAPIGCONFLIST], error) {
+func (b *VCONFAPIGCONFLISTBuilder) FetchBulkJson(ctx context.Context) (Response[VCONFAPIGCONFLIST], error) {
     return fetchBulkJson[VCONFAPIGCONFLIST](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11507InfId,
         "1",
-        VCONFAPIGCONFLISTParams{},
+        *b.params,
     )
+}
+
+// NewVCONFAPIGCONFLISTBuilder creates a new VCONFAPIGCONFLISTBuilder
+func (c *Client) NewVCONFAPIGCONFLISTBuilder() *VCONFAPIGCONFLISTBuilder {
+    return &VCONFAPIGCONFLISTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*VCONFAPIGCONFLISTParams, VCONFAPIGCONFLIST]{
+            client: c,
+            params: &VCONFAPIGCONFLISTParams{},
+            apiResKey: "VCONFAPIGCONFLIST",
+        },
+    }
 }

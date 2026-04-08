@@ -43,20 +43,9 @@ type NubbgpxmawmzkclkcParams struct {
     UnitNm string `query:"UNIT_NM" db:"unit_nm"`
 }
 
-// Nubbgpxmawmzkclkc is a result struct for 역대 국회의장단 정보.
-// API : 역대 국회의장단 정보 입니다
-type Nubbgpxmawmzkclkc struct {
-    // Div : 구분
-    Div string `json:"DIV" db:"div"`
-    // ChmPn : 성명
-    ChmPn string `json:"CHM_PN" db:"chm_pn"`
-    // ChmAptmYs : 재임기간
-    ChmAptmYs string `json:"CHM_APTM_YS" db:"chm_aptm_ys"`
-    // ChmRmk : 비고
-    ChmRmk string `json:"CHM_RMK" db:"chm_rmk"`
-    // UnitNm : 대
-    UnitNm string `json:"UNIT_NM" db:"unit_nm"`
-}
+func (p *NubbgpxmawmzkclkcParams) Next()               { p.Index += 1 }
+func (p *NubbgpxmawmzkclkcParams) PageIndex(index int) { p.Index = index }
+func (p *NubbgpxmawmzkclkcParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NubbgpxmawmzkclkcParams as URL query parameters.
 func (p *NubbgpxmawmzkclkcParams) Encode(params *url.Values) {
@@ -75,32 +64,118 @@ func (p *NubbgpxmawmzkclkcParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNubbgpxmawmzkclkc calls the 역대 국회의장단 정보 API.
-func (c *KAssembly) FetchNubbgpxmawmzkclkc(
-    ctx context.Context,
-    params *NubbgpxmawmzkclkcParams,
-) (Response[Nubbgpxmawmzkclkc], error) {
-    return fetchApi[Nubbgpxmawmzkclkc](ctx, c, "nubbgpxmawmzkclkc", params)
+// Nubbgpxmawmzkclkc is a result struct for 역대 국회의장단 정보.
+// API : 역대 국회의장단 정보 입니다
+type Nubbgpxmawmzkclkc struct {
+    // Div : 구분
+    Div string `json:"DIV" db:"div"`
+    // ChmPn : 성명
+    ChmPn string `json:"CHM_PN" db:"chm_pn"`
+    // ChmAptmYs : 재임기간
+    ChmAptmYs string `json:"CHM_APTM_YS" db:"chm_aptm_ys"`
+    // ChmRmk : 비고
+    ChmRmk string `json:"CHM_RMK" db:"chm_rmk"`
+    // UnitNm : 대
+    UnitNm string `json:"UNIT_NM" db:"unit_nm"`
 }
 
-// IsValid checks the validity of NubbgpxmawmzkclkcParams.
-func (p *NubbgpxmawmzkclkcParams) IsValid() bool {
-    return true
+// GetDiv returns the "구분" value.
+func (r *Nubbgpxmawmzkclkc) GetDiv() string {
+    return r.Div
 }
 
-// FetchNubbgpxmawmzkclkcBulkJson fetches data from the 역대 국회의장단 정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetChmPn returns the "성명" value.
+func (r *Nubbgpxmawmzkclkc) GetChmPn() string {
+    return r.ChmPn
+}
+
+// GetChmAptmYs returns the "재임기간" value.
+func (r *Nubbgpxmawmzkclkc) GetChmAptmYs() string {
+    return r.ChmAptmYs
+}
+
+// GetChmRmk returns the "비고" value.
+func (r *Nubbgpxmawmzkclkc) GetChmRmk() string {
+    return r.ChmRmk
+}
+
+// GetUnitNm returns the "대" value.
+func (r *Nubbgpxmawmzkclkc) GetUnitNm() string {
+    return r.UnitNm
+}
+
+// NubbgpxmawmzkclkcBuilder is a builder for 역대 국회의장단 정보.
+type NubbgpxmawmzkclkcBuilder struct {
+    BaseAPIRequester[*NubbgpxmawmzkclkcParams, Nubbgpxmawmzkclkc]
+}
+
+// Next increments the page index.
+func (b *NubbgpxmawmzkclkcBuilder) Next() *NubbgpxmawmzkclkcBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NubbgpxmawmzkclkcBuilder) PageIndex(index int) *NubbgpxmawmzkclkcBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NubbgpxmawmzkclkcBuilder) PageSize(size int) *NubbgpxmawmzkclkcBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Div sets the 구분 parameter.
+func (b *NubbgpxmawmzkclkcBuilder) Div(value string) *NubbgpxmawmzkclkcBuilder {
+    b.params.Div = value
+    return b
+}
+
+// ChmPn sets the 성명 parameter.
+func (b *NubbgpxmawmzkclkcBuilder) ChmPn(value string) *NubbgpxmawmzkclkcBuilder {
+    b.params.ChmPn = value
+    return b
+}
+
+// ChmAptmYs sets the 재임기간 parameter.
+func (b *NubbgpxmawmzkclkcBuilder) ChmAptmYs(value string) *NubbgpxmawmzkclkcBuilder {
+    b.params.ChmAptmYs = value
+    return b
+}
+
+// UnitNm sets the 대 parameter.
+func (b *NubbgpxmawmzkclkcBuilder) UnitNm(value string) *NubbgpxmawmzkclkcBuilder {
+    b.params.UnitNm = value
+    return b
+}
+
+// Fetch calls the 역대 국회의장단 정보 API.
+func (b *NubbgpxmawmzkclkcBuilder) Fetch(ctx context.Context) (Response[Nubbgpxmawmzkclkc], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNubbgpxmawmzkclkcBulkJson fetches data from the 역대 국회의장단 정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNubbgpxmawmzkclkcBulkJson(
-    ctx context.Context,
-) (Response[Nubbgpxmawmzkclkc], error) {
+func (b *NubbgpxmawmzkclkcBuilder) FetchBulkJson(ctx context.Context) (Response[Nubbgpxmawmzkclkc], error) {
     return fetchBulkJson[Nubbgpxmawmzkclkc](
         ctx,
-        c,
+        b.client,
         O6P4Y5001146KI12348InfId,
         "1",
-        NubbgpxmawmzkclkcParams{},
+        *b.params,
     )
+}
+
+// NewNubbgpxmawmzkclkcBuilder creates a new NubbgpxmawmzkclkcBuilder
+func (c *Client) NewNubbgpxmawmzkclkcBuilder() *NubbgpxmawmzkclkcBuilder {
+    return &NubbgpxmawmzkclkcBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NubbgpxmawmzkclkcParams, Nubbgpxmawmzkclkc]{
+            client: c,
+            params: &NubbgpxmawmzkclkcParams{},
+            apiResKey: "nubbgpxmawmzkclkc",
+        },
+    }
 }

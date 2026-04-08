@@ -31,6 +31,15 @@ type NyrggptbaislycxytParams struct {
     CommonParams
 }
 
+func (p *NyrggptbaislycxytParams) Next()               { p.Index += 1 }
+func (p *NyrggptbaislycxytParams) PageIndex(index int) { p.Index = index }
+func (p *NyrggptbaislycxytParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NyrggptbaislycxytParams as URL query parameters.
+func (p *NyrggptbaislycxytParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+}
+
 // Nyrggptbaislycxyt is a result struct for 국회입법조사처 정보목록.
 // API : 국회입법조사처에서 제공하는  정보목록 정보를 제공합니다. 
 type Nyrggptbaislycxyt struct {
@@ -48,37 +57,84 @@ type Nyrggptbaislycxyt struct {
     FileId string `json:"FILE_ID" db:"file_id"`
 }
 
-// Encode encodes NyrggptbaislycxytParams as URL query parameters.
-func (p *NyrggptbaislycxytParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
+// GetPrdcYmNm returns the "생산년월" value.
+func (r *Nyrggptbaislycxyt) GetPrdcYmNm() string {
+    return r.PrdcYmNm
 }
 
-// FetchNyrggptbaislycxyt calls the 국회입법조사처 정보목록 API.
-func (c *KAssembly) FetchNyrggptbaislycxyt(
-    ctx context.Context,
-    params *NyrggptbaislycxytParams,
-) (Response[Nyrggptbaislycxyt], error) {
-    return fetchApi[Nyrggptbaislycxyt](ctx, c, "nyrggptbaislycxyt", params)
+// GetOpbFlNm returns the "공개파일명" value.
+func (r *Nyrggptbaislycxyt) GetOpbFlNm() string {
+    return r.OpbFlNm
 }
 
-// IsValid checks the validity of NyrggptbaislycxytParams.
-func (p *NyrggptbaislycxytParams) IsValid() bool {
-    return true
+// GetInstCd returns the "기관코드" value.
+func (r *Nyrggptbaislycxyt) GetInstCd() string {
+    return r.InstCd
 }
 
-// FetchNyrggptbaislycxytBulkJson fetches data from the 국회입법조사처 정보목록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetInstNm returns the "기관명" value.
+func (r *Nyrggptbaislycxyt) GetInstNm() string {
+    return r.InstNm
+}
+
+// GetOpbFlPh returns the "공개파일경로" value.
+func (r *Nyrggptbaislycxyt) GetOpbFlPh() string {
+    return r.OpbFlPh
+}
+
+// GetFileId returns the "첨부파일ID" value.
+func (r *Nyrggptbaislycxyt) GetFileId() string {
+    return r.FileId
+}
+
+// NyrggptbaislycxytBuilder is a builder for 국회입법조사처 정보목록.
+type NyrggptbaislycxytBuilder struct {
+    BaseAPIRequester[*NyrggptbaislycxytParams, Nyrggptbaislycxyt]
+}
+
+// Next increments the page index.
+func (b *NyrggptbaislycxytBuilder) Next() *NyrggptbaislycxytBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NyrggptbaislycxytBuilder) PageIndex(index int) *NyrggptbaislycxytBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NyrggptbaislycxytBuilder) PageSize(size int) *NyrggptbaislycxytBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Fetch calls the 국회입법조사처 정보목록 API.
+func (b *NyrggptbaislycxytBuilder) Fetch(ctx context.Context) (Response[Nyrggptbaislycxyt], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNyrggptbaislycxytBulkJson fetches data from the 국회입법조사처 정보목록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNyrggptbaislycxytBulkJson(
-    ctx context.Context,
-) (Response[Nyrggptbaislycxyt], error) {
+func (b *NyrggptbaislycxytBuilder) FetchBulkJson(ctx context.Context) (Response[Nyrggptbaislycxyt], error) {
     return fetchBulkJson[Nyrggptbaislycxyt](
         ctx,
-        c,
+        b.client,
         OU749A0011256511253InfId,
         "1",
-        NyrggptbaislycxytParams{},
+        *b.params,
     )
+}
+
+// NewNyrggptbaislycxytBuilder creates a new NyrggptbaislycxytBuilder
+func (c *Client) NewNyrggptbaislycxytBuilder() *NyrggptbaislycxytBuilder {
+    return &NyrggptbaislycxytBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NyrggptbaislycxytParams, Nyrggptbaislycxyt]{
+            client: c,
+            params: &NyrggptbaislycxytParams{},
+            apiResKey: "nyrggptbaislycxyt",
+        },
+    }
 }

@@ -45,6 +45,30 @@ type NekcaiymatialqlxrParams struct {
     UnitCd string `query:"UNIT_CD" db:"unit_cd"`
 }
 
+func (p *NekcaiymatialqlxrParams) Next()               { p.Index += 1 }
+func (p *NekcaiymatialqlxrParams) PageIndex(index int) { p.Index = index }
+func (p *NekcaiymatialqlxrParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NekcaiymatialqlxrParams as URL query parameters.
+func (p *NekcaiymatialqlxrParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Meetingsession != "" {
+        params.Add("MEETINGSESSION", p.Meetingsession)
+    }
+    if p.Cha != "" {
+        params.Add("CHA", p.Cha)
+    }
+    if p.Title != "" {
+        params.Add("TITLE", p.Title)
+    }
+    if p.MeettingDate != "" {
+        params.Add("MEETTING_DATE", p.MeettingDate)
+    }
+    if p.UnitCd != "" {
+        params.Add("UNIT_CD", p.UnitCd)
+    }
+}
+
 // Nekcaiymatialqlxr is a result struct for 본회의 일정.
 // API : 국회 본회의 의사일정 정보를 제공합니다. 
 type Nekcaiymatialqlxr struct {
@@ -68,55 +92,129 @@ type Nekcaiymatialqlxr struct {
     Conts string `json:"CONTS" db:"conts"`
 }
 
-// Encode encodes NekcaiymatialqlxrParams as URL query parameters.
-func (p *NekcaiymatialqlxrParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Meetingsession != "" {
-        params.Add("MEETINGSESSION", p.Meetingsession)
-    }
-    if p.Cha != "" {
-        params.Add("CHA", p.Cha)
-    }
-    if p.Title != "" {
-        params.Add("TITLE", p.Title)
-    }
-    if p.MeettingDate != "" {
-        params.Add("MEETTING_DATE", p.MeettingDate)
-    }
-    if p.UnitCd != "" {
-        params.Add("UNIT_CD", p.UnitCd)
-    }
+// GetMeetingsession returns the "회기" value.
+func (r *Nekcaiymatialqlxr) GetMeetingsession() string {
+    return r.Meetingsession
 }
 
-// FetchNekcaiymatialqlxr calls the 본회의 일정 API.
-func (c *KAssembly) FetchNekcaiymatialqlxr(
-    ctx context.Context,
-    params *NekcaiymatialqlxrParams,
-) (Response[Nekcaiymatialqlxr], error) {
-    return fetchApi[Nekcaiymatialqlxr](ctx, c, "nekcaiymatialqlxr", params)
+// GetCha returns the "차수" value.
+func (r *Nekcaiymatialqlxr) GetCha() string {
+    return r.Cha
 }
 
-// IsValid checks the validity of NekcaiymatialqlxrParams.
-func (p *NekcaiymatialqlxrParams) IsValid() bool {
-    if p.UnitCd == "" {
-        return false
-    }
-    return true
+// GetTitle returns the "제목" value.
+func (r *Nekcaiymatialqlxr) GetTitle() string {
+    return r.Title
 }
 
-// FetchNekcaiymatialqlxrBulkJson fetches data from the 본회의 일정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetMeettingDate returns the "일자" value.
+func (r *Nekcaiymatialqlxr) GetMeettingDate() string {
+    return r.MeettingDate
+}
+
+// GetMeettingTime returns the "일시" value.
+func (r *Nekcaiymatialqlxr) GetMeettingTime() string {
+    return r.MeettingTime
+}
+
+// GetLinkUrl returns the "링크주소" value.
+func (r *Nekcaiymatialqlxr) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// GetUnitCd returns the "대수" value.
+func (r *Nekcaiymatialqlxr) GetUnitCd() string {
+    return r.UnitCd
+}
+
+// GetUnitNm returns the "대수" value.
+func (r *Nekcaiymatialqlxr) GetUnitNm() string {
+    return r.UnitNm
+}
+
+// GetConts returns the "안건정보" value.
+func (r *Nekcaiymatialqlxr) GetConts() string {
+    return r.Conts
+}
+
+// NekcaiymatialqlxrBuilder is a builder for 본회의 일정.
+type NekcaiymatialqlxrBuilder struct {
+    BaseAPIRequester[*NekcaiymatialqlxrParams, Nekcaiymatialqlxr]
+}
+
+// Next increments the page index.
+func (b *NekcaiymatialqlxrBuilder) Next() *NekcaiymatialqlxrBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NekcaiymatialqlxrBuilder) PageIndex(index int) *NekcaiymatialqlxrBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NekcaiymatialqlxrBuilder) PageSize(size int) *NekcaiymatialqlxrBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Meetingsession sets the 회기 parameter.
+func (b *NekcaiymatialqlxrBuilder) Meetingsession(value string) *NekcaiymatialqlxrBuilder {
+    b.params.Meetingsession = value
+    return b
+}
+
+// Cha sets the 차수 parameter.
+func (b *NekcaiymatialqlxrBuilder) Cha(value string) *NekcaiymatialqlxrBuilder {
+    b.params.Cha = value
+    return b
+}
+
+// Title sets the 제목 parameter.
+func (b *NekcaiymatialqlxrBuilder) Title(value string) *NekcaiymatialqlxrBuilder {
+    b.params.Title = value
+    return b
+}
+
+// MeettingDate sets the 일자 parameter.
+func (b *NekcaiymatialqlxrBuilder) MeettingDate(value string) *NekcaiymatialqlxrBuilder {
+    b.params.MeettingDate = value
+    return b
+}
+
+// UnitCd sets the 대수 parameter.
+func (b *NekcaiymatialqlxrBuilder) UnitCd(value string) *NekcaiymatialqlxrBuilder {
+    b.params.UnitCd = value
+    return b
+}
+
+// Fetch calls the 본회의 일정 API.
+func (b *NekcaiymatialqlxrBuilder) Fetch(ctx context.Context) (Response[Nekcaiymatialqlxr], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNekcaiymatialqlxrBulkJson fetches data from the 본회의 일정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNekcaiymatialqlxrBulkJson(
-    ctx context.Context,
-) (Response[Nekcaiymatialqlxr], error) {
+func (b *NekcaiymatialqlxrBuilder) FetchBulkJson(ctx context.Context) (Response[Nekcaiymatialqlxr], error) {
     return fetchBulkJson[Nekcaiymatialqlxr](
         ctx,
-        c,
+        b.client,
         ORDPSW001070QH19059InfId,
         "1",
-        NekcaiymatialqlxrParams{},
+        *b.params,
     )
+}
+
+// NewNekcaiymatialqlxrBuilder creates a new NekcaiymatialqlxrBuilder
+func (c *Client) NewNekcaiymatialqlxrBuilder() *NekcaiymatialqlxrBuilder {
+    return &NekcaiymatialqlxrBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NekcaiymatialqlxrParams, Nekcaiymatialqlxr]{
+            client: c,
+            params: &NekcaiymatialqlxrParams{},
+            apiResKey: "nekcaiymatialqlxr",
+        },
+    }
 }

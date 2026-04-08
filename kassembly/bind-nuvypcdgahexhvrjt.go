@@ -49,24 +49,9 @@ type NuvypcdgahexhvrjtParams struct {
     ClassName string `query:"CLASS_NAME" db:"class_name"`
 }
 
-// Nuvypcdgahexhvrjt is a result struct for 국회의원 상임위 활동.
-// API : 국회의원 상임위별 회의 안건 정보를 제공합니다. 
-type Nuvypcdgahexhvrjt struct {
-    // DaeNum : 대수
-    DaeNum string `json:"DAE_NUM" db:"dae_num"`
-    // SesNum : 회기
-    SesNum string `json:"SES_NUM" db:"ses_num"`
-    // DegreeNum : 차수
-    DegreeNum string `json:"DEGREE_NUM" db:"degree_num"`
-    // CommName : 위원회
-    CommName string `json:"COMM_NAME" db:"comm_name"`
-    // ConfDate : 회의일
-    ConfDate string `json:"CONF_DATE" db:"conf_date"`
-    // BillUrl : 안건보기
-    BillUrl string `json:"BILL_URL" db:"bill_url"`
-    // ClassName : 회의종류
-    ClassName string `json:"CLASS_NAME" db:"class_name"`
-}
+func (p *NuvypcdgahexhvrjtParams) Next()               { p.Index += 1 }
+func (p *NuvypcdgahexhvrjtParams) PageIndex(index int) { p.Index = index }
+func (p *NuvypcdgahexhvrjtParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NuvypcdgahexhvrjtParams as URL query parameters.
 func (p *NuvypcdgahexhvrjtParams) Encode(params *url.Values) {
@@ -91,35 +76,144 @@ func (p *NuvypcdgahexhvrjtParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNuvypcdgahexhvrjt calls the 국회의원 상임위 활동 API.
-func (c *KAssembly) FetchNuvypcdgahexhvrjt(
-    ctx context.Context,
-    params *NuvypcdgahexhvrjtParams,
-) (Response[Nuvypcdgahexhvrjt], error) {
-    return fetchApi[Nuvypcdgahexhvrjt](ctx, c, "nuvypcdgahexhvrjt", params)
+// Nuvypcdgahexhvrjt is a result struct for 국회의원 상임위 활동.
+// API : 국회의원 상임위별 회의 안건 정보를 제공합니다. 
+type Nuvypcdgahexhvrjt struct {
+    // DaeNum : 대수
+    DaeNum string `json:"DAE_NUM" db:"dae_num"`
+    // SesNum : 회기
+    SesNum string `json:"SES_NUM" db:"ses_num"`
+    // DegreeNum : 차수
+    DegreeNum string `json:"DEGREE_NUM" db:"degree_num"`
+    // CommName : 위원회
+    CommName string `json:"COMM_NAME" db:"comm_name"`
+    // ConfDate : 회의일
+    ConfDate string `json:"CONF_DATE" db:"conf_date"`
+    // BillUrl : 안건보기
+    BillUrl string `json:"BILL_URL" db:"bill_url"`
+    // ClassName : 회의종류
+    ClassName string `json:"CLASS_NAME" db:"class_name"`
 }
 
-// IsValid checks the validity of NuvypcdgahexhvrjtParams.
-func (p *NuvypcdgahexhvrjtParams) IsValid() bool {
-    if p.DaeNum == "" {
-        return false
-    }
-    return true
+// GetDaeNum returns the "대수" value.
+func (r *Nuvypcdgahexhvrjt) GetDaeNum() string {
+    return r.DaeNum
 }
 
-// FetchNuvypcdgahexhvrjtBulkJson fetches data from the 국회의원 상임위 활동 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetSesNum returns the "회기" value.
+func (r *Nuvypcdgahexhvrjt) GetSesNum() string {
+    return r.SesNum
+}
+
+// GetDegreeNum returns the "차수" value.
+func (r *Nuvypcdgahexhvrjt) GetDegreeNum() string {
+    return r.DegreeNum
+}
+
+// GetCommName returns the "위원회" value.
+func (r *Nuvypcdgahexhvrjt) GetCommName() string {
+    return r.CommName
+}
+
+// GetConfDate returns the "회의일" value.
+func (r *Nuvypcdgahexhvrjt) GetConfDate() string {
+    return r.ConfDate
+}
+
+// GetBillUrl returns the "안건보기" value.
+func (r *Nuvypcdgahexhvrjt) GetBillUrl() string {
+    return r.BillUrl
+}
+
+// GetClassName returns the "회의종류" value.
+func (r *Nuvypcdgahexhvrjt) GetClassName() string {
+    return r.ClassName
+}
+
+// NuvypcdgahexhvrjtBuilder is a builder for 국회의원 상임위 활동.
+type NuvypcdgahexhvrjtBuilder struct {
+    BaseAPIRequester[*NuvypcdgahexhvrjtParams, Nuvypcdgahexhvrjt]
+}
+
+// Next increments the page index.
+func (b *NuvypcdgahexhvrjtBuilder) Next() *NuvypcdgahexhvrjtBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NuvypcdgahexhvrjtBuilder) PageIndex(index int) *NuvypcdgahexhvrjtBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NuvypcdgahexhvrjtBuilder) PageSize(size int) *NuvypcdgahexhvrjtBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// DaeNum sets the 대수 parameter.
+func (b *NuvypcdgahexhvrjtBuilder) DaeNum(value string) *NuvypcdgahexhvrjtBuilder {
+    b.params.DaeNum = value
+    return b
+}
+
+// SesNum sets the 회기 parameter.
+func (b *NuvypcdgahexhvrjtBuilder) SesNum(value string) *NuvypcdgahexhvrjtBuilder {
+    b.params.SesNum = value
+    return b
+}
+
+// DegreeNum sets the 차수 parameter.
+func (b *NuvypcdgahexhvrjtBuilder) DegreeNum(value string) *NuvypcdgahexhvrjtBuilder {
+    b.params.DegreeNum = value
+    return b
+}
+
+// CommName sets the 위원회 parameter.
+func (b *NuvypcdgahexhvrjtBuilder) CommName(value string) *NuvypcdgahexhvrjtBuilder {
+    b.params.CommName = value
+    return b
+}
+
+// ConfDate sets the 회의일 parameter.
+func (b *NuvypcdgahexhvrjtBuilder) ConfDate(value string) *NuvypcdgahexhvrjtBuilder {
+    b.params.ConfDate = value
+    return b
+}
+
+// ClassName sets the 회의종류 parameter.
+func (b *NuvypcdgahexhvrjtBuilder) ClassName(value string) *NuvypcdgahexhvrjtBuilder {
+    b.params.ClassName = value
+    return b
+}
+
+// Fetch calls the 국회의원 상임위 활동 API.
+func (b *NuvypcdgahexhvrjtBuilder) Fetch(ctx context.Context) (Response[Nuvypcdgahexhvrjt], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNuvypcdgahexhvrjtBulkJson fetches data from the 국회의원 상임위 활동 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNuvypcdgahexhvrjtBulkJson(
-    ctx context.Context,
-) (Response[Nuvypcdgahexhvrjt], error) {
+func (b *NuvypcdgahexhvrjtBuilder) FetchBulkJson(ctx context.Context) (Response[Nuvypcdgahexhvrjt], error) {
     return fetchBulkJson[Nuvypcdgahexhvrjt](
         ctx,
-        c,
+        b.client,
         OVW2NU000937WK15521InfId,
         "1",
-        NuvypcdgahexhvrjtParams{},
+        *b.params,
     )
+}
+
+// NewNuvypcdgahexhvrjtBuilder creates a new NuvypcdgahexhvrjtBuilder
+func (c *Client) NewNuvypcdgahexhvrjtBuilder() *NuvypcdgahexhvrjtBuilder {
+    return &NuvypcdgahexhvrjtBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NuvypcdgahexhvrjtParams, Nuvypcdgahexhvrjt]{
+            client: c,
+            params: &NuvypcdgahexhvrjtParams{},
+            apiResKey: "nuvypcdgahexhvrjt",
+        },
+    }
 }

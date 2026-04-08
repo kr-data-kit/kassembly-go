@@ -34,6 +34,18 @@ type NABOPBLMDCSNREPORTParams struct {
     PblmTtl string `query:"PBLM_TTL" db:"pblm_ttl"`
 }
 
+func (p *NABOPBLMDCSNREPORTParams) Next()               { p.Index += 1 }
+func (p *NABOPBLMDCSNREPORTParams) PageIndex(index int) { p.Index = index }
+func (p *NABOPBLMDCSNREPORTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NABOPBLMDCSNREPORTParams as URL query parameters.
+func (p *NABOPBLMDCSNREPORTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.PblmTtl != "" {
+        params.Add("PBLM_TTL", p.PblmTtl)
+    }
+}
+
 // NABOPBLMDCSNREPORT is a result struct for 토론회 결과보고서.
 // API : 토론회 결과보고서의 정보를 제공합니다.
 type NABOPBLMDCSNREPORT struct {
@@ -47,40 +59,80 @@ type NABOPBLMDCSNREPORT struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes NABOPBLMDCSNREPORTParams as URL query parameters.
-func (p *NABOPBLMDCSNREPORTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.PblmTtl != "" {
-        params.Add("PBLM_TTL", p.PblmTtl)
-    }
+// GetPblmTtl returns the "발간물 제목" value.
+func (r *NABOPBLMDCSNREPORT) GetPblmTtl() string {
+    return r.PblmTtl
 }
 
-// FetchNABOPBLMDCSNREPORT calls the 토론회 결과보고서 API.
-func (c *KAssembly) FetchNABOPBLMDCSNREPORT(
-    ctx context.Context,
-    params *NABOPBLMDCSNREPORTParams,
-) (Response[NABOPBLMDCSNREPORT], error) {
-    return fetchApi[NABOPBLMDCSNREPORT](ctx, c, "NABOPBLMDCSNREPORT", params)
+// GetWrtDept returns the "작성부서" value.
+func (r *NABOPBLMDCSNREPORT) GetWrtDept() string {
+    return r.WrtDept
 }
 
-// IsValid checks the validity of NABOPBLMDCSNREPORTParams.
-func (p *NABOPBLMDCSNREPORTParams) IsValid() bool {
-    return true
+// GetWrtDt returns the "작성일" value.
+func (r *NABOPBLMDCSNREPORT) GetWrtDt() string {
+    return r.WrtDt
 }
 
-// FetchNABOPBLMDCSNREPORTBulkJson fetches data from the 토론회 결과보고서 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetLinkUrl returns the "링크URL" value.
+func (r *NABOPBLMDCSNREPORT) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NABOPBLMDCSNREPORTBuilder is a builder for 토론회 결과보고서.
+type NABOPBLMDCSNREPORTBuilder struct {
+    BaseAPIRequester[*NABOPBLMDCSNREPORTParams, NABOPBLMDCSNREPORT]
+}
+
+// Next increments the page index.
+func (b *NABOPBLMDCSNREPORTBuilder) Next() *NABOPBLMDCSNREPORTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NABOPBLMDCSNREPORTBuilder) PageIndex(index int) *NABOPBLMDCSNREPORTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NABOPBLMDCSNREPORTBuilder) PageSize(size int) *NABOPBLMDCSNREPORTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// PblmTtl sets the 발간물 제목 parameter.
+func (b *NABOPBLMDCSNREPORTBuilder) PblmTtl(value string) *NABOPBLMDCSNREPORTBuilder {
+    b.params.PblmTtl = value
+    return b
+}
+
+// Fetch calls the 토론회 결과보고서 API.
+func (b *NABOPBLMDCSNREPORTBuilder) Fetch(ctx context.Context) (Response[NABOPBLMDCSNREPORT], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNABOPBLMDCSNREPORTBulkJson fetches data from the 토론회 결과보고서 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNABOPBLMDCSNREPORTBulkJson(
-    ctx context.Context,
-) (Response[NABOPBLMDCSNREPORT], error) {
+func (b *NABOPBLMDCSNREPORTBuilder) FetchBulkJson(ctx context.Context) (Response[NABOPBLMDCSNREPORT], error) {
     return fetchBulkJson[NABOPBLMDCSNREPORT](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11432InfId,
         "1",
-        NABOPBLMDCSNREPORTParams{},
+        *b.params,
     )
+}
+
+// NewNABOPBLMDCSNREPORTBuilder creates a new NABOPBLMDCSNREPORTBuilder
+func (c *Client) NewNABOPBLMDCSNREPORTBuilder() *NABOPBLMDCSNREPORTBuilder {
+    return &NABOPBLMDCSNREPORTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NABOPBLMDCSNREPORTParams, NABOPBLMDCSNREPORT]{
+            client: c,
+            params: &NABOPBLMDCSNREPORTParams{},
+            apiResKey: "NABOPBLMDCSNREPORT",
+        },
+    }
 }

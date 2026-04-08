@@ -34,6 +34,18 @@ type DIPLOMACYREVLAWParams struct {
     FrLawRevTtl string `query:"FR_LAW_REV_TTL" db:"fr_law_rev_ttl"`
 }
 
+func (p *DIPLOMACYREVLAWParams) Next()               { p.Index += 1 }
+func (p *DIPLOMACYREVLAWParams) PageIndex(index int) { p.Index = index }
+func (p *DIPLOMACYREVLAWParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes DIPLOMACYREVLAWParams as URL query parameters.
+func (p *DIPLOMACYREVLAWParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.FrLawRevTtl != "" {
+        params.Add("FR_LAW_REV_TTL", p.FrLawRevTtl)
+    }
+}
+
 // DIPLOMACYREVLAW is a result struct for 의회외교 해외주요법률 제개정.
 // API : 의회외교 해외주요법률 제개정 정보를 제공합니다.
 type DIPLOMACYREVLAW struct {
@@ -47,40 +59,80 @@ type DIPLOMACYREVLAW struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes DIPLOMACYREVLAWParams as URL query parameters.
-func (p *DIPLOMACYREVLAWParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.FrLawRevTtl != "" {
-        params.Add("FR_LAW_REV_TTL", p.FrLawRevTtl)
-    }
+// GetFrLawRevTtl returns the "해외주요법률 제개정 제목" value.
+func (r *DIPLOMACYREVLAW) GetFrLawRevTtl() string {
+    return r.FrLawRevTtl
 }
 
-// FetchDIPLOMACYREVLAW calls the 의회외교 해외주요법률 제개정 API.
-func (c *KAssembly) FetchDIPLOMACYREVLAW(
-    ctx context.Context,
-    params *DIPLOMACYREVLAWParams,
-) (Response[DIPLOMACYREVLAW], error) {
-    return fetchApi[DIPLOMACYREVLAW](ctx, c, "DIPLOMACYREVLAW", params)
+// GetWrtNm returns the "작성자" value.
+func (r *DIPLOMACYREVLAW) GetWrtNm() string {
+    return r.WrtNm
 }
 
-// IsValid checks the validity of DIPLOMACYREVLAWParams.
-func (p *DIPLOMACYREVLAWParams) IsValid() bool {
-    return true
+// GetWrtDt returns the "작성일자" value.
+func (r *DIPLOMACYREVLAW) GetWrtDt() string {
+    return r.WrtDt
 }
 
-// FetchDIPLOMACYREVLAWBulkJson fetches data from the 의회외교 해외주요법률 제개정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetLinkUrl returns the "링크URL" value.
+func (r *DIPLOMACYREVLAW) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// DIPLOMACYREVLAWBuilder is a builder for 의회외교 해외주요법률 제개정.
+type DIPLOMACYREVLAWBuilder struct {
+    BaseAPIRequester[*DIPLOMACYREVLAWParams, DIPLOMACYREVLAW]
+}
+
+// Next increments the page index.
+func (b *DIPLOMACYREVLAWBuilder) Next() *DIPLOMACYREVLAWBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *DIPLOMACYREVLAWBuilder) PageIndex(index int) *DIPLOMACYREVLAWBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *DIPLOMACYREVLAWBuilder) PageSize(size int) *DIPLOMACYREVLAWBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// FrLawRevTtl sets the 해외주요법률 제개정 제목 parameter.
+func (b *DIPLOMACYREVLAWBuilder) FrLawRevTtl(value string) *DIPLOMACYREVLAWBuilder {
+    b.params.FrLawRevTtl = value
+    return b
+}
+
+// Fetch calls the 의회외교 해외주요법률 제개정 API.
+func (b *DIPLOMACYREVLAWBuilder) Fetch(ctx context.Context) (Response[DIPLOMACYREVLAW], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchDIPLOMACYREVLAWBulkJson fetches data from the 의회외교 해외주요법률 제개정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchDIPLOMACYREVLAWBulkJson(
-    ctx context.Context,
-) (Response[DIPLOMACYREVLAW], error) {
+func (b *DIPLOMACYREVLAWBuilder) FetchBulkJson(ctx context.Context) (Response[DIPLOMACYREVLAW], error) {
     return fetchBulkJson[DIPLOMACYREVLAW](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11442InfId,
         "1",
-        DIPLOMACYREVLAWParams{},
+        *b.params,
     )
+}
+
+// NewDIPLOMACYREVLAWBuilder creates a new DIPLOMACYREVLAWBuilder
+func (c *Client) NewDIPLOMACYREVLAWBuilder() *DIPLOMACYREVLAWBuilder {
+    return &DIPLOMACYREVLAWBuilder{
+        BaseAPIRequester: BaseAPIRequester[*DIPLOMACYREVLAWParams, DIPLOMACYREVLAW]{
+            client: c,
+            params: &DIPLOMACYREVLAWParams{},
+            apiResKey: "DIPLOMACYREVLAW",
+        },
+    }
 }

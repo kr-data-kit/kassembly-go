@@ -34,6 +34,18 @@ type ENSPEAKERACTIVITIParams struct {
     MnActvTtl string `query:"MN_ACTV_TTL" db:"mn_actv_ttl"`
 }
 
+func (p *ENSPEAKERACTIVITIParams) Next()               { p.Index += 1 }
+func (p *ENSPEAKERACTIVITIParams) PageIndex(index int) { p.Index = index }
+func (p *ENSPEAKERACTIVITIParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes ENSPEAKERACTIVITIParams as URL query parameters.
+func (p *ENSPEAKERACTIVITIParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.MnActvTtl != "" {
+        params.Add("MN_ACTV_TTL", p.MnActvTtl)
+    }
+}
+
 // ENSPEAKERACTIVITI is a result struct for (영문)국회의장 주요동정.
 // API : (영문)국회의장 주요동정 정보를 제공합니다.
 type ENSPEAKERACTIVITI struct {
@@ -45,40 +57,75 @@ type ENSPEAKERACTIVITI struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes ENSPEAKERACTIVITIParams as URL query parameters.
-func (p *ENSPEAKERACTIVITIParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.MnActvTtl != "" {
-        params.Add("MN_ACTV_TTL", p.MnActvTtl)
-    }
+// GetMnActvTtl returns the "주요동정 제목" value.
+func (r *ENSPEAKERACTIVITI) GetMnActvTtl() string {
+    return r.MnActvTtl
 }
 
-// FetchENSPEAKERACTIVITI calls the (영문)국회의장 주요동정 API.
-func (c *KAssembly) FetchENSPEAKERACTIVITI(
-    ctx context.Context,
-    params *ENSPEAKERACTIVITIParams,
-) (Response[ENSPEAKERACTIVITI], error) {
-    return fetchApi[ENSPEAKERACTIVITI](ctx, c, "ENSPEAKERACTIVITI", params)
+// GetWrtDt returns the "작성일자" value.
+func (r *ENSPEAKERACTIVITI) GetWrtDt() string {
+    return r.WrtDt
 }
 
-// IsValid checks the validity of ENSPEAKERACTIVITIParams.
-func (p *ENSPEAKERACTIVITIParams) IsValid() bool {
-    return true
+// GetLinkUrl returns the "링크URL" value.
+func (r *ENSPEAKERACTIVITI) GetLinkUrl() string {
+    return r.LinkUrl
 }
 
-// FetchENSPEAKERACTIVITIBulkJson fetches data from the (영문)국회의장 주요동정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// ENSPEAKERACTIVITIBuilder is a builder for (영문)국회의장 주요동정.
+type ENSPEAKERACTIVITIBuilder struct {
+    BaseAPIRequester[*ENSPEAKERACTIVITIParams, ENSPEAKERACTIVITI]
+}
+
+// Next increments the page index.
+func (b *ENSPEAKERACTIVITIBuilder) Next() *ENSPEAKERACTIVITIBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *ENSPEAKERACTIVITIBuilder) PageIndex(index int) *ENSPEAKERACTIVITIBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *ENSPEAKERACTIVITIBuilder) PageSize(size int) *ENSPEAKERACTIVITIBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// MnActvTtl sets the 주요동정 제목 parameter.
+func (b *ENSPEAKERACTIVITIBuilder) MnActvTtl(value string) *ENSPEAKERACTIVITIBuilder {
+    b.params.MnActvTtl = value
+    return b
+}
+
+// Fetch calls the (영문)국회의장 주요동정 API.
+func (b *ENSPEAKERACTIVITIBuilder) Fetch(ctx context.Context) (Response[ENSPEAKERACTIVITI], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchENSPEAKERACTIVITIBulkJson fetches data from the (영문)국회의장 주요동정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchENSPEAKERACTIVITIBulkJson(
-    ctx context.Context,
-) (Response[ENSPEAKERACTIVITI], error) {
+func (b *ENSPEAKERACTIVITIBuilder) FetchBulkJson(ctx context.Context) (Response[ENSPEAKERACTIVITI], error) {
     return fetchBulkJson[ENSPEAKERACTIVITI](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11444InfId,
         "1",
-        ENSPEAKERACTIVITIParams{},
+        *b.params,
     )
+}
+
+// NewENSPEAKERACTIVITIBuilder creates a new ENSPEAKERACTIVITIBuilder
+func (c *Client) NewENSPEAKERACTIVITIBuilder() *ENSPEAKERACTIVITIBuilder {
+    return &ENSPEAKERACTIVITIBuilder{
+        BaseAPIRequester: BaseAPIRequester[*ENSPEAKERACTIVITIParams, ENSPEAKERACTIVITI]{
+            client: c,
+            params: &ENSPEAKERACTIVITIParams{},
+            apiResKey: "ENSPEAKERACTIVITI",
+        },
+    }
 }

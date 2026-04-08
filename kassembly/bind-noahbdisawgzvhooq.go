@@ -38,6 +38,24 @@ type NoahbdisawgzvhooqParams struct {
     Yr string `query:"YR" db:"yr"`
 }
 
+func (p *NoahbdisawgzvhooqParams) Next()               { p.Index += 1 }
+func (p *NoahbdisawgzvhooqParams) PageIndex(index int) { p.Index = index }
+func (p *NoahbdisawgzvhooqParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NoahbdisawgzvhooqParams as URL query parameters.
+func (p *NoahbdisawgzvhooqParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.DivNm != "" {
+        params.Add("DIV_NM", p.DivNm)
+    }
+    if p.BldgNm != "" {
+        params.Add("BLDG_NM", p.BldgNm)
+    }
+    if p.Yr != "" {
+        params.Add("YR", p.Yr)
+    }
+}
+
 // Noahbdisawgzvhooq is a result struct for 국회 보유 자산(건물).
 // API : 국회 보유 건물에 대한 주소, 면적, 금액 정보를 제공합니다. 
 type Noahbdisawgzvhooq struct {
@@ -55,46 +73,102 @@ type Noahbdisawgzvhooq struct {
     Yr string `json:"YR" db:"yr"`
 }
 
-// Encode encodes NoahbdisawgzvhooqParams as URL query parameters.
-func (p *NoahbdisawgzvhooqParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.DivNm != "" {
-        params.Add("DIV_NM", p.DivNm)
-    }
-    if p.BldgNm != "" {
-        params.Add("BLDG_NM", p.BldgNm)
-    }
-    if p.Yr != "" {
-        params.Add("YR", p.Yr)
-    }
+// GetDivNm returns the "구분" value.
+func (r *Noahbdisawgzvhooq) GetDivNm() string {
+    return r.DivNm
 }
 
-// FetchNoahbdisawgzvhooq calls the 국회 보유 자산(건물) API.
-func (c *KAssembly) FetchNoahbdisawgzvhooq(
-    ctx context.Context,
-    params *NoahbdisawgzvhooqParams,
-) (Response[Noahbdisawgzvhooq], error) {
-    return fetchApi[Noahbdisawgzvhooq](ctx, c, "noahbdisawgzvhooq", params)
+// GetBldgNm returns the "건물" value.
+func (r *Noahbdisawgzvhooq) GetBldgNm() string {
+    return r.BldgNm
 }
 
-// IsValid checks the validity of NoahbdisawgzvhooqParams.
-func (p *NoahbdisawgzvhooqParams) IsValid() bool {
-    return true
+// GetAre returns the "면적(㎡)" value.
+func (r *Noahbdisawgzvhooq) GetAre() string {
+    return r.Are
 }
 
-// FetchNoahbdisawgzvhooqBulkJson fetches data from the 국회 보유 자산(건물) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetFlsp returns the "면적(평)" value.
+func (r *Noahbdisawgzvhooq) GetFlsp() string {
+    return r.Flsp
+}
+
+// GetAmt returns the "금액" value.
+func (r *Noahbdisawgzvhooq) GetAmt() string {
+    return r.Amt
+}
+
+// GetYr returns the "년도" value.
+func (r *Noahbdisawgzvhooq) GetYr() string {
+    return r.Yr
+}
+
+// NoahbdisawgzvhooqBuilder is a builder for 국회 보유 자산(건물).
+type NoahbdisawgzvhooqBuilder struct {
+    BaseAPIRequester[*NoahbdisawgzvhooqParams, Noahbdisawgzvhooq]
+}
+
+// Next increments the page index.
+func (b *NoahbdisawgzvhooqBuilder) Next() *NoahbdisawgzvhooqBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NoahbdisawgzvhooqBuilder) PageIndex(index int) *NoahbdisawgzvhooqBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NoahbdisawgzvhooqBuilder) PageSize(size int) *NoahbdisawgzvhooqBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// DivNm sets the 구분 parameter.
+func (b *NoahbdisawgzvhooqBuilder) DivNm(value string) *NoahbdisawgzvhooqBuilder {
+    b.params.DivNm = value
+    return b
+}
+
+// BldgNm sets the 건물 parameter.
+func (b *NoahbdisawgzvhooqBuilder) BldgNm(value string) *NoahbdisawgzvhooqBuilder {
+    b.params.BldgNm = value
+    return b
+}
+
+// Yr sets the 년도 parameter.
+func (b *NoahbdisawgzvhooqBuilder) Yr(value string) *NoahbdisawgzvhooqBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// Fetch calls the 국회 보유 자산(건물) API.
+func (b *NoahbdisawgzvhooqBuilder) Fetch(ctx context.Context) (Response[Noahbdisawgzvhooq], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNoahbdisawgzvhooqBulkJson fetches data from the 국회 보유 자산(건물) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNoahbdisawgzvhooqBulkJson(
-    ctx context.Context,
-) (Response[Noahbdisawgzvhooq], error) {
+func (b *NoahbdisawgzvhooqBuilder) FetchBulkJson(ctx context.Context) (Response[Noahbdisawgzvhooq], error) {
     return fetchBulkJson[Noahbdisawgzvhooq](
         ctx,
-        c,
+        b.client,
         OCLLF20008904J19487InfId,
         "1",
-        NoahbdisawgzvhooqParams{},
+        *b.params,
     )
+}
+
+// NewNoahbdisawgzvhooqBuilder creates a new NoahbdisawgzvhooqBuilder
+func (c *Client) NewNoahbdisawgzvhooqBuilder() *NoahbdisawgzvhooqBuilder {
+    return &NoahbdisawgzvhooqBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NoahbdisawgzvhooqParams, Noahbdisawgzvhooq]{
+            client: c,
+            params: &NoahbdisawgzvhooqParams{},
+            apiResKey: "noahbdisawgzvhooq",
+        },
+    }
 }

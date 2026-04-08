@@ -35,6 +35,21 @@ type VCONFFDCONFLISTParams struct {
     CmitCd string `query:"CMIT_CD" db:"cmit_cd"`
 }
 
+func (p *VCONFFDCONFLISTParams) Next()               { p.Index += 1 }
+func (p *VCONFFDCONFLISTParams) PageIndex(index int) { p.Index = index }
+func (p *VCONFFDCONFLISTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes VCONFFDCONFLISTParams as URL query parameters.
+func (p *VCONFFDCONFLISTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+    if p.CmitCd != "" {
+        params.Add("CMIT_CD", p.CmitCd)
+    }
+}
+
 // VCONFFDCONFLIST is a result struct for 외빈연설 포함 회의록.
 // API : 외빈연설 포함 회의록 정보를 제공합니다.
 type VCONFFDCONFLIST struct {
@@ -58,46 +73,111 @@ type VCONFFDCONFLIST struct {
     DownUrl string `json:"DOWN_URL" db:"down_url"`
 }
 
-// Encode encodes VCONFFDCONFLISTParams as URL query parameters.
-func (p *VCONFFDCONFLISTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
-    if p.CmitCd != "" {
-        params.Add("CMIT_CD", p.CmitCd)
-    }
+// GetConfId returns the "회의ID" value.
+func (r *VCONFFDCONFLIST) GetConfId() string {
+    return r.ConfId
 }
 
-// FetchVCONFFDCONFLIST calls the 외빈연설 포함 회의록 API.
-func (c *KAssembly) FetchVCONFFDCONFLIST(
-    ctx context.Context,
-    params *VCONFFDCONFLISTParams,
-) (Response[VCONFFDCONFLIST], error) {
-    return fetchApi[VCONFFDCONFLIST](ctx, c, "VCONFFDCONFLIST", params)
+// GetEraco returns the "대수" value.
+func (r *VCONFFDCONFLIST) GetEraco() string {
+    return r.Eraco
 }
 
-// IsValid checks the validity of VCONFFDCONFLISTParams.
-func (p *VCONFFDCONFLISTParams) IsValid() bool {
-    if p.Eraco == "" {
-        return false
-    }
-    return true
+// GetSess returns the "회기" value.
+func (r *VCONFFDCONFLIST) GetSess() string {
+    return r.Sess
 }
 
-// FetchVCONFFDCONFLISTBulkJson fetches data from the 외빈연설 포함 회의록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDgr returns the "차수" value.
+func (r *VCONFFDCONFLIST) GetDgr() string {
+    return r.Dgr
+}
+
+// GetConfDt returns the "회의일자" value.
+func (r *VCONFFDCONFLIST) GetConfDt() string {
+    return r.ConfDt
+}
+
+// GetConfKnd returns the "회의종류" value.
+func (r *VCONFFDCONFLIST) GetConfKnd() string {
+    return r.ConfKnd
+}
+
+// GetCmitCd returns the "위원회코드" value.
+func (r *VCONFFDCONFLIST) GetCmitCd() string {
+    return r.CmitCd
+}
+
+// GetCmitNm returns the "위원회명" value.
+func (r *VCONFFDCONFLIST) GetCmitNm() string {
+    return r.CmitNm
+}
+
+// GetDownUrl returns the "다운로드 URL" value.
+func (r *VCONFFDCONFLIST) GetDownUrl() string {
+    return r.DownUrl
+}
+
+// VCONFFDCONFLISTBuilder is a builder for 외빈연설 포함 회의록.
+type VCONFFDCONFLISTBuilder struct {
+    BaseAPIRequester[*VCONFFDCONFLISTParams, VCONFFDCONFLIST]
+}
+
+// Next increments the page index.
+func (b *VCONFFDCONFLISTBuilder) Next() *VCONFFDCONFLISTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *VCONFFDCONFLISTBuilder) PageIndex(index int) *VCONFFDCONFLISTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *VCONFFDCONFLISTBuilder) PageSize(size int) *VCONFFDCONFLISTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *VCONFFDCONFLISTBuilder) Eraco(value string) *VCONFFDCONFLISTBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// CmitCd sets the 위원회코드 parameter.
+func (b *VCONFFDCONFLISTBuilder) CmitCd(value string) *VCONFFDCONFLISTBuilder {
+    b.params.CmitCd = value
+    return b
+}
+
+// Fetch calls the 외빈연설 포함 회의록 API.
+func (b *VCONFFDCONFLISTBuilder) Fetch(ctx context.Context) (Response[VCONFFDCONFLIST], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchVCONFFDCONFLISTBulkJson fetches data from the 외빈연설 포함 회의록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchVCONFFDCONFLISTBulkJson(
-    ctx context.Context,
-) (Response[VCONFFDCONFLIST], error) {
+func (b *VCONFFDCONFLISTBuilder) FetchBulkJson(ctx context.Context) (Response[VCONFFDCONFLIST], error) {
     return fetchBulkJson[VCONFFDCONFLIST](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11514InfId,
         "1",
-        VCONFFDCONFLISTParams{},
+        *b.params,
     )
+}
+
+// NewVCONFFDCONFLISTBuilder creates a new VCONFFDCONFLISTBuilder
+func (c *Client) NewVCONFFDCONFLISTBuilder() *VCONFFDCONFLISTBuilder {
+    return &VCONFFDCONFLISTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*VCONFFDCONFLISTParams, VCONFFDCONFLIST]{
+            client: c,
+            params: &VCONFFDCONFLISTParams{},
+            apiResKey: "VCONFFDCONFLIST",
+        },
+    }
 }

@@ -31,6 +31,15 @@ type TBPRESSCONFParams struct {
     CommonParams
 }
 
+func (p *TBPRESSCONFParams) Next()               { p.Index += 1 }
+func (p *TBPRESSCONFParams) PageIndex(index int) { p.Index = index }
+func (p *TBPRESSCONFParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes TBPRESSCONFParams as URL query parameters.
+func (p *TBPRESSCONFParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+}
+
 // TBPRESSCONF is a result struct for 국회 기자회견장 사용현황.
 // API : 국회 기자회견장 월별 사용 현황을 공개합니다.
 type TBPRESSCONF struct {
@@ -44,37 +53,74 @@ type TBPRESSCONF struct {
     Cont string `json:"CONT" db:"cont"`
 }
 
-// Encode encodes TBPRESSCONFParams as URL query parameters.
-func (p *TBPRESSCONFParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
+// GetUseStartDt returns the "일시" value.
+func (r *TBPRESSCONF) GetUseStartDt() string {
+    return r.UseStartDt
 }
 
-// FetchTBPRESSCONF calls the 국회 기자회견장 사용현황 API.
-func (c *KAssembly) FetchTBPRESSCONF(
-    ctx context.Context,
-    params *TBPRESSCONFParams,
-) (Response[TBPRESSCONF], error) {
-    return fetchApi[TBPRESSCONF](ctx, c, "TBPRESSCONF", params)
+// GetUserNm returns the "사용권자" value.
+func (r *TBPRESSCONF) GetUserNm() string {
+    return r.UserNm
 }
 
-// IsValid checks the validity of TBPRESSCONFParams.
-func (p *TBPRESSCONFParams) IsValid() bool {
-    return true
+// GetPolyNm returns the "당명" value.
+func (r *TBPRESSCONF) GetPolyNm() string {
+    return r.PolyNm
 }
 
-// FetchTBPRESSCONFBulkJson fetches data from the 국회 기자회견장 사용현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetCont returns the "내용" value.
+func (r *TBPRESSCONF) GetCont() string {
+    return r.Cont
+}
+
+// TBPRESSCONFBuilder is a builder for 국회 기자회견장 사용현황.
+type TBPRESSCONFBuilder struct {
+    BaseAPIRequester[*TBPRESSCONFParams, TBPRESSCONF]
+}
+
+// Next increments the page index.
+func (b *TBPRESSCONFBuilder) Next() *TBPRESSCONFBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *TBPRESSCONFBuilder) PageIndex(index int) *TBPRESSCONFBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *TBPRESSCONFBuilder) PageSize(size int) *TBPRESSCONFBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Fetch calls the 국회 기자회견장 사용현황 API.
+func (b *TBPRESSCONFBuilder) Fetch(ctx context.Context) (Response[TBPRESSCONF], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchTBPRESSCONFBulkJson fetches data from the 국회 기자회견장 사용현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchTBPRESSCONFBulkJson(
-    ctx context.Context,
-) (Response[TBPRESSCONF], error) {
+func (b *TBPRESSCONFBuilder) FetchBulkJson(ctx context.Context) (Response[TBPRESSCONF], error) {
     return fetchBulkJson[TBPRESSCONF](
         ctx,
-        c,
+        b.client,
         OI75DS001208ZW14781InfId,
         "1",
-        TBPRESSCONFParams{},
+        *b.params,
     )
+}
+
+// NewTBPRESSCONFBuilder creates a new TBPRESSCONFBuilder
+func (c *Client) NewTBPRESSCONFBuilder() *TBPRESSCONFBuilder {
+    return &TBPRESSCONFBuilder{
+        BaseAPIRequester: BaseAPIRequester[*TBPRESSCONFParams, TBPRESSCONF]{
+            client: c,
+            params: &TBPRESSCONFParams{},
+            apiResKey: "TBPRESSCONF",
+        },
+    }
 }

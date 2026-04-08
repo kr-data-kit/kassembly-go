@@ -35,6 +35,21 @@ type NepfnxudavtvchtluParams struct {
     UrlLink string `query:"URL_LINK" db:"url_link"`
 }
 
+func (p *NepfnxudavtvchtluParams) Next()               { p.Index += 1 }
+func (p *NepfnxudavtvchtluParams) PageIndex(index int) { p.Index = index }
+func (p *NepfnxudavtvchtluParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NepfnxudavtvchtluParams as URL query parameters.
+func (p *NepfnxudavtvchtluParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.VTitle != "" {
+        params.Add("V_TITLE", p.VTitle)
+    }
+    if p.UrlLink != "" {
+        params.Add("URL_LINK", p.UrlLink)
+    }
+}
+
 // Nepfnxudavtvchtlu is a result struct for 국회뉴스ON_보좌진 이야기.
 // API : 바르고 공정한 국회소식인 국회뉴스ON의 "보좌진 이야기" 와 관련된 뉴스 정보를 제공합니다. 
 type Nepfnxudavtvchtlu struct {
@@ -50,43 +65,91 @@ type Nepfnxudavtvchtlu struct {
     VBody string `json:"V_BODY" db:"v_body"`
 }
 
-// Encode encodes NepfnxudavtvchtluParams as URL query parameters.
-func (p *NepfnxudavtvchtluParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.VTitle != "" {
-        params.Add("V_TITLE", p.VTitle)
-    }
-    if p.UrlLink != "" {
-        params.Add("URL_LINK", p.UrlLink)
-    }
+// GetVTitle returns the "제목" value.
+func (r *Nepfnxudavtvchtlu) GetVTitle() string {
+    return r.VTitle
 }
 
-// FetchNepfnxudavtvchtlu calls the 국회뉴스ON_보좌진 이야기 API.
-func (c *KAssembly) FetchNepfnxudavtvchtlu(
-    ctx context.Context,
-    params *NepfnxudavtvchtluParams,
-) (Response[Nepfnxudavtvchtlu], error) {
-    return fetchApi[Nepfnxudavtvchtlu](ctx, c, "nepfnxudavtvchtlu", params)
+// GetUrlLink returns the "기사 URL" value.
+func (r *Nepfnxudavtvchtlu) GetUrlLink() string {
+    return r.UrlLink
 }
 
-// IsValid checks the validity of NepfnxudavtvchtluParams.
-func (p *NepfnxudavtvchtluParams) IsValid() bool {
-    return true
+// GetDateLastmodified returns the "최종수정일" value.
+func (r *Nepfnxudavtvchtlu) GetDateLastmodified() string {
+    return r.DateLastmodified
 }
 
-// FetchNepfnxudavtvchtluBulkJson fetches data from the 국회뉴스ON_보좌진 이야기 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDateReleased returns the "기사작성일" value.
+func (r *Nepfnxudavtvchtlu) GetDateReleased() string {
+    return r.DateReleased
+}
+
+// GetVBody returns the "기사내용" value.
+func (r *Nepfnxudavtvchtlu) GetVBody() string {
+    return r.VBody
+}
+
+// NepfnxudavtvchtluBuilder is a builder for 국회뉴스ON_보좌진 이야기.
+type NepfnxudavtvchtluBuilder struct {
+    BaseAPIRequester[*NepfnxudavtvchtluParams, Nepfnxudavtvchtlu]
+}
+
+// Next increments the page index.
+func (b *NepfnxudavtvchtluBuilder) Next() *NepfnxudavtvchtluBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NepfnxudavtvchtluBuilder) PageIndex(index int) *NepfnxudavtvchtluBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NepfnxudavtvchtluBuilder) PageSize(size int) *NepfnxudavtvchtluBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// VTitle sets the 제목 parameter.
+func (b *NepfnxudavtvchtluBuilder) VTitle(value string) *NepfnxudavtvchtluBuilder {
+    b.params.VTitle = value
+    return b
+}
+
+// UrlLink sets the 기사 URL parameter.
+func (b *NepfnxudavtvchtluBuilder) UrlLink(value string) *NepfnxudavtvchtluBuilder {
+    b.params.UrlLink = value
+    return b
+}
+
+// Fetch calls the 국회뉴스ON_보좌진 이야기 API.
+func (b *NepfnxudavtvchtluBuilder) Fetch(ctx context.Context) (Response[Nepfnxudavtvchtlu], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNepfnxudavtvchtluBulkJson fetches data from the 국회뉴스ON_보좌진 이야기 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNepfnxudavtvchtluBulkJson(
-    ctx context.Context,
-) (Response[Nepfnxudavtvchtlu], error) {
+func (b *NepfnxudavtvchtluBuilder) FetchBulkJson(ctx context.Context) (Response[Nepfnxudavtvchtlu], error) {
     return fetchBulkJson[Nepfnxudavtvchtlu](
         ctx,
-        c,
+        b.client,
         O9KCDC000980U619570InfId,
         "1",
-        NepfnxudavtvchtluParams{},
+        *b.params,
     )
+}
+
+// NewNepfnxudavtvchtluBuilder creates a new NepfnxudavtvchtluBuilder
+func (c *Client) NewNepfnxudavtvchtluBuilder() *NepfnxudavtvchtluBuilder {
+    return &NepfnxudavtvchtluBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NepfnxudavtvchtluParams, Nepfnxudavtvchtlu]{
+            client: c,
+            params: &NepfnxudavtvchtluParams{},
+            apiResKey: "nepfnxudavtvchtlu",
+        },
+    }
 }

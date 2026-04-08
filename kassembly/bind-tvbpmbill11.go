@@ -63,6 +63,48 @@ type TVBPMBILL11Params struct {
     BillIdRef string `query:"BILL_ID_REF" db:"bill_id_ref"`
 }
 
+func (p *TVBPMBILL11Params) Next()               { p.Index += 1 }
+func (p *TVBPMBILL11Params) PageIndex(index int) { p.Index = index }
+func (p *TVBPMBILL11Params) PageSize(size int)   { p.Size = size }
+
+// Encode encodes TVBPMBILL11Params as URL query parameters.
+func (p *TVBPMBILL11Params) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+    if p.BillNo != "" {
+        params.Add("BILL_NO", p.BillNo)
+    }
+    if p.Age != "" {
+        params.Add("AGE", p.Age)
+    }
+    if p.BillName != "" {
+        params.Add("BILL_NAME", p.BillName)
+    }
+    if p.Proposer != "" {
+        params.Add("PROPOSER", p.Proposer)
+    }
+    if p.ProposerKind != "" {
+        params.Add("PROPOSER_KIND", p.ProposerKind)
+    }
+    if p.CurrCommitteeId != "" {
+        params.Add("CURR_COMMITTEE_ID", p.CurrCommitteeId)
+    }
+    if p.CurrCommittee != "" {
+        params.Add("CURR_COMMITTEE", p.CurrCommittee)
+    }
+    if p.ProcDt != "" {
+        params.Add("PROC_DT", p.ProcDt)
+    }
+    if p.ProcResultCd != "" {
+        params.Add("PROC_RESULT_CD", p.ProcResultCd)
+    }
+    if p.BillIdRef != "" {
+        params.Add("BILL_ID_REF", p.BillIdRef)
+    }
+}
+
 // TVBPMBILL11 is a result struct for 법률안 심사 및 처리(의안검색).
 // API : 법률안 심사 및 처리 결과를 제공합니다.
 type TVBPMBILL11 struct {
@@ -116,73 +158,240 @@ type TVBPMBILL11 struct {
     PassGubun string `json:"PASS_GUBUN" db:"pass_gubun"`
 }
 
-// Encode encodes TVBPMBILL11Params as URL query parameters.
-func (p *TVBPMBILL11Params) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
-    if p.BillNo != "" {
-        params.Add("BILL_NO", p.BillNo)
-    }
-    if p.Age != "" {
-        params.Add("AGE", p.Age)
-    }
-    if p.BillName != "" {
-        params.Add("BILL_NAME", p.BillName)
-    }
-    if p.Proposer != "" {
-        params.Add("PROPOSER", p.Proposer)
-    }
-    if p.ProposerKind != "" {
-        params.Add("PROPOSER_KIND", p.ProposerKind)
-    }
-    if p.CurrCommitteeId != "" {
-        params.Add("CURR_COMMITTEE_ID", p.CurrCommitteeId)
-    }
-    if p.CurrCommittee != "" {
-        params.Add("CURR_COMMITTEE", p.CurrCommittee)
-    }
-    if p.ProcDt != "" {
-        params.Add("PROC_DT", p.ProcDt)
-    }
-    if p.ProcResultCd != "" {
-        params.Add("PROC_RESULT_CD", p.ProcResultCd)
-    }
-    if p.BillIdRef != "" {
-        params.Add("BILL_ID_REF", p.BillIdRef)
-    }
+// GetBillId returns the "의안ID" value.
+func (r *TVBPMBILL11) GetBillId() string {
+    return r.BillId
 }
 
-// FetchTVBPMBILL11 calls the 법률안 심사 및 처리(의안검색) API.
-func (c *KAssembly) FetchTVBPMBILL11(
-    ctx context.Context,
-    params *TVBPMBILL11Params,
-) (Response[TVBPMBILL11], error) {
-    return fetchApi[TVBPMBILL11](ctx, c, "TVBPMBILL11", params)
+// GetBillNo returns the "의안번호" value.
+func (r *TVBPMBILL11) GetBillNo() string {
+    return r.BillNo
 }
 
-// IsValid checks the validity of TVBPMBILL11Params.
-func (p *TVBPMBILL11Params) IsValid() bool {
-    if p.Age == "" {
-        return false
-    }
-    return true
+// GetAge returns the "대" value.
+func (r *TVBPMBILL11) GetAge() string {
+    return r.Age
 }
 
-// FetchTVBPMBILL11BulkJson fetches data from the 법률안 심사 및 처리(의안검색) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBillName returns the "의안명(한글)" value.
+func (r *TVBPMBILL11) GetBillName() string {
+    return r.BillName
+}
+
+// GetProposer returns the "제안자" value.
+func (r *TVBPMBILL11) GetProposer() string {
+    return r.Proposer
+}
+
+// GetProposerKind returns the "제안자구분" value.
+func (r *TVBPMBILL11) GetProposerKind() string {
+    return r.ProposerKind
+}
+
+// GetProposeDt returns the "제안일" value.
+func (r *TVBPMBILL11) GetProposeDt() string {
+    return r.ProposeDt
+}
+
+// GetCurrCommitteeId returns the "소관위코드" value.
+func (r *TVBPMBILL11) GetCurrCommitteeId() string {
+    return r.CurrCommitteeId
+}
+
+// GetCurrCommittee returns the "소관위" value.
+func (r *TVBPMBILL11) GetCurrCommittee() string {
+    return r.CurrCommittee
+}
+
+// GetCommitteeDt returns the "소관위회부일" value.
+func (r *TVBPMBILL11) GetCommitteeDt() string {
+    return r.CommitteeDt
+}
+
+// GetCommitteeProcDt returns the "위원회심사_처리일" value.
+func (r *TVBPMBILL11) GetCommitteeProcDt() string {
+    return r.CommitteeProcDt
+}
+
+// GetLinkUrl returns the "의안상세정보_URL" value.
+func (r *TVBPMBILL11) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// GetRstProposer returns the "대표발의자" value.
+func (r *TVBPMBILL11) GetRstProposer() string {
+    return r.RstProposer
+}
+
+// GetLawProcResultCd returns the "법사위처리결과" value.
+func (r *TVBPMBILL11) GetLawProcResultCd() string {
+    return r.LawProcResultCd
+}
+
+// GetLawProcDt returns the "법사위처리일" value.
+func (r *TVBPMBILL11) GetLawProcDt() string {
+    return r.LawProcDt
+}
+
+// GetLawPresentDt returns the "법사위상정일" value.
+func (r *TVBPMBILL11) GetLawPresentDt() string {
+    return r.LawPresentDt
+}
+
+// GetLawSubmitDt returns the "법사위회부일" value.
+func (r *TVBPMBILL11) GetLawSubmitDt() string {
+    return r.LawSubmitDt
+}
+
+// GetCmtProcResultCd returns the "소관위처리결과" value.
+func (r *TVBPMBILL11) GetCmtProcResultCd() string {
+    return r.CmtProcResultCd
+}
+
+// GetCmtProcDt returns the "소관위처리일" value.
+func (r *TVBPMBILL11) GetCmtProcDt() string {
+    return r.CmtProcDt
+}
+
+// GetCmtPresentDt returns the "소관위상정일" value.
+func (r *TVBPMBILL11) GetCmtPresentDt() string {
+    return r.CmtPresentDt
+}
+
+// GetProcDt returns the "의결일" value.
+func (r *TVBPMBILL11) GetProcDt() string {
+    return r.ProcDt
+}
+
+// GetRstMonaCd returns the "대표발의자코드" value.
+func (r *TVBPMBILL11) GetRstMonaCd() string {
+    return r.RstMonaCd
+}
+
+// GetProcResultCd returns the "본회의심의결과" value.
+func (r *TVBPMBILL11) GetProcResultCd() string {
+    return r.ProcResultCd
+}
+
+// GetPassGubun returns the "의안구분" value.
+func (r *TVBPMBILL11) GetPassGubun() string {
+    return r.PassGubun
+}
+
+// TVBPMBILL11Builder is a builder for 법률안 심사 및 처리(의안검색).
+type TVBPMBILL11Builder struct {
+    BaseAPIRequester[*TVBPMBILL11Params, TVBPMBILL11]
+}
+
+// Next increments the page index.
+func (b *TVBPMBILL11Builder) Next() *TVBPMBILL11Builder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *TVBPMBILL11Builder) PageIndex(index int) *TVBPMBILL11Builder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *TVBPMBILL11Builder) PageSize(size int) *TVBPMBILL11Builder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *TVBPMBILL11Builder) BillId(value string) *TVBPMBILL11Builder {
+    b.params.BillId = value
+    return b
+}
+
+// BillNo sets the 의안번호 parameter.
+func (b *TVBPMBILL11Builder) BillNo(value string) *TVBPMBILL11Builder {
+    b.params.BillNo = value
+    return b
+}
+
+// Age sets the 대 parameter.
+func (b *TVBPMBILL11Builder) Age(value string) *TVBPMBILL11Builder {
+    b.params.Age = value
+    return b
+}
+
+// BillName sets the 의안명(한글) parameter.
+func (b *TVBPMBILL11Builder) BillName(value string) *TVBPMBILL11Builder {
+    b.params.BillName = value
+    return b
+}
+
+// Proposer sets the 제안자 parameter.
+func (b *TVBPMBILL11Builder) Proposer(value string) *TVBPMBILL11Builder {
+    b.params.Proposer = value
+    return b
+}
+
+// ProposerKind sets the 제안자구분 parameter.
+func (b *TVBPMBILL11Builder) ProposerKind(value string) *TVBPMBILL11Builder {
+    b.params.ProposerKind = value
+    return b
+}
+
+// CurrCommitteeId sets the 소관위코드 parameter.
+func (b *TVBPMBILL11Builder) CurrCommitteeId(value string) *TVBPMBILL11Builder {
+    b.params.CurrCommitteeId = value
+    return b
+}
+
+// CurrCommittee sets the 소관위 parameter.
+func (b *TVBPMBILL11Builder) CurrCommittee(value string) *TVBPMBILL11Builder {
+    b.params.CurrCommittee = value
+    return b
+}
+
+// ProcDt sets the 의결일 parameter.
+func (b *TVBPMBILL11Builder) ProcDt(value string) *TVBPMBILL11Builder {
+    b.params.ProcDt = value
+    return b
+}
+
+// ProcResultCd sets the 본회의심의결과 parameter.
+func (b *TVBPMBILL11Builder) ProcResultCd(value string) *TVBPMBILL11Builder {
+    b.params.ProcResultCd = value
+    return b
+}
+
+// BillIdRef sets the 참조의안코드 parameter.
+func (b *TVBPMBILL11Builder) BillIdRef(value string) *TVBPMBILL11Builder {
+    b.params.BillIdRef = value
+    return b
+}
+
+// Fetch calls the 법률안 심사 및 처리(의안검색) API.
+func (b *TVBPMBILL11Builder) Fetch(ctx context.Context) (Response[TVBPMBILL11], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchTVBPMBILL11BulkJson fetches data from the 법률안 심사 및 처리(의안검색) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchTVBPMBILL11BulkJson(
-    ctx context.Context,
-) (Response[TVBPMBILL11], error) {
+func (b *TVBPMBILL11Builder) FetchBulkJson(ctx context.Context) (Response[TVBPMBILL11], error) {
     return fetchBulkJson[TVBPMBILL11](
         ctx,
-        c,
+        b.client,
         O4K6HM0012064I15889InfId,
         "1",
-        TVBPMBILL11Params{},
+        *b.params,
     )
+}
+
+// NewTVBPMBILL11Builder creates a new TVBPMBILL11Builder
+func (c *Client) NewTVBPMBILL11Builder() *TVBPMBILL11Builder {
+    return &TVBPMBILL11Builder{
+        BaseAPIRequester: BaseAPIRequester[*TVBPMBILL11Params, TVBPMBILL11]{
+            client: c,
+            params: &TVBPMBILL11Params{},
+            apiResKey: "TVBPMBILL11",
+        },
+    }
 }

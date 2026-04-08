@@ -31,6 +31,15 @@ type NzdoatdlaxeaqolvxParams struct {
     CommonParams
 }
 
+func (p *NzdoatdlaxeaqolvxParams) Next()               { p.Index += 1 }
+func (p *NzdoatdlaxeaqolvxParams) PageIndex(index int) { p.Index = index }
+func (p *NzdoatdlaxeaqolvxParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NzdoatdlaxeaqolvxParams as URL query parameters.
+func (p *NzdoatdlaxeaqolvxParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+}
+
 // Nzdoatdlaxeaqolvx is a result struct for 국회예산정책처 정보목록.
 // API : 국회예산정책처에서 제공하는  정보목록 정보를 제공합니다. 
 type Nzdoatdlaxeaqolvx struct {
@@ -48,37 +57,84 @@ type Nzdoatdlaxeaqolvx struct {
     FileId string `json:"FILE_ID" db:"file_id"`
 }
 
-// Encode encodes NzdoatdlaxeaqolvxParams as URL query parameters.
-func (p *NzdoatdlaxeaqolvxParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
+// GetPrdcYmNm returns the "생산년월" value.
+func (r *Nzdoatdlaxeaqolvx) GetPrdcYmNm() string {
+    return r.PrdcYmNm
 }
 
-// FetchNzdoatdlaxeaqolvx calls the 국회예산정책처 정보목록 API.
-func (c *KAssembly) FetchNzdoatdlaxeaqolvx(
-    ctx context.Context,
-    params *NzdoatdlaxeaqolvxParams,
-) (Response[Nzdoatdlaxeaqolvx], error) {
-    return fetchApi[Nzdoatdlaxeaqolvx](ctx, c, "nzdoatdlaxeaqolvx", params)
+// GetOpbFlNm returns the "공개파일명" value.
+func (r *Nzdoatdlaxeaqolvx) GetOpbFlNm() string {
+    return r.OpbFlNm
 }
 
-// IsValid checks the validity of NzdoatdlaxeaqolvxParams.
-func (p *NzdoatdlaxeaqolvxParams) IsValid() bool {
-    return true
+// GetInstCd returns the "기관코드" value.
+func (r *Nzdoatdlaxeaqolvx) GetInstCd() string {
+    return r.InstCd
 }
 
-// FetchNzdoatdlaxeaqolvxBulkJson fetches data from the 국회예산정책처 정보목록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetInstNm returns the "기관명" value.
+func (r *Nzdoatdlaxeaqolvx) GetInstNm() string {
+    return r.InstNm
+}
+
+// GetOpbFlPh returns the "공개파일경로" value.
+func (r *Nzdoatdlaxeaqolvx) GetOpbFlPh() string {
+    return r.OpbFlPh
+}
+
+// GetFileId returns the "첨부파일ID" value.
+func (r *Nzdoatdlaxeaqolvx) GetFileId() string {
+    return r.FileId
+}
+
+// NzdoatdlaxeaqolvxBuilder is a builder for 국회예산정책처 정보목록.
+type NzdoatdlaxeaqolvxBuilder struct {
+    BaseAPIRequester[*NzdoatdlaxeaqolvxParams, Nzdoatdlaxeaqolvx]
+}
+
+// Next increments the page index.
+func (b *NzdoatdlaxeaqolvxBuilder) Next() *NzdoatdlaxeaqolvxBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NzdoatdlaxeaqolvxBuilder) PageIndex(index int) *NzdoatdlaxeaqolvxBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NzdoatdlaxeaqolvxBuilder) PageSize(size int) *NzdoatdlaxeaqolvxBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Fetch calls the 국회예산정책처 정보목록 API.
+func (b *NzdoatdlaxeaqolvxBuilder) Fetch(ctx context.Context) (Response[Nzdoatdlaxeaqolvx], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNzdoatdlaxeaqolvxBulkJson fetches data from the 국회예산정책처 정보목록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNzdoatdlaxeaqolvxBulkJson(
-    ctx context.Context,
-) (Response[Nzdoatdlaxeaqolvx], error) {
+func (b *NzdoatdlaxeaqolvxBuilder) FetchBulkJson(ctx context.Context) (Response[Nzdoatdlaxeaqolvx], error) {
     return fetchBulkJson[Nzdoatdlaxeaqolvx](
         ctx,
-        c,
+        b.client,
         OH473Z0011245H13792InfId,
         "1",
-        NzdoatdlaxeaqolvxParams{},
+        *b.params,
     )
+}
+
+// NewNzdoatdlaxeaqolvxBuilder creates a new NzdoatdlaxeaqolvxBuilder
+func (c *Client) NewNzdoatdlaxeaqolvxBuilder() *NzdoatdlaxeaqolvxBuilder {
+    return &NzdoatdlaxeaqolvxBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NzdoatdlaxeaqolvxParams, Nzdoatdlaxeaqolvx]{
+            client: c,
+            params: &NzdoatdlaxeaqolvxParams{},
+            apiResKey: "nzdoatdlaxeaqolvx",
+        },
+    }
 }

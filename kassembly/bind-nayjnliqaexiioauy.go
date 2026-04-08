@@ -49,6 +49,33 @@ type NayjnliqaexiioauyParams struct {
     CommitteeResult string `query:"COMMITTEE_RESULT" db:"committee_result"`
 }
 
+func (p *NayjnliqaexiioauyParams) Next()               { p.Index += 1 }
+func (p *NayjnliqaexiioauyParams) PageIndex(index int) { p.Index = index }
+func (p *NayjnliqaexiioauyParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NayjnliqaexiioauyParams as URL query parameters.
+func (p *NayjnliqaexiioauyParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+    if p.BillNo != "" {
+        params.Add("BILL_NO", p.BillNo)
+    }
+    if p.BillName != "" {
+        params.Add("BILL_NAME", p.BillName)
+    }
+    if p.CurrCommitteeId != "" {
+        params.Add("CURR_COMMITTEE_ID", p.CurrCommitteeId)
+    }
+    if p.CurrCommittee != "" {
+        params.Add("CURR_COMMITTEE", p.CurrCommittee)
+    }
+    if p.CommitteeResult != "" {
+        params.Add("COMMITTEE_RESULT", p.CommitteeResult)
+    }
+}
+
 // Nayjnliqaexiioauy is a result struct for 법률안 심사 및 처리(본회의부의안건).
 // API : 법률안 심사 및 처리 결과 중 본회의부의안건 정보를 제공합니다. 
 type Nayjnliqaexiioauy struct {
@@ -86,55 +113,170 @@ type Nayjnliqaexiioauy struct {
     CommitteeDt string `json:"COMMITTEE_DT" db:"committee_dt"`
 }
 
-// Encode encodes NayjnliqaexiioauyParams as URL query parameters.
-func (p *NayjnliqaexiioauyParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
-    if p.BillNo != "" {
-        params.Add("BILL_NO", p.BillNo)
-    }
-    if p.BillName != "" {
-        params.Add("BILL_NAME", p.BillName)
-    }
-    if p.CurrCommitteeId != "" {
-        params.Add("CURR_COMMITTEE_ID", p.CurrCommitteeId)
-    }
-    if p.CurrCommittee != "" {
-        params.Add("CURR_COMMITTEE", p.CurrCommittee)
-    }
-    if p.CommitteeResult != "" {
-        params.Add("COMMITTEE_RESULT", p.CommitteeResult)
-    }
+// GetBillId returns the "의안ID" value.
+func (r *Nayjnliqaexiioauy) GetBillId() string {
+    return r.BillId
 }
 
-// FetchNayjnliqaexiioauy calls the 법률안 심사 및 처리(본회의부의안건) API.
-func (c *KAssembly) FetchNayjnliqaexiioauy(
-    ctx context.Context,
-    params *NayjnliqaexiioauyParams,
-) (Response[Nayjnliqaexiioauy], error) {
-    return fetchApi[Nayjnliqaexiioauy](ctx, c, "nayjnliqaexiioauy", params)
+// GetBillNo returns the "의안번호" value.
+func (r *Nayjnliqaexiioauy) GetBillNo() string {
+    return r.BillNo
 }
 
-// IsValid checks the validity of NayjnliqaexiioauyParams.
-func (p *NayjnliqaexiioauyParams) IsValid() bool {
-    return true
+// GetAge returns the "대수" value.
+func (r *Nayjnliqaexiioauy) GetAge() string {
+    return r.Age
 }
 
-// FetchNayjnliqaexiioauyBulkJson fetches data from the 법률안 심사 및 처리(본회의부의안건) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBillName returns the "의안명" value.
+func (r *Nayjnliqaexiioauy) GetBillName() string {
+    return r.BillName
+}
+
+// GetCurrCommitteeId returns the "소관위코드" value.
+func (r *Nayjnliqaexiioauy) GetCurrCommitteeId() string {
+    return r.CurrCommitteeId
+}
+
+// GetCurrCommittee returns the "소관위" value.
+func (r *Nayjnliqaexiioauy) GetCurrCommittee() string {
+    return r.CurrCommittee
+}
+
+// GetProcDt returns the "의결일" value.
+func (r *Nayjnliqaexiioauy) GetProcDt() string {
+    return r.ProcDt
+}
+
+// GetCommitteeResult returns the "소관위처리결과" value.
+func (r *Nayjnliqaexiioauy) GetCommitteeResult() string {
+    return r.CommitteeResult
+}
+
+// GetLinkUrl returns the "상세정보_URL" value.
+func (r *Nayjnliqaexiioauy) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// GetCommitteeProcDt returns the "소관위처리일" value.
+func (r *Nayjnliqaexiioauy) GetCommitteeProcDt() string {
+    return r.CommitteeProcDt
+}
+
+// GetCmtPresentDt returns the "소관위상정일" value.
+func (r *Nayjnliqaexiioauy) GetCmtPresentDt() string {
+    return r.CmtPresentDt
+}
+
+// GetLawSubmitDt returns the "법사위회부일" value.
+func (r *Nayjnliqaexiioauy) GetLawSubmitDt() string {
+    return r.LawSubmitDt
+}
+
+// GetLawPresentDt returns the "법사위상정일" value.
+func (r *Nayjnliqaexiioauy) GetLawPresentDt() string {
+    return r.LawPresentDt
+}
+
+// GetLawProcDt returns the "법사위처리일" value.
+func (r *Nayjnliqaexiioauy) GetLawProcDt() string {
+    return r.LawProcDt
+}
+
+// GetLawProcResultCd returns the "법사위처리결과" value.
+func (r *Nayjnliqaexiioauy) GetLawProcResultCd() string {
+    return r.LawProcResultCd
+}
+
+// GetCommitteeDt returns the "소관위회부일" value.
+func (r *Nayjnliqaexiioauy) GetCommitteeDt() string {
+    return r.CommitteeDt
+}
+
+// NayjnliqaexiioauyBuilder is a builder for 법률안 심사 및 처리(본회의부의안건).
+type NayjnliqaexiioauyBuilder struct {
+    BaseAPIRequester[*NayjnliqaexiioauyParams, Nayjnliqaexiioauy]
+}
+
+// Next increments the page index.
+func (b *NayjnliqaexiioauyBuilder) Next() *NayjnliqaexiioauyBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NayjnliqaexiioauyBuilder) PageIndex(index int) *NayjnliqaexiioauyBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NayjnliqaexiioauyBuilder) PageSize(size int) *NayjnliqaexiioauyBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *NayjnliqaexiioauyBuilder) BillId(value string) *NayjnliqaexiioauyBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// BillNo sets the 의안번호 parameter.
+func (b *NayjnliqaexiioauyBuilder) BillNo(value string) *NayjnliqaexiioauyBuilder {
+    b.params.BillNo = value
+    return b
+}
+
+// BillName sets the 의안명 parameter.
+func (b *NayjnliqaexiioauyBuilder) BillName(value string) *NayjnliqaexiioauyBuilder {
+    b.params.BillName = value
+    return b
+}
+
+// CurrCommitteeId sets the 소관위코드 parameter.
+func (b *NayjnliqaexiioauyBuilder) CurrCommitteeId(value string) *NayjnliqaexiioauyBuilder {
+    b.params.CurrCommitteeId = value
+    return b
+}
+
+// CurrCommittee sets the 소관위 parameter.
+func (b *NayjnliqaexiioauyBuilder) CurrCommittee(value string) *NayjnliqaexiioauyBuilder {
+    b.params.CurrCommittee = value
+    return b
+}
+
+// CommitteeResult sets the 소관위처리결과 parameter.
+func (b *NayjnliqaexiioauyBuilder) CommitteeResult(value string) *NayjnliqaexiioauyBuilder {
+    b.params.CommitteeResult = value
+    return b
+}
+
+// Fetch calls the 법률안 심사 및 처리(본회의부의안건) API.
+func (b *NayjnliqaexiioauyBuilder) Fetch(ctx context.Context) (Response[Nayjnliqaexiioauy], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNayjnliqaexiioauyBulkJson fetches data from the 법률안 심사 및 처리(본회의부의안건) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNayjnliqaexiioauyBulkJson(
-    ctx context.Context,
-) (Response[Nayjnliqaexiioauy], error) {
+func (b *NayjnliqaexiioauyBuilder) FetchBulkJson(ctx context.Context) (Response[Nayjnliqaexiioauy], error) {
     return fetchBulkJson[Nayjnliqaexiioauy](
         ctx,
-        c,
+        b.client,
         OBV24T000974AX17644InfId,
         "1",
-        NayjnliqaexiioauyParams{},
+        *b.params,
     )
+}
+
+// NewNayjnliqaexiioauyBuilder creates a new NayjnliqaexiioauyBuilder
+func (c *Client) NewNayjnliqaexiioauyBuilder() *NayjnliqaexiioauyBuilder {
+    return &NayjnliqaexiioauyBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NayjnliqaexiioauyParams, Nayjnliqaexiioauy]{
+            client: c,
+            params: &NayjnliqaexiioauyParams{},
+            apiResKey: "nayjnliqaexiioauy",
+        },
+    }
 }

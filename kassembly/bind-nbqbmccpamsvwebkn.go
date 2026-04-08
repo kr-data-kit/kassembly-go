@@ -42,26 +42,9 @@ type NbqbmccpamsvwebknParams struct {
     AttendanceName2 string `query:"ATTENDANCE_NAME2" db:"attendance_name2"`
 }
 
-// Nbqbmccpamsvwebkn is a result struct for 국회의원 정책 세미나 개최 현황.
-// API : 국회도서관에서 제공하는 국회의원 정책세미나 정보입니다.
-type Nbqbmccpamsvwebkn struct {
-    // Title : 제목
-    Title string `json:"TITLE" db:"title"`
-    // SeminarDivCode : 구분
-    SeminarDivCode string `json:"SEMINAR_DIV_CODE" db:"seminar_div_code"`
-    // HostDt : 개최일시
-    HostDt string `json:"HOST_DT" db:"host_dt"`
-    // HostPlaceName : 장소
-    HostPlaceName string `json:"HOST_PLACE_NAME" db:"host_place_name"`
-    // HostInsName : 주최
-    HostInsName string `json:"HOST_INS_NAME" db:"host_ins_name"`
-    // AttendanceName1 : 발제자
-    AttendanceName1 string `json:"ATTENDANCE_NAME1" db:"attendance_name1"`
-    // AttendanceName2 : 토론자
-    AttendanceName2 string `json:"ATTENDANCE_NAME2" db:"attendance_name2"`
-    // DetailViewUrl : 상세보기URL
-    DetailViewUrl string `json:"DETAIL_VIEW_URL" db:"detail_view_url"`
-}
+func (p *NbqbmccpamsvwebknParams) Next()               { p.Index += 1 }
+func (p *NbqbmccpamsvwebknParams) PageIndex(index int) { p.Index = index }
+func (p *NbqbmccpamsvwebknParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NbqbmccpamsvwebknParams as URL query parameters.
 func (p *NbqbmccpamsvwebknParams) Encode(params *url.Values) {
@@ -83,35 +66,145 @@ func (p *NbqbmccpamsvwebknParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNbqbmccpamsvwebkn calls the 국회의원 정책 세미나 개최 현황 API.
-func (c *KAssembly) FetchNbqbmccpamsvwebkn(
-    ctx context.Context,
-    params *NbqbmccpamsvwebknParams,
-) (Response[Nbqbmccpamsvwebkn], error) {
-    return fetchApi[Nbqbmccpamsvwebkn](ctx, c, "nbqbmccpamsvwebkn", params)
+// Nbqbmccpamsvwebkn is a result struct for 국회의원 정책 세미나 개최 현황.
+// API : 국회도서관에서 제공하는 국회의원 정책세미나 정보입니다.
+type Nbqbmccpamsvwebkn struct {
+    // Title : 제목
+    Title string `json:"TITLE" db:"title"`
+    // SeminarDivCode : 구분
+    SeminarDivCode string `json:"SEMINAR_DIV_CODE" db:"seminar_div_code"`
+    // HostDt : 개최일시
+    HostDt string `json:"HOST_DT" db:"host_dt"`
+    // HostPlaceName : 장소
+    HostPlaceName string `json:"HOST_PLACE_NAME" db:"host_place_name"`
+    // HostInsName : 주최
+    HostInsName string `json:"HOST_INS_NAME" db:"host_ins_name"`
+    // AttendanceName1 : 발제자
+    AttendanceName1 string `json:"ATTENDANCE_NAME1" db:"attendance_name1"`
+    // AttendanceName2 : 토론자
+    AttendanceName2 string `json:"ATTENDANCE_NAME2" db:"attendance_name2"`
+    // DetailViewUrl : 상세보기URL
+    DetailViewUrl string `json:"DETAIL_VIEW_URL" db:"detail_view_url"`
 }
 
-// IsValid checks the validity of NbqbmccpamsvwebknParams.
-func (p *NbqbmccpamsvwebknParams) IsValid() bool {
-    if p.HostDt == "" {
-        return false
-    }
-    return true
+// GetTitle returns the "제목" value.
+func (r *Nbqbmccpamsvwebkn) GetTitle() string {
+    return r.Title
 }
 
-// FetchNbqbmccpamsvwebknBulkJson fetches data from the 국회의원 정책 세미나 개최 현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetSeminarDivCode returns the "구분" value.
+func (r *Nbqbmccpamsvwebkn) GetSeminarDivCode() string {
+    return r.SeminarDivCode
+}
+
+// GetHostDt returns the "개최일시" value.
+func (r *Nbqbmccpamsvwebkn) GetHostDt() string {
+    return r.HostDt
+}
+
+// GetHostPlaceName returns the "장소" value.
+func (r *Nbqbmccpamsvwebkn) GetHostPlaceName() string {
+    return r.HostPlaceName
+}
+
+// GetHostInsName returns the "주최" value.
+func (r *Nbqbmccpamsvwebkn) GetHostInsName() string {
+    return r.HostInsName
+}
+
+// GetAttendanceName1 returns the "발제자" value.
+func (r *Nbqbmccpamsvwebkn) GetAttendanceName1() string {
+    return r.AttendanceName1
+}
+
+// GetAttendanceName2 returns the "토론자" value.
+func (r *Nbqbmccpamsvwebkn) GetAttendanceName2() string {
+    return r.AttendanceName2
+}
+
+// GetDetailViewUrl returns the "상세보기URL" value.
+func (r *Nbqbmccpamsvwebkn) GetDetailViewUrl() string {
+    return r.DetailViewUrl
+}
+
+// NbqbmccpamsvwebknBuilder is a builder for 국회의원 정책 세미나 개최 현황.
+type NbqbmccpamsvwebknBuilder struct {
+    BaseAPIRequester[*NbqbmccpamsvwebknParams, Nbqbmccpamsvwebkn]
+}
+
+// Next increments the page index.
+func (b *NbqbmccpamsvwebknBuilder) Next() *NbqbmccpamsvwebknBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NbqbmccpamsvwebknBuilder) PageIndex(index int) *NbqbmccpamsvwebknBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NbqbmccpamsvwebknBuilder) PageSize(size int) *NbqbmccpamsvwebknBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Title sets the 제목 parameter.
+func (b *NbqbmccpamsvwebknBuilder) Title(value string) *NbqbmccpamsvwebknBuilder {
+    b.params.Title = value
+    return b
+}
+
+// HostDt sets the 개최일시 parameter.
+func (b *NbqbmccpamsvwebknBuilder) HostDt(value string) *NbqbmccpamsvwebknBuilder {
+    b.params.HostDt = value
+    return b
+}
+
+// HostInsName sets the 주최 parameter.
+func (b *NbqbmccpamsvwebknBuilder) HostInsName(value string) *NbqbmccpamsvwebknBuilder {
+    b.params.HostInsName = value
+    return b
+}
+
+// AttendanceName1 sets the 발제자 parameter.
+func (b *NbqbmccpamsvwebknBuilder) AttendanceName1(value string) *NbqbmccpamsvwebknBuilder {
+    b.params.AttendanceName1 = value
+    return b
+}
+
+// AttendanceName2 sets the 토론자 parameter.
+func (b *NbqbmccpamsvwebknBuilder) AttendanceName2(value string) *NbqbmccpamsvwebknBuilder {
+    b.params.AttendanceName2 = value
+    return b
+}
+
+// Fetch calls the 국회의원 정책 세미나 개최 현황 API.
+func (b *NbqbmccpamsvwebknBuilder) Fetch(ctx context.Context) (Response[Nbqbmccpamsvwebkn], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNbqbmccpamsvwebknBulkJson fetches data from the 국회의원 정책 세미나 개최 현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNbqbmccpamsvwebknBulkJson(
-    ctx context.Context,
-) (Response[Nbqbmccpamsvwebkn], error) {
+func (b *NbqbmccpamsvwebknBuilder) FetchBulkJson(ctx context.Context) (Response[Nbqbmccpamsvwebkn], error) {
     return fetchBulkJson[Nbqbmccpamsvwebkn](
         ctx,
-        c,
+        b.client,
         OQ0A0T0011366V19103InfId,
         "1",
-        NbqbmccpamsvwebknParams{},
+        *b.params,
     )
+}
+
+// NewNbqbmccpamsvwebknBuilder creates a new NbqbmccpamsvwebknBuilder
+func (c *Client) NewNbqbmccpamsvwebknBuilder() *NbqbmccpamsvwebknBuilder {
+    return &NbqbmccpamsvwebknBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NbqbmccpamsvwebknParams, Nbqbmccpamsvwebkn]{
+            client: c,
+            params: &NbqbmccpamsvwebknParams{},
+            apiResKey: "nbqbmccpamsvwebkn",
+        },
+    }
 }

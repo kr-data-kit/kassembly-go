@@ -33,6 +33,18 @@ type NavxqzpzafxazsobgParams struct {
     VTitle string `query:"V_TITLE" db:"v_title"`
 }
 
+func (p *NavxqzpzafxazsobgParams) Next()               { p.Index += 1 }
+func (p *NavxqzpzafxazsobgParams) PageIndex(index int) { p.Index = index }
+func (p *NavxqzpzafxazsobgParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NavxqzpzafxazsobgParams as URL query parameters.
+func (p *NavxqzpzafxazsobgParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.VTitle != "" {
+        params.Add("V_TITLE", p.VTitle)
+    }
+}
+
 // Navxqzpzafxazsobg is a result struct for 국회뉴스ON_사무총장동향.
 // API : 바르고 공정한 국회소식인 국회뉴스ON의 "사무총장동향" 과 관련된 뉴스 정보를 제공합니다. 
 type Navxqzpzafxazsobg struct {
@@ -48,40 +60,85 @@ type Navxqzpzafxazsobg struct {
     VBody string `json:"V_BODY" db:"v_body"`
 }
 
-// Encode encodes NavxqzpzafxazsobgParams as URL query parameters.
-func (p *NavxqzpzafxazsobgParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.VTitle != "" {
-        params.Add("V_TITLE", p.VTitle)
-    }
+// GetVTitle returns the "제목" value.
+func (r *Navxqzpzafxazsobg) GetVTitle() string {
+    return r.VTitle
 }
 
-// FetchNavxqzpzafxazsobg calls the 국회뉴스ON_사무총장동향 API.
-func (c *KAssembly) FetchNavxqzpzafxazsobg(
-    ctx context.Context,
-    params *NavxqzpzafxazsobgParams,
-) (Response[Navxqzpzafxazsobg], error) {
-    return fetchApi[Navxqzpzafxazsobg](ctx, c, "navxqzpzafxazsobg", params)
+// GetUrlLink returns the "기사 URL" value.
+func (r *Navxqzpzafxazsobg) GetUrlLink() string {
+    return r.UrlLink
 }
 
-// IsValid checks the validity of NavxqzpzafxazsobgParams.
-func (p *NavxqzpzafxazsobgParams) IsValid() bool {
-    return true
+// GetDateLastmodified returns the "최종수정일" value.
+func (r *Navxqzpzafxazsobg) GetDateLastmodified() string {
+    return r.DateLastmodified
 }
 
-// FetchNavxqzpzafxazsobgBulkJson fetches data from the 국회뉴스ON_사무총장동향 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDateReleased returns the "기사작성일" value.
+func (r *Navxqzpzafxazsobg) GetDateReleased() string {
+    return r.DateReleased
+}
+
+// GetVBody returns the "기사내용" value.
+func (r *Navxqzpzafxazsobg) GetVBody() string {
+    return r.VBody
+}
+
+// NavxqzpzafxazsobgBuilder is a builder for 국회뉴스ON_사무총장동향.
+type NavxqzpzafxazsobgBuilder struct {
+    BaseAPIRequester[*NavxqzpzafxazsobgParams, Navxqzpzafxazsobg]
+}
+
+// Next increments the page index.
+func (b *NavxqzpzafxazsobgBuilder) Next() *NavxqzpzafxazsobgBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NavxqzpzafxazsobgBuilder) PageIndex(index int) *NavxqzpzafxazsobgBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NavxqzpzafxazsobgBuilder) PageSize(size int) *NavxqzpzafxazsobgBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// VTitle sets the 제목 parameter.
+func (b *NavxqzpzafxazsobgBuilder) VTitle(value string) *NavxqzpzafxazsobgBuilder {
+    b.params.VTitle = value
+    return b
+}
+
+// Fetch calls the 국회뉴스ON_사무총장동향 API.
+func (b *NavxqzpzafxazsobgBuilder) Fetch(ctx context.Context) (Response[Navxqzpzafxazsobg], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNavxqzpzafxazsobgBulkJson fetches data from the 국회뉴스ON_사무총장동향 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNavxqzpzafxazsobgBulkJson(
-    ctx context.Context,
-) (Response[Navxqzpzafxazsobg], error) {
+func (b *NavxqzpzafxazsobgBuilder) FetchBulkJson(ctx context.Context) (Response[Navxqzpzafxazsobg], error) {
     return fetchBulkJson[Navxqzpzafxazsobg](
         ctx,
-        c,
+        b.client,
         O3VXPE000987AB14703InfId,
         "1",
-        NavxqzpzafxazsobgParams{},
+        *b.params,
     )
+}
+
+// NewNavxqzpzafxazsobgBuilder creates a new NavxqzpzafxazsobgBuilder
+func (c *Client) NewNavxqzpzafxazsobgBuilder() *NavxqzpzafxazsobgBuilder {
+    return &NavxqzpzafxazsobgBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NavxqzpzafxazsobgParams, Navxqzpzafxazsobg]{
+            client: c,
+            params: &NavxqzpzafxazsobgParams{},
+            apiResKey: "navxqzpzafxazsobg",
+        },
+    }
 }

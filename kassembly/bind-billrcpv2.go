@@ -36,6 +36,21 @@ type BILLRCPV2Params struct {
     BillId string `query:"BILL_ID" db:"bill_id"`
 }
 
+func (p *BILLRCPV2Params) Next()               { p.Index += 1 }
+func (p *BILLRCPV2Params) PageIndex(index int) { p.Index = index }
+func (p *BILLRCPV2Params) PageSize(size int)   { p.Size = size }
+
+// Encode encodes BILLRCPV2Params as URL query parameters.
+func (p *BILLRCPV2Params) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+}
+
 // BILLRCPV2 is a result struct for 의안 접수목록.
 // API : 의안 접수목록 정보를 제공합니다.
 type BILLRCPV2 struct {
@@ -61,34 +76,131 @@ type BILLRCPV2 struct {
     BookHwpurl string `json:"BOOK_HWPURL" db:"book_hwpurl"`
     // CostHwpurl : 비용추계서 HWP파일 경로
     CostHwpurl string `json:"COST_HWPURL" db:"cost_hwpurl"`
-    // NotcostHwpurl : 비용추계서 미첨부 사유서 HWP파일 경로
-    NotcostHwpurl string `json:"NOTCOST_HWPURL" db:"notcost_hwpurl"`
+    // PpsrNm : 제안자명
+    PpsrNm string `json:"PPSR_NM" db:"ppsr_nm"`
+    // WthdDt : 철회일자
+    WthdDt string `json:"WTHD_DT" db:"wthd_dt"`
 }
 
-// Encode encodes BILLRCPV2Params as URL query parameters.
-func (p *BILLRCPV2Params) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
+// GetEraco returns the "대수" value.
+func (r *BILLRCPV2) GetEraco() string {
+    return r.Eraco
+}
+
+// GetBillId returns the "의안ID" value.
+func (r *BILLRCPV2) GetBillId() string {
+    return r.BillId
+}
+
+// GetBillNo returns the "의안번호" value.
+func (r *BILLRCPV2) GetBillNo() string {
+    return r.BillNo
+}
+
+// GetBillKind returns the "의안 종류" value.
+func (r *BILLRCPV2) GetBillKind() string {
+    return r.BillKind
+}
+
+// GetBillNm returns the "의안명" value.
+func (r *BILLRCPV2) GetBillNm() string {
+    return r.BillNm
+}
+
+// GetPpsrKind returns the "제안자 구분" value.
+func (r *BILLRCPV2) GetPpsrKind() string {
+    return r.PpsrKind
+}
+
+// GetPpslDt returns the "제안일" value.
+func (r *BILLRCPV2) GetPpslDt() string {
+    return r.PpslDt
+}
+
+// GetProcRslt returns the "처리결과" value.
+func (r *BILLRCPV2) GetProcRslt() string {
+    return r.ProcRslt
+}
+
+// GetLinkUrl returns the "링크URL" value.
+func (r *BILLRCPV2) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// GetBookHwpurl returns the "의안원문 HWP파일 경로" value.
+func (r *BILLRCPV2) GetBookHwpurl() string {
+    return r.BookHwpurl
+}
+
+// GetCostHwpurl returns the "비용추계서 HWP파일 경로" value.
+func (r *BILLRCPV2) GetCostHwpurl() string {
+    return r.CostHwpurl
+}
+
+// GetPpsrNm returns the "제안자명" value.
+func (r *BILLRCPV2) GetPpsrNm() string {
+    return r.PpsrNm
+}
+
+// GetWthdDt returns the "철회일자" value.
+func (r *BILLRCPV2) GetWthdDt() string {
+    return r.WthdDt
+}
+
+// BILLRCPV2Builder is a builder for 의안 접수목록.
+type BILLRCPV2Builder struct {
+    BaseAPIRequester[*BILLRCPV2Params, BILLRCPV2]
+}
+
+// Next increments the page index.
+func (b *BILLRCPV2Builder) Next() *BILLRCPV2Builder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *BILLRCPV2Builder) PageIndex(index int) *BILLRCPV2Builder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *BILLRCPV2Builder) PageSize(size int) *BILLRCPV2Builder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *BILLRCPV2Builder) Eraco(value string) *BILLRCPV2Builder {
+    b.params.Eraco = value
+    return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *BILLRCPV2Builder) BillId(value string) *BILLRCPV2Builder {
+    b.params.BillId = value
+    return b
+}
+
+// Fetch calls the 의안 접수목록 API.
+func (b *BILLRCPV2Builder) Fetch(ctx context.Context) (Response[BILLRCPV2], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchBILLRCPV2BulkJson fetches data from the 의안 접수목록 API using the bulk JSON endpoint.
+// Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
+// Avoid frequent use on very large datasets to prevent performance and stability issues.
+func (b *BILLRCPV2Builder) FetchBulkJson(ctx context.Context) (Response[BILLRCPV2], error) {
+    return b.BaseAPIRequester.FetchBulkJson(ctx)
+}
+
+// NewBILLRCPV2Builder creates a new BILLRCPV2Builder
+func (c *Client) NewBILLRCPV2Builder() *BILLRCPV2Builder {
+    return &BILLRCPV2Builder{
+        BaseAPIRequester: BaseAPIRequester[*BILLRCPV2Params, BILLRCPV2]{
+            client: c,
+            params: &BILLRCPV2Params{},
+            apiResKey: "BILLRCPV2",
+        },
     }
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
 }
-
-// FetchBILLRCPV2 calls the 의안 접수목록 API.
-func (c *KAssembly) FetchBILLRCPV2(
-    ctx context.Context,
-    params *BILLRCPV2Params,
-) (Response[BILLRCPV2], error) {
-    return fetchApi[BILLRCPV2](ctx, c, "BILLRCPV2", params)
-}
-
-// IsValid checks the validity of BILLRCPV2Params.
-func (p *BILLRCPV2Params) IsValid() bool {
-    if p.BillId == "" {
-        return false
-    }
-    return true
-}
-

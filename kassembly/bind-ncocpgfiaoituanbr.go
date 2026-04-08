@@ -55,6 +55,39 @@ type NcocpgfiaoituanbrParams struct {
     Age string `query:"AGE" db:"age"`
 }
 
+func (p *NcocpgfiaoituanbrParams) Next()               { p.Index += 1 }
+func (p *NcocpgfiaoituanbrParams) PageIndex(index int) { p.Index = index }
+func (p *NcocpgfiaoituanbrParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NcocpgfiaoituanbrParams as URL query parameters.
+func (p *NcocpgfiaoituanbrParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+    if p.BillNo != "" {
+        params.Add("BILL_NO", p.BillNo)
+    }
+    if p.BillName != "" {
+        params.Add("BILL_NAME", p.BillName)
+    }
+    if p.CurrCommittee != "" {
+        params.Add("CURR_COMMITTEE", p.CurrCommittee)
+    }
+    if p.CurrCommitteeId != "" {
+        params.Add("CURR_COMMITTEE_ID", p.CurrCommitteeId)
+    }
+    if p.ProcResultCd != "" {
+        params.Add("PROC_RESULT_CD", p.ProcResultCd)
+    }
+    if p.BillKindCd != "" {
+        params.Add("BILL_KIND_CD", p.BillKindCd)
+    }
+    if p.Age != "" {
+        params.Add("AGE", p.Age)
+    }
+}
+
 // Ncocpgfiaoituanbr is a result struct for 의안별 표결현황.
 // API : 의안별 표결 현황 정보를 제공합니다.  ※ 표결정보는 20대 부터 검색이 가능합니다.
 type Ncocpgfiaoituanbr struct {
@@ -90,64 +123,177 @@ type Ncocpgfiaoituanbr struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes NcocpgfiaoituanbrParams as URL query parameters.
-func (p *NcocpgfiaoituanbrParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
-    if p.BillNo != "" {
-        params.Add("BILL_NO", p.BillNo)
-    }
-    if p.BillName != "" {
-        params.Add("BILL_NAME", p.BillName)
-    }
-    if p.CurrCommittee != "" {
-        params.Add("CURR_COMMITTEE", p.CurrCommittee)
-    }
-    if p.CurrCommitteeId != "" {
-        params.Add("CURR_COMMITTEE_ID", p.CurrCommitteeId)
-    }
-    if p.ProcResultCd != "" {
-        params.Add("PROC_RESULT_CD", p.ProcResultCd)
-    }
-    if p.BillKindCd != "" {
-        params.Add("BILL_KIND_CD", p.BillKindCd)
-    }
-    if p.Age != "" {
-        params.Add("AGE", p.Age)
-    }
+// GetBillId returns the "의안ID" value.
+func (r *Ncocpgfiaoituanbr) GetBillId() string {
+    return r.BillId
 }
 
-// FetchNcocpgfiaoituanbr calls the 의안별 표결현황 API.
-func (c *KAssembly) FetchNcocpgfiaoituanbr(
-    ctx context.Context,
-    params *NcocpgfiaoituanbrParams,
-) (Response[Ncocpgfiaoituanbr], error) {
-    return fetchApi[Ncocpgfiaoituanbr](ctx, c, "ncocpgfiaoituanbr", params)
+// GetProcDt returns the "처리일" value.
+func (r *Ncocpgfiaoituanbr) GetProcDt() string {
+    return r.ProcDt
 }
 
-// IsValid checks the validity of NcocpgfiaoituanbrParams.
-func (p *NcocpgfiaoituanbrParams) IsValid() bool {
-    if p.Age == "" {
-        return false
-    }
-    return true
+// GetBillNo returns the "의안번호" value.
+func (r *Ncocpgfiaoituanbr) GetBillNo() string {
+    return r.BillNo
 }
 
-// FetchNcocpgfiaoituanbrBulkJson fetches data from the 의안별 표결현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBillName returns the "의안명" value.
+func (r *Ncocpgfiaoituanbr) GetBillName() string {
+    return r.BillName
+}
+
+// GetCurrCommittee returns the "소관위" value.
+func (r *Ncocpgfiaoituanbr) GetCurrCommittee() string {
+    return r.CurrCommittee
+}
+
+// GetCurrCommitteeId returns the "소관위코드" value.
+func (r *Ncocpgfiaoituanbr) GetCurrCommitteeId() string {
+    return r.CurrCommitteeId
+}
+
+// GetProcResultCd returns the "표결결과" value.
+func (r *Ncocpgfiaoituanbr) GetProcResultCd() string {
+    return r.ProcResultCd
+}
+
+// GetBillKindCd returns the "의안종류" value.
+func (r *Ncocpgfiaoituanbr) GetBillKindCd() string {
+    return r.BillKindCd
+}
+
+// GetAge returns the "대수" value.
+func (r *Ncocpgfiaoituanbr) GetAge() string {
+    return r.Age
+}
+
+// GetMemberTcnt returns the "재적의원" value.
+func (r *Ncocpgfiaoituanbr) GetMemberTcnt() string {
+    return r.MemberTcnt
+}
+
+// GetVoteTcnt returns the "총투표수" value.
+func (r *Ncocpgfiaoituanbr) GetVoteTcnt() string {
+    return r.VoteTcnt
+}
+
+// GetYesTcnt returns the "찬성" value.
+func (r *Ncocpgfiaoituanbr) GetYesTcnt() string {
+    return r.YesTcnt
+}
+
+// GetNoTcnt returns the "반대" value.
+func (r *Ncocpgfiaoituanbr) GetNoTcnt() string {
+    return r.NoTcnt
+}
+
+// GetBlankTcnt returns the "기권" value.
+func (r *Ncocpgfiaoituanbr) GetBlankTcnt() string {
+    return r.BlankTcnt
+}
+
+// GetLinkUrl returns the "의안상세정보 URL" value.
+func (r *Ncocpgfiaoituanbr) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NcocpgfiaoituanbrBuilder is a builder for 의안별 표결현황.
+type NcocpgfiaoituanbrBuilder struct {
+    BaseAPIRequester[*NcocpgfiaoituanbrParams, Ncocpgfiaoituanbr]
+}
+
+// Next increments the page index.
+func (b *NcocpgfiaoituanbrBuilder) Next() *NcocpgfiaoituanbrBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NcocpgfiaoituanbrBuilder) PageIndex(index int) *NcocpgfiaoituanbrBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NcocpgfiaoituanbrBuilder) PageSize(size int) *NcocpgfiaoituanbrBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *NcocpgfiaoituanbrBuilder) BillId(value string) *NcocpgfiaoituanbrBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// BillNo sets the 의안번호 parameter.
+func (b *NcocpgfiaoituanbrBuilder) BillNo(value string) *NcocpgfiaoituanbrBuilder {
+    b.params.BillNo = value
+    return b
+}
+
+// BillName sets the 의안명 parameter.
+func (b *NcocpgfiaoituanbrBuilder) BillName(value string) *NcocpgfiaoituanbrBuilder {
+    b.params.BillName = value
+    return b
+}
+
+// CurrCommittee sets the 소관위 parameter.
+func (b *NcocpgfiaoituanbrBuilder) CurrCommittee(value string) *NcocpgfiaoituanbrBuilder {
+    b.params.CurrCommittee = value
+    return b
+}
+
+// CurrCommitteeId sets the 소관위코드 parameter.
+func (b *NcocpgfiaoituanbrBuilder) CurrCommitteeId(value string) *NcocpgfiaoituanbrBuilder {
+    b.params.CurrCommitteeId = value
+    return b
+}
+
+// ProcResultCd sets the 표결결과 parameter.
+func (b *NcocpgfiaoituanbrBuilder) ProcResultCd(value string) *NcocpgfiaoituanbrBuilder {
+    b.params.ProcResultCd = value
+    return b
+}
+
+// BillKindCd sets the 의안종류 parameter.
+func (b *NcocpgfiaoituanbrBuilder) BillKindCd(value string) *NcocpgfiaoituanbrBuilder {
+    b.params.BillKindCd = value
+    return b
+}
+
+// Age sets the 대수 parameter.
+func (b *NcocpgfiaoituanbrBuilder) Age(value string) *NcocpgfiaoituanbrBuilder {
+    b.params.Age = value
+    return b
+}
+
+// Fetch calls the 의안별 표결현황 API.
+func (b *NcocpgfiaoituanbrBuilder) Fetch(ctx context.Context) (Response[Ncocpgfiaoituanbr], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNcocpgfiaoituanbrBulkJson fetches data from the 의안별 표결현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNcocpgfiaoituanbrBulkJson(
-    ctx context.Context,
-) (Response[Ncocpgfiaoituanbr], error) {
+func (b *NcocpgfiaoituanbrBuilder) FetchBulkJson(ctx context.Context) (Response[Ncocpgfiaoituanbr], error) {
     return fetchBulkJson[Ncocpgfiaoituanbr](
         ctx,
-        c,
+        b.client,
         OND1KZ0009677M13515InfId,
         "1",
-        NcocpgfiaoituanbrParams{},
+        *b.params,
     )
+}
+
+// NewNcocpgfiaoituanbrBuilder creates a new NcocpgfiaoituanbrBuilder
+func (c *Client) NewNcocpgfiaoituanbrBuilder() *NcocpgfiaoituanbrBuilder {
+    return &NcocpgfiaoituanbrBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NcocpgfiaoituanbrParams, Ncocpgfiaoituanbr]{
+            client: c,
+            params: &NcocpgfiaoituanbrParams{},
+            apiResKey: "ncocpgfiaoituanbr",
+        },
+    }
 }

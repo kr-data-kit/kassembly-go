@@ -31,6 +31,15 @@ type FORUMParams struct {
     CommonParams
 }
 
+func (p *FORUMParams) Next()               { p.Index += 1 }
+func (p *FORUMParams) PageIndex(index int) { p.Index = index }
+func (p *FORUMParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes FORUMParams as URL query parameters.
+func (p *FORUMParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+}
+
 // FORUM is a result struct for 국회미래연구원 미래포럼.
 // API : 미래연구원이 주관하는 각종 포럼, 세미나, 좌담회 자료를 제공합니다.
 type FORUM struct {
@@ -48,37 +57,84 @@ type FORUM struct {
     Div string `json:"DIV" db:"div"`
 }
 
-// Encode encodes FORUMParams as URL query parameters.
-func (p *FORUMParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
+// GetTitle returns the "제목" value.
+func (r *FORUM) GetTitle() string {
+    return r.Title
 }
 
-// FetchFORUM calls the 국회미래연구원 미래포럼 API.
-func (c *KAssembly) FetchFORUM(
-    ctx context.Context,
-    params *FORUMParams,
-) (Response[FORUM], error) {
-    return fetchApi[FORUM](ctx, c, "FORUM", params)
+// GetPlanner returns the "기획자" value.
+func (r *FORUM) GetPlanner() string {
+    return r.Planner
 }
 
-// IsValid checks the validity of FORUMParams.
-func (p *FORUMParams) IsValid() bool {
-    return true
+// GetPanal returns the "패널" value.
+func (r *FORUM) GetPanal() string {
+    return r.Panal
 }
 
-// FetchFORUMBulkJson fetches data from the 국회미래연구원 미래포럼 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetRegDttm returns the "작성일" value.
+func (r *FORUM) GetRegDttm() string {
+    return r.RegDttm
+}
+
+// GetOpenDttm returns the "개최일" value.
+func (r *FORUM) GetOpenDttm() string {
+    return r.OpenDttm
+}
+
+// GetDiv returns the "구분" value.
+func (r *FORUM) GetDiv() string {
+    return r.Div
+}
+
+// FORUMBuilder is a builder for 국회미래연구원 미래포럼.
+type FORUMBuilder struct {
+    BaseAPIRequester[*FORUMParams, FORUM]
+}
+
+// Next increments the page index.
+func (b *FORUMBuilder) Next() *FORUMBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *FORUMBuilder) PageIndex(index int) *FORUMBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *FORUMBuilder) PageSize(size int) *FORUMBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Fetch calls the 국회미래연구원 미래포럼 API.
+func (b *FORUMBuilder) Fetch(ctx context.Context) (Response[FORUM], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchFORUMBulkJson fetches data from the 국회미래연구원 미래포럼 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchFORUMBulkJson(
-    ctx context.Context,
-) (Response[FORUM], error) {
+func (b *FORUMBuilder) FetchBulkJson(ctx context.Context) (Response[FORUM], error) {
     return fetchBulkJson[FORUM](
         ctx,
-        c,
+        b.client,
         OHN9XR001210S614262InfId,
         "1",
-        FORUMParams{},
+        *b.params,
     )
+}
+
+// NewFORUMBuilder creates a new FORUMBuilder
+func (c *Client) NewFORUMBuilder() *FORUMBuilder {
+    return &FORUMBuilder{
+        BaseAPIRequester: BaseAPIRequester[*FORUMParams, FORUM]{
+            client: c,
+            params: &FORUMParams{},
+            apiResKey: "FORUM",
+        },
+    }
 }

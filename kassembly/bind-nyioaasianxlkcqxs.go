@@ -43,6 +43,27 @@ type NyioaasianxlkcqxsParams struct {
     EtcChar12 string `query:"ETC_CHAR12" db:"etc_char12"`
 }
 
+func (p *NyioaasianxlkcqxsParams) Next()               { p.Index += 1 }
+func (p *NyioaasianxlkcqxsParams) PageIndex(index int) { p.Index = index }
+func (p *NyioaasianxlkcqxsParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NyioaasianxlkcqxsParams as URL query parameters.
+func (p *NyioaasianxlkcqxsParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.ArticleTitle != "" {
+        params.Add("ARTICLE_TITLE", p.ArticleTitle)
+    }
+    if p.CategoryNm != "" {
+        params.Add("CATEGORY_NM", p.CategoryNm)
+    }
+    if p.EtcChar7 != "" {
+        params.Add("ETC_CHAR7", p.EtcChar7)
+    }
+    if p.EtcChar12 != "" {
+        params.Add("ETC_CHAR12", p.EtcChar12)
+    }
+}
+
 // Nyioaasianxlkcqxs is a result struct for 지역현안 입법지원 토론회 개최 내역.
 // API : 국회의원과 국회사무처 법제실이 지역현장에서 공동으로 개최하는 지역현안 입법지원토론회 정보를 제공합니다.
 type Nyioaasianxlkcqxs struct {
@@ -62,49 +83,113 @@ type Nyioaasianxlkcqxs struct {
     EtcChar2 string `json:"ETC_CHAR2" db:"etc_char2"`
 }
 
-// Encode encodes NyioaasianxlkcqxsParams as URL query parameters.
-func (p *NyioaasianxlkcqxsParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.ArticleTitle != "" {
-        params.Add("ARTICLE_TITLE", p.ArticleTitle)
-    }
-    if p.CategoryNm != "" {
-        params.Add("CATEGORY_NM", p.CategoryNm)
-    }
-    if p.EtcChar7 != "" {
-        params.Add("ETC_CHAR7", p.EtcChar7)
-    }
-    if p.EtcChar12 != "" {
-        params.Add("ETC_CHAR12", p.EtcChar12)
-    }
+// GetArticleTitle returns the "제목" value.
+func (r *Nyioaasianxlkcqxs) GetArticleTitle() string {
+    return r.ArticleTitle
 }
 
-// FetchNyioaasianxlkcqxs calls the 지역현안 입법지원 토론회 개최 내역 API.
-func (c *KAssembly) FetchNyioaasianxlkcqxs(
-    ctx context.Context,
-    params *NyioaasianxlkcqxsParams,
-) (Response[Nyioaasianxlkcqxs], error) {
-    return fetchApi[Nyioaasianxlkcqxs](ctx, c, "nyioaasianxlkcqxs", params)
+// GetCategoryNm returns the "대수" value.
+func (r *Nyioaasianxlkcqxs) GetCategoryNm() string {
+    return r.CategoryNm
 }
 
-// IsValid checks the validity of NyioaasianxlkcqxsParams.
-func (p *NyioaasianxlkcqxsParams) IsValid() bool {
-    return true
+// GetEtcChar7 returns the "국회의원" value.
+func (r *Nyioaasianxlkcqxs) GetEtcChar7() string {
+    return r.EtcChar7
 }
 
-// FetchNyioaasianxlkcqxsBulkJson fetches data from the 지역현안 입법지원 토론회 개최 내역 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetEtcChar12 returns the "개최장소" value.
+func (r *Nyioaasianxlkcqxs) GetEtcChar12() string {
+    return r.EtcChar12
+}
+
+// GetLinkUrl returns the "상세보기URL" value.
+func (r *Nyioaasianxlkcqxs) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// GetEtcChar1 returns the "개최일" value.
+func (r *Nyioaasianxlkcqxs) GetEtcChar1() string {
+    return r.EtcChar1
+}
+
+// GetEtcChar2 returns the "개최시" value.
+func (r *Nyioaasianxlkcqxs) GetEtcChar2() string {
+    return r.EtcChar2
+}
+
+// NyioaasianxlkcqxsBuilder is a builder for 지역현안 입법지원 토론회 개최 내역.
+type NyioaasianxlkcqxsBuilder struct {
+    BaseAPIRequester[*NyioaasianxlkcqxsParams, Nyioaasianxlkcqxs]
+}
+
+// Next increments the page index.
+func (b *NyioaasianxlkcqxsBuilder) Next() *NyioaasianxlkcqxsBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NyioaasianxlkcqxsBuilder) PageIndex(index int) *NyioaasianxlkcqxsBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NyioaasianxlkcqxsBuilder) PageSize(size int) *NyioaasianxlkcqxsBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ArticleTitle sets the 제목 parameter.
+func (b *NyioaasianxlkcqxsBuilder) ArticleTitle(value string) *NyioaasianxlkcqxsBuilder {
+    b.params.ArticleTitle = value
+    return b
+}
+
+// CategoryNm sets the 대수 parameter.
+func (b *NyioaasianxlkcqxsBuilder) CategoryNm(value string) *NyioaasianxlkcqxsBuilder {
+    b.params.CategoryNm = value
+    return b
+}
+
+// EtcChar7 sets the 국회의원 parameter.
+func (b *NyioaasianxlkcqxsBuilder) EtcChar7(value string) *NyioaasianxlkcqxsBuilder {
+    b.params.EtcChar7 = value
+    return b
+}
+
+// EtcChar12 sets the 개최장소 parameter.
+func (b *NyioaasianxlkcqxsBuilder) EtcChar12(value string) *NyioaasianxlkcqxsBuilder {
+    b.params.EtcChar12 = value
+    return b
+}
+
+// Fetch calls the 지역현안 입법지원 토론회 개최 내역 API.
+func (b *NyioaasianxlkcqxsBuilder) Fetch(ctx context.Context) (Response[Nyioaasianxlkcqxs], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNyioaasianxlkcqxsBulkJson fetches data from the 지역현안 입법지원 토론회 개최 내역 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNyioaasianxlkcqxsBulkJson(
-    ctx context.Context,
-) (Response[Nyioaasianxlkcqxs], error) {
+func (b *NyioaasianxlkcqxsBuilder) FetchBulkJson(ctx context.Context) (Response[Nyioaasianxlkcqxs], error) {
     return fetchBulkJson[Nyioaasianxlkcqxs](
         ctx,
-        c,
+        b.client,
         OAUJIX001138TP16525InfId,
         "1",
-        NyioaasianxlkcqxsParams{},
+        *b.params,
     )
+}
+
+// NewNyioaasianxlkcqxsBuilder creates a new NyioaasianxlkcqxsBuilder
+func (c *Client) NewNyioaasianxlkcqxsBuilder() *NyioaasianxlkcqxsBuilder {
+    return &NyioaasianxlkcqxsBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NyioaasianxlkcqxsParams, Nyioaasianxlkcqxs]{
+            client: c,
+            params: &NyioaasianxlkcqxsParams{},
+            apiResKey: "nyioaasianxlkcqxs",
+        },
+    }
 }

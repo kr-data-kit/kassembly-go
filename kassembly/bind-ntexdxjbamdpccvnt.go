@@ -37,17 +37,9 @@ type NtexdxjbamdpccvntParams struct {
     InstNm string `query:"INST_NM" db:"inst_nm"`
 }
 
-// Ntexdxjbamdpccvnt is a result struct for 국회 및 국회사무처 소관 법인별 보조금 예산.
-// API : 국회 및 국회사무처 소관 법인별 보조금 예산 정보를 제공합니다.
-type Ntexdxjbamdpccvnt struct {
-    // Yr : 년도
-    Yr string `json:"YR" db:"yr"`
-    // InstNm : 기관명
-    InstNm string `json:"INST_NM" db:"inst_nm"`
-    // BdgTamt : 예산총액
-    // (Unit : (천원))
-    BdgTamt string `json:"BDG_TAMT" db:"bdg_tamt"`
-}
+func (p *NtexdxjbamdpccvntParams) Next()               { p.Index += 1 }
+func (p *NtexdxjbamdpccvntParams) PageIndex(index int) { p.Index = index }
+func (p *NtexdxjbamdpccvntParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NtexdxjbamdpccvntParams as URL query parameters.
 func (p *NtexdxjbamdpccvntParams) Encode(params *url.Values) {
@@ -60,32 +52,93 @@ func (p *NtexdxjbamdpccvntParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNtexdxjbamdpccvnt calls the 국회 및 국회사무처 소관 법인별 보조금 예산 API.
-func (c *KAssembly) FetchNtexdxjbamdpccvnt(
-    ctx context.Context,
-    params *NtexdxjbamdpccvntParams,
-) (Response[Ntexdxjbamdpccvnt], error) {
-    return fetchApi[Ntexdxjbamdpccvnt](ctx, c, "ntexdxjbamdpccvnt", params)
+// Ntexdxjbamdpccvnt is a result struct for 국회 및 국회사무처 소관 법인별 보조금 예산.
+// API : 국회 및 국회사무처 소관 법인별 보조금 예산 정보를 제공합니다.
+type Ntexdxjbamdpccvnt struct {
+    // Yr : 년도
+    Yr string `json:"YR" db:"yr"`
+    // InstNm : 기관명
+    InstNm string `json:"INST_NM" db:"inst_nm"`
+    // BdgTamt : 예산총액
+    // (Unit : (천원))
+    BdgTamt string `json:"BDG_TAMT" db:"bdg_tamt"`
 }
 
-// IsValid checks the validity of NtexdxjbamdpccvntParams.
-func (p *NtexdxjbamdpccvntParams) IsValid() bool {
-    return true
+// GetYr returns the "년도" value.
+func (r *Ntexdxjbamdpccvnt) GetYr() string {
+    return r.Yr
 }
 
-// FetchNtexdxjbamdpccvntBulkJson fetches data from the 국회 및 국회사무처 소관 법인별 보조금 예산 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetInstNm returns the "기관명" value.
+func (r *Ntexdxjbamdpccvnt) GetInstNm() string {
+    return r.InstNm
+}
+
+// GetBdgTamt returns the "예산총액" value.
+func (r *Ntexdxjbamdpccvnt) GetBdgTamt() string {
+    return r.BdgTamt
+}
+
+// NtexdxjbamdpccvntBuilder is a builder for 국회 및 국회사무처 소관 법인별 보조금 예산.
+type NtexdxjbamdpccvntBuilder struct {
+    BaseAPIRequester[*NtexdxjbamdpccvntParams, Ntexdxjbamdpccvnt]
+}
+
+// Next increments the page index.
+func (b *NtexdxjbamdpccvntBuilder) Next() *NtexdxjbamdpccvntBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NtexdxjbamdpccvntBuilder) PageIndex(index int) *NtexdxjbamdpccvntBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NtexdxjbamdpccvntBuilder) PageSize(size int) *NtexdxjbamdpccvntBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Yr sets the 년도 parameter.
+func (b *NtexdxjbamdpccvntBuilder) Yr(value string) *NtexdxjbamdpccvntBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// InstNm sets the 기관명 parameter.
+func (b *NtexdxjbamdpccvntBuilder) InstNm(value string) *NtexdxjbamdpccvntBuilder {
+    b.params.InstNm = value
+    return b
+}
+
+// Fetch calls the 국회 및 국회사무처 소관 법인별 보조금 예산 API.
+func (b *NtexdxjbamdpccvntBuilder) Fetch(ctx context.Context) (Response[Ntexdxjbamdpccvnt], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNtexdxjbamdpccvntBulkJson fetches data from the 국회 및 국회사무처 소관 법인별 보조금 예산 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNtexdxjbamdpccvntBulkJson(
-    ctx context.Context,
-) (Response[Ntexdxjbamdpccvnt], error) {
+func (b *NtexdxjbamdpccvntBuilder) FetchBulkJson(ctx context.Context) (Response[Ntexdxjbamdpccvnt], error) {
     return fetchBulkJson[Ntexdxjbamdpccvnt](
         ctx,
-        c,
+        b.client,
         OC9MRL000922KH15936InfId,
         "1",
-        NtexdxjbamdpccvntParams{},
+        *b.params,
     )
+}
+
+// NewNtexdxjbamdpccvntBuilder creates a new NtexdxjbamdpccvntBuilder
+func (c *Client) NewNtexdxjbamdpccvntBuilder() *NtexdxjbamdpccvntBuilder {
+    return &NtexdxjbamdpccvntBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NtexdxjbamdpccvntParams, Ntexdxjbamdpccvnt]{
+            client: c,
+            params: &NtexdxjbamdpccvntParams{},
+            apiResKey: "ntexdxjbamdpccvnt",
+        },
+    }
 }

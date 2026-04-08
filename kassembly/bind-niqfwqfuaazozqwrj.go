@@ -40,22 +40,9 @@ type NiqfwqfuaazozqwrjParams struct {
     PrvctrtRson string `query:"PRVCTRT_RSON" db:"prvctrt_rson"`
 }
 
-// Niqfwqfuaazozqwrj is a result struct for 국회사무처 2천만원 이상 수의계약 현황.
-// API : 국회사무처 2천만원 이상 수의 계약 현황
-type Niqfwqfuaazozqwrj struct {
-    // CtrRdt : 계약일자
-    CtrRdt string `json:"CTR_RDT" db:"ctr_rdt"`
-    // CtrNm : 계약건명
-    CtrNm string `json:"CTR_NM" db:"ctr_nm"`
-    // CtrAmt : 계약금액
-    CtrAmt string `json:"CTR_AMT" db:"ctr_amt"`
-    // CtrOjNm : 계약상대자
-    CtrOjNm string `json:"CTR_OJ_NM" db:"ctr_oj_nm"`
-    // CtrMth : 계약방법
-    CtrMth string `json:"CTR_MTH" db:"ctr_mth"`
-    // PrvctrtRson : 수의계약사유
-    PrvctrtRson string `json:"PRVCTRT_RSON" db:"prvctrt_rson"`
-}
+func (p *NiqfwqfuaazozqwrjParams) Next()               { p.Index += 1 }
+func (p *NiqfwqfuaazozqwrjParams) PageIndex(index int) { p.Index = index }
+func (p *NiqfwqfuaazozqwrjParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NiqfwqfuaazozqwrjParams as URL query parameters.
 func (p *NiqfwqfuaazozqwrjParams) Encode(params *url.Values) {
@@ -74,32 +61,125 @@ func (p *NiqfwqfuaazozqwrjParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNiqfwqfuaazozqwrj calls the 국회사무처 2천만원 이상 수의계약 현황 API.
-func (c *KAssembly) FetchNiqfwqfuaazozqwrj(
-    ctx context.Context,
-    params *NiqfwqfuaazozqwrjParams,
-) (Response[Niqfwqfuaazozqwrj], error) {
-    return fetchApi[Niqfwqfuaazozqwrj](ctx, c, "niqfwqfuaazozqwrj", params)
+// Niqfwqfuaazozqwrj is a result struct for 국회사무처 2천만원 이상 수의계약 현황.
+// API : 국회사무처 2천만원 이상 수의 계약 현황
+type Niqfwqfuaazozqwrj struct {
+    // CtrRdt : 계약일자
+    CtrRdt string `json:"CTR_RDT" db:"ctr_rdt"`
+    // CtrNm : 계약건명
+    CtrNm string `json:"CTR_NM" db:"ctr_nm"`
+    // CtrAmt : 계약금액
+    CtrAmt string `json:"CTR_AMT" db:"ctr_amt"`
+    // CtrOjNm : 계약상대자
+    CtrOjNm string `json:"CTR_OJ_NM" db:"ctr_oj_nm"`
+    // CtrMth : 계약방법
+    CtrMth string `json:"CTR_MTH" db:"ctr_mth"`
+    // PrvctrtRson : 수의계약사유
+    PrvctrtRson string `json:"PRVCTRT_RSON" db:"prvctrt_rson"`
 }
 
-// IsValid checks the validity of NiqfwqfuaazozqwrjParams.
-func (p *NiqfwqfuaazozqwrjParams) IsValid() bool {
-    return true
+// GetCtrRdt returns the "계약일자" value.
+func (r *Niqfwqfuaazozqwrj) GetCtrRdt() string {
+    return r.CtrRdt
 }
 
-// FetchNiqfwqfuaazozqwrjBulkJson fetches data from the 국회사무처 2천만원 이상 수의계약 현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetCtrNm returns the "계약건명" value.
+func (r *Niqfwqfuaazozqwrj) GetCtrNm() string {
+    return r.CtrNm
+}
+
+// GetCtrAmt returns the "계약금액" value.
+func (r *Niqfwqfuaazozqwrj) GetCtrAmt() string {
+    return r.CtrAmt
+}
+
+// GetCtrOjNm returns the "계약상대자" value.
+func (r *Niqfwqfuaazozqwrj) GetCtrOjNm() string {
+    return r.CtrOjNm
+}
+
+// GetCtrMth returns the "계약방법" value.
+func (r *Niqfwqfuaazozqwrj) GetCtrMth() string {
+    return r.CtrMth
+}
+
+// GetPrvctrtRson returns the "수의계약사유" value.
+func (r *Niqfwqfuaazozqwrj) GetPrvctrtRson() string {
+    return r.PrvctrtRson
+}
+
+// NiqfwqfuaazozqwrjBuilder is a builder for 국회사무처 2천만원 이상 수의계약 현황.
+type NiqfwqfuaazozqwrjBuilder struct {
+    BaseAPIRequester[*NiqfwqfuaazozqwrjParams, Niqfwqfuaazozqwrj]
+}
+
+// Next increments the page index.
+func (b *NiqfwqfuaazozqwrjBuilder) Next() *NiqfwqfuaazozqwrjBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NiqfwqfuaazozqwrjBuilder) PageIndex(index int) *NiqfwqfuaazozqwrjBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NiqfwqfuaazozqwrjBuilder) PageSize(size int) *NiqfwqfuaazozqwrjBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// CtrNm sets the 계약건명 parameter.
+func (b *NiqfwqfuaazozqwrjBuilder) CtrNm(value string) *NiqfwqfuaazozqwrjBuilder {
+    b.params.CtrNm = value
+    return b
+}
+
+// CtrOjNm sets the 계약상대자 parameter.
+func (b *NiqfwqfuaazozqwrjBuilder) CtrOjNm(value string) *NiqfwqfuaazozqwrjBuilder {
+    b.params.CtrOjNm = value
+    return b
+}
+
+// CtrMth sets the 계약방법 parameter.
+func (b *NiqfwqfuaazozqwrjBuilder) CtrMth(value string) *NiqfwqfuaazozqwrjBuilder {
+    b.params.CtrMth = value
+    return b
+}
+
+// PrvctrtRson sets the 수의계약사유 parameter.
+func (b *NiqfwqfuaazozqwrjBuilder) PrvctrtRson(value string) *NiqfwqfuaazozqwrjBuilder {
+    b.params.PrvctrtRson = value
+    return b
+}
+
+// Fetch calls the 국회사무처 2천만원 이상 수의계약 현황 API.
+func (b *NiqfwqfuaazozqwrjBuilder) Fetch(ctx context.Context) (Response[Niqfwqfuaazozqwrj], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNiqfwqfuaazozqwrjBulkJson fetches data from the 국회사무처 2천만원 이상 수의계약 현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNiqfwqfuaazozqwrjBulkJson(
-    ctx context.Context,
-) (Response[Niqfwqfuaazozqwrj], error) {
+func (b *NiqfwqfuaazozqwrjBuilder) FetchBulkJson(ctx context.Context) (Response[Niqfwqfuaazozqwrj], error) {
     return fetchBulkJson[Niqfwqfuaazozqwrj](
         ctx,
-        c,
+        b.client,
         OFJHWN000881T019291InfId,
         "1",
-        NiqfwqfuaazozqwrjParams{},
+        *b.params,
     )
+}
+
+// NewNiqfwqfuaazozqwrjBuilder creates a new NiqfwqfuaazozqwrjBuilder
+func (c *Client) NewNiqfwqfuaazozqwrjBuilder() *NiqfwqfuaazozqwrjBuilder {
+    return &NiqfwqfuaazozqwrjBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NiqfwqfuaazozqwrjParams, Niqfwqfuaazozqwrj]{
+            client: c,
+            params: &NiqfwqfuaazozqwrjParams{},
+            apiResKey: "niqfwqfuaazozqwrj",
+        },
+    }
 }

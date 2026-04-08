@@ -34,6 +34,18 @@ type CLAWLEGIParams struct {
     RevLawSituTtll string `query:"REV_LAW_SITU_TTLL" db:"rev_law_situ_ttll"`
 }
 
+func (p *CLAWLEGIParams) Next()               { p.Index += 1 }
+func (p *CLAWLEGIParams) PageIndex(index int) { p.Index = index }
+func (p *CLAWLEGIParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes CLAWLEGIParams as URL query parameters.
+func (p *CLAWLEGIParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.RevLawSituTtll != "" {
+        params.Add("REV_LAW_SITU_TTLL", p.RevLawSituTtll)
+    }
+}
+
 // CLAWLEGI is a result struct for 최근 헌재결정과 개정대상 법률.
 // API : 최근 헌재결정과 개정대상 법률의 정보를 조회합니다.
 type CLAWLEGI struct {
@@ -45,40 +57,75 @@ type CLAWLEGI struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes CLAWLEGIParams as URL query parameters.
-func (p *CLAWLEGIParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.RevLawSituTtll != "" {
-        params.Add("REV_LAW_SITU_TTLL", p.RevLawSituTtll)
-    }
+// GetRevLawSituTtll returns the "개정대상법률현황제목" value.
+func (r *CLAWLEGI) GetRevLawSituTtll() string {
+    return r.RevLawSituTtll
 }
 
-// FetchCLAWLEGI calls the 최근 헌재결정과 개정대상 법률 API.
-func (c *KAssembly) FetchCLAWLEGI(
-    ctx context.Context,
-    params *CLAWLEGIParams,
-) (Response[CLAWLEGI], error) {
-    return fetchApi[CLAWLEGI](ctx, c, "CLAWLEGI", params)
+// GetWrtDt returns the "작성일자" value.
+func (r *CLAWLEGI) GetWrtDt() string {
+    return r.WrtDt
 }
 
-// IsValid checks the validity of CLAWLEGIParams.
-func (p *CLAWLEGIParams) IsValid() bool {
-    return true
+// GetLinkUrl returns the "링크 URL" value.
+func (r *CLAWLEGI) GetLinkUrl() string {
+    return r.LinkUrl
 }
 
-// FetchCLAWLEGIBulkJson fetches data from the 최근 헌재결정과 개정대상 법률 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// CLAWLEGIBuilder is a builder for 최근 헌재결정과 개정대상 법률.
+type CLAWLEGIBuilder struct {
+    BaseAPIRequester[*CLAWLEGIParams, CLAWLEGI]
+}
+
+// Next increments the page index.
+func (b *CLAWLEGIBuilder) Next() *CLAWLEGIBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *CLAWLEGIBuilder) PageIndex(index int) *CLAWLEGIBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *CLAWLEGIBuilder) PageSize(size int) *CLAWLEGIBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// RevLawSituTtll sets the 개정대상법률현황제목 parameter.
+func (b *CLAWLEGIBuilder) RevLawSituTtll(value string) *CLAWLEGIBuilder {
+    b.params.RevLawSituTtll = value
+    return b
+}
+
+// Fetch calls the 최근 헌재결정과 개정대상 법률 API.
+func (b *CLAWLEGIBuilder) Fetch(ctx context.Context) (Response[CLAWLEGI], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchCLAWLEGIBulkJson fetches data from the 최근 헌재결정과 개정대상 법률 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchCLAWLEGIBulkJson(
-    ctx context.Context,
-) (Response[CLAWLEGI], error) {
+func (b *CLAWLEGIBuilder) FetchBulkJson(ctx context.Context) (Response[CLAWLEGI], error) {
     return fetchBulkJson[CLAWLEGI](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11422InfId,
         "1",
-        CLAWLEGIParams{},
+        *b.params,
     )
+}
+
+// NewCLAWLEGIBuilder creates a new CLAWLEGIBuilder
+func (c *Client) NewCLAWLEGIBuilder() *CLAWLEGIBuilder {
+    return &CLAWLEGIBuilder{
+        BaseAPIRequester: BaseAPIRequester[*CLAWLEGIParams, CLAWLEGI]{
+            client: c,
+            params: &CLAWLEGIParams{},
+            apiResKey: "CLAWLEGI",
+        },
+    }
 }

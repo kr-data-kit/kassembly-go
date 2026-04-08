@@ -51,6 +51,36 @@ type NcwgseseafwbuhephParams struct {
     DeptCd string `query:"DEPT_CD" db:"dept_cd"`
 }
 
+func (p *NcwgseseafwbuhephParams) Next()               { p.Index += 1 }
+func (p *NcwgseseafwbuhephParams) PageIndex(index int) { p.Index = index }
+func (p *NcwgseseafwbuhephParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NcwgseseafwbuhephParams as URL query parameters.
+func (p *NcwgseseafwbuhephParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Title != "" {
+        params.Add("TITLE", p.Title)
+    }
+    if p.ClassName != "" {
+        params.Add("CLASS_NAME", p.ClassName)
+    }
+    if p.DaeNum != "" {
+        params.Add("DAE_NUM", p.DaeNum)
+    }
+    if p.CommName != "" {
+        params.Add("COMM_NAME", p.CommName)
+    }
+    if p.ConfDate != "" {
+        params.Add("CONF_DATE", p.ConfDate)
+    }
+    if p.SubName != "" {
+        params.Add("SUB_NAME", p.SubName)
+    }
+    if p.DeptCd != "" {
+        params.Add("DEPT_CD", p.DeptCd)
+    }
+}
+
 // Ncwgseseafwbuheph is a result struct for 위원회 회의록.
 // API : 국회상임위원회 및 특별위원회별 회의록 정보를 제공합니다. 
 type Ncwgseseafwbuheph struct {
@@ -84,64 +114,166 @@ type Ncwgseseafwbuheph struct {
     ConfId string `json:"CONF_ID" db:"conf_id"`
 }
 
-// Encode encodes NcwgseseafwbuhephParams as URL query parameters.
-func (p *NcwgseseafwbuhephParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Title != "" {
-        params.Add("TITLE", p.Title)
-    }
-    if p.ClassName != "" {
-        params.Add("CLASS_NAME", p.ClassName)
-    }
-    if p.DaeNum != "" {
-        params.Add("DAE_NUM", p.DaeNum)
-    }
-    if p.CommName != "" {
-        params.Add("COMM_NAME", p.CommName)
-    }
-    if p.ConfDate != "" {
-        params.Add("CONF_DATE", p.ConfDate)
-    }
-    if p.SubName != "" {
-        params.Add("SUB_NAME", p.SubName)
-    }
-    if p.DeptCd != "" {
-        params.Add("DEPT_CD", p.DeptCd)
-    }
+// GetConferNum returns the "회의번호" value.
+func (r *Ncwgseseafwbuheph) GetConferNum() string {
+    return r.ConferNum
 }
 
-// FetchNcwgseseafwbuheph calls the 위원회 회의록 API.
-func (c *KAssembly) FetchNcwgseseafwbuheph(
-    ctx context.Context,
-    params *NcwgseseafwbuhephParams,
-) (Response[Ncwgseseafwbuheph], error) {
-    return fetchApi[Ncwgseseafwbuheph](ctx, c, "ncwgseseafwbuheph", params)
+// GetTitle returns the "회의명" value.
+func (r *Ncwgseseafwbuheph) GetTitle() string {
+    return r.Title
 }
 
-// IsValid checks the validity of NcwgseseafwbuhephParams.
-func (p *NcwgseseafwbuhephParams) IsValid() bool {
-    if p.DaeNum == "" {
-        return false
-    }
-    if p.ConfDate == "" {
-        return false
-    }
-    return true
+// GetClassName returns the "회의종류명" value.
+func (r *Ncwgseseafwbuheph) GetClassName() string {
+    return r.ClassName
 }
 
-// FetchNcwgseseafwbuhephBulkJson fetches data from the 위원회 회의록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDaeNum returns the "대수" value.
+func (r *Ncwgseseafwbuheph) GetDaeNum() string {
+    return r.DaeNum
+}
+
+// GetCommName returns the "위원회명" value.
+func (r *Ncwgseseafwbuheph) GetCommName() string {
+    return r.CommName
+}
+
+// GetVodcommCode returns the "영상회의록" value.
+func (r *Ncwgseseafwbuheph) GetVodcommCode() string {
+    return r.VodcommCode
+}
+
+// GetConfDate returns the "회의날짜" value.
+func (r *Ncwgseseafwbuheph) GetConfDate() string {
+    return r.ConfDate
+}
+
+// GetSubName returns the "안건명" value.
+func (r *Ncwgseseafwbuheph) GetSubName() string {
+    return r.SubName
+}
+
+// GetVodLinkUrl returns the "영상회의록 링크" value.
+func (r *Ncwgseseafwbuheph) GetVodLinkUrl() string {
+    return r.VodLinkUrl
+}
+
+// GetConfLinkUrl returns the "요약정보 팝업" value.
+func (r *Ncwgseseafwbuheph) GetConfLinkUrl() string {
+    return r.ConfLinkUrl
+}
+
+// GetPdfLinkUrl returns the "PDF파일 링크" value.
+func (r *Ncwgseseafwbuheph) GetPdfLinkUrl() string {
+    return r.PdfLinkUrl
+}
+
+// GetPdfFileId returns the "회의록" value.
+func (r *Ncwgseseafwbuheph) GetPdfFileId() string {
+    return r.PdfFileId
+}
+
+// GetDeptCd returns the "위원회코드" value.
+func (r *Ncwgseseafwbuheph) GetDeptCd() string {
+    return r.DeptCd
+}
+
+// GetConfId returns the "회의ID" value.
+func (r *Ncwgseseafwbuheph) GetConfId() string {
+    return r.ConfId
+}
+
+// NcwgseseafwbuhephBuilder is a builder for 위원회 회의록.
+type NcwgseseafwbuhephBuilder struct {
+    BaseAPIRequester[*NcwgseseafwbuhephParams, Ncwgseseafwbuheph]
+}
+
+// Next increments the page index.
+func (b *NcwgseseafwbuhephBuilder) Next() *NcwgseseafwbuhephBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NcwgseseafwbuhephBuilder) PageIndex(index int) *NcwgseseafwbuhephBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NcwgseseafwbuhephBuilder) PageSize(size int) *NcwgseseafwbuhephBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Title sets the 회의명 parameter.
+func (b *NcwgseseafwbuhephBuilder) Title(value string) *NcwgseseafwbuhephBuilder {
+    b.params.Title = value
+    return b
+}
+
+// ClassName sets the 회의종류명 parameter.
+func (b *NcwgseseafwbuhephBuilder) ClassName(value string) *NcwgseseafwbuhephBuilder {
+    b.params.ClassName = value
+    return b
+}
+
+// DaeNum sets the 대수 parameter.
+func (b *NcwgseseafwbuhephBuilder) DaeNum(value string) *NcwgseseafwbuhephBuilder {
+    b.params.DaeNum = value
+    return b
+}
+
+// CommName sets the 위원회명 parameter.
+func (b *NcwgseseafwbuhephBuilder) CommName(value string) *NcwgseseafwbuhephBuilder {
+    b.params.CommName = value
+    return b
+}
+
+// ConfDate sets the 회의날짜 parameter.
+func (b *NcwgseseafwbuhephBuilder) ConfDate(value string) *NcwgseseafwbuhephBuilder {
+    b.params.ConfDate = value
+    return b
+}
+
+// SubName sets the 안건명 parameter.
+func (b *NcwgseseafwbuhephBuilder) SubName(value string) *NcwgseseafwbuhephBuilder {
+    b.params.SubName = value
+    return b
+}
+
+// DeptCd sets the 위원회코드 parameter.
+func (b *NcwgseseafwbuhephBuilder) DeptCd(value string) *NcwgseseafwbuhephBuilder {
+    b.params.DeptCd = value
+    return b
+}
+
+// Fetch calls the 위원회 회의록 API.
+func (b *NcwgseseafwbuhephBuilder) Fetch(ctx context.Context) (Response[Ncwgseseafwbuheph], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNcwgseseafwbuhephBulkJson fetches data from the 위원회 회의록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNcwgseseafwbuhephBulkJson(
-    ctx context.Context,
-) (Response[Ncwgseseafwbuheph], error) {
+func (b *NcwgseseafwbuhephBuilder) FetchBulkJson(ctx context.Context) (Response[Ncwgseseafwbuheph], error) {
     return fetchBulkJson[Ncwgseseafwbuheph](
         ctx,
-        c,
+        b.client,
         OR137O001023MZ19321InfId,
         "1",
-        NcwgseseafwbuhephParams{},
+        *b.params,
     )
+}
+
+// NewNcwgseseafwbuhephBuilder creates a new NcwgseseafwbuhephBuilder
+func (c *Client) NewNcwgseseafwbuhephBuilder() *NcwgseseafwbuhephBuilder {
+    return &NcwgseseafwbuhephBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NcwgseseafwbuhephParams, Ncwgseseafwbuheph]{
+            client: c,
+            params: &NcwgseseafwbuhephParams{},
+            apiResKey: "ncwgseseafwbuheph",
+        },
+    }
 }

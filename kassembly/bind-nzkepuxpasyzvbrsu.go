@@ -43,24 +43,9 @@ type NzkepuxpasyzvbrsuParams struct {
     PsitNm string `query:"PSIT_NM" db:"psit_nm"`
 }
 
-// Nzkepuxpasyzvbrsu is a result struct for 퇴직 공직자 취업이력 공시.
-// API : 취업제한기관에 취업한 국회 퇴직공직자(2급 이상)의 퇴직 시 직위, 취업기관, 취업일, 취업직위 등의 정보를 제공합니다.
-type Nzkepuxpasyzvbrsu struct {
-    // Yr : 연도
-    Yr string `json:"YR" db:"yr"`
-    // Pn : 성명
-    Pn string `json:"PN" db:"pn"`
-    // RtrDt : 퇴직일
-    RtrDt string `json:"RTR_DT" db:"rtr_dt"`
-    // RtrThenPsitNm : 퇴직 시 직위
-    RtrThenPsitNm string `json:"RTR_THEN_PSIT_NM" db:"rtr_then_psit_nm"`
-    // GetjobInstNm : 취업기관
-    GetjobInstNm string `json:"GETJOB_INST_NM" db:"getjob_inst_nm"`
-    // GetjobDt : 취업일
-    GetjobDt string `json:"GETJOB_DT" db:"getjob_dt"`
-    // PsitNm : 직위
-    PsitNm string `json:"PSIT_NM" db:"psit_nm"`
-}
+func (p *NzkepuxpasyzvbrsuParams) Next()               { p.Index += 1 }
+func (p *NzkepuxpasyzvbrsuParams) PageIndex(index int) { p.Index = index }
+func (p *NzkepuxpasyzvbrsuParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NzkepuxpasyzvbrsuParams as URL query parameters.
 func (p *NzkepuxpasyzvbrsuParams) Encode(params *url.Values) {
@@ -82,32 +67,138 @@ func (p *NzkepuxpasyzvbrsuParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNzkepuxpasyzvbrsu calls the 퇴직 공직자 취업이력 공시 API.
-func (c *KAssembly) FetchNzkepuxpasyzvbrsu(
-    ctx context.Context,
-    params *NzkepuxpasyzvbrsuParams,
-) (Response[Nzkepuxpasyzvbrsu], error) {
-    return fetchApi[Nzkepuxpasyzvbrsu](ctx, c, "nzkepuxpasyzvbrsu", params)
+// Nzkepuxpasyzvbrsu is a result struct for 퇴직 공직자 취업이력 공시.
+// API : 취업제한기관에 취업한 국회 퇴직공직자(2급 이상)의 퇴직 시 직위, 취업기관, 취업일, 취업직위 등의 정보를 제공합니다.
+type Nzkepuxpasyzvbrsu struct {
+    // Yr : 연도
+    Yr string `json:"YR" db:"yr"`
+    // Pn : 성명
+    Pn string `json:"PN" db:"pn"`
+    // RtrDt : 퇴직일
+    RtrDt string `json:"RTR_DT" db:"rtr_dt"`
+    // RtrThenPsitNm : 퇴직 시 직위
+    RtrThenPsitNm string `json:"RTR_THEN_PSIT_NM" db:"rtr_then_psit_nm"`
+    // GetjobInstNm : 취업기관
+    GetjobInstNm string `json:"GETJOB_INST_NM" db:"getjob_inst_nm"`
+    // GetjobDt : 취업일
+    GetjobDt string `json:"GETJOB_DT" db:"getjob_dt"`
+    // PsitNm : 직위
+    PsitNm string `json:"PSIT_NM" db:"psit_nm"`
 }
 
-// IsValid checks the validity of NzkepuxpasyzvbrsuParams.
-func (p *NzkepuxpasyzvbrsuParams) IsValid() bool {
-    return true
+// GetYr returns the "연도" value.
+func (r *Nzkepuxpasyzvbrsu) GetYr() string {
+    return r.Yr
 }
 
-// FetchNzkepuxpasyzvbrsuBulkJson fetches data from the 퇴직 공직자 취업이력 공시 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetPn returns the "성명" value.
+func (r *Nzkepuxpasyzvbrsu) GetPn() string {
+    return r.Pn
+}
+
+// GetRtrDt returns the "퇴직일" value.
+func (r *Nzkepuxpasyzvbrsu) GetRtrDt() string {
+    return r.RtrDt
+}
+
+// GetRtrThenPsitNm returns the "퇴직 시 직위" value.
+func (r *Nzkepuxpasyzvbrsu) GetRtrThenPsitNm() string {
+    return r.RtrThenPsitNm
+}
+
+// GetGetjobInstNm returns the "취업기관" value.
+func (r *Nzkepuxpasyzvbrsu) GetGetjobInstNm() string {
+    return r.GetjobInstNm
+}
+
+// GetGetjobDt returns the "취업일" value.
+func (r *Nzkepuxpasyzvbrsu) GetGetjobDt() string {
+    return r.GetjobDt
+}
+
+// GetPsitNm returns the "직위" value.
+func (r *Nzkepuxpasyzvbrsu) GetPsitNm() string {
+    return r.PsitNm
+}
+
+// NzkepuxpasyzvbrsuBuilder is a builder for 퇴직 공직자 취업이력 공시.
+type NzkepuxpasyzvbrsuBuilder struct {
+    BaseAPIRequester[*NzkepuxpasyzvbrsuParams, Nzkepuxpasyzvbrsu]
+}
+
+// Next increments the page index.
+func (b *NzkepuxpasyzvbrsuBuilder) Next() *NzkepuxpasyzvbrsuBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NzkepuxpasyzvbrsuBuilder) PageIndex(index int) *NzkepuxpasyzvbrsuBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NzkepuxpasyzvbrsuBuilder) PageSize(size int) *NzkepuxpasyzvbrsuBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Yr sets the 연도 parameter.
+func (b *NzkepuxpasyzvbrsuBuilder) Yr(value string) *NzkepuxpasyzvbrsuBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// Pn sets the 성명 parameter.
+func (b *NzkepuxpasyzvbrsuBuilder) Pn(value string) *NzkepuxpasyzvbrsuBuilder {
+    b.params.Pn = value
+    return b
+}
+
+// RtrThenPsitNm sets the 퇴직 시 직위 parameter.
+func (b *NzkepuxpasyzvbrsuBuilder) RtrThenPsitNm(value string) *NzkepuxpasyzvbrsuBuilder {
+    b.params.RtrThenPsitNm = value
+    return b
+}
+
+// GetjobInstNm sets the 취업기관 parameter.
+func (b *NzkepuxpasyzvbrsuBuilder) GetjobInstNm(value string) *NzkepuxpasyzvbrsuBuilder {
+    b.params.GetjobInstNm = value
+    return b
+}
+
+// PsitNm sets the 직위 parameter.
+func (b *NzkepuxpasyzvbrsuBuilder) PsitNm(value string) *NzkepuxpasyzvbrsuBuilder {
+    b.params.PsitNm = value
+    return b
+}
+
+// Fetch calls the 퇴직 공직자 취업이력 공시 API.
+func (b *NzkepuxpasyzvbrsuBuilder) Fetch(ctx context.Context) (Response[Nzkepuxpasyzvbrsu], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNzkepuxpasyzvbrsuBulkJson fetches data from the 퇴직 공직자 취업이력 공시 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNzkepuxpasyzvbrsuBulkJson(
-    ctx context.Context,
-) (Response[Nzkepuxpasyzvbrsu], error) {
+func (b *NzkepuxpasyzvbrsuBuilder) FetchBulkJson(ctx context.Context) (Response[Nzkepuxpasyzvbrsu], error) {
     return fetchBulkJson[Nzkepuxpasyzvbrsu](
         ctx,
-        c,
+        b.client,
         O0TLLI0008796R14875InfId,
         "1",
-        NzkepuxpasyzvbrsuParams{},
+        *b.params,
     )
+}
+
+// NewNzkepuxpasyzvbrsuBuilder creates a new NzkepuxpasyzvbrsuBuilder
+func (c *Client) NewNzkepuxpasyzvbrsuBuilder() *NzkepuxpasyzvbrsuBuilder {
+    return &NzkepuxpasyzvbrsuBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NzkepuxpasyzvbrsuParams, Nzkepuxpasyzvbrsu]{
+            client: c,
+            params: &NzkepuxpasyzvbrsuParams{},
+            apiResKey: "nzkepuxpasyzvbrsu",
+        },
+    }
 }

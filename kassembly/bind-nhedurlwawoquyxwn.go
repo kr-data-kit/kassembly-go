@@ -39,16 +39,9 @@ type NhedurlwawoquyxwnParams struct {
     Scheduletime string `query:"SCHEDULETIME" db:"scheduletime"`
 }
 
-// Nhedurlwawoquyxwn is a result struct for 국회의장 주요일정.
-// API : 국회의장 주요 일정 정보를 제공합니다.  
-type Nhedurlwawoquyxwn struct {
-    // Contents : 내용
-    Contents string `json:"CONTENTS" db:"contents"`
-    // Scheduledate : 날짜
-    Scheduledate string `json:"SCHEDULEDATE" db:"scheduledate"`
-    // Scheduletime : 시간
-    Scheduletime string `json:"SCHEDULETIME" db:"scheduletime"`
-}
+func (p *NhedurlwawoquyxwnParams) Next()               { p.Index += 1 }
+func (p *NhedurlwawoquyxwnParams) PageIndex(index int) { p.Index = index }
+func (p *NhedurlwawoquyxwnParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NhedurlwawoquyxwnParams as URL query parameters.
 func (p *NhedurlwawoquyxwnParams) Encode(params *url.Values) {
@@ -64,32 +57,98 @@ func (p *NhedurlwawoquyxwnParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNhedurlwawoquyxwn calls the 국회의장 주요일정 API.
-func (c *KAssembly) FetchNhedurlwawoquyxwn(
-    ctx context.Context,
-    params *NhedurlwawoquyxwnParams,
-) (Response[Nhedurlwawoquyxwn], error) {
-    return fetchApi[Nhedurlwawoquyxwn](ctx, c, "nhedurlwawoquyxwn", params)
+// Nhedurlwawoquyxwn is a result struct for 국회의장 주요일정.
+// API : 국회의장 주요 일정 정보를 제공합니다.  
+type Nhedurlwawoquyxwn struct {
+    // Contents : 내용
+    Contents string `json:"CONTENTS" db:"contents"`
+    // Scheduledate : 날짜
+    Scheduledate string `json:"SCHEDULEDATE" db:"scheduledate"`
+    // Scheduletime : 시간
+    Scheduletime string `json:"SCHEDULETIME" db:"scheduletime"`
 }
 
-// IsValid checks the validity of NhedurlwawoquyxwnParams.
-func (p *NhedurlwawoquyxwnParams) IsValid() bool {
-    return true
+// GetContents returns the "내용" value.
+func (r *Nhedurlwawoquyxwn) GetContents() string {
+    return r.Contents
 }
 
-// FetchNhedurlwawoquyxwnBulkJson fetches data from the 국회의장 주요일정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetScheduledate returns the "날짜" value.
+func (r *Nhedurlwawoquyxwn) GetScheduledate() string {
+    return r.Scheduledate
+}
+
+// GetScheduletime returns the "시간" value.
+func (r *Nhedurlwawoquyxwn) GetScheduletime() string {
+    return r.Scheduletime
+}
+
+// NhedurlwawoquyxwnBuilder is a builder for 국회의장 주요일정.
+type NhedurlwawoquyxwnBuilder struct {
+    BaseAPIRequester[*NhedurlwawoquyxwnParams, Nhedurlwawoquyxwn]
+}
+
+// Next increments the page index.
+func (b *NhedurlwawoquyxwnBuilder) Next() *NhedurlwawoquyxwnBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NhedurlwawoquyxwnBuilder) PageIndex(index int) *NhedurlwawoquyxwnBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NhedurlwawoquyxwnBuilder) PageSize(size int) *NhedurlwawoquyxwnBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Contents sets the 내용 parameter.
+func (b *NhedurlwawoquyxwnBuilder) Contents(value string) *NhedurlwawoquyxwnBuilder {
+    b.params.Contents = value
+    return b
+}
+
+// Scheduledate sets the 날짜 parameter.
+func (b *NhedurlwawoquyxwnBuilder) Scheduledate(value string) *NhedurlwawoquyxwnBuilder {
+    b.params.Scheduledate = value
+    return b
+}
+
+// Scheduletime sets the 시간 parameter.
+func (b *NhedurlwawoquyxwnBuilder) Scheduletime(value string) *NhedurlwawoquyxwnBuilder {
+    b.params.Scheduletime = value
+    return b
+}
+
+// Fetch calls the 국회의장 주요일정 API.
+func (b *NhedurlwawoquyxwnBuilder) Fetch(ctx context.Context) (Response[Nhedurlwawoquyxwn], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNhedurlwawoquyxwnBulkJson fetches data from the 국회의장 주요일정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNhedurlwawoquyxwnBulkJson(
-    ctx context.Context,
-) (Response[Nhedurlwawoquyxwn], error) {
+func (b *NhedurlwawoquyxwnBuilder) FetchBulkJson(ctx context.Context) (Response[Nhedurlwawoquyxwn], error) {
     return fetchBulkJson[Nhedurlwawoquyxwn](
         ctx,
-        c,
+        b.client,
         OTM7PV000945R113521InfId,
         "1",
-        NhedurlwawoquyxwnParams{},
+        *b.params,
     )
+}
+
+// NewNhedurlwawoquyxwnBuilder creates a new NhedurlwawoquyxwnBuilder
+func (c *Client) NewNhedurlwawoquyxwnBuilder() *NhedurlwawoquyxwnBuilder {
+    return &NhedurlwawoquyxwnBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NhedurlwawoquyxwnParams, Nhedurlwawoquyxwn]{
+            client: c,
+            params: &NhedurlwawoquyxwnParams{},
+            apiResKey: "nhedurlwawoquyxwn",
+        },
+    }
 }

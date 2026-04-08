@@ -34,6 +34,18 @@ type NANETPBLMLEGIParams struct {
     PblmTtl string `query:"PBLM_TTL" db:"pblm_ttl"`
 }
 
+func (p *NANETPBLMLEGIParams) Next()               { p.Index += 1 }
+func (p *NANETPBLMLEGIParams) PageIndex(index int) { p.Index = index }
+func (p *NANETPBLMLEGIParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NANETPBLMLEGIParams as URL query parameters.
+func (p *NANETPBLMLEGIParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.PblmTtl != "" {
+        params.Add("PBLM_TTL", p.PblmTtl)
+    }
+}
+
 // NANETPBLMLEGI is a result struct for 현안,외국에선.
 // API : 현안,외국에선의 정보를 제공합니다.
 type NANETPBLMLEGI struct {
@@ -45,40 +57,75 @@ type NANETPBLMLEGI struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes NANETPBLMLEGIParams as URL query parameters.
-func (p *NANETPBLMLEGIParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.PblmTtl != "" {
-        params.Add("PBLM_TTL", p.PblmTtl)
-    }
+// GetPblmTtl returns the "발간물 제목" value.
+func (r *NANETPBLMLEGI) GetPblmTtl() string {
+    return r.PblmTtl
 }
 
-// FetchNANETPBLMLEGI calls the 현안,외국에선 API.
-func (c *KAssembly) FetchNANETPBLMLEGI(
-    ctx context.Context,
-    params *NANETPBLMLEGIParams,
-) (Response[NANETPBLMLEGI], error) {
-    return fetchApi[NANETPBLMLEGI](ctx, c, "NANETPBLMLEGI", params)
+// GetWrtDt returns the "작성일" value.
+func (r *NANETPBLMLEGI) GetWrtDt() string {
+    return r.WrtDt
 }
 
-// IsValid checks the validity of NANETPBLMLEGIParams.
-func (p *NANETPBLMLEGIParams) IsValid() bool {
-    return true
+// GetLinkUrl returns the "링크URL" value.
+func (r *NANETPBLMLEGI) GetLinkUrl() string {
+    return r.LinkUrl
 }
 
-// FetchNANETPBLMLEGIBulkJson fetches data from the 현안,외국에선 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// NANETPBLMLEGIBuilder is a builder for 현안,외국에선.
+type NANETPBLMLEGIBuilder struct {
+    BaseAPIRequester[*NANETPBLMLEGIParams, NANETPBLMLEGI]
+}
+
+// Next increments the page index.
+func (b *NANETPBLMLEGIBuilder) Next() *NANETPBLMLEGIBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NANETPBLMLEGIBuilder) PageIndex(index int) *NANETPBLMLEGIBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NANETPBLMLEGIBuilder) PageSize(size int) *NANETPBLMLEGIBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// PblmTtl sets the 발간물 제목 parameter.
+func (b *NANETPBLMLEGIBuilder) PblmTtl(value string) *NANETPBLMLEGIBuilder {
+    b.params.PblmTtl = value
+    return b
+}
+
+// Fetch calls the 현안,외국에선 API.
+func (b *NANETPBLMLEGIBuilder) Fetch(ctx context.Context) (Response[NANETPBLMLEGI], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNANETPBLMLEGIBulkJson fetches data from the 현안,외국에선 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNANETPBLMLEGIBulkJson(
-    ctx context.Context,
-) (Response[NANETPBLMLEGI], error) {
+func (b *NANETPBLMLEGIBuilder) FetchBulkJson(ctx context.Context) (Response[NANETPBLMLEGI], error) {
     return fetchBulkJson[NANETPBLMLEGI](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11430InfId,
         "1",
-        NANETPBLMLEGIParams{},
+        *b.params,
     )
+}
+
+// NewNANETPBLMLEGIBuilder creates a new NANETPBLMLEGIBuilder
+func (c *Client) NewNANETPBLMLEGIBuilder() *NANETPBLMLEGIBuilder {
+    return &NANETPBLMLEGIBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NANETPBLMLEGIParams, NANETPBLMLEGI]{
+            client: c,
+            params: &NANETPBLMLEGIParams{},
+            apiResKey: "NANETPBLMLEGI",
+        },
+    }
 }

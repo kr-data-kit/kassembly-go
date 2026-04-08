@@ -40,6 +40,24 @@ type NlmqzojlayoicbxhwParams struct {
     InstNm string `query:"INST_NM" db:"inst_nm"`
 }
 
+func (p *NlmqzojlayoicbxhwParams) Next()               { p.Index += 1 }
+func (p *NlmqzojlayoicbxhwParams) PageIndex(index int) { p.Index = index }
+func (p *NlmqzojlayoicbxhwParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NlmqzojlayoicbxhwParams as URL query parameters.
+func (p *NlmqzojlayoicbxhwParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.PrdcYmNm != "" {
+        params.Add("PRDC_YM_NM", p.PrdcYmNm)
+    }
+    if p.OpbFlNm != "" {
+        params.Add("OPB_FL_NM", p.OpbFlNm)
+    }
+    if p.InstNm != "" {
+        params.Add("INST_NM", p.InstNm)
+    }
+}
+
 // Nlmqzojlayoicbxhw is a result struct for 국회입법조사처 업무추진비 집행현황.
 // API : 국회입법조사처 실·국장급 부서장 업무추진비 집행내역 정보를 제공합니다. 
 type Nlmqzojlayoicbxhw struct {
@@ -57,46 +75,102 @@ type Nlmqzojlayoicbxhw struct {
     FileId string `json:"FILE_ID" db:"file_id"`
 }
 
-// Encode encodes NlmqzojlayoicbxhwParams as URL query parameters.
-func (p *NlmqzojlayoicbxhwParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.PrdcYmNm != "" {
-        params.Add("PRDC_YM_NM", p.PrdcYmNm)
-    }
-    if p.OpbFlNm != "" {
-        params.Add("OPB_FL_NM", p.OpbFlNm)
-    }
-    if p.InstNm != "" {
-        params.Add("INST_NM", p.InstNm)
-    }
+// GetPrdcYmNm returns the "생산년월" value.
+func (r *Nlmqzojlayoicbxhw) GetPrdcYmNm() string {
+    return r.PrdcYmNm
 }
 
-// FetchNlmqzojlayoicbxhw calls the 국회입법조사처 업무추진비 집행현황 API.
-func (c *KAssembly) FetchNlmqzojlayoicbxhw(
-    ctx context.Context,
-    params *NlmqzojlayoicbxhwParams,
-) (Response[Nlmqzojlayoicbxhw], error) {
-    return fetchApi[Nlmqzojlayoicbxhw](ctx, c, "nlmqzojlayoicbxhw", params)
+// GetOpbFlNm returns the "공개파일명" value.
+func (r *Nlmqzojlayoicbxhw) GetOpbFlNm() string {
+    return r.OpbFlNm
 }
 
-// IsValid checks the validity of NlmqzojlayoicbxhwParams.
-func (p *NlmqzojlayoicbxhwParams) IsValid() bool {
-    return true
+// GetInstCd returns the "기관코드" value.
+func (r *Nlmqzojlayoicbxhw) GetInstCd() string {
+    return r.InstCd
 }
 
-// FetchNlmqzojlayoicbxhwBulkJson fetches data from the 국회입법조사처 업무추진비 집행현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetInstNm returns the "기관명" value.
+func (r *Nlmqzojlayoicbxhw) GetInstNm() string {
+    return r.InstNm
+}
+
+// GetOpbFlPh returns the "공개파일경로" value.
+func (r *Nlmqzojlayoicbxhw) GetOpbFlPh() string {
+    return r.OpbFlPh
+}
+
+// GetFileId returns the "파일ID" value.
+func (r *Nlmqzojlayoicbxhw) GetFileId() string {
+    return r.FileId
+}
+
+// NlmqzojlayoicbxhwBuilder is a builder for 국회입법조사처 업무추진비 집행현황.
+type NlmqzojlayoicbxhwBuilder struct {
+    BaseAPIRequester[*NlmqzojlayoicbxhwParams, Nlmqzojlayoicbxhw]
+}
+
+// Next increments the page index.
+func (b *NlmqzojlayoicbxhwBuilder) Next() *NlmqzojlayoicbxhwBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NlmqzojlayoicbxhwBuilder) PageIndex(index int) *NlmqzojlayoicbxhwBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NlmqzojlayoicbxhwBuilder) PageSize(size int) *NlmqzojlayoicbxhwBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// PrdcYmNm sets the 생산년월 parameter.
+func (b *NlmqzojlayoicbxhwBuilder) PrdcYmNm(value string) *NlmqzojlayoicbxhwBuilder {
+    b.params.PrdcYmNm = value
+    return b
+}
+
+// OpbFlNm sets the 공개파일명 parameter.
+func (b *NlmqzojlayoicbxhwBuilder) OpbFlNm(value string) *NlmqzojlayoicbxhwBuilder {
+    b.params.OpbFlNm = value
+    return b
+}
+
+// InstNm sets the 기관명 parameter.
+func (b *NlmqzojlayoicbxhwBuilder) InstNm(value string) *NlmqzojlayoicbxhwBuilder {
+    b.params.InstNm = value
+    return b
+}
+
+// Fetch calls the 국회입법조사처 업무추진비 집행현황 API.
+func (b *NlmqzojlayoicbxhwBuilder) Fetch(ctx context.Context) (Response[Nlmqzojlayoicbxhw], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNlmqzojlayoicbxhwBulkJson fetches data from the 국회입법조사처 업무추진비 집행현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNlmqzojlayoicbxhwBulkJson(
-    ctx context.Context,
-) (Response[Nlmqzojlayoicbxhw], error) {
+func (b *NlmqzojlayoicbxhwBuilder) FetchBulkJson(ctx context.Context) (Response[Nlmqzojlayoicbxhw], error) {
     return fetchBulkJson[Nlmqzojlayoicbxhw](
         ctx,
-        c,
+        b.client,
         O6JXFI0011292O12073InfId,
         "1",
-        NlmqzojlayoicbxhwParams{},
+        *b.params,
     )
+}
+
+// NewNlmqzojlayoicbxhwBuilder creates a new NlmqzojlayoicbxhwBuilder
+func (c *Client) NewNlmqzojlayoicbxhwBuilder() *NlmqzojlayoicbxhwBuilder {
+    return &NlmqzojlayoicbxhwBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NlmqzojlayoicbxhwParams, Nlmqzojlayoicbxhw]{
+            client: c,
+            params: &NlmqzojlayoicbxhwParams{},
+            apiResKey: "nlmqzojlayoicbxhw",
+        },
+    }
 }

@@ -34,6 +34,18 @@ type ENBCONFBILLParams struct {
     BillNm string `query:"BILL_NM" db:"bill_nm"`
 }
 
+func (p *ENBCONFBILLParams) Next()               { p.Index += 1 }
+func (p *ENBCONFBILLParams) PageIndex(index int) { p.Index = index }
+func (p *ENBCONFBILLParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes ENBCONFBILLParams as URL query parameters.
+func (p *ENBCONFBILLParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.BillNm != "" {
+        params.Add("BILL_NM", p.BillNm)
+    }
+}
+
 // ENBCONFBILL is a result struct for (영문)최신 처리 의안.
 // API : (영문)최신 처리 의안 정보를 조회합니다.
 type ENBCONFBILL struct {
@@ -51,40 +63,90 @@ type ENBCONFBILL struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes ENBCONFBILLParams as URL query parameters.
-func (p *ENBCONFBILLParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.BillNm != "" {
-        params.Add("BILL_NM", p.BillNm)
-    }
+// GetBillNm returns the "의안명" value.
+func (r *ENBCONFBILL) GetBillNm() string {
+    return r.BillNm
 }
 
-// FetchENBCONFBILL calls the (영문)최신 처리 의안 API.
-func (c *KAssembly) FetchENBCONFBILL(
-    ctx context.Context,
-    params *ENBCONFBILLParams,
-) (Response[ENBCONFBILL], error) {
-    return fetchApi[ENBCONFBILL](ctx, c, "ENBCONFBILL", params)
+// GetPpsrKindNm returns the "제안자구분명" value.
+func (r *ENBCONFBILL) GetPpsrKindNm() string {
+    return r.PpsrKindNm
 }
 
-// IsValid checks the validity of ENBCONFBILLParams.
-func (p *ENBCONFBILLParams) IsValid() bool {
-    return true
+// GetPpslDt returns the "제안일자" value.
+func (r *ENBCONFBILL) GetPpslDt() string {
+    return r.PpslDt
 }
 
-// FetchENBCONFBILLBulkJson fetches data from the (영문)최신 처리 의안 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetCmitNm returns the "위원회명" value.
+func (r *ENBCONFBILL) GetCmitNm() string {
+    return r.CmitNm
+}
+
+// GetMsessRslnDt returns the "본회의의결일자" value.
+func (r *ENBCONFBILL) GetMsessRslnDt() string {
+    return r.MsessRslnDt
+}
+
+// GetLinkUrl returns the "링크 URL" value.
+func (r *ENBCONFBILL) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// ENBCONFBILLBuilder is a builder for (영문)최신 처리 의안.
+type ENBCONFBILLBuilder struct {
+    BaseAPIRequester[*ENBCONFBILLParams, ENBCONFBILL]
+}
+
+// Next increments the page index.
+func (b *ENBCONFBILLBuilder) Next() *ENBCONFBILLBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *ENBCONFBILLBuilder) PageIndex(index int) *ENBCONFBILLBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *ENBCONFBILLBuilder) PageSize(size int) *ENBCONFBILLBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillNm sets the 의안명 parameter.
+func (b *ENBCONFBILLBuilder) BillNm(value string) *ENBCONFBILLBuilder {
+    b.params.BillNm = value
+    return b
+}
+
+// Fetch calls the (영문)최신 처리 의안 API.
+func (b *ENBCONFBILLBuilder) Fetch(ctx context.Context) (Response[ENBCONFBILL], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchENBCONFBILLBulkJson fetches data from the (영문)최신 처리 의안 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchENBCONFBILLBulkJson(
-    ctx context.Context,
-) (Response[ENBCONFBILL], error) {
+func (b *ENBCONFBILLBuilder) FetchBulkJson(ctx context.Context) (Response[ENBCONFBILL], error) {
     return fetchBulkJson[ENBCONFBILL](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11498InfId,
         "1",
-        ENBCONFBILLParams{},
+        *b.params,
     )
+}
+
+// NewENBCONFBILLBuilder creates a new ENBCONFBILLBuilder
+func (c *Client) NewENBCONFBILLBuilder() *ENBCONFBILLBuilder {
+    return &ENBCONFBILLBuilder{
+        BaseAPIRequester: BaseAPIRequester[*ENBCONFBILLParams, ENBCONFBILL]{
+            client: c,
+            params: &ENBCONFBILLParams{},
+            apiResKey: "ENBCONFBILL",
+        },
+    }
 }

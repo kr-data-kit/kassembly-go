@@ -35,6 +35,21 @@ type VCONFSUBCCONFLISTParams struct {
     CmitCd string `query:"CMIT_CD" db:"cmit_cd"`
 }
 
+func (p *VCONFSUBCCONFLISTParams) Next()               { p.Index += 1 }
+func (p *VCONFSUBCCONFLISTParams) PageIndex(index int) { p.Index = index }
+func (p *VCONFSUBCCONFLISTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes VCONFSUBCCONFLISTParams as URL query parameters.
+func (p *VCONFSUBCCONFLISTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+    if p.CmitCd != "" {
+        params.Add("CMIT_CD", p.CmitCd)
+    }
+}
+
 // VCONFSUBCCONFLIST is a result struct for 소위원회 회의록.
 // API : 소위원회 회의록 정보를 제공합니다.
 type VCONFSUBCCONFLIST struct {
@@ -62,43 +77,121 @@ type VCONFSUBCCONFLIST struct {
     DownUrl string `json:"DOWN_URL" db:"down_url"`
 }
 
-// Encode encodes VCONFSUBCCONFLISTParams as URL query parameters.
-func (p *VCONFSUBCCONFLISTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
-    if p.CmitCd != "" {
-        params.Add("CMIT_CD", p.CmitCd)
-    }
+// GetConfId returns the "회의ID" value.
+func (r *VCONFSUBCCONFLIST) GetConfId() string {
+    return r.ConfId
 }
 
-// FetchVCONFSUBCCONFLIST calls the 소위원회 회의록 API.
-func (c *KAssembly) FetchVCONFSUBCCONFLIST(
-    ctx context.Context,
-    params *VCONFSUBCCONFLISTParams,
-) (Response[VCONFSUBCCONFLIST], error) {
-    return fetchApi[VCONFSUBCCONFLIST](ctx, c, "VCONFSUBCCONFLIST", params)
+// GetEraco returns the "대수" value.
+func (r *VCONFSUBCCONFLIST) GetEraco() string {
+    return r.Eraco
 }
 
-// IsValid checks the validity of VCONFSUBCCONFLISTParams.
-func (p *VCONFSUBCCONFLISTParams) IsValid() bool {
-    return true
+// GetSess returns the "회기" value.
+func (r *VCONFSUBCCONFLIST) GetSess() string {
+    return r.Sess
 }
 
-// FetchVCONFSUBCCONFLISTBulkJson fetches data from the 소위원회 회의록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDgr returns the "차수" value.
+func (r *VCONFSUBCCONFLIST) GetDgr() string {
+    return r.Dgr
+}
+
+// GetConfDt returns the "회의일자" value.
+func (r *VCONFSUBCCONFLIST) GetConfDt() string {
+    return r.ConfDt
+}
+
+// GetConfKnd returns the "회의종류" value.
+func (r *VCONFSUBCCONFLIST) GetConfKnd() string {
+    return r.ConfKnd
+}
+
+// GetCmitCd returns the "위원회코드" value.
+func (r *VCONFSUBCCONFLIST) GetCmitCd() string {
+    return r.CmitCd
+}
+
+// GetCmitNm returns the "위원회명" value.
+func (r *VCONFSUBCCONFLIST) GetCmitNm() string {
+    return r.CmitNm
+}
+
+// GetSbCmitCd returns the "소위원회코드" value.
+func (r *VCONFSUBCCONFLIST) GetSbCmitCd() string {
+    return r.SbCmitCd
+}
+
+// GetSbCmitNm returns the "소위원회명" value.
+func (r *VCONFSUBCCONFLIST) GetSbCmitNm() string {
+    return r.SbCmitNm
+}
+
+// GetDownUrl returns the "다운로드 URL" value.
+func (r *VCONFSUBCCONFLIST) GetDownUrl() string {
+    return r.DownUrl
+}
+
+// VCONFSUBCCONFLISTBuilder is a builder for 소위원회 회의록.
+type VCONFSUBCCONFLISTBuilder struct {
+    BaseAPIRequester[*VCONFSUBCCONFLISTParams, VCONFSUBCCONFLIST]
+}
+
+// Next increments the page index.
+func (b *VCONFSUBCCONFLISTBuilder) Next() *VCONFSUBCCONFLISTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *VCONFSUBCCONFLISTBuilder) PageIndex(index int) *VCONFSUBCCONFLISTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *VCONFSUBCCONFLISTBuilder) PageSize(size int) *VCONFSUBCCONFLISTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *VCONFSUBCCONFLISTBuilder) Eraco(value string) *VCONFSUBCCONFLISTBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// CmitCd sets the 위원회코드 parameter.
+func (b *VCONFSUBCCONFLISTBuilder) CmitCd(value string) *VCONFSUBCCONFLISTBuilder {
+    b.params.CmitCd = value
+    return b
+}
+
+// Fetch calls the 소위원회 회의록 API.
+func (b *VCONFSUBCCONFLISTBuilder) Fetch(ctx context.Context) (Response[VCONFSUBCCONFLIST], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchVCONFSUBCCONFLISTBulkJson fetches data from the 소위원회 회의록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchVCONFSUBCCONFLISTBulkJson(
-    ctx context.Context,
-) (Response[VCONFSUBCCONFLIST], error) {
+func (b *VCONFSUBCCONFLISTBuilder) FetchBulkJson(ctx context.Context) (Response[VCONFSUBCCONFLIST], error) {
     return fetchBulkJson[VCONFSUBCCONFLIST](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11519InfId,
         "1",
-        VCONFSUBCCONFLISTParams{},
+        *b.params,
     )
+}
+
+// NewVCONFSUBCCONFLISTBuilder creates a new VCONFSUBCCONFLISTBuilder
+func (c *Client) NewVCONFSUBCCONFLISTBuilder() *VCONFSUBCCONFLISTBuilder {
+    return &VCONFSUBCCONFLISTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*VCONFSUBCCONFLISTParams, VCONFSUBCCONFLIST]{
+            client: c,
+            params: &VCONFSUBCCONFLISTParams{},
+            apiResKey: "VCONFSUBCCONFLIST",
+        },
+    }
 }

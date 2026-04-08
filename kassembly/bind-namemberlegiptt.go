@@ -34,6 +34,18 @@ type NAMEMBERLEGIPTTParams struct {
     NaasCd string `query:"NAAS_CD" db:"naas_cd"`
 }
 
+func (p *NAMEMBERLEGIPTTParams) Next()               { p.Index += 1 }
+func (p *NAMEMBERLEGIPTTParams) PageIndex(index int) { p.Index = index }
+func (p *NAMEMBERLEGIPTTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NAMEMBERLEGIPTTParams as URL query parameters.
+func (p *NAMEMBERLEGIPTTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.NaasCd != "" {
+        params.Add("NAAS_CD", p.NaasCd)
+    }
+}
+
 // NAMEMBERLEGIPTT is a result struct for 국회의원 청원현황.
 // API : 국회의원 청원현황 정보를 제공합니다.
 type NAMEMBERLEGIPTT struct {
@@ -61,43 +73,115 @@ type NAMEMBERLEGIPTT struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes NAMEMBERLEGIPTTParams as URL query parameters.
-func (p *NAMEMBERLEGIPTTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.NaasCd != "" {
-        params.Add("NAAS_CD", p.NaasCd)
-    }
+// GetEraco returns the "대수" value.
+func (r *NAMEMBERLEGIPTT) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchNAMEMBERLEGIPTT calls the 국회의원 청원현황 API.
-func (c *KAssembly) FetchNAMEMBERLEGIPTT(
-    ctx context.Context,
-    params *NAMEMBERLEGIPTTParams,
-) (Response[NAMEMBERLEGIPTT], error) {
-    return fetchApi[NAMEMBERLEGIPTT](ctx, c, "NAMEMBERLEGIPTT", params)
+// GetPttNo returns the "청원번호" value.
+func (r *NAMEMBERLEGIPTT) GetPttNo() string {
+    return r.PttNo
 }
 
-// IsValid checks the validity of NAMEMBERLEGIPTTParams.
-func (p *NAMEMBERLEGIPTTParams) IsValid() bool {
-    if p.NaasCd == "" {
-        return false
-    }
-    return true
+// GetPttTtl returns the "청원제목" value.
+func (r *NAMEMBERLEGIPTT) GetPttTtl() string {
+    return r.PttTtl
 }
 
-// FetchNAMEMBERLEGIPTTBulkJson fetches data from the 국회의원 청원현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetPttrNm returns the "청원자명" value.
+func (r *NAMEMBERLEGIPTT) GetPttrNm() string {
+    return r.PttrNm
+}
+
+// GetIntdAsblmNm returns the "소개의원명" value.
+func (r *NAMEMBERLEGIPTT) GetIntdAsblmNm() string {
+    return r.IntdAsblmNm
+}
+
+// GetRcpDt returns the "접수일자" value.
+func (r *NAMEMBERLEGIPTT) GetRcpDt() string {
+    return r.RcpDt
+}
+
+// GetJrcmitCmmtDt returns the "소관위원회회부일" value.
+func (r *NAMEMBERLEGIPTT) GetJrcmitCmmtDt() string {
+    return r.JrcmitCmmtDt
+}
+
+// GetJrcmitNm returns the "소관위원회명" value.
+func (r *NAMEMBERLEGIPTT) GetJrcmitNm() string {
+    return r.JrcmitNm
+}
+
+// GetRslnDt returns the "의결일자" value.
+func (r *NAMEMBERLEGIPTT) GetRslnDt() string {
+    return r.RslnDt
+}
+
+// GetRslnRslt returns the "의결결과" value.
+func (r *NAMEMBERLEGIPTT) GetRslnRslt() string {
+    return r.RslnRslt
+}
+
+// GetLinkUrl returns the "링크URL" value.
+func (r *NAMEMBERLEGIPTT) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NAMEMBERLEGIPTTBuilder is a builder for 국회의원 청원현황.
+type NAMEMBERLEGIPTTBuilder struct {
+    BaseAPIRequester[*NAMEMBERLEGIPTTParams, NAMEMBERLEGIPTT]
+}
+
+// Next increments the page index.
+func (b *NAMEMBERLEGIPTTBuilder) Next() *NAMEMBERLEGIPTTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NAMEMBERLEGIPTTBuilder) PageIndex(index int) *NAMEMBERLEGIPTTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NAMEMBERLEGIPTTBuilder) PageSize(size int) *NAMEMBERLEGIPTTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// NaasCd sets the 국회의원코드 parameter.
+func (b *NAMEMBERLEGIPTTBuilder) NaasCd(value string) *NAMEMBERLEGIPTTBuilder {
+    b.params.NaasCd = value
+    return b
+}
+
+// Fetch calls the 국회의원 청원현황 API.
+func (b *NAMEMBERLEGIPTTBuilder) Fetch(ctx context.Context) (Response[NAMEMBERLEGIPTT], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNAMEMBERLEGIPTTBulkJson fetches data from the 국회의원 청원현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNAMEMBERLEGIPTTBulkJson(
-    ctx context.Context,
-) (Response[NAMEMBERLEGIPTT], error) {
+func (b *NAMEMBERLEGIPTTBuilder) FetchBulkJson(ctx context.Context) (Response[NAMEMBERLEGIPTT], error) {
     return fetchBulkJson[NAMEMBERLEGIPTT](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11425InfId,
         "1",
-        NAMEMBERLEGIPTTParams{},
+        *b.params,
     )
+}
+
+// NewNAMEMBERLEGIPTTBuilder creates a new NAMEMBERLEGIPTTBuilder
+func (c *Client) NewNAMEMBERLEGIPTTBuilder() *NAMEMBERLEGIPTTBuilder {
+    return &NAMEMBERLEGIPTTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NAMEMBERLEGIPTTParams, NAMEMBERLEGIPTT]{
+            client: c,
+            params: &NAMEMBERLEGIPTTParams{},
+            apiResKey: "NAMEMBERLEGIPTT",
+        },
+    }
 }

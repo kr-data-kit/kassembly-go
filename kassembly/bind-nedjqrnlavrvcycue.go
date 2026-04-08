@@ -36,6 +36,21 @@ type NedjqrnlavrvcycueParams struct {
     PlptNm string `query:"PLPT_NM" db:"plpt_nm"`
 }
 
+func (p *NedjqrnlavrvcycueParams) Next()               { p.Index += 1 }
+func (p *NedjqrnlavrvcycueParams) PageIndex(index int) { p.Index = index }
+func (p *NedjqrnlavrvcycueParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NedjqrnlavrvcycueParams as URL query parameters.
+func (p *NedjqrnlavrvcycueParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.OrdNo != "" {
+        params.Add("ORD_NO", p.OrdNo)
+    }
+    if p.PlptNm != "" {
+        params.Add("PLPT_NM", p.PlptNm)
+    }
+}
+
 // Nedjqrnlavrvcycue is a result struct for 역대 정당별 국회의원 선거결과.
 // API : 역대 정당별 득표율, 의석수, 비례대표수 정보를 제공합니다. 
 type Nedjqrnlavrvcycue struct {
@@ -51,43 +66,91 @@ type Nedjqrnlavrvcycue struct {
     PrprrPsncnt string `json:"PRPRR_PSNCNT" db:"prprr_psncnt"`
 }
 
-// Encode encodes NedjqrnlavrvcycueParams as URL query parameters.
-func (p *NedjqrnlavrvcycueParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.OrdNo != "" {
-        params.Add("ORD_NO", p.OrdNo)
-    }
-    if p.PlptNm != "" {
-        params.Add("PLPT_NM", p.PlptNm)
-    }
+// GetOrdNo returns the "대수" value.
+func (r *Nedjqrnlavrvcycue) GetOrdNo() string {
+    return r.OrdNo
 }
 
-// FetchNedjqrnlavrvcycue calls the 역대 정당별 국회의원 선거결과 API.
-func (c *KAssembly) FetchNedjqrnlavrvcycue(
-    ctx context.Context,
-    params *NedjqrnlavrvcycueParams,
-) (Response[Nedjqrnlavrvcycue], error) {
-    return fetchApi[Nedjqrnlavrvcycue](ctx, c, "nedjqrnlavrvcycue", params)
+// GetPlptNm returns the "정당 / 단체" value.
+func (r *Nedjqrnlavrvcycue) GetPlptNm() string {
+    return r.PlptNm
 }
 
-// IsValid checks the validity of NedjqrnlavrvcycueParams.
-func (p *NedjqrnlavrvcycueParams) IsValid() bool {
-    return true
+// GetNfvpRt returns the "득표율" value.
+func (r *Nedjqrnlavrvcycue) GetNfvpRt() string {
+    return r.NfvpRt
 }
 
-// FetchNedjqrnlavrvcycueBulkJson fetches data from the 역대 정당별 국회의원 선거결과 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetPlmstPsncnt returns the "의석수" value.
+func (r *Nedjqrnlavrvcycue) GetPlmstPsncnt() string {
+    return r.PlmstPsncnt
+}
+
+// GetPrprrPsncnt returns the "비례대표수" value.
+func (r *Nedjqrnlavrvcycue) GetPrprrPsncnt() string {
+    return r.PrprrPsncnt
+}
+
+// NedjqrnlavrvcycueBuilder is a builder for 역대 정당별 국회의원 선거결과.
+type NedjqrnlavrvcycueBuilder struct {
+    BaseAPIRequester[*NedjqrnlavrvcycueParams, Nedjqrnlavrvcycue]
+}
+
+// Next increments the page index.
+func (b *NedjqrnlavrvcycueBuilder) Next() *NedjqrnlavrvcycueBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NedjqrnlavrvcycueBuilder) PageIndex(index int) *NedjqrnlavrvcycueBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NedjqrnlavrvcycueBuilder) PageSize(size int) *NedjqrnlavrvcycueBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// OrdNo sets the 대수 parameter.
+func (b *NedjqrnlavrvcycueBuilder) OrdNo(value string) *NedjqrnlavrvcycueBuilder {
+    b.params.OrdNo = value
+    return b
+}
+
+// PlptNm sets the 정당 / 단체 parameter.
+func (b *NedjqrnlavrvcycueBuilder) PlptNm(value string) *NedjqrnlavrvcycueBuilder {
+    b.params.PlptNm = value
+    return b
+}
+
+// Fetch calls the 역대 정당별 국회의원 선거결과 API.
+func (b *NedjqrnlavrvcycueBuilder) Fetch(ctx context.Context) (Response[Nedjqrnlavrvcycue], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNedjqrnlavrvcycueBulkJson fetches data from the 역대 정당별 국회의원 선거결과 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNedjqrnlavrvcycueBulkJson(
-    ctx context.Context,
-) (Response[Nedjqrnlavrvcycue], error) {
+func (b *NedjqrnlavrvcycueBuilder) FetchBulkJson(ctx context.Context) (Response[Nedjqrnlavrvcycue], error) {
     return fetchBulkJson[Nedjqrnlavrvcycue](
         ctx,
-        c,
+        b.client,
         O7FHUO000928X018370InfId,
         "1",
-        NedjqrnlavrvcycueParams{},
+        *b.params,
     )
+}
+
+// NewNedjqrnlavrvcycueBuilder creates a new NedjqrnlavrvcycueBuilder
+func (c *Client) NewNedjqrnlavrvcycueBuilder() *NedjqrnlavrvcycueBuilder {
+    return &NedjqrnlavrvcycueBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NedjqrnlavrvcycueParams, Nedjqrnlavrvcycue]{
+            client: c,
+            params: &NedjqrnlavrvcycueParams{},
+            apiResKey: "nedjqrnlavrvcycue",
+        },
+    }
 }

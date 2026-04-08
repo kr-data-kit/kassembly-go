@@ -46,22 +46,9 @@ type NvbqusufapyxesqekParams struct {
     Lawmaker string `query:"LAWMAKER" db:"lawmaker"`
 }
 
-// Nvbqusufapyxesqek is a result struct for 우수연구단체 현황.
-// API : 연도별 국회의원 우수연구단체 현황 정보를 제공합니다. 
-type Nvbqusufapyxesqek struct {
-    // Year : 연도
-    Year string `json:"YEAR" db:"year"`
-    // Div : 구분
-    Div string `json:"DIV" db:"div"`
-    // Fld : 분야
-    Fld string `json:"FLD" db:"fld"`
-    // Grp : 단체
-    Grp string `json:"GRP" db:"grp"`
-    // Lawmaker : 대표의원
-    Lawmaker string `json:"LAWMAKER" db:"lawmaker"`
-    // PrzMoney : 상금액
-    PrzMoney string `json:"PRZ_MONEY" db:"prz_money"`
-}
+func (p *NvbqusufapyxesqekParams) Next()               { p.Index += 1 }
+func (p *NvbqusufapyxesqekParams) PageIndex(index int) { p.Index = index }
+func (p *NvbqusufapyxesqekParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NvbqusufapyxesqekParams as URL query parameters.
 func (p *NvbqusufapyxesqekParams) Encode(params *url.Values) {
@@ -83,32 +70,131 @@ func (p *NvbqusufapyxesqekParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNvbqusufapyxesqek calls the 우수연구단체 현황 API.
-func (c *KAssembly) FetchNvbqusufapyxesqek(
-    ctx context.Context,
-    params *NvbqusufapyxesqekParams,
-) (Response[Nvbqusufapyxesqek], error) {
-    return fetchApi[Nvbqusufapyxesqek](ctx, c, "nvbqusufapyxesqek", params)
+// Nvbqusufapyxesqek is a result struct for 우수연구단체 현황.
+// API : 연도별 국회의원 우수연구단체 현황 정보를 제공합니다. 
+type Nvbqusufapyxesqek struct {
+    // Year : 연도
+    Year string `json:"YEAR" db:"year"`
+    // Div : 구분
+    Div string `json:"DIV" db:"div"`
+    // Fld : 분야
+    Fld string `json:"FLD" db:"fld"`
+    // Grp : 단체
+    Grp string `json:"GRP" db:"grp"`
+    // Lawmaker : 대표의원
+    Lawmaker string `json:"LAWMAKER" db:"lawmaker"`
+    // PrzMoney : 상금액
+    PrzMoney string `json:"PRZ_MONEY" db:"prz_money"`
 }
 
-// IsValid checks the validity of NvbqusufapyxesqekParams.
-func (p *NvbqusufapyxesqekParams) IsValid() bool {
-    return true
+// GetYear returns the "연도" value.
+func (r *Nvbqusufapyxesqek) GetYear() string {
+    return r.Year
 }
 
-// FetchNvbqusufapyxesqekBulkJson fetches data from the 우수연구단체 현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDiv returns the "구분" value.
+func (r *Nvbqusufapyxesqek) GetDiv() string {
+    return r.Div
+}
+
+// GetFld returns the "분야" value.
+func (r *Nvbqusufapyxesqek) GetFld() string {
+    return r.Fld
+}
+
+// GetGrp returns the "단체" value.
+func (r *Nvbqusufapyxesqek) GetGrp() string {
+    return r.Grp
+}
+
+// GetLawmaker returns the "대표의원" value.
+func (r *Nvbqusufapyxesqek) GetLawmaker() string {
+    return r.Lawmaker
+}
+
+// GetPrzMoney returns the "상금액" value.
+func (r *Nvbqusufapyxesqek) GetPrzMoney() string {
+    return r.PrzMoney
+}
+
+// NvbqusufapyxesqekBuilder is a builder for 우수연구단체 현황.
+type NvbqusufapyxesqekBuilder struct {
+    BaseAPIRequester[*NvbqusufapyxesqekParams, Nvbqusufapyxesqek]
+}
+
+// Next increments the page index.
+func (b *NvbqusufapyxesqekBuilder) Next() *NvbqusufapyxesqekBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NvbqusufapyxesqekBuilder) PageIndex(index int) *NvbqusufapyxesqekBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NvbqusufapyxesqekBuilder) PageSize(size int) *NvbqusufapyxesqekBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Year sets the 연도 parameter.
+func (b *NvbqusufapyxesqekBuilder) Year(value string) *NvbqusufapyxesqekBuilder {
+    b.params.Year = value
+    return b
+}
+
+// Div sets the 구분 parameter.
+func (b *NvbqusufapyxesqekBuilder) Div(value string) *NvbqusufapyxesqekBuilder {
+    b.params.Div = value
+    return b
+}
+
+// Fld sets the 분야 parameter.
+func (b *NvbqusufapyxesqekBuilder) Fld(value string) *NvbqusufapyxesqekBuilder {
+    b.params.Fld = value
+    return b
+}
+
+// Grp sets the 단체 parameter.
+func (b *NvbqusufapyxesqekBuilder) Grp(value string) *NvbqusufapyxesqekBuilder {
+    b.params.Grp = value
+    return b
+}
+
+// Lawmaker sets the 대표의원 parameter.
+func (b *NvbqusufapyxesqekBuilder) Lawmaker(value string) *NvbqusufapyxesqekBuilder {
+    b.params.Lawmaker = value
+    return b
+}
+
+// Fetch calls the 우수연구단체 현황 API.
+func (b *NvbqusufapyxesqekBuilder) Fetch(ctx context.Context) (Response[Nvbqusufapyxesqek], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNvbqusufapyxesqekBulkJson fetches data from the 우수연구단체 현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNvbqusufapyxesqekBulkJson(
-    ctx context.Context,
-) (Response[Nvbqusufapyxesqek], error) {
+func (b *NvbqusufapyxesqekBuilder) FetchBulkJson(ctx context.Context) (Response[Nvbqusufapyxesqek], error) {
     return fetchBulkJson[Nvbqusufapyxesqek](
         ctx,
-        c,
+        b.client,
         OCXHYA000859TX17626InfId,
         "1",
-        NvbqusufapyxesqekParams{},
+        *b.params,
     )
+}
+
+// NewNvbqusufapyxesqekBuilder creates a new NvbqusufapyxesqekBuilder
+func (c *Client) NewNvbqusufapyxesqekBuilder() *NvbqusufapyxesqekBuilder {
+    return &NvbqusufapyxesqekBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NvbqusufapyxesqekParams, Nvbqusufapyxesqek]{
+            client: c,
+            params: &NvbqusufapyxesqekParams{},
+            apiResKey: "nvbqusufapyxesqek",
+        },
+    }
 }

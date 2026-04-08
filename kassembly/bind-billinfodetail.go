@@ -34,6 +34,18 @@ type BILLINFODETAILParams struct {
     BillId string `query:"BILL_ID" db:"bill_id"`
 }
 
+func (p *BILLINFODETAILParams) Next()               { p.Index += 1 }
+func (p *BILLINFODETAILParams) PageIndex(index int) { p.Index = index }
+func (p *BILLINFODETAILParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes BILLINFODETAILParams as URL query parameters.
+func (p *BILLINFODETAILParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+}
+
 // BILLINFODETAIL is a result struct for 의안 상세정보.
 // API : 의안 상세정보를 제공합니다,.
 type BILLINFODETAIL struct {
@@ -87,43 +99,180 @@ type BILLINFODETAIL struct {
     PromNo string `json:"PROM_NO" db:"prom_no"`
 }
 
-// Encode encodes BILLINFODETAILParams as URL query parameters.
-func (p *BILLINFODETAILParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
+// GetBillId returns the "의안ID" value.
+func (r *BILLINFODETAIL) GetBillId() string {
+    return r.BillId
 }
 
-// FetchBILLINFODETAIL calls the 의안 상세정보 API.
-func (c *KAssembly) FetchBILLINFODETAIL(
-    ctx context.Context,
-    params *BILLINFODETAILParams,
-) (Response[BILLINFODETAIL], error) {
-    return fetchApi[BILLINFODETAIL](ctx, c, "BILLINFODETAIL", params)
+// GetBillNo returns the "의안번호" value.
+func (r *BILLINFODETAIL) GetBillNo() string {
+    return r.BillNo
 }
 
-// IsValid checks the validity of BILLINFODETAILParams.
-func (p *BILLINFODETAILParams) IsValid() bool {
-    if p.BillId == "" {
-        return false
-    }
-    return true
+// GetBillNm returns the "의안명" value.
+func (r *BILLINFODETAIL) GetBillNm() string {
+    return r.BillNm
 }
 
-// FetchBILLINFODETAILBulkJson fetches data from the 의안 상세정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetPpsrKind returns the "제안자구분" value.
+func (r *BILLINFODETAIL) GetPpsrKind() string {
+    return r.PpsrKind
+}
+
+// GetPpsr returns the "제안자" value.
+func (r *BILLINFODETAIL) GetPpsr() string {
+    return r.Ppsr
+}
+
+// GetPpslDt returns the "제안일" value.
+func (r *BILLINFODETAIL) GetPpslDt() string {
+    return r.PpslDt
+}
+
+// GetPpslSess returns the "제안회기" value.
+func (r *BILLINFODETAIL) GetPpslSess() string {
+    return r.PpslSess
+}
+
+// GetJrcmitNm returns the "소관위원회명" value.
+func (r *BILLINFODETAIL) GetJrcmitNm() string {
+    return r.JrcmitNm
+}
+
+// GetJrcmitCmmtDt returns the "소관위원회 회부일" value.
+func (r *BILLINFODETAIL) GetJrcmitCmmtDt() string {
+    return r.JrcmitCmmtDt
+}
+
+// GetJrcmitPrsntDt returns the "소관위원회 상정일" value.
+func (r *BILLINFODETAIL) GetJrcmitPrsntDt() string {
+    return r.JrcmitPrsntDt
+}
+
+// GetJrcmitProcDt returns the "소관위원회 처리일" value.
+func (r *BILLINFODETAIL) GetJrcmitProcDt() string {
+    return r.JrcmitProcDt
+}
+
+// GetJrcmitProcRslt returns the "소관위원회 처리결과" value.
+func (r *BILLINFODETAIL) GetJrcmitProcRslt() string {
+    return r.JrcmitProcRslt
+}
+
+// GetLawCmmtDt returns the "법사위 체계자구심사 회부일" value.
+func (r *BILLINFODETAIL) GetLawCmmtDt() string {
+    return r.LawCmmtDt
+}
+
+// GetLawPrsntDt returns the "법사위 체계자구심사 상정일" value.
+func (r *BILLINFODETAIL) GetLawPrsntDt() string {
+    return r.LawPrsntDt
+}
+
+// GetLawProcDt returns the "법사위 체계자구심사 처리일" value.
+func (r *BILLINFODETAIL) GetLawProcDt() string {
+    return r.LawProcDt
+}
+
+// GetLawProcRslt returns the "법사위 체계자구심사 처리결과" value.
+func (r *BILLINFODETAIL) GetLawProcRslt() string {
+    return r.LawProcRslt
+}
+
+// GetRgsPrsntDt returns the "본회의 심의 상정일" value.
+func (r *BILLINFODETAIL) GetRgsPrsntDt() string {
+    return r.RgsPrsntDt
+}
+
+// GetRgsRslnDt returns the "본회의 심의 의결일" value.
+func (r *BILLINFODETAIL) GetRgsRslnDt() string {
+    return r.RgsRslnDt
+}
+
+// GetRgsConfNm returns the "본회의 심의 회의명" value.
+func (r *BILLINFODETAIL) GetRgsConfNm() string {
+    return r.RgsConfNm
+}
+
+// GetRgsConfRslt returns the "본회의 심의결과" value.
+func (r *BILLINFODETAIL) GetRgsConfRslt() string {
+    return r.RgsConfRslt
+}
+
+// GetGvrnTrsfDt returns the "정부 이송일" value.
+func (r *BILLINFODETAIL) GetGvrnTrsfDt() string {
+    return r.GvrnTrsfDt
+}
+
+// GetPromLawNm returns the "공포 법률명" value.
+func (r *BILLINFODETAIL) GetPromLawNm() string {
+    return r.PromLawNm
+}
+
+// GetPromDt returns the "공포일" value.
+func (r *BILLINFODETAIL) GetPromDt() string {
+    return r.PromDt
+}
+
+// GetPromNo returns the "공포번호" value.
+func (r *BILLINFODETAIL) GetPromNo() string {
+    return r.PromNo
+}
+
+// BILLINFODETAILBuilder is a builder for 의안 상세정보.
+type BILLINFODETAILBuilder struct {
+    BaseAPIRequester[*BILLINFODETAILParams, BILLINFODETAIL]
+}
+
+// Next increments the page index.
+func (b *BILLINFODETAILBuilder) Next() *BILLINFODETAILBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *BILLINFODETAILBuilder) PageIndex(index int) *BILLINFODETAILBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *BILLINFODETAILBuilder) PageSize(size int) *BILLINFODETAILBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *BILLINFODETAILBuilder) BillId(value string) *BILLINFODETAILBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// Fetch calls the 의안 상세정보 API.
+func (b *BILLINFODETAILBuilder) Fetch(ctx context.Context) (Response[BILLINFODETAIL], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchBILLINFODETAILBulkJson fetches data from the 의안 상세정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchBILLINFODETAILBulkJson(
-    ctx context.Context,
-) (Response[BILLINFODETAIL], error) {
+func (b *BILLINFODETAILBuilder) FetchBulkJson(ctx context.Context) (Response[BILLINFODETAIL], error) {
     return fetchBulkJson[BILLINFODETAIL](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11461InfId,
         "1",
-        BILLINFODETAILParams{},
+        *b.params,
     )
+}
+
+// NewBILLINFODETAILBuilder creates a new BILLINFODETAILBuilder
+func (c *Client) NewBILLINFODETAILBuilder() *BILLINFODETAILBuilder {
+    return &BILLINFODETAILBuilder{
+        BaseAPIRequester: BaseAPIRequester[*BILLINFODETAILParams, BILLINFODETAIL]{
+            client: c,
+            params: &BILLINFODETAILParams{},
+            apiResKey: "BILLINFODETAIL",
+        },
+    }
 }

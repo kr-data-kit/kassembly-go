@@ -52,6 +52,36 @@ type NprlapfmaufmqytetParams struct {
     Posi string `query:"POSI" db:"posi"`
 }
 
+func (p *NprlapfmaufmqytetParams) Next()               { p.Index += 1 }
+func (p *NprlapfmaufmqytetParams) PageIndex(index int) { p.Index = index }
+func (p *NprlapfmaufmqytetParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NprlapfmaufmqytetParams as URL query parameters.
+func (p *NprlapfmaufmqytetParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Daesu != "" {
+        params.Add("DAESU", p.Daesu)
+    }
+    if p.Dae != "" {
+        params.Add("DAE", p.Dae)
+    }
+    if p.DaeNm != "" {
+        params.Add("DAE_NM", p.DaeNm)
+    }
+    if p.Name != "" {
+        params.Add("NAME", p.Name)
+    }
+    if p.Birth != "" {
+        params.Add("BIRTH", p.Birth)
+    }
+    if p.Bon != "" {
+        params.Add("BON", p.Bon)
+    }
+    if p.Posi != "" {
+        params.Add("POSI", p.Posi)
+    }
+}
+
 // Nprlapfmaufmqytet is a result struct for 역대 국회의원 현황.
 // API : 헌정회에서 제공하는 역대 국회의원 목록과 학력/경력, 소속정당 정보 등을 제공합니다. 
 type Nprlapfmaufmqytet struct {
@@ -89,61 +119,176 @@ type Nprlapfmaufmqytet struct {
     Url string `json:"URL" db:"url"`
 }
 
-// Encode encodes NprlapfmaufmqytetParams as URL query parameters.
-func (p *NprlapfmaufmqytetParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Daesu != "" {
-        params.Add("DAESU", p.Daesu)
-    }
-    if p.Dae != "" {
-        params.Add("DAE", p.Dae)
-    }
-    if p.DaeNm != "" {
-        params.Add("DAE_NM", p.DaeNm)
-    }
-    if p.Name != "" {
-        params.Add("NAME", p.Name)
-    }
-    if p.Birth != "" {
-        params.Add("BIRTH", p.Birth)
-    }
-    if p.Bon != "" {
-        params.Add("BON", p.Bon)
-    }
-    if p.Posi != "" {
-        params.Add("POSI", p.Posi)
-    }
+// GetDaesu returns the "대수" value.
+func (r *Nprlapfmaufmqytet) GetDaesu() string {
+    return r.Daesu
 }
 
-// FetchNprlapfmaufmqytet calls the 역대 국회의원 현황 API.
-func (c *KAssembly) FetchNprlapfmaufmqytet(
-    ctx context.Context,
-    params *NprlapfmaufmqytetParams,
-) (Response[Nprlapfmaufmqytet], error) {
-    return fetchApi[Nprlapfmaufmqytet](ctx, c, "nprlapfmaufmqytet", params)
+// GetDae returns the "대별 및 소속정당(단체)" value.
+func (r *Nprlapfmaufmqytet) GetDae() string {
+    return r.Dae
 }
 
-// IsValid checks the validity of NprlapfmaufmqytetParams.
-func (p *NprlapfmaufmqytetParams) IsValid() bool {
-    if p.Daesu == "" {
-        return false
-    }
-    return true
+// GetDaeNm returns the "대별" value.
+func (r *Nprlapfmaufmqytet) GetDaeNm() string {
+    return r.DaeNm
 }
 
-// FetchNprlapfmaufmqytetBulkJson fetches data from the 역대 국회의원 현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetName returns the "이름" value.
+func (r *Nprlapfmaufmqytet) GetName() string {
+    return r.Name
+}
+
+// GetNameHan returns the "이름(한자)" value.
+func (r *Nprlapfmaufmqytet) GetNameHan() string {
+    return r.NameHan
+}
+
+// GetJa returns the "자" value.
+func (r *Nprlapfmaufmqytet) GetJa() string {
+    return r.Ja
+}
+
+// GetHo returns the "호" value.
+func (r *Nprlapfmaufmqytet) GetHo() string {
+    return r.Ho
+}
+
+// GetBirth returns the "생년월일" value.
+func (r *Nprlapfmaufmqytet) GetBirth() string {
+    return r.Birth
+}
+
+// GetBon returns the "본관" value.
+func (r *Nprlapfmaufmqytet) GetBon() string {
+    return r.Bon
+}
+
+// GetPosi returns the "출생지" value.
+func (r *Nprlapfmaufmqytet) GetPosi() string {
+    return r.Posi
+}
+
+// GetHak returns the "학력 및 경력" value.
+func (r *Nprlapfmaufmqytet) GetHak() string {
+    return r.Hak
+}
+
+// GetHobby returns the "종교 및 취미" value.
+func (r *Nprlapfmaufmqytet) GetHobby() string {
+    return r.Hobby
+}
+
+// GetBook returns the "저서" value.
+func (r *Nprlapfmaufmqytet) GetBook() string {
+    return r.Book
+}
+
+// GetSang returns the "상훈" value.
+func (r *Nprlapfmaufmqytet) GetSang() string {
+    return r.Sang
+}
+
+// GetDead returns the "기타정보(사망일)" value.
+func (r *Nprlapfmaufmqytet) GetDead() string {
+    return r.Dead
+}
+
+// GetUrl returns the "회원정보 확인 헌정회 홈페이지 URL" value.
+func (r *Nprlapfmaufmqytet) GetUrl() string {
+    return r.Url
+}
+
+// NprlapfmaufmqytetBuilder is a builder for 역대 국회의원 현황.
+type NprlapfmaufmqytetBuilder struct {
+    BaseAPIRequester[*NprlapfmaufmqytetParams, Nprlapfmaufmqytet]
+}
+
+// Next increments the page index.
+func (b *NprlapfmaufmqytetBuilder) Next() *NprlapfmaufmqytetBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NprlapfmaufmqytetBuilder) PageIndex(index int) *NprlapfmaufmqytetBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NprlapfmaufmqytetBuilder) PageSize(size int) *NprlapfmaufmqytetBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Daesu sets the 대수 parameter.
+func (b *NprlapfmaufmqytetBuilder) Daesu(value string) *NprlapfmaufmqytetBuilder {
+    b.params.Daesu = value
+    return b
+}
+
+// Dae sets the 대별 및 소속정당(단체) parameter.
+func (b *NprlapfmaufmqytetBuilder) Dae(value string) *NprlapfmaufmqytetBuilder {
+    b.params.Dae = value
+    return b
+}
+
+// DaeNm sets the 대별 parameter.
+func (b *NprlapfmaufmqytetBuilder) DaeNm(value string) *NprlapfmaufmqytetBuilder {
+    b.params.DaeNm = value
+    return b
+}
+
+// Name sets the 이름 parameter.
+func (b *NprlapfmaufmqytetBuilder) Name(value string) *NprlapfmaufmqytetBuilder {
+    b.params.Name = value
+    return b
+}
+
+// Birth sets the 생년월일 parameter.
+func (b *NprlapfmaufmqytetBuilder) Birth(value string) *NprlapfmaufmqytetBuilder {
+    b.params.Birth = value
+    return b
+}
+
+// Bon sets the 본관 parameter.
+func (b *NprlapfmaufmqytetBuilder) Bon(value string) *NprlapfmaufmqytetBuilder {
+    b.params.Bon = value
+    return b
+}
+
+// Posi sets the 출생지 parameter.
+func (b *NprlapfmaufmqytetBuilder) Posi(value string) *NprlapfmaufmqytetBuilder {
+    b.params.Posi = value
+    return b
+}
+
+// Fetch calls the 역대 국회의원 현황 API.
+func (b *NprlapfmaufmqytetBuilder) Fetch(ctx context.Context) (Response[Nprlapfmaufmqytet], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNprlapfmaufmqytetBulkJson fetches data from the 역대 국회의원 현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNprlapfmaufmqytetBulkJson(
-    ctx context.Context,
-) (Response[Nprlapfmaufmqytet], error) {
+func (b *NprlapfmaufmqytetBuilder) FetchBulkJson(ctx context.Context) (Response[Nprlapfmaufmqytet], error) {
     return fetchBulkJson[Nprlapfmaufmqytet](
         ctx,
-        c,
+        b.client,
         OQG5IZ0011449610187InfId,
         "1",
-        NprlapfmaufmqytetParams{},
+        *b.params,
     )
+}
+
+// NewNprlapfmaufmqytetBuilder creates a new NprlapfmaufmqytetBuilder
+func (c *Client) NewNprlapfmaufmqytetBuilder() *NprlapfmaufmqytetBuilder {
+    return &NprlapfmaufmqytetBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NprlapfmaufmqytetParams, Nprlapfmaufmqytet]{
+            client: c,
+            params: &NprlapfmaufmqytetParams{},
+            apiResKey: "nprlapfmaufmqytet",
+        },
+    }
 }

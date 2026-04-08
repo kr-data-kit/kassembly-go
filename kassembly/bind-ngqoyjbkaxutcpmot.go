@@ -37,6 +37,21 @@ type NgqoyjbkaxutcpmotParams struct {
     OpbFlNm string `query:"OPB_FL_NM" db:"opb_fl_nm"`
 }
 
+func (p *NgqoyjbkaxutcpmotParams) Next()               { p.Index += 1 }
+func (p *NgqoyjbkaxutcpmotParams) PageIndex(index int) { p.Index = index }
+func (p *NgqoyjbkaxutcpmotParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NgqoyjbkaxutcpmotParams as URL query parameters.
+func (p *NgqoyjbkaxutcpmotParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.PrdcYm != "" {
+        params.Add("PRDC_YM", p.PrdcYm)
+    }
+    if p.OpbFlNm != "" {
+        params.Add("OPB_FL_NM", p.OpbFlNm)
+    }
+}
+
 // Ngqoyjbkaxutcpmot is a result struct for 국회도서관 업무추진비 집행현황.
 // API : 국회도서관 실·국장급 부서장 업무추진비 집행내역 정보를 제공합니다.
 type Ngqoyjbkaxutcpmot struct {
@@ -54,43 +69,96 @@ type Ngqoyjbkaxutcpmot struct {
     FileId string `json:"FILE_ID" db:"file_id"`
 }
 
-// Encode encodes NgqoyjbkaxutcpmotParams as URL query parameters.
-func (p *NgqoyjbkaxutcpmotParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.PrdcYm != "" {
-        params.Add("PRDC_YM", p.PrdcYm)
-    }
-    if p.OpbFlNm != "" {
-        params.Add("OPB_FL_NM", p.OpbFlNm)
-    }
+// GetPrdcYmNm returns the "생산년월" value.
+func (r *Ngqoyjbkaxutcpmot) GetPrdcYmNm() string {
+    return r.PrdcYmNm
 }
 
-// FetchNgqoyjbkaxutcpmot calls the 국회도서관 업무추진비 집행현황 API.
-func (c *KAssembly) FetchNgqoyjbkaxutcpmot(
-    ctx context.Context,
-    params *NgqoyjbkaxutcpmotParams,
-) (Response[Ngqoyjbkaxutcpmot], error) {
-    return fetchApi[Ngqoyjbkaxutcpmot](ctx, c, "ngqoyjbkaxutcpmot", params)
+// GetOpbFlNm returns the "공개파일명" value.
+func (r *Ngqoyjbkaxutcpmot) GetOpbFlNm() string {
+    return r.OpbFlNm
 }
 
-// IsValid checks the validity of NgqoyjbkaxutcpmotParams.
-func (p *NgqoyjbkaxutcpmotParams) IsValid() bool {
-    return true
+// GetInstCd returns the "기관코드" value.
+func (r *Ngqoyjbkaxutcpmot) GetInstCd() string {
+    return r.InstCd
 }
 
-// FetchNgqoyjbkaxutcpmotBulkJson fetches data from the 국회도서관 업무추진비 집행현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetInstNm returns the "기관명" value.
+func (r *Ngqoyjbkaxutcpmot) GetInstNm() string {
+    return r.InstNm
+}
+
+// GetOpbFlPh returns the "공개파일경로" value.
+func (r *Ngqoyjbkaxutcpmot) GetOpbFlPh() string {
+    return r.OpbFlPh
+}
+
+// GetFileId returns the "파일ID" value.
+func (r *Ngqoyjbkaxutcpmot) GetFileId() string {
+    return r.FileId
+}
+
+// NgqoyjbkaxutcpmotBuilder is a builder for 국회도서관 업무추진비 집행현황.
+type NgqoyjbkaxutcpmotBuilder struct {
+    BaseAPIRequester[*NgqoyjbkaxutcpmotParams, Ngqoyjbkaxutcpmot]
+}
+
+// Next increments the page index.
+func (b *NgqoyjbkaxutcpmotBuilder) Next() *NgqoyjbkaxutcpmotBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NgqoyjbkaxutcpmotBuilder) PageIndex(index int) *NgqoyjbkaxutcpmotBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NgqoyjbkaxutcpmotBuilder) PageSize(size int) *NgqoyjbkaxutcpmotBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// PrdcYm sets the 생산년월 parameter.
+func (b *NgqoyjbkaxutcpmotBuilder) PrdcYm(value string) *NgqoyjbkaxutcpmotBuilder {
+    b.params.PrdcYm = value
+    return b
+}
+
+// OpbFlNm sets the 공개파일명 parameter.
+func (b *NgqoyjbkaxutcpmotBuilder) OpbFlNm(value string) *NgqoyjbkaxutcpmotBuilder {
+    b.params.OpbFlNm = value
+    return b
+}
+
+// Fetch calls the 국회도서관 업무추진비 집행현황 API.
+func (b *NgqoyjbkaxutcpmotBuilder) Fetch(ctx context.Context) (Response[Ngqoyjbkaxutcpmot], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNgqoyjbkaxutcpmotBulkJson fetches data from the 국회도서관 업무추진비 집행현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNgqoyjbkaxutcpmotBulkJson(
-    ctx context.Context,
-) (Response[Ngqoyjbkaxutcpmot], error) {
+func (b *NgqoyjbkaxutcpmotBuilder) FetchBulkJson(ctx context.Context) (Response[Ngqoyjbkaxutcpmot], error) {
     return fetchBulkJson[Ngqoyjbkaxutcpmot](
         ctx,
-        c,
+        b.client,
         OTA0YC001127RJ11880InfId,
         "1",
-        NgqoyjbkaxutcpmotParams{},
+        *b.params,
     )
+}
+
+// NewNgqoyjbkaxutcpmotBuilder creates a new NgqoyjbkaxutcpmotBuilder
+func (c *Client) NewNgqoyjbkaxutcpmotBuilder() *NgqoyjbkaxutcpmotBuilder {
+    return &NgqoyjbkaxutcpmotBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NgqoyjbkaxutcpmotParams, Ngqoyjbkaxutcpmot]{
+            client: c,
+            params: &NgqoyjbkaxutcpmotParams{},
+            apiResKey: "ngqoyjbkaxutcpmot",
+        },
+    }
 }

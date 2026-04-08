@@ -39,6 +39,24 @@ type NvkhvcvvavafkjqcaParams struct {
     Yr string `query:"YR" db:"yr"`
 }
 
+func (p *NvkhvcvvavafkjqcaParams) Next()               { p.Index += 1 }
+func (p *NvkhvcvvavafkjqcaParams) PageIndex(index int) { p.Index = index }
+func (p *NvkhvcvvavafkjqcaParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NvkhvcvvavafkjqcaParams as URL query parameters.
+func (p *NvkhvcvvavafkjqcaParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.DivNm != "" {
+        params.Add("DIV_NM", p.DivNm)
+    }
+    if p.Addr != "" {
+        params.Add("ADDR", p.Addr)
+    }
+    if p.Yr != "" {
+        params.Add("YR", p.Yr)
+    }
+}
+
 // Nvkhvcvvavafkjqca is a result struct for 국회 보유 자산(토지).
 // API : 국회 보유 토지에 대한 주소, 면적, 금액 정보를 제공합니다. 
 type Nvkhvcvvavafkjqca struct {
@@ -56,46 +74,102 @@ type Nvkhvcvvavafkjqca struct {
     Yr string `json:"YR" db:"yr"`
 }
 
-// Encode encodes NvkhvcvvavafkjqcaParams as URL query parameters.
-func (p *NvkhvcvvavafkjqcaParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.DivNm != "" {
-        params.Add("DIV_NM", p.DivNm)
-    }
-    if p.Addr != "" {
-        params.Add("ADDR", p.Addr)
-    }
-    if p.Yr != "" {
-        params.Add("YR", p.Yr)
-    }
+// GetDivNm returns the "구분" value.
+func (r *Nvkhvcvvavafkjqca) GetDivNm() string {
+    return r.DivNm
 }
 
-// FetchNvkhvcvvavafkjqca calls the 국회 보유 자산(토지) API.
-func (c *KAssembly) FetchNvkhvcvvavafkjqca(
-    ctx context.Context,
-    params *NvkhvcvvavafkjqcaParams,
-) (Response[Nvkhvcvvavafkjqca], error) {
-    return fetchApi[Nvkhvcvvavafkjqca](ctx, c, "nvkhvcvvavafkjqca", params)
+// GetAddr returns the "주소" value.
+func (r *Nvkhvcvvavafkjqca) GetAddr() string {
+    return r.Addr
 }
 
-// IsValid checks the validity of NvkhvcvvavafkjqcaParams.
-func (p *NvkhvcvvavafkjqcaParams) IsValid() bool {
-    return true
+// GetAre returns the "면적(㎡)" value.
+func (r *Nvkhvcvvavafkjqca) GetAre() string {
+    return r.Are
 }
 
-// FetchNvkhvcvvavafkjqcaBulkJson fetches data from the 국회 보유 자산(토지) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetFlsp returns the "면적(평)" value.
+func (r *Nvkhvcvvavafkjqca) GetFlsp() string {
+    return r.Flsp
+}
+
+// GetAmt returns the "금액" value.
+func (r *Nvkhvcvvavafkjqca) GetAmt() string {
+    return r.Amt
+}
+
+// GetYr returns the "년도" value.
+func (r *Nvkhvcvvavafkjqca) GetYr() string {
+    return r.Yr
+}
+
+// NvkhvcvvavafkjqcaBuilder is a builder for 국회 보유 자산(토지).
+type NvkhvcvvavafkjqcaBuilder struct {
+    BaseAPIRequester[*NvkhvcvvavafkjqcaParams, Nvkhvcvvavafkjqca]
+}
+
+// Next increments the page index.
+func (b *NvkhvcvvavafkjqcaBuilder) Next() *NvkhvcvvavafkjqcaBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NvkhvcvvavafkjqcaBuilder) PageIndex(index int) *NvkhvcvvavafkjqcaBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NvkhvcvvavafkjqcaBuilder) PageSize(size int) *NvkhvcvvavafkjqcaBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// DivNm sets the 구분 parameter.
+func (b *NvkhvcvvavafkjqcaBuilder) DivNm(value string) *NvkhvcvvavafkjqcaBuilder {
+    b.params.DivNm = value
+    return b
+}
+
+// Addr sets the 주소 parameter.
+func (b *NvkhvcvvavafkjqcaBuilder) Addr(value string) *NvkhvcvvavafkjqcaBuilder {
+    b.params.Addr = value
+    return b
+}
+
+// Yr sets the 년도 parameter.
+func (b *NvkhvcvvavafkjqcaBuilder) Yr(value string) *NvkhvcvvavafkjqcaBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// Fetch calls the 국회 보유 자산(토지) API.
+func (b *NvkhvcvvavafkjqcaBuilder) Fetch(ctx context.Context) (Response[Nvkhvcvvavafkjqca], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNvkhvcvvavafkjqcaBulkJson fetches data from the 국회 보유 자산(토지) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNvkhvcvvavafkjqcaBulkJson(
-    ctx context.Context,
-) (Response[Nvkhvcvvavafkjqca], error) {
+func (b *NvkhvcvvavafkjqcaBuilder) FetchBulkJson(ctx context.Context) (Response[Nvkhvcvvavafkjqca], error) {
     return fetchBulkJson[Nvkhvcvvavafkjqca](
         ctx,
-        c,
+        b.client,
         OWKPDF000891EB10683InfId,
         "1",
-        NvkhvcvvavafkjqcaParams{},
+        *b.params,
     )
+}
+
+// NewNvkhvcvvavafkjqcaBuilder creates a new NvkhvcvvavafkjqcaBuilder
+func (c *Client) NewNvkhvcvvavafkjqcaBuilder() *NvkhvcvvavafkjqcaBuilder {
+    return &NvkhvcvvavafkjqcaBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NvkhvcvvavafkjqcaParams, Nvkhvcvvavafkjqca]{
+            client: c,
+            params: &NvkhvcvvavafkjqcaParams{},
+            apiResKey: "nvkhvcvvavafkjqca",
+        },
+    }
 }

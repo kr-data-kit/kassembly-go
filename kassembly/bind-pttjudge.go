@@ -34,6 +34,18 @@ type PTTJUDGEParams struct {
     Eraco string `query:"ERACO" db:"eraco"`
 }
 
+func (p *PTTJUDGEParams) Next()               { p.Index += 1 }
+func (p *PTTJUDGEParams) PageIndex(index int) { p.Index = index }
+func (p *PTTJUDGEParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes PTTJUDGEParams as URL query parameters.
+func (p *PTTJUDGEParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+}
+
 // PTTJUDGE is a result struct for 청원 심사정보.
 // API : 청원 심사정보를 제공합니다.
 type PTTJUDGE struct {
@@ -69,40 +81,135 @@ type PTTJUDGE struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes PTTJUDGEParams as URL query parameters.
-func (p *PTTJUDGEParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
+// GetEraco returns the "대수" value.
+func (r *PTTJUDGE) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchPTTJUDGE calls the 청원 심사정보 API.
-func (c *KAssembly) FetchPTTJUDGE(
-    ctx context.Context,
-    params *PTTJUDGEParams,
-) (Response[PTTJUDGE], error) {
-    return fetchApi[PTTJUDGE](ctx, c, "PTTJUDGE", params)
+// GetPttId returns the "청원ID" value.
+func (r *PTTJUDGE) GetPttId() string {
+    return r.PttId
 }
 
-// IsValid checks the validity of PTTJUDGEParams.
-func (p *PTTJUDGEParams) IsValid() bool {
-    return true
+// GetPttNo returns the "청원번호" value.
+func (r *PTTJUDGE) GetPttNo() string {
+    return r.PttNo
 }
 
-// FetchPTTJUDGEBulkJson fetches data from the 청원 심사정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetPttNm returns the "청원명" value.
+func (r *PTTJUDGE) GetPttNm() string {
+    return r.PttNm
+}
+
+// GetPttKind returns the "청원종류" value.
+func (r *PTTJUDGE) GetPttKind() string {
+    return r.PttKind
+}
+
+// GetPttrNm returns the "청원자명" value.
+func (r *PTTJUDGE) GetPttrNm() string {
+    return r.PttrNm
+}
+
+// GetIntdAsblmNm returns the "소개의원명" value.
+func (r *PTTJUDGE) GetIntdAsblmNm() string {
+    return r.IntdAsblmNm
+}
+
+// GetCitznAgmCnt returns the "국민동의건수" value.
+func (r *PTTJUDGE) GetCitznAgmCnt() string {
+    return r.CitznAgmCnt
+}
+
+// GetRcpDt returns the "접수일" value.
+func (r *PTTJUDGE) GetRcpDt() string {
+    return r.RcpDt
+}
+
+// GetJrcmitNm returns the "소관위원회명" value.
+func (r *PTTJUDGE) GetJrcmitNm() string {
+    return r.JrcmitNm
+}
+
+// GetJrcmitCmmtDt returns the "소관위원회 회부일" value.
+func (r *PTTJUDGE) GetJrcmitCmmtDt() string {
+    return r.JrcmitCmmtDt
+}
+
+// GetJrcmitPrsntDt returns the "소관위원회 상정일" value.
+func (r *PTTJUDGE) GetJrcmitPrsntDt() string {
+    return r.JrcmitPrsntDt
+}
+
+// GetJrcmitProcDt returns the "소관위원회 처리일" value.
+func (r *PTTJUDGE) GetJrcmitProcDt() string {
+    return r.JrcmitProcDt
+}
+
+// GetJrcmitProcRslt returns the "소관위원회 처리결과" value.
+func (r *PTTJUDGE) GetJrcmitProcRslt() string {
+    return r.JrcmitProcRslt
+}
+
+// GetLinkUrl returns the "링크URL" value.
+func (r *PTTJUDGE) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// PTTJUDGEBuilder is a builder for 청원 심사정보.
+type PTTJUDGEBuilder struct {
+    BaseAPIRequester[*PTTJUDGEParams, PTTJUDGE]
+}
+
+// Next increments the page index.
+func (b *PTTJUDGEBuilder) Next() *PTTJUDGEBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *PTTJUDGEBuilder) PageIndex(index int) *PTTJUDGEBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *PTTJUDGEBuilder) PageSize(size int) *PTTJUDGEBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *PTTJUDGEBuilder) Eraco(value string) *PTTJUDGEBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// Fetch calls the 청원 심사정보 API.
+func (b *PTTJUDGEBuilder) Fetch(ctx context.Context) (Response[PTTJUDGE], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchPTTJUDGEBulkJson fetches data from the 청원 심사정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchPTTJUDGEBulkJson(
-    ctx context.Context,
-) (Response[PTTJUDGE], error) {
+func (b *PTTJUDGEBuilder) FetchBulkJson(ctx context.Context) (Response[PTTJUDGE], error) {
     return fetchBulkJson[PTTJUDGE](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11490InfId,
         "1",
-        PTTJUDGEParams{},
+        *b.params,
     )
+}
+
+// NewPTTJUDGEBuilder creates a new PTTJUDGEBuilder
+func (c *Client) NewPTTJUDGEBuilder() *PTTJUDGEBuilder {
+    return &PTTJUDGEBuilder{
+        BaseAPIRequester: BaseAPIRequester[*PTTJUDGEParams, PTTJUDGE]{
+            client: c,
+            params: &PTTJUDGEParams{},
+            apiResKey: "PTTJUDGE",
+        },
+    }
 }

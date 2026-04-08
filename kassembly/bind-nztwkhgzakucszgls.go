@@ -36,17 +36,9 @@ type NztwkhgzakucszglsParams struct {
     BzNm string `query:"BZ_NM" db:"bz_nm"`
 }
 
-// Nztwkhgzakucszgls is a result struct for 사업별 예산 편성 규모.
-// API : 국회 사업별 예산 편성 현황 정보를 제공합니다. 
-type Nztwkhgzakucszgls struct {
-    // Yr : 년도
-    Yr string `json:"YR" db:"yr"`
-    // BzNm : 사업명
-    BzNm string `json:"BZ_NM" db:"bz_nm"`
-    // BdgTamt : 예산총액
-    // (Unit : (원))
-    BdgTamt string `json:"BDG_TAMT" db:"bdg_tamt"`
-}
+func (p *NztwkhgzakucszglsParams) Next()               { p.Index += 1 }
+func (p *NztwkhgzakucszglsParams) PageIndex(index int) { p.Index = index }
+func (p *NztwkhgzakucszglsParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NztwkhgzakucszglsParams as URL query parameters.
 func (p *NztwkhgzakucszglsParams) Encode(params *url.Values) {
@@ -59,32 +51,93 @@ func (p *NztwkhgzakucszglsParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNztwkhgzakucszgls calls the 사업별 예산 편성 규모 API.
-func (c *KAssembly) FetchNztwkhgzakucszgls(
-    ctx context.Context,
-    params *NztwkhgzakucszglsParams,
-) (Response[Nztwkhgzakucszgls], error) {
-    return fetchApi[Nztwkhgzakucszgls](ctx, c, "nztwkhgzakucszgls", params)
+// Nztwkhgzakucszgls is a result struct for 사업별 예산 편성 규모.
+// API : 국회 사업별 예산 편성 현황 정보를 제공합니다. 
+type Nztwkhgzakucszgls struct {
+    // Yr : 년도
+    Yr string `json:"YR" db:"yr"`
+    // BzNm : 사업명
+    BzNm string `json:"BZ_NM" db:"bz_nm"`
+    // BdgTamt : 예산총액
+    // (Unit : (원))
+    BdgTamt string `json:"BDG_TAMT" db:"bdg_tamt"`
 }
 
-// IsValid checks the validity of NztwkhgzakucszglsParams.
-func (p *NztwkhgzakucszglsParams) IsValid() bool {
-    return true
+// GetYr returns the "년도" value.
+func (r *Nztwkhgzakucszgls) GetYr() string {
+    return r.Yr
 }
 
-// FetchNztwkhgzakucszglsBulkJson fetches data from the 사업별 예산 편성 규모 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBzNm returns the "사업명" value.
+func (r *Nztwkhgzakucszgls) GetBzNm() string {
+    return r.BzNm
+}
+
+// GetBdgTamt returns the "예산총액" value.
+func (r *Nztwkhgzakucszgls) GetBdgTamt() string {
+    return r.BdgTamt
+}
+
+// NztwkhgzakucszglsBuilder is a builder for 사업별 예산 편성 규모.
+type NztwkhgzakucszglsBuilder struct {
+    BaseAPIRequester[*NztwkhgzakucszglsParams, Nztwkhgzakucszgls]
+}
+
+// Next increments the page index.
+func (b *NztwkhgzakucszglsBuilder) Next() *NztwkhgzakucszglsBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NztwkhgzakucszglsBuilder) PageIndex(index int) *NztwkhgzakucszglsBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NztwkhgzakucszglsBuilder) PageSize(size int) *NztwkhgzakucszglsBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Yr sets the 년도 parameter.
+func (b *NztwkhgzakucszglsBuilder) Yr(value string) *NztwkhgzakucszglsBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// BzNm sets the 사업명 parameter.
+func (b *NztwkhgzakucszglsBuilder) BzNm(value string) *NztwkhgzakucszglsBuilder {
+    b.params.BzNm = value
+    return b
+}
+
+// Fetch calls the 사업별 예산 편성 규모 API.
+func (b *NztwkhgzakucszglsBuilder) Fetch(ctx context.Context) (Response[Nztwkhgzakucszgls], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNztwkhgzakucszglsBulkJson fetches data from the 사업별 예산 편성 규모 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNztwkhgzakucszglsBulkJson(
-    ctx context.Context,
-) (Response[Nztwkhgzakucszgls], error) {
+func (b *NztwkhgzakucszglsBuilder) FetchBulkJson(ctx context.Context) (Response[Nztwkhgzakucszgls], error) {
     return fetchBulkJson[Nztwkhgzakucszgls](
         ctx,
-        c,
+        b.client,
         ORPY580008959U11813InfId,
         "1",
-        NztwkhgzakucszglsParams{},
+        *b.params,
     )
+}
+
+// NewNztwkhgzakucszglsBuilder creates a new NztwkhgzakucszglsBuilder
+func (c *Client) NewNztwkhgzakucszglsBuilder() *NztwkhgzakucszglsBuilder {
+    return &NztwkhgzakucszglsBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NztwkhgzakucszglsParams, Nztwkhgzakucszgls]{
+            client: c,
+            params: &NztwkhgzakucszglsParams{},
+            apiResKey: "nztwkhgzakucszgls",
+        },
+    }
 }

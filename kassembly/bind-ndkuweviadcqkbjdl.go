@@ -36,6 +36,21 @@ type NdkuweviadcqkbjdlParams struct {
     CompContent string `query:"COMP_CONTENT" db:"comp_content"`
 }
 
+func (p *NdkuweviadcqkbjdlParams) Next()               { p.Index += 1 }
+func (p *NdkuweviadcqkbjdlParams) PageIndex(index int) { p.Index = index }
+func (p *NdkuweviadcqkbjdlParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NdkuweviadcqkbjdlParams as URL query parameters.
+func (p *NdkuweviadcqkbjdlParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.CompMainTitle != "" {
+        params.Add("COMP_MAIN_TITLE", p.CompMainTitle)
+    }
+    if p.CompContent != "" {
+        params.Add("COMP_CONTENT", p.CompContent)
+    }
+}
+
 // Ndkuweviadcqkbjdl is a result struct for NATV 뉴스_의장단.
 // API : 국회방송국에서 제공하는 "의장단" 뉴스 정보를 제공합니다. 
 type Ndkuweviadcqkbjdl struct {
@@ -49,43 +64,86 @@ type Ndkuweviadcqkbjdl struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes NdkuweviadcqkbjdlParams as URL query parameters.
-func (p *NdkuweviadcqkbjdlParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.CompMainTitle != "" {
-        params.Add("COMP_MAIN_TITLE", p.CompMainTitle)
-    }
-    if p.CompContent != "" {
-        params.Add("COMP_CONTENT", p.CompContent)
-    }
+// GetCompMainTitle returns the "제목" value.
+func (r *Ndkuweviadcqkbjdl) GetCompMainTitle() string {
+    return r.CompMainTitle
 }
 
-// FetchNdkuweviadcqkbjdl calls the NATV 뉴스_의장단 API.
-func (c *KAssembly) FetchNdkuweviadcqkbjdl(
-    ctx context.Context,
-    params *NdkuweviadcqkbjdlParams,
-) (Response[Ndkuweviadcqkbjdl], error) {
-    return fetchApi[Ndkuweviadcqkbjdl](ctx, c, "ndkuweviadcqkbjdl", params)
+// GetRegDate returns the "등록일자" value.
+func (r *Ndkuweviadcqkbjdl) GetRegDate() string {
+    return r.RegDate
 }
 
-// IsValid checks the validity of NdkuweviadcqkbjdlParams.
-func (p *NdkuweviadcqkbjdlParams) IsValid() bool {
-    return true
+// GetCompContent returns the "내용" value.
+func (r *Ndkuweviadcqkbjdl) GetCompContent() string {
+    return r.CompContent
 }
 
-// FetchNdkuweviadcqkbjdlBulkJson fetches data from the NATV 뉴스_의장단 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetLinkUrl returns the "상세보기" value.
+func (r *Ndkuweviadcqkbjdl) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NdkuweviadcqkbjdlBuilder is a builder for NATV 뉴스_의장단.
+type NdkuweviadcqkbjdlBuilder struct {
+    BaseAPIRequester[*NdkuweviadcqkbjdlParams, Ndkuweviadcqkbjdl]
+}
+
+// Next increments the page index.
+func (b *NdkuweviadcqkbjdlBuilder) Next() *NdkuweviadcqkbjdlBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NdkuweviadcqkbjdlBuilder) PageIndex(index int) *NdkuweviadcqkbjdlBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NdkuweviadcqkbjdlBuilder) PageSize(size int) *NdkuweviadcqkbjdlBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// CompMainTitle sets the 제목 parameter.
+func (b *NdkuweviadcqkbjdlBuilder) CompMainTitle(value string) *NdkuweviadcqkbjdlBuilder {
+    b.params.CompMainTitle = value
+    return b
+}
+
+// CompContent sets the 내용 parameter.
+func (b *NdkuweviadcqkbjdlBuilder) CompContent(value string) *NdkuweviadcqkbjdlBuilder {
+    b.params.CompContent = value
+    return b
+}
+
+// Fetch calls the NATV 뉴스_의장단 API.
+func (b *NdkuweviadcqkbjdlBuilder) Fetch(ctx context.Context) (Response[Ndkuweviadcqkbjdl], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNdkuweviadcqkbjdlBulkJson fetches data from the NATV 뉴스_의장단 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNdkuweviadcqkbjdlBulkJson(
-    ctx context.Context,
-) (Response[Ndkuweviadcqkbjdl], error) {
+func (b *NdkuweviadcqkbjdlBuilder) FetchBulkJson(ctx context.Context) (Response[Ndkuweviadcqkbjdl], error) {
     return fetchBulkJson[Ndkuweviadcqkbjdl](
         ctx,
-        c,
+        b.client,
         OK3DIS001059MR19626InfId,
         "1",
-        NdkuweviadcqkbjdlParams{},
+        *b.params,
     )
+}
+
+// NewNdkuweviadcqkbjdlBuilder creates a new NdkuweviadcqkbjdlBuilder
+func (c *Client) NewNdkuweviadcqkbjdlBuilder() *NdkuweviadcqkbjdlBuilder {
+    return &NdkuweviadcqkbjdlBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NdkuweviadcqkbjdlParams, Ndkuweviadcqkbjdl]{
+            client: c,
+            params: &NdkuweviadcqkbjdlParams{},
+            apiResKey: "ndkuweviadcqkbjdl",
+        },
+    }
 }

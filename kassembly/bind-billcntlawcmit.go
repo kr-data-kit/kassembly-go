@@ -34,6 +34,18 @@ type BILLCNTLAWCMITParams struct {
     Eraco string `query:"ERACO" db:"eraco"`
 }
 
+func (p *BILLCNTLAWCMITParams) Next()               { p.Index += 1 }
+func (p *BILLCNTLAWCMITParams) PageIndex(index int) { p.Index = index }
+func (p *BILLCNTLAWCMITParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes BILLCNTLAWCMITParams as URL query parameters.
+func (p *BILLCNTLAWCMITParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+}
+
 // BILLCNTLAWCMIT is a result struct for 처리 의안통계(위원회별 법률안).
 // API : 처리 의안통계(위원회별 법률안) 정보를 제공합니다.
 type BILLCNTLAWCMIT struct {
@@ -69,43 +81,135 @@ type BILLCNTLAWCMIT struct {
     RsvtCnt string `json:"RSVT_CNT" db:"rsvt_cnt"`
 }
 
-// Encode encodes BILLCNTLAWCMITParams as URL query parameters.
-func (p *BILLCNTLAWCMITParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
+// GetCmitNm returns the "위원회명" value.
+func (r *BILLCNTLAWCMIT) GetCmitNm() string {
+    return r.CmitNm
 }
 
-// FetchBILLCNTLAWCMIT calls the 처리 의안통계(위원회별 법률안) API.
-func (c *KAssembly) FetchBILLCNTLAWCMIT(
-    ctx context.Context,
-    params *BILLCNTLAWCMITParams,
-) (Response[BILLCNTLAWCMIT], error) {
-    return fetchApi[BILLCNTLAWCMIT](ctx, c, "BILLCNTLAWCMIT", params)
+// GetRcpCnt returns the "헌법개정안건수" value.
+func (r *BILLCNTLAWCMIT) GetRcpCnt() string {
+    return r.RcpCnt
 }
 
-// IsValid checks the validity of BILLCNTLAWCMITParams.
-func (p *BILLCNTLAWCMITParams) IsValid() bool {
-    if p.Eraco == "" {
-        return false
-    }
-    return true
+// GetProcCnt returns the "예산안건수" value.
+func (r *BILLCNTLAWCMIT) GetProcCnt() string {
+    return r.ProcCnt
 }
 
-// FetchBILLCNTLAWCMITBulkJson fetches data from the 처리 의안통계(위원회별 법률안) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetReftSubt returns the "동의안건수" value.
+func (r *BILLCNTLAWCMIT) GetReftSubt() string {
+    return r.ReftSubt
+}
+
+// GetObilPssgCnt returns the "결산건수" value.
+func (r *BILLCNTLAWCMIT) GetObilPssgCnt() string {
+    return r.ObilPssgCnt
+}
+
+// GetAmndPssgCnt returns the "법률안의원발의건수" value.
+func (r *BILLCNTLAWCMIT) GetAmndPssgCnt() string {
+    return r.AmndPssgCnt
+}
+
+// GetAltplReftCnt returns the "법률안정부발의건수" value.
+func (r *BILLCNTLAWCMIT) GetAltplReftCnt() string {
+    return r.AltplReftCnt
+}
+
+// GetAmndReftCnt returns the "법률안합계" value.
+func (r *BILLCNTLAWCMIT) GetAmndReftCnt() string {
+    return r.AmndReftCnt
+}
+
+// GetUnReftSubt returns the "의원징계건수" value.
+func (r *BILLCNTLAWCMIT) GetUnReftSubt() string {
+    return r.UnReftSubt
+}
+
+// GetRjctnCnt returns the "결의안건수" value.
+func (r *BILLCNTLAWCMIT) GetRjctnCnt() string {
+    return r.RjctnCnt
+}
+
+// GetDsuCnt returns the "건의안건수" value.
+func (r *BILLCNTLAWCMIT) GetDsuCnt() string {
+    return r.DsuCnt
+}
+
+// GetWthdCnt returns the "규칙안건수" value.
+func (r *BILLCNTLAWCMIT) GetWthdCnt() string {
+    return r.WthdCnt
+}
+
+// GetGvbCnt returns the "선출안건수" value.
+func (r *BILLCNTLAWCMIT) GetGvbCnt() string {
+    return r.GvbCnt
+}
+
+// GetEtcCnt returns the "중요동의건수" value.
+func (r *BILLCNTLAWCMIT) GetEtcCnt() string {
+    return r.EtcCnt
+}
+
+// GetRsvtCnt returns the "의원자격심사건수" value.
+func (r *BILLCNTLAWCMIT) GetRsvtCnt() string {
+    return r.RsvtCnt
+}
+
+// BILLCNTLAWCMITBuilder is a builder for 처리 의안통계(위원회별 법률안).
+type BILLCNTLAWCMITBuilder struct {
+    BaseAPIRequester[*BILLCNTLAWCMITParams, BILLCNTLAWCMIT]
+}
+
+// Next increments the page index.
+func (b *BILLCNTLAWCMITBuilder) Next() *BILLCNTLAWCMITBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *BILLCNTLAWCMITBuilder) PageIndex(index int) *BILLCNTLAWCMITBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *BILLCNTLAWCMITBuilder) PageSize(size int) *BILLCNTLAWCMITBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *BILLCNTLAWCMITBuilder) Eraco(value string) *BILLCNTLAWCMITBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// Fetch calls the 처리 의안통계(위원회별 법률안) API.
+func (b *BILLCNTLAWCMITBuilder) Fetch(ctx context.Context) (Response[BILLCNTLAWCMIT], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchBILLCNTLAWCMITBulkJson fetches data from the 처리 의안통계(위원회별 법률안) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchBILLCNTLAWCMITBulkJson(
-    ctx context.Context,
-) (Response[BILLCNTLAWCMIT], error) {
+func (b *BILLCNTLAWCMITBuilder) FetchBulkJson(ctx context.Context) (Response[BILLCNTLAWCMIT], error) {
     return fetchBulkJson[BILLCNTLAWCMIT](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11475InfId,
         "1",
-        BILLCNTLAWCMITParams{},
+        *b.params,
     )
+}
+
+// NewBILLCNTLAWCMITBuilder creates a new BILLCNTLAWCMITBuilder
+func (c *Client) NewBILLCNTLAWCMITBuilder() *BILLCNTLAWCMITBuilder {
+    return &BILLCNTLAWCMITBuilder{
+        BaseAPIRequester: BaseAPIRequester[*BILLCNTLAWCMITParams, BILLCNTLAWCMIT]{
+            client: c,
+            params: &BILLCNTLAWCMITParams{},
+            apiResKey: "BILLCNTLAWCMIT",
+        },
+    }
 }

@@ -34,6 +34,18 @@ type ENPRESSParams struct {
     ArtcTtl string `query:"ARTC_TTL" db:"artc_ttl"`
 }
 
+func (p *ENPRESSParams) Next()               { p.Index += 1 }
+func (p *ENPRESSParams) PageIndex(index int) { p.Index = index }
+func (p *ENPRESSParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes ENPRESSParams as URL query parameters.
+func (p *ENPRESSParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.ArtcTtl != "" {
+        params.Add("ARTC_TTL", p.ArtcTtl)
+    }
+}
+
 // ENPRESS is a result struct for (영문)국회 소식 및 보도자료.
 // API : (영문)국회 소식 및 보도자료를 제공합니다.
 type ENPRESS struct {
@@ -45,40 +57,75 @@ type ENPRESS struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes ENPRESSParams as URL query parameters.
-func (p *ENPRESSParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.ArtcTtl != "" {
-        params.Add("ARTC_TTL", p.ArtcTtl)
-    }
+// GetArtcTtl returns the "보도자료 제목" value.
+func (r *ENPRESS) GetArtcTtl() string {
+    return r.ArtcTtl
 }
 
-// FetchENPRESS calls the (영문)국회 소식 및 보도자료 API.
-func (c *KAssembly) FetchENPRESS(
-    ctx context.Context,
-    params *ENPRESSParams,
-) (Response[ENPRESS], error) {
-    return fetchApi[ENPRESS](ctx, c, "ENPRESS", params)
+// GetWrtDt returns the "작성일자" value.
+func (r *ENPRESS) GetWrtDt() string {
+    return r.WrtDt
 }
 
-// IsValid checks the validity of ENPRESSParams.
-func (p *ENPRESSParams) IsValid() bool {
-    return true
+// GetLinkUrl returns the "링크URL" value.
+func (r *ENPRESS) GetLinkUrl() string {
+    return r.LinkUrl
 }
 
-// FetchENPRESSBulkJson fetches data from the (영문)국회 소식 및 보도자료 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// ENPRESSBuilder is a builder for (영문)국회 소식 및 보도자료.
+type ENPRESSBuilder struct {
+    BaseAPIRequester[*ENPRESSParams, ENPRESS]
+}
+
+// Next increments the page index.
+func (b *ENPRESSBuilder) Next() *ENPRESSBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *ENPRESSBuilder) PageIndex(index int) *ENPRESSBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *ENPRESSBuilder) PageSize(size int) *ENPRESSBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ArtcTtl sets the 보도자료 제목 parameter.
+func (b *ENPRESSBuilder) ArtcTtl(value string) *ENPRESSBuilder {
+    b.params.ArtcTtl = value
+    return b
+}
+
+// Fetch calls the (영문)국회 소식 및 보도자료 API.
+func (b *ENPRESSBuilder) Fetch(ctx context.Context) (Response[ENPRESS], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchENPRESSBulkJson fetches data from the (영문)국회 소식 및 보도자료 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchENPRESSBulkJson(
-    ctx context.Context,
-) (Response[ENPRESS], error) {
+func (b *ENPRESSBuilder) FetchBulkJson(ctx context.Context) (Response[ENPRESS], error) {
     return fetchBulkJson[ENPRESS](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11454InfId,
         "1",
-        ENPRESSParams{},
+        *b.params,
     )
+}
+
+// NewENPRESSBuilder creates a new ENPRESSBuilder
+func (c *Client) NewENPRESSBuilder() *ENPRESSBuilder {
+    return &ENPRESSBuilder{
+        BaseAPIRequester: BaseAPIRequester[*ENPRESSParams, ENPRESS]{
+            client: c,
+            params: &ENPRESSParams{},
+            apiResKey: "ENPRESS",
+        },
+    }
 }

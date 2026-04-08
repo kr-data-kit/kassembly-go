@@ -37,6 +37,21 @@ type BILLREPORTParams struct {
     CmitNm string `query:"CMIT_NM" db:"cmit_nm"`
 }
 
+func (p *BILLREPORTParams) Next()               { p.Index += 1 }
+func (p *BILLREPORTParams) PageIndex(index int) { p.Index = index }
+func (p *BILLREPORTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes BILLREPORTParams as URL query parameters.
+func (p *BILLREPORTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+    if p.CmitNm != "" {
+        params.Add("CMIT_NM", p.CmitNm)
+    }
+}
+
 // BILLREPORT is a result struct for 연차보고서.
 // API : 연차보고서의 정보를 제공합니다.
 type BILLREPORT struct {
@@ -56,43 +71,101 @@ type BILLREPORT struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes BILLREPORTParams as URL query parameters.
-func (p *BILLREPORTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
-    if p.CmitNm != "" {
-        params.Add("CMIT_NM", p.CmitNm)
-    }
+// GetEraco returns the "대수" value.
+func (r *BILLREPORT) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchBILLREPORT calls the 연차보고서 API.
-func (c *KAssembly) FetchBILLREPORT(
-    ctx context.Context,
-    params *BILLREPORTParams,
-) (Response[BILLREPORT], error) {
-    return fetchApi[BILLREPORT](ctx, c, "BILLREPORT", params)
+// GetRptTtl returns the "보고서제목명" value.
+func (r *BILLREPORT) GetRptTtl() string {
+    return r.RptTtl
 }
 
-// IsValid checks the validity of BILLREPORTParams.
-func (p *BILLREPORTParams) IsValid() bool {
-    return true
+// GetCmitNm returns the "위원회명" value.
+func (r *BILLREPORT) GetCmitNm() string {
+    return r.CmitNm
 }
 
-// FetchBILLREPORTBulkJson fetches data from the 연차보고서 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetSbmInstNm returns the "제출기관명" value.
+func (r *BILLREPORT) GetSbmInstNm() string {
+    return r.SbmInstNm
+}
+
+// GetRcpDt returns the "접수일" value.
+func (r *BILLREPORT) GetRcpDt() string {
+    return r.RcpDt
+}
+
+// GetTrsfDt returns the "이송일" value.
+func (r *BILLREPORT) GetTrsfDt() string {
+    return r.TrsfDt
+}
+
+// GetLinkUrl returns the "링크URL" value.
+func (r *BILLREPORT) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// BILLREPORTBuilder is a builder for 연차보고서.
+type BILLREPORTBuilder struct {
+    BaseAPIRequester[*BILLREPORTParams, BILLREPORT]
+}
+
+// Next increments the page index.
+func (b *BILLREPORTBuilder) Next() *BILLREPORTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *BILLREPORTBuilder) PageIndex(index int) *BILLREPORTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *BILLREPORTBuilder) PageSize(size int) *BILLREPORTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *BILLREPORTBuilder) Eraco(value string) *BILLREPORTBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// CmitNm sets the 위원회명 parameter.
+func (b *BILLREPORTBuilder) CmitNm(value string) *BILLREPORTBuilder {
+    b.params.CmitNm = value
+    return b
+}
+
+// Fetch calls the 연차보고서 API.
+func (b *BILLREPORTBuilder) Fetch(ctx context.Context) (Response[BILLREPORT], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchBILLREPORTBulkJson fetches data from the 연차보고서 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchBILLREPORTBulkJson(
-    ctx context.Context,
-) (Response[BILLREPORT], error) {
+func (b *BILLREPORTBuilder) FetchBulkJson(ctx context.Context) (Response[BILLREPORT], error) {
     return fetchBulkJson[BILLREPORT](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11491InfId,
         "1",
-        BILLREPORTParams{},
+        *b.params,
     )
+}
+
+// NewBILLREPORTBuilder creates a new BILLREPORTBuilder
+func (c *Client) NewBILLREPORTBuilder() *BILLREPORTBuilder {
+    return &BILLREPORTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*BILLREPORTParams, BILLREPORT]{
+            client: c,
+            params: &BILLREPORTParams{},
+            apiResKey: "BILLREPORT",
+        },
+    }
 }

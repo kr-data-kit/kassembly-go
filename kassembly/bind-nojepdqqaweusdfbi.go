@@ -67,6 +67,51 @@ type NojepdqqaweusdfbiParams struct {
     Age string `query:"AGE" db:"age"`
 }
 
+func (p *NojepdqqaweusdfbiParams) Next()               { p.Index += 1 }
+func (p *NojepdqqaweusdfbiParams) PageIndex(index int) { p.Index = index }
+func (p *NojepdqqaweusdfbiParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NojepdqqaweusdfbiParams as URL query parameters.
+func (p *NojepdqqaweusdfbiParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.HgNm != "" {
+        params.Add("HG_NM", p.HgNm)
+    }
+    if p.PolyNm != "" {
+        params.Add("POLY_NM", p.PolyNm)
+    }
+    if p.MemberNo != "" {
+        params.Add("MEMBER_NO", p.MemberNo)
+    }
+    if p.VoteDate != "" {
+        params.Add("VOTE_DATE", p.VoteDate)
+    }
+    if p.BillNo != "" {
+        params.Add("BILL_NO", p.BillNo)
+    }
+    if p.BillName != "" {
+        params.Add("BILL_NAME", p.BillName)
+    }
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+    if p.CurrCommittee != "" {
+        params.Add("CURR_COMMITTEE", p.CurrCommittee)
+    }
+    if p.ResultVoteMod != "" {
+        params.Add("RESULT_VOTE_MOD", p.ResultVoteMod)
+    }
+    if p.CurrCommitteeId != "" {
+        params.Add("CURR_COMMITTEE_ID", p.CurrCommitteeId)
+    }
+    if p.MonaCd != "" {
+        params.Add("MONA_CD", p.MonaCd)
+    }
+    if p.Age != "" {
+        params.Add("AGE", p.Age)
+    }
+}
+
 // Nojepdqqaweusdfbi is a result struct for 국회의원 본회의 표결정보.
 // API : 국회의원별 본회의 표결(찬성, 반대, 기권) 정보를 제공합니다.        </br>※ 표: 22대 국회 표결 정보 제공</br>※ 파일,API : 20대 국회 이상  표결 정보 제공
 type Nojepdqqaweusdfbi struct {
@@ -118,79 +163,241 @@ type Nojepdqqaweusdfbi struct {
     MonaCd string `json:"MONA_CD" db:"mona_cd"`
 }
 
-// Encode encodes NojepdqqaweusdfbiParams as URL query parameters.
-func (p *NojepdqqaweusdfbiParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.HgNm != "" {
-        params.Add("HG_NM", p.HgNm)
-    }
-    if p.PolyNm != "" {
-        params.Add("POLY_NM", p.PolyNm)
-    }
-    if p.MemberNo != "" {
-        params.Add("MEMBER_NO", p.MemberNo)
-    }
-    if p.VoteDate != "" {
-        params.Add("VOTE_DATE", p.VoteDate)
-    }
-    if p.BillNo != "" {
-        params.Add("BILL_NO", p.BillNo)
-    }
-    if p.BillName != "" {
-        params.Add("BILL_NAME", p.BillName)
-    }
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
-    if p.CurrCommittee != "" {
-        params.Add("CURR_COMMITTEE", p.CurrCommittee)
-    }
-    if p.ResultVoteMod != "" {
-        params.Add("RESULT_VOTE_MOD", p.ResultVoteMod)
-    }
-    if p.CurrCommitteeId != "" {
-        params.Add("CURR_COMMITTEE_ID", p.CurrCommitteeId)
-    }
-    if p.MonaCd != "" {
-        params.Add("MONA_CD", p.MonaCd)
-    }
-    if p.Age != "" {
-        params.Add("AGE", p.Age)
-    }
+// GetHgNm returns the "의원" value.
+func (r *Nojepdqqaweusdfbi) GetHgNm() string {
+    return r.HgNm
 }
 
-// FetchNojepdqqaweusdfbi calls the 국회의원 본회의 표결정보 API.
-func (c *KAssembly) FetchNojepdqqaweusdfbi(
-    ctx context.Context,
-    params *NojepdqqaweusdfbiParams,
-) (Response[Nojepdqqaweusdfbi], error) {
-    return fetchApi[Nojepdqqaweusdfbi](ctx, c, "nojepdqqaweusdfbi", params)
+// GetHjNm returns the "한자명" value.
+func (r *Nojepdqqaweusdfbi) GetHjNm() string {
+    return r.HjNm
 }
 
-// IsValid checks the validity of NojepdqqaweusdfbiParams.
-func (p *NojepdqqaweusdfbiParams) IsValid() bool {
-    if p.BillId == "" {
-        return false
-    }
-    if p.Age == "" {
-        return false
-    }
-    return true
+// GetPolyNm returns the "정당" value.
+func (r *Nojepdqqaweusdfbi) GetPolyNm() string {
+    return r.PolyNm
 }
 
-// FetchNojepdqqaweusdfbiBulkJson fetches data from the 국회의원 본회의 표결정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetOrigNm returns the "선거구" value.
+func (r *Nojepdqqaweusdfbi) GetOrigNm() string {
+    return r.OrigNm
+}
+
+// GetMemberNo returns the "의원번호" value.
+func (r *Nojepdqqaweusdfbi) GetMemberNo() string {
+    return r.MemberNo
+}
+
+// GetPolyCd returns the "소속정당코드" value.
+func (r *Nojepdqqaweusdfbi) GetPolyCd() string {
+    return r.PolyCd
+}
+
+// GetOrigCd returns the "선거구코드" value.
+func (r *Nojepdqqaweusdfbi) GetOrigCd() string {
+    return r.OrigCd
+}
+
+// GetVoteDate returns the "의결일자" value.
+func (r *Nojepdqqaweusdfbi) GetVoteDate() string {
+    return r.VoteDate
+}
+
+// GetBillNo returns the "의안번호" value.
+func (r *Nojepdqqaweusdfbi) GetBillNo() string {
+    return r.BillNo
+}
+
+// GetBillName returns the "의안명" value.
+func (r *Nojepdqqaweusdfbi) GetBillName() string {
+    return r.BillName
+}
+
+// GetBillId returns the "의안ID" value.
+func (r *Nojepdqqaweusdfbi) GetBillId() string {
+    return r.BillId
+}
+
+// GetLawTitle returns the "법률명" value.
+func (r *Nojepdqqaweusdfbi) GetLawTitle() string {
+    return r.LawTitle
+}
+
+// GetCurrCommittee returns the "소관위원회" value.
+func (r *Nojepdqqaweusdfbi) GetCurrCommittee() string {
+    return r.CurrCommittee
+}
+
+// GetResultVoteMod returns the "표결결과" value.
+func (r *Nojepdqqaweusdfbi) GetResultVoteMod() string {
+    return r.ResultVoteMod
+}
+
+// GetDeptCd returns the "부서코드(사용안함)" value.
+func (r *Nojepdqqaweusdfbi) GetDeptCd() string {
+    return r.DeptCd
+}
+
+// GetCurrCommitteeId returns the "소관위코드" value.
+func (r *Nojepdqqaweusdfbi) GetCurrCommitteeId() string {
+    return r.CurrCommitteeId
+}
+
+// GetDispOrder returns the "표시정렬순서" value.
+func (r *Nojepdqqaweusdfbi) GetDispOrder() string {
+    return r.DispOrder
+}
+
+// GetBillUrl returns the "의안URL" value.
+func (r *Nojepdqqaweusdfbi) GetBillUrl() string {
+    return r.BillUrl
+}
+
+// GetBillNameUrl returns the "의안링크" value.
+func (r *Nojepdqqaweusdfbi) GetBillNameUrl() string {
+    return r.BillNameUrl
+}
+
+// GetSessionCd returns the "회기" value.
+func (r *Nojepdqqaweusdfbi) GetSessionCd() string {
+    return r.SessionCd
+}
+
+// GetCurrentsCd returns the "차수" value.
+func (r *Nojepdqqaweusdfbi) GetCurrentsCd() string {
+    return r.CurrentsCd
+}
+
+// GetAge returns the "대" value.
+func (r *Nojepdqqaweusdfbi) GetAge() string {
+    return r.Age
+}
+
+// GetMonaCd returns the "국회의원코드" value.
+func (r *Nojepdqqaweusdfbi) GetMonaCd() string {
+    return r.MonaCd
+}
+
+// NojepdqqaweusdfbiBuilder is a builder for 국회의원 본회의 표결정보.
+type NojepdqqaweusdfbiBuilder struct {
+    BaseAPIRequester[*NojepdqqaweusdfbiParams, Nojepdqqaweusdfbi]
+}
+
+// Next increments the page index.
+func (b *NojepdqqaweusdfbiBuilder) Next() *NojepdqqaweusdfbiBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NojepdqqaweusdfbiBuilder) PageIndex(index int) *NojepdqqaweusdfbiBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NojepdqqaweusdfbiBuilder) PageSize(size int) *NojepdqqaweusdfbiBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// HgNm sets the 의원 parameter.
+func (b *NojepdqqaweusdfbiBuilder) HgNm(value string) *NojepdqqaweusdfbiBuilder {
+    b.params.HgNm = value
+    return b
+}
+
+// PolyNm sets the 정당 parameter.
+func (b *NojepdqqaweusdfbiBuilder) PolyNm(value string) *NojepdqqaweusdfbiBuilder {
+    b.params.PolyNm = value
+    return b
+}
+
+// MemberNo sets the 의원번호 parameter.
+func (b *NojepdqqaweusdfbiBuilder) MemberNo(value string) *NojepdqqaweusdfbiBuilder {
+    b.params.MemberNo = value
+    return b
+}
+
+// VoteDate sets the 의결일자 parameter.
+func (b *NojepdqqaweusdfbiBuilder) VoteDate(value string) *NojepdqqaweusdfbiBuilder {
+    b.params.VoteDate = value
+    return b
+}
+
+// BillNo sets the 의안번호 parameter.
+func (b *NojepdqqaweusdfbiBuilder) BillNo(value string) *NojepdqqaweusdfbiBuilder {
+    b.params.BillNo = value
+    return b
+}
+
+// BillName sets the 의안명 parameter.
+func (b *NojepdqqaweusdfbiBuilder) BillName(value string) *NojepdqqaweusdfbiBuilder {
+    b.params.BillName = value
+    return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *NojepdqqaweusdfbiBuilder) BillId(value string) *NojepdqqaweusdfbiBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// CurrCommittee sets the 소관위원회 parameter.
+func (b *NojepdqqaweusdfbiBuilder) CurrCommittee(value string) *NojepdqqaweusdfbiBuilder {
+    b.params.CurrCommittee = value
+    return b
+}
+
+// ResultVoteMod sets the 표결결과 parameter.
+func (b *NojepdqqaweusdfbiBuilder) ResultVoteMod(value string) *NojepdqqaweusdfbiBuilder {
+    b.params.ResultVoteMod = value
+    return b
+}
+
+// CurrCommitteeId sets the 소관위코드 parameter.
+func (b *NojepdqqaweusdfbiBuilder) CurrCommitteeId(value string) *NojepdqqaweusdfbiBuilder {
+    b.params.CurrCommitteeId = value
+    return b
+}
+
+// MonaCd sets the 국회의원코드 parameter.
+func (b *NojepdqqaweusdfbiBuilder) MonaCd(value string) *NojepdqqaweusdfbiBuilder {
+    b.params.MonaCd = value
+    return b
+}
+
+// Age sets the 대 parameter.
+func (b *NojepdqqaweusdfbiBuilder) Age(value string) *NojepdqqaweusdfbiBuilder {
+    b.params.Age = value
+    return b
+}
+
+// Fetch calls the 국회의원 본회의 표결정보 API.
+func (b *NojepdqqaweusdfbiBuilder) Fetch(ctx context.Context) (Response[Nojepdqqaweusdfbi], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNojepdqqaweusdfbiBulkJson fetches data from the 국회의원 본회의 표결정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNojepdqqaweusdfbiBulkJson(
-    ctx context.Context,
-) (Response[Nojepdqqaweusdfbi], error) {
+func (b *NojepdqqaweusdfbiBuilder) FetchBulkJson(ctx context.Context) (Response[Nojepdqqaweusdfbi], error) {
     return fetchBulkJson[Nojepdqqaweusdfbi](
         ctx,
-        c,
+        b.client,
         OPR1MQ000998LC12535InfId,
         "1",
-        NojepdqqaweusdfbiParams{},
+        *b.params,
     )
+}
+
+// NewNojepdqqaweusdfbiBuilder creates a new NojepdqqaweusdfbiBuilder
+func (c *Client) NewNojepdqqaweusdfbiBuilder() *NojepdqqaweusdfbiBuilder {
+    return &NojepdqqaweusdfbiBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NojepdqqaweusdfbiParams, Nojepdqqaweusdfbi]{
+            client: c,
+            params: &NojepdqqaweusdfbiParams{},
+            apiResKey: "nojepdqqaweusdfbi",
+        },
+    }
 }

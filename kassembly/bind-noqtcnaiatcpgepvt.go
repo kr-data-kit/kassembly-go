@@ -43,20 +43,9 @@ type NoqtcnaiatcpgepvtParams struct {
     FormationDt string `query:"FORMATION_DT" db:"formation_dt"`
 }
 
-// Noqtcnaiatcpgepvt is a result struct for 국회방송 편성표.
-// API : 국회방송국 방송편성표 정보를제공합니다.
-type Noqtcnaiatcpgepvt struct {
-    // AddDiscript : 부제
-    AddDiscript string `json:"ADD_DISCRIPT" db:"add_discript"`
-    // ProTitle : 방송프로그램
-    ProTitle string `json:"PRO_TITLE" db:"pro_title"`
-    // LinkUrl : 링크
-    LinkUrl string `json:"LINK_URL" db:"link_url"`
-    // FormationTime : 방영시간
-    FormationTime string `json:"FORMATION_TIME" db:"formation_time"`
-    // FormationDt : 방영일자
-    FormationDt string `json:"FORMATION_DT" db:"formation_dt"`
-}
+func (p *NoqtcnaiatcpgepvtParams) Next()               { p.Index += 1 }
+func (p *NoqtcnaiatcpgepvtParams) PageIndex(index int) { p.Index = index }
+func (p *NoqtcnaiatcpgepvtParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NoqtcnaiatcpgepvtParams as URL query parameters.
 func (p *NoqtcnaiatcpgepvtParams) Encode(params *url.Values) {
@@ -75,35 +64,118 @@ func (p *NoqtcnaiatcpgepvtParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNoqtcnaiatcpgepvt calls the 국회방송 편성표 API.
-func (c *KAssembly) FetchNoqtcnaiatcpgepvt(
-    ctx context.Context,
-    params *NoqtcnaiatcpgepvtParams,
-) (Response[Noqtcnaiatcpgepvt], error) {
-    return fetchApi[Noqtcnaiatcpgepvt](ctx, c, "noqtcnaiatcpgepvt", params)
+// Noqtcnaiatcpgepvt is a result struct for 국회방송 편성표.
+// API : 국회방송국 방송편성표 정보를제공합니다.
+type Noqtcnaiatcpgepvt struct {
+    // AddDiscript : 부제
+    AddDiscript string `json:"ADD_DISCRIPT" db:"add_discript"`
+    // ProTitle : 방송프로그램
+    ProTitle string `json:"PRO_TITLE" db:"pro_title"`
+    // LinkUrl : 링크
+    LinkUrl string `json:"LINK_URL" db:"link_url"`
+    // FormationTime : 방영시간
+    FormationTime string `json:"FORMATION_TIME" db:"formation_time"`
+    // FormationDt : 방영일자
+    FormationDt string `json:"FORMATION_DT" db:"formation_dt"`
 }
 
-// IsValid checks the validity of NoqtcnaiatcpgepvtParams.
-func (p *NoqtcnaiatcpgepvtParams) IsValid() bool {
-    if p.FormationDt == "" {
-        return false
-    }
-    return true
+// GetAddDiscript returns the "부제" value.
+func (r *Noqtcnaiatcpgepvt) GetAddDiscript() string {
+    return r.AddDiscript
 }
 
-// FetchNoqtcnaiatcpgepvtBulkJson fetches data from the 국회방송 편성표 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetProTitle returns the "방송프로그램" value.
+func (r *Noqtcnaiatcpgepvt) GetProTitle() string {
+    return r.ProTitle
+}
+
+// GetLinkUrl returns the "링크" value.
+func (r *Noqtcnaiatcpgepvt) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// GetFormationTime returns the "방영시간" value.
+func (r *Noqtcnaiatcpgepvt) GetFormationTime() string {
+    return r.FormationTime
+}
+
+// GetFormationDt returns the "방영일자" value.
+func (r *Noqtcnaiatcpgepvt) GetFormationDt() string {
+    return r.FormationDt
+}
+
+// NoqtcnaiatcpgepvtBuilder is a builder for 국회방송 편성표.
+type NoqtcnaiatcpgepvtBuilder struct {
+    BaseAPIRequester[*NoqtcnaiatcpgepvtParams, Noqtcnaiatcpgepvt]
+}
+
+// Next increments the page index.
+func (b *NoqtcnaiatcpgepvtBuilder) Next() *NoqtcnaiatcpgepvtBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NoqtcnaiatcpgepvtBuilder) PageIndex(index int) *NoqtcnaiatcpgepvtBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NoqtcnaiatcpgepvtBuilder) PageSize(size int) *NoqtcnaiatcpgepvtBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// AddDiscript sets the 부제 parameter.
+func (b *NoqtcnaiatcpgepvtBuilder) AddDiscript(value string) *NoqtcnaiatcpgepvtBuilder {
+    b.params.AddDiscript = value
+    return b
+}
+
+// ProTitle sets the 방송프로그램 parameter.
+func (b *NoqtcnaiatcpgepvtBuilder) ProTitle(value string) *NoqtcnaiatcpgepvtBuilder {
+    b.params.ProTitle = value
+    return b
+}
+
+// FormationTime sets the 방영시간 parameter.
+func (b *NoqtcnaiatcpgepvtBuilder) FormationTime(value string) *NoqtcnaiatcpgepvtBuilder {
+    b.params.FormationTime = value
+    return b
+}
+
+// FormationDt sets the 방영일자 parameter.
+func (b *NoqtcnaiatcpgepvtBuilder) FormationDt(value string) *NoqtcnaiatcpgepvtBuilder {
+    b.params.FormationDt = value
+    return b
+}
+
+// Fetch calls the 국회방송 편성표 API.
+func (b *NoqtcnaiatcpgepvtBuilder) Fetch(ctx context.Context) (Response[Noqtcnaiatcpgepvt], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNoqtcnaiatcpgepvtBulkJson fetches data from the 국회방송 편성표 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNoqtcnaiatcpgepvtBulkJson(
-    ctx context.Context,
-) (Response[Noqtcnaiatcpgepvt], error) {
+func (b *NoqtcnaiatcpgepvtBuilder) FetchBulkJson(ctx context.Context) (Response[Noqtcnaiatcpgepvt], error) {
     return fetchBulkJson[Noqtcnaiatcpgepvt](
         ctx,
-        c,
+        b.client,
         OCSMEJ000953O916134InfId,
         "1",
-        NoqtcnaiatcpgepvtParams{},
+        *b.params,
     )
+}
+
+// NewNoqtcnaiatcpgepvtBuilder creates a new NoqtcnaiatcpgepvtBuilder
+func (c *Client) NewNoqtcnaiatcpgepvtBuilder() *NoqtcnaiatcpgepvtBuilder {
+    return &NoqtcnaiatcpgepvtBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NoqtcnaiatcpgepvtParams, Noqtcnaiatcpgepvt]{
+            client: c,
+            params: &NoqtcnaiatcpgepvtParams{},
+            apiResKey: "noqtcnaiatcpgepvt",
+        },
+    }
 }

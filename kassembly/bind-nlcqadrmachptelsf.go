@@ -40,16 +40,9 @@ type NlcqadrmachptelsfParams struct {
     UpdateDt string `query:"UPDATE_DT" db:"update_dt"`
 }
 
-// Nlcqadrmachptelsf is a result struct for 의회외교포럼 활동보고.
-// API : 의회외교와 관련된 간담회, 방문, 만찬 등 포럼 활동 정보를 제공합니다. 
-type Nlcqadrmachptelsf struct {
-    // ArticleTitle : 제목
-    ArticleTitle string `json:"ARTICLE_TITLE" db:"article_title"`
-    // WriterNm : 작성자
-    WriterNm string `json:"WRITER_NM" db:"writer_nm"`
-    // UpdateDt : 작성일
-    UpdateDt string `json:"UPDATE_DT" db:"update_dt"`
-}
+func (p *NlcqadrmachptelsfParams) Next()               { p.Index += 1 }
+func (p *NlcqadrmachptelsfParams) PageIndex(index int) { p.Index = index }
+func (p *NlcqadrmachptelsfParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NlcqadrmachptelsfParams as URL query parameters.
 func (p *NlcqadrmachptelsfParams) Encode(params *url.Values) {
@@ -65,32 +58,98 @@ func (p *NlcqadrmachptelsfParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNlcqadrmachptelsf calls the 의회외교포럼 활동보고 API.
-func (c *KAssembly) FetchNlcqadrmachptelsf(
-    ctx context.Context,
-    params *NlcqadrmachptelsfParams,
-) (Response[Nlcqadrmachptelsf], error) {
-    return fetchApi[Nlcqadrmachptelsf](ctx, c, "nlcqadrmachptelsf", params)
+// Nlcqadrmachptelsf is a result struct for 의회외교포럼 활동보고.
+// API : 의회외교와 관련된 간담회, 방문, 만찬 등 포럼 활동 정보를 제공합니다. 
+type Nlcqadrmachptelsf struct {
+    // ArticleTitle : 제목
+    ArticleTitle string `json:"ARTICLE_TITLE" db:"article_title"`
+    // WriterNm : 작성자
+    WriterNm string `json:"WRITER_NM" db:"writer_nm"`
+    // UpdateDt : 작성일
+    UpdateDt string `json:"UPDATE_DT" db:"update_dt"`
 }
 
-// IsValid checks the validity of NlcqadrmachptelsfParams.
-func (p *NlcqadrmachptelsfParams) IsValid() bool {
-    return true
+// GetArticleTitle returns the "제목" value.
+func (r *Nlcqadrmachptelsf) GetArticleTitle() string {
+    return r.ArticleTitle
 }
 
-// FetchNlcqadrmachptelsfBulkJson fetches data from the 의회외교포럼 활동보고 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetWriterNm returns the "작성자" value.
+func (r *Nlcqadrmachptelsf) GetWriterNm() string {
+    return r.WriterNm
+}
+
+// GetUpdateDt returns the "작성일" value.
+func (r *Nlcqadrmachptelsf) GetUpdateDt() string {
+    return r.UpdateDt
+}
+
+// NlcqadrmachptelsfBuilder is a builder for 의회외교포럼 활동보고.
+type NlcqadrmachptelsfBuilder struct {
+    BaseAPIRequester[*NlcqadrmachptelsfParams, Nlcqadrmachptelsf]
+}
+
+// Next increments the page index.
+func (b *NlcqadrmachptelsfBuilder) Next() *NlcqadrmachptelsfBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NlcqadrmachptelsfBuilder) PageIndex(index int) *NlcqadrmachptelsfBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NlcqadrmachptelsfBuilder) PageSize(size int) *NlcqadrmachptelsfBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ArticleTitle sets the 제목 parameter.
+func (b *NlcqadrmachptelsfBuilder) ArticleTitle(value string) *NlcqadrmachptelsfBuilder {
+    b.params.ArticleTitle = value
+    return b
+}
+
+// WriterNm sets the 작성자 parameter.
+func (b *NlcqadrmachptelsfBuilder) WriterNm(value string) *NlcqadrmachptelsfBuilder {
+    b.params.WriterNm = value
+    return b
+}
+
+// UpdateDt sets the 작성일 parameter.
+func (b *NlcqadrmachptelsfBuilder) UpdateDt(value string) *NlcqadrmachptelsfBuilder {
+    b.params.UpdateDt = value
+    return b
+}
+
+// Fetch calls the 의회외교포럼 활동보고 API.
+func (b *NlcqadrmachptelsfBuilder) Fetch(ctx context.Context) (Response[Nlcqadrmachptelsf], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNlcqadrmachptelsfBulkJson fetches data from the 의회외교포럼 활동보고 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNlcqadrmachptelsfBulkJson(
-    ctx context.Context,
-) (Response[Nlcqadrmachptelsf], error) {
+func (b *NlcqadrmachptelsfBuilder) FetchBulkJson(ctx context.Context) (Response[Nlcqadrmachptelsf], error) {
     return fetchBulkJson[Nlcqadrmachptelsf](
         ctx,
-        c,
+        b.client,
         OY3EE5000956Q913543InfId,
         "1",
-        NlcqadrmachptelsfParams{},
+        *b.params,
     )
+}
+
+// NewNlcqadrmachptelsfBuilder creates a new NlcqadrmachptelsfBuilder
+func (c *Client) NewNlcqadrmachptelsfBuilder() *NlcqadrmachptelsfBuilder {
+    return &NlcqadrmachptelsfBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NlcqadrmachptelsfParams, Nlcqadrmachptelsf]{
+            client: c,
+            params: &NlcqadrmachptelsfParams{},
+            apiResKey: "nlcqadrmachptelsf",
+        },
+    }
 }

@@ -40,18 +40,9 @@ type NbxjdyrjaommhkizaParams struct {
     Subject string `query:"SUBJECT" db:"subject"`
 }
 
-// Nbxjdyrjaommhkiza is a result struct for 예산춘추.
-// API : 2005년부터 분기별로 예산춘추를 발간물을 발행하고 있으며, NABO 칼럼, NABO Work & report, NABO Life 등 다양한 정보를 제공합니다.
-type Nbxjdyrjaommhkiza struct {
-    // RegDate : 발간일
-    RegDate string `json:"REG_DATE" db:"reg_date"`
-    // DepartmentName : 부서명
-    DepartmentName string `json:"DEPARTMENT_NAME" db:"department_name"`
-    // Subject : 보고서명
-    Subject string `json:"SUBJECT" db:"subject"`
-    // LinkUrl : 링크 주소
-    LinkUrl string `json:"LINK_URL" db:"link_url"`
-}
+func (p *NbxjdyrjaommhkizaParams) Next()               { p.Index += 1 }
+func (p *NbxjdyrjaommhkizaParams) PageIndex(index int) { p.Index = index }
+func (p *NbxjdyrjaommhkizaParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NbxjdyrjaommhkizaParams as URL query parameters.
 func (p *NbxjdyrjaommhkizaParams) Encode(params *url.Values) {
@@ -67,32 +58,105 @@ func (p *NbxjdyrjaommhkizaParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNbxjdyrjaommhkiza calls the 예산춘추 API.
-func (c *KAssembly) FetchNbxjdyrjaommhkiza(
-    ctx context.Context,
-    params *NbxjdyrjaommhkizaParams,
-) (Response[Nbxjdyrjaommhkiza], error) {
-    return fetchApi[Nbxjdyrjaommhkiza](ctx, c, "nbxjdyrjaommhkiza", params)
+// Nbxjdyrjaommhkiza is a result struct for 예산춘추.
+// API : 2005년부터 분기별로 예산춘추를 발간물을 발행하고 있으며, NABO 칼럼, NABO Work & report, NABO Life 등 다양한 정보를 제공합니다.
+type Nbxjdyrjaommhkiza struct {
+    // RegDate : 발간일
+    RegDate string `json:"REG_DATE" db:"reg_date"`
+    // DepartmentName : 부서명
+    DepartmentName string `json:"DEPARTMENT_NAME" db:"department_name"`
+    // Subject : 보고서명
+    Subject string `json:"SUBJECT" db:"subject"`
+    // LinkUrl : 링크 주소
+    LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// IsValid checks the validity of NbxjdyrjaommhkizaParams.
-func (p *NbxjdyrjaommhkizaParams) IsValid() bool {
-    return true
+// GetRegDate returns the "발간일" value.
+func (r *Nbxjdyrjaommhkiza) GetRegDate() string {
+    return r.RegDate
 }
 
-// FetchNbxjdyrjaommhkizaBulkJson fetches data from the 예산춘추 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDepartmentName returns the "부서명" value.
+func (r *Nbxjdyrjaommhkiza) GetDepartmentName() string {
+    return r.DepartmentName
+}
+
+// GetSubject returns the "보고서명" value.
+func (r *Nbxjdyrjaommhkiza) GetSubject() string {
+    return r.Subject
+}
+
+// GetLinkUrl returns the "링크 주소" value.
+func (r *Nbxjdyrjaommhkiza) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NbxjdyrjaommhkizaBuilder is a builder for 예산춘추.
+type NbxjdyrjaommhkizaBuilder struct {
+    BaseAPIRequester[*NbxjdyrjaommhkizaParams, Nbxjdyrjaommhkiza]
+}
+
+// Next increments the page index.
+func (b *NbxjdyrjaommhkizaBuilder) Next() *NbxjdyrjaommhkizaBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NbxjdyrjaommhkizaBuilder) PageIndex(index int) *NbxjdyrjaommhkizaBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NbxjdyrjaommhkizaBuilder) PageSize(size int) *NbxjdyrjaommhkizaBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// RegDate sets the 발간일 parameter.
+func (b *NbxjdyrjaommhkizaBuilder) RegDate(value string) *NbxjdyrjaommhkizaBuilder {
+    b.params.RegDate = value
+    return b
+}
+
+// DepartmentName sets the 부서명 parameter.
+func (b *NbxjdyrjaommhkizaBuilder) DepartmentName(value string) *NbxjdyrjaommhkizaBuilder {
+    b.params.DepartmentName = value
+    return b
+}
+
+// Subject sets the 보고서명 parameter.
+func (b *NbxjdyrjaommhkizaBuilder) Subject(value string) *NbxjdyrjaommhkizaBuilder {
+    b.params.Subject = value
+    return b
+}
+
+// Fetch calls the 예산춘추 API.
+func (b *NbxjdyrjaommhkizaBuilder) Fetch(ctx context.Context) (Response[Nbxjdyrjaommhkiza], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNbxjdyrjaommhkizaBulkJson fetches data from the 예산춘추 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNbxjdyrjaommhkizaBulkJson(
-    ctx context.Context,
-) (Response[Nbxjdyrjaommhkiza], error) {
+func (b *NbxjdyrjaommhkizaBuilder) FetchBulkJson(ctx context.Context) (Response[Nbxjdyrjaommhkiza], error) {
     return fetchBulkJson[Nbxjdyrjaommhkiza](
         ctx,
-        c,
+        b.client,
         OMGXFT001182IV12099InfId,
         "1",
-        NbxjdyrjaommhkizaParams{},
+        *b.params,
     )
+}
+
+// NewNbxjdyrjaommhkizaBuilder creates a new NbxjdyrjaommhkizaBuilder
+func (c *Client) NewNbxjdyrjaommhkizaBuilder() *NbxjdyrjaommhkizaBuilder {
+    return &NbxjdyrjaommhkizaBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NbxjdyrjaommhkizaParams, Nbxjdyrjaommhkiza]{
+            client: c,
+            params: &NbxjdyrjaommhkizaParams{},
+            apiResKey: "nbxjdyrjaommhkiza",
+        },
+    }
 }

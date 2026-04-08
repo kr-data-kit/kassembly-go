@@ -35,6 +35,21 @@ type VCONFBILLLISTParams struct {
     BillId string `query:"BILL_ID" db:"bill_id"`
 }
 
+func (p *VCONFBILLLISTParams) Next()               { p.Index += 1 }
+func (p *VCONFBILLLISTParams) PageIndex(index int) { p.Index = index }
+func (p *VCONFBILLLISTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes VCONFBILLLISTParams as URL query parameters.
+func (p *VCONFBILLLISTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.ConfId != "" {
+        params.Add("CONF_ID", p.ConfId)
+    }
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+}
+
 // VCONFBILLLIST is a result struct for 회의별 의안목록.
 // API : 회의별 의안목록 정보를 제공합니다.
 type VCONFBILLLIST struct {
@@ -54,43 +69,101 @@ type VCONFBILLLIST struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes VCONFBILLLISTParams as URL query parameters.
-func (p *VCONFBILLLISTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.ConfId != "" {
-        params.Add("CONF_ID", p.ConfId)
-    }
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
+// GetConfId returns the "회의ID" value.
+func (r *VCONFBILLLIST) GetConfId() string {
+    return r.ConfId
 }
 
-// FetchVCONFBILLLIST calls the 회의별 의안목록 API.
-func (c *KAssembly) FetchVCONFBILLLIST(
-    ctx context.Context,
-    params *VCONFBILLLISTParams,
-) (Response[VCONFBILLLIST], error) {
-    return fetchApi[VCONFBILLLIST](ctx, c, "VCONFBILLLIST", params)
+// GetEraco returns the "대수" value.
+func (r *VCONFBILLLIST) GetEraco() string {
+    return r.Eraco
 }
 
-// IsValid checks the validity of VCONFBILLLISTParams.
-func (p *VCONFBILLLISTParams) IsValid() bool {
-    return true
+// GetSess returns the "회기" value.
+func (r *VCONFBILLLIST) GetSess() string {
+    return r.Sess
 }
 
-// FetchVCONFBILLLISTBulkJson fetches data from the 회의별 의안목록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDgr returns the "차수" value.
+func (r *VCONFBILLLIST) GetDgr() string {
+    return r.Dgr
+}
+
+// GetBillId returns the "의안 ID" value.
+func (r *VCONFBILLLIST) GetBillId() string {
+    return r.BillId
+}
+
+// GetBillNm returns the "의안명" value.
+func (r *VCONFBILLLIST) GetBillNm() string {
+    return r.BillNm
+}
+
+// GetLinkUrl returns the "링크 URL" value.
+func (r *VCONFBILLLIST) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// VCONFBILLLISTBuilder is a builder for 회의별 의안목록.
+type VCONFBILLLISTBuilder struct {
+    BaseAPIRequester[*VCONFBILLLISTParams, VCONFBILLLIST]
+}
+
+// Next increments the page index.
+func (b *VCONFBILLLISTBuilder) Next() *VCONFBILLLISTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *VCONFBILLLISTBuilder) PageIndex(index int) *VCONFBILLLISTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *VCONFBILLLISTBuilder) PageSize(size int) *VCONFBILLLISTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ConfId sets the 회의ID parameter.
+func (b *VCONFBILLLISTBuilder) ConfId(value string) *VCONFBILLLISTBuilder {
+    b.params.ConfId = value
+    return b
+}
+
+// BillId sets the 의안 ID parameter.
+func (b *VCONFBILLLISTBuilder) BillId(value string) *VCONFBILLLISTBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// Fetch calls the 회의별 의안목록 API.
+func (b *VCONFBILLLISTBuilder) Fetch(ctx context.Context) (Response[VCONFBILLLIST], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchVCONFBILLLISTBulkJson fetches data from the 회의별 의안목록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchVCONFBILLLISTBulkJson(
-    ctx context.Context,
-) (Response[VCONFBILLLIST], error) {
+func (b *VCONFBILLLISTBuilder) FetchBulkJson(ctx context.Context) (Response[VCONFBILLLIST], error) {
     return fetchBulkJson[VCONFBILLLIST](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11525InfId,
         "1",
-        VCONFBILLLISTParams{},
+        *b.params,
     )
+}
+
+// NewVCONFBILLLISTBuilder creates a new VCONFBILLLISTBuilder
+func (c *Client) NewVCONFBILLLISTBuilder() *VCONFBILLLISTBuilder {
+    return &VCONFBILLLISTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*VCONFBILLLISTParams, VCONFBILLLIST]{
+            client: c,
+            params: &VCONFBILLLISTParams{},
+            apiResKey: "VCONFBILLLIST",
+        },
+    }
 }

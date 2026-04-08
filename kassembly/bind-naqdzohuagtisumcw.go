@@ -37,6 +37,21 @@ type NaqdzohuagtisumcwParams struct {
     Subject string `query:"SUBJECT" db:"subject"`
 }
 
+func (p *NaqdzohuagtisumcwParams) Next()               { p.Index += 1 }
+func (p *NaqdzohuagtisumcwParams) PageIndex(index int) { p.Index = index }
+func (p *NaqdzohuagtisumcwParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NaqdzohuagtisumcwParams as URL query parameters.
+func (p *NaqdzohuagtisumcwParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.DepartmentName != "" {
+        params.Add("DEPARTMENT_NAME", p.DepartmentName)
+    }
+    if p.Subject != "" {
+        params.Add("SUBJECT", p.Subject)
+    }
+}
+
 // Naqdzohuagtisumcw is a result struct for NABO 대한민국 지방재정.
 // API : NABO 대한민국 지방재정은 지방재정의 의의, 지방재정 현황, 지방재정의 성립과 관리 등 다양한 정보를 제공합니다.
 type Naqdzohuagtisumcw struct {
@@ -50,43 +65,86 @@ type Naqdzohuagtisumcw struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes NaqdzohuagtisumcwParams as URL query parameters.
-func (p *NaqdzohuagtisumcwParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.DepartmentName != "" {
-        params.Add("DEPARTMENT_NAME", p.DepartmentName)
-    }
-    if p.Subject != "" {
-        params.Add("SUBJECT", p.Subject)
-    }
+// GetRegDate returns the "발간일" value.
+func (r *Naqdzohuagtisumcw) GetRegDate() string {
+    return r.RegDate
 }
 
-// FetchNaqdzohuagtisumcw calls the NABO 대한민국 지방재정 API.
-func (c *KAssembly) FetchNaqdzohuagtisumcw(
-    ctx context.Context,
-    params *NaqdzohuagtisumcwParams,
-) (Response[Naqdzohuagtisumcw], error) {
-    return fetchApi[Naqdzohuagtisumcw](ctx, c, "naqdzohuagtisumcw", params)
+// GetDepartmentName returns the "부서명" value.
+func (r *Naqdzohuagtisumcw) GetDepartmentName() string {
+    return r.DepartmentName
 }
 
-// IsValid checks the validity of NaqdzohuagtisumcwParams.
-func (p *NaqdzohuagtisumcwParams) IsValid() bool {
-    return true
+// GetSubject returns the "보고서명" value.
+func (r *Naqdzohuagtisumcw) GetSubject() string {
+    return r.Subject
 }
 
-// FetchNaqdzohuagtisumcwBulkJson fetches data from the NABO 대한민국 지방재정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetLinkUrl returns the "링크 주소" value.
+func (r *Naqdzohuagtisumcw) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NaqdzohuagtisumcwBuilder is a builder for NABO 대한민국 지방재정.
+type NaqdzohuagtisumcwBuilder struct {
+    BaseAPIRequester[*NaqdzohuagtisumcwParams, Naqdzohuagtisumcw]
+}
+
+// Next increments the page index.
+func (b *NaqdzohuagtisumcwBuilder) Next() *NaqdzohuagtisumcwBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NaqdzohuagtisumcwBuilder) PageIndex(index int) *NaqdzohuagtisumcwBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NaqdzohuagtisumcwBuilder) PageSize(size int) *NaqdzohuagtisumcwBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// DepartmentName sets the 부서명 parameter.
+func (b *NaqdzohuagtisumcwBuilder) DepartmentName(value string) *NaqdzohuagtisumcwBuilder {
+    b.params.DepartmentName = value
+    return b
+}
+
+// Subject sets the 보고서명 parameter.
+func (b *NaqdzohuagtisumcwBuilder) Subject(value string) *NaqdzohuagtisumcwBuilder {
+    b.params.Subject = value
+    return b
+}
+
+// Fetch calls the NABO 대한민국 지방재정 API.
+func (b *NaqdzohuagtisumcwBuilder) Fetch(ctx context.Context) (Response[Naqdzohuagtisumcw], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNaqdzohuagtisumcwBulkJson fetches data from the NABO 대한민국 지방재정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNaqdzohuagtisumcwBulkJson(
-    ctx context.Context,
-) (Response[Naqdzohuagtisumcw], error) {
+func (b *NaqdzohuagtisumcwBuilder) FetchBulkJson(ctx context.Context) (Response[Naqdzohuagtisumcw], error) {
     return fetchBulkJson[Naqdzohuagtisumcw](
         ctx,
-        c,
+        b.client,
         O0IS020011724J12768InfId,
         "1",
-        NaqdzohuagtisumcwParams{},
+        *b.params,
     )
+}
+
+// NewNaqdzohuagtisumcwBuilder creates a new NaqdzohuagtisumcwBuilder
+func (c *Client) NewNaqdzohuagtisumcwBuilder() *NaqdzohuagtisumcwBuilder {
+    return &NaqdzohuagtisumcwBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NaqdzohuagtisumcwParams, Naqdzohuagtisumcw]{
+            client: c,
+            params: &NaqdzohuagtisumcwParams{},
+            apiResKey: "naqdzohuagtisumcw",
+        },
+    }
 }

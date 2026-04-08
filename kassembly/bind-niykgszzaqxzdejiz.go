@@ -53,32 +53,9 @@ type NiykgszzaqxzdejizParams struct {
     ClsdRson string `query:"CLSD_RSON" db:"clsd_rson"`
 }
 
-// Niykgszzaqxzdejiz is a result struct for 국회예산정책처 정보공개청구 처리현황 목록.
-// API : 국회예산정책처의 정보공개 처리현황을 제공합니다.
-type Niykgszzaqxzdejiz struct {
-    // Yr : 년도
-    Yr string `json:"YR" db:"yr"`
-    // Sn : 일련번호
-    Sn string `json:"SN" db:"sn"`
-    // DemdRson : 청구사항>청구내용
-    DemdRson string `json:"DEMD_RSON" db:"demd_rson"`
-    // OpbFomNm : 청구사항>공개형태
-    OpbFomNm string `json:"OPB_FOM_NM" db:"opb_fom_nm"`
-    // ChrgDeptNm : 결정내용>담당부서
-    ChrgDeptNm string `json:"CHRG_DEPT_NM" db:"chrg_dept_nm"`
-    // DcsDiv : 결정내용>결정구분
-    DcsDiv string `json:"DCS_DIV" db:"dcs_div"`
-    // OpbRson : 결정내용>공개내용
-    OpbRson string `json:"OPB_RSON" db:"opb_rson"`
-    // ClsdRson : 결정내용>비공개(부분공개) 내용 및 사유
-    ClsdRson string `json:"CLSD_RSON" db:"clsd_rson"`
-    // DcsNtcDt : 결정내용>결정통지일자
-    DcsNtcDt string `json:"DCS_NTC_DT" db:"dcs_ntc_dt"`
-    // OpbDt : 처리사항>공개일자
-    OpbDt string `json:"OPB_DT" db:"opb_dt"`
-    // OpbMth : 처리사항>공개방법
-    OpbMth string `json:"OPB_MTH" db:"opb_mth"`
-}
+func (p *NiykgszzaqxzdejizParams) Next()               { p.Index += 1 }
+func (p *NiykgszzaqxzdejizParams) PageIndex(index int) { p.Index = index }
+func (p *NiykgszzaqxzdejizParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NiykgszzaqxzdejizParams as URL query parameters.
 func (p *NiykgszzaqxzdejizParams) Encode(params *url.Values) {
@@ -109,32 +86,184 @@ func (p *NiykgszzaqxzdejizParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNiykgszzaqxzdejiz calls the 국회예산정책처 정보공개청구 처리현황 목록 API.
-func (c *KAssembly) FetchNiykgszzaqxzdejiz(
-    ctx context.Context,
-    params *NiykgszzaqxzdejizParams,
-) (Response[Niykgszzaqxzdejiz], error) {
-    return fetchApi[Niykgszzaqxzdejiz](ctx, c, "niykgszzaqxzdejiz", params)
+// Niykgszzaqxzdejiz is a result struct for 국회예산정책처 정보공개청구 처리현황 목록.
+// API : 국회예산정책처의 정보공개 처리현황을 제공합니다.
+type Niykgszzaqxzdejiz struct {
+    // Yr : 년도
+    Yr string `json:"YR" db:"yr"`
+    // Sn : 일련번호
+    Sn string `json:"SN" db:"sn"`
+    // DemdRson : 청구사항>청구내용
+    DemdRson string `json:"DEMD_RSON" db:"demd_rson"`
+    // OpbFomNm : 청구사항>공개형태
+    OpbFomNm string `json:"OPB_FOM_NM" db:"opb_fom_nm"`
+    // ChrgDeptNm : 결정내용>담당부서
+    ChrgDeptNm string `json:"CHRG_DEPT_NM" db:"chrg_dept_nm"`
+    // DcsDiv : 결정내용>결정구분
+    DcsDiv string `json:"DCS_DIV" db:"dcs_div"`
+    // OpbRson : 결정내용>공개내용
+    OpbRson string `json:"OPB_RSON" db:"opb_rson"`
+    // ClsdRson : 결정내용>비공개(부분공개) 내용 및 사유
+    ClsdRson string `json:"CLSD_RSON" db:"clsd_rson"`
+    // DcsNtcDt : 결정내용>결정통지일자
+    DcsNtcDt string `json:"DCS_NTC_DT" db:"dcs_ntc_dt"`
+    // OpbDt : 처리사항>공개일자
+    OpbDt string `json:"OPB_DT" db:"opb_dt"`
+    // OpbMth : 처리사항>공개방법
+    OpbMth string `json:"OPB_MTH" db:"opb_mth"`
 }
 
-// IsValid checks the validity of NiykgszzaqxzdejizParams.
-func (p *NiykgszzaqxzdejizParams) IsValid() bool {
-    return true
+// GetYr returns the "년도" value.
+func (r *Niykgszzaqxzdejiz) GetYr() string {
+    return r.Yr
 }
 
-// FetchNiykgszzaqxzdejizBulkJson fetches data from the 국회예산정책처 정보공개청구 처리현황 목록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetSn returns the "일련번호" value.
+func (r *Niykgszzaqxzdejiz) GetSn() string {
+    return r.Sn
+}
+
+// GetDemdRson returns the "청구사항>청구내용" value.
+func (r *Niykgszzaqxzdejiz) GetDemdRson() string {
+    return r.DemdRson
+}
+
+// GetOpbFomNm returns the "청구사항>공개형태" value.
+func (r *Niykgszzaqxzdejiz) GetOpbFomNm() string {
+    return r.OpbFomNm
+}
+
+// GetChrgDeptNm returns the "결정내용>담당부서" value.
+func (r *Niykgszzaqxzdejiz) GetChrgDeptNm() string {
+    return r.ChrgDeptNm
+}
+
+// GetDcsDiv returns the "결정내용>결정구분" value.
+func (r *Niykgszzaqxzdejiz) GetDcsDiv() string {
+    return r.DcsDiv
+}
+
+// GetOpbRson returns the "결정내용>공개내용" value.
+func (r *Niykgszzaqxzdejiz) GetOpbRson() string {
+    return r.OpbRson
+}
+
+// GetClsdRson returns the "결정내용>비공개(부분공개) 내용 및 사유" value.
+func (r *Niykgszzaqxzdejiz) GetClsdRson() string {
+    return r.ClsdRson
+}
+
+// GetDcsNtcDt returns the "결정내용>결정통지일자" value.
+func (r *Niykgszzaqxzdejiz) GetDcsNtcDt() string {
+    return r.DcsNtcDt
+}
+
+// GetOpbDt returns the "처리사항>공개일자" value.
+func (r *Niykgszzaqxzdejiz) GetOpbDt() string {
+    return r.OpbDt
+}
+
+// GetOpbMth returns the "처리사항>공개방법" value.
+func (r *Niykgszzaqxzdejiz) GetOpbMth() string {
+    return r.OpbMth
+}
+
+// NiykgszzaqxzdejizBuilder is a builder for 국회예산정책처 정보공개청구 처리현황 목록.
+type NiykgszzaqxzdejizBuilder struct {
+    BaseAPIRequester[*NiykgszzaqxzdejizParams, Niykgszzaqxzdejiz]
+}
+
+// Next increments the page index.
+func (b *NiykgszzaqxzdejizBuilder) Next() *NiykgszzaqxzdejizBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NiykgszzaqxzdejizBuilder) PageIndex(index int) *NiykgszzaqxzdejizBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NiykgszzaqxzdejizBuilder) PageSize(size int) *NiykgszzaqxzdejizBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Yr sets the 년도 parameter.
+func (b *NiykgszzaqxzdejizBuilder) Yr(value string) *NiykgszzaqxzdejizBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// Sn sets the 일련번호 parameter.
+func (b *NiykgszzaqxzdejizBuilder) Sn(value string) *NiykgszzaqxzdejizBuilder {
+    b.params.Sn = value
+    return b
+}
+
+// DemdRson sets the 청구사항>청구내용 parameter.
+func (b *NiykgszzaqxzdejizBuilder) DemdRson(value string) *NiykgszzaqxzdejizBuilder {
+    b.params.DemdRson = value
+    return b
+}
+
+// OpbFomNm sets the 청구사항>공개형태 parameter.
+func (b *NiykgszzaqxzdejizBuilder) OpbFomNm(value string) *NiykgszzaqxzdejizBuilder {
+    b.params.OpbFomNm = value
+    return b
+}
+
+// ChrgDeptNm sets the 결정내용>담당부서 parameter.
+func (b *NiykgszzaqxzdejizBuilder) ChrgDeptNm(value string) *NiykgszzaqxzdejizBuilder {
+    b.params.ChrgDeptNm = value
+    return b
+}
+
+// DcsDiv sets the 결정내용>결정구분 parameter.
+func (b *NiykgszzaqxzdejizBuilder) DcsDiv(value string) *NiykgszzaqxzdejizBuilder {
+    b.params.DcsDiv = value
+    return b
+}
+
+// OpbRson sets the 결정내용>공개내용 parameter.
+func (b *NiykgszzaqxzdejizBuilder) OpbRson(value string) *NiykgszzaqxzdejizBuilder {
+    b.params.OpbRson = value
+    return b
+}
+
+// ClsdRson sets the 결정내용>비공개(부분공개) 내용 및 사유 parameter.
+func (b *NiykgszzaqxzdejizBuilder) ClsdRson(value string) *NiykgszzaqxzdejizBuilder {
+    b.params.ClsdRson = value
+    return b
+}
+
+// Fetch calls the 국회예산정책처 정보공개청구 처리현황 목록 API.
+func (b *NiykgszzaqxzdejizBuilder) Fetch(ctx context.Context) (Response[Niykgszzaqxzdejiz], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNiykgszzaqxzdejizBulkJson fetches data from the 국회예산정책처 정보공개청구 처리현황 목록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNiykgszzaqxzdejizBulkJson(
-    ctx context.Context,
-) (Response[Niykgszzaqxzdejiz], error) {
+func (b *NiykgszzaqxzdejizBuilder) FetchBulkJson(ctx context.Context) (Response[Niykgszzaqxzdejiz], error) {
     return fetchBulkJson[Niykgszzaqxzdejiz](
         ctx,
-        c,
+        b.client,
         O8OFB2000905T918825InfId,
         "1",
-        NiykgszzaqxzdejizParams{},
+        *b.params,
     )
+}
+
+// NewNiykgszzaqxzdejizBuilder creates a new NiykgszzaqxzdejizBuilder
+func (c *Client) NewNiykgszzaqxzdejizBuilder() *NiykgszzaqxzdejizBuilder {
+    return &NiykgszzaqxzdejizBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NiykgszzaqxzdejizParams, Niykgszzaqxzdejiz]{
+            client: c,
+            params: &NiykgszzaqxzdejizParams{},
+            apiResKey: "niykgszzaqxzdejiz",
+        },
+    }
 }

@@ -52,30 +52,9 @@ type NfvmtaqoaldzhobswParams struct {
     DivNm string `query:"DIV_NM" db:"div_nm"`
 }
 
-// Nfvmtaqoaldzhobsw is a result struct for 국회의원 소규모 연구용역 결과보고서.
-// API : 국회의원 소규모 연구용역 결과보고서 정보를 제공합니다. 
-type Nfvmtaqoaldzhobsw struct {
-    // RptNo : 다운로드
-    RptNo string `json:"RPT_NO" db:"rpt_no"`
-    // Year : 년도
-    Year string `json:"YEAR" db:"year"`
-    // FileId : 파일ID
-    FileId string `json:"FILE_ID" db:"file_id"`
-    // RptTitle : 보고서제목
-    RptTitle string `json:"RPT_TITLE" db:"rpt_title"`
-    // RgDe : 등록일
-    RgDe string `json:"RG_DE" db:"rg_de"`
-    // UnitCd : 대별코드
-    UnitCd string `json:"UNIT_CD" db:"unit_cd"`
-    // UnitNm : 대
-    UnitNm string `json:"UNIT_NM" db:"unit_nm"`
-    // AsblmNm : 의원명
-    AsblmNm string `json:"ASBLM_NM" db:"asblm_nm"`
-    // Quarter : 분기
-    Quarter string `json:"QUARTER" db:"quarter"`
-    // DivNm : 구분명
-    DivNm string `json:"DIV_NM" db:"div_nm"`
-}
+func (p *NfvmtaqoaldzhobswParams) Next()               { p.Index += 1 }
+func (p *NfvmtaqoaldzhobswParams) PageIndex(index int) { p.Index = index }
+func (p *NfvmtaqoaldzhobswParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NfvmtaqoaldzhobswParams as URL query parameters.
 func (p *NfvmtaqoaldzhobswParams) Encode(params *url.Values) {
@@ -103,35 +82,171 @@ func (p *NfvmtaqoaldzhobswParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNfvmtaqoaldzhobsw calls the 국회의원 소규모 연구용역 결과보고서 API.
-func (c *KAssembly) FetchNfvmtaqoaldzhobsw(
-    ctx context.Context,
-    params *NfvmtaqoaldzhobswParams,
-) (Response[Nfvmtaqoaldzhobsw], error) {
-    return fetchApi[Nfvmtaqoaldzhobsw](ctx, c, "nfvmtaqoaldzhobsw", params)
+// Nfvmtaqoaldzhobsw is a result struct for 국회의원 소규모 연구용역 결과보고서.
+// API : 국회의원 소규모 연구용역 결과보고서 정보를 제공합니다. 
+type Nfvmtaqoaldzhobsw struct {
+    // RptNo : 다운로드
+    RptNo string `json:"RPT_NO" db:"rpt_no"`
+    // Year : 년도
+    Year string `json:"YEAR" db:"year"`
+    // FileId : 파일ID
+    FileId string `json:"FILE_ID" db:"file_id"`
+    // RptTitle : 보고서제목
+    RptTitle string `json:"RPT_TITLE" db:"rpt_title"`
+    // RgDe : 등록일
+    RgDe string `json:"RG_DE" db:"rg_de"`
+    // UnitCd : 대별코드
+    UnitCd string `json:"UNIT_CD" db:"unit_cd"`
+    // UnitNm : 대
+    UnitNm string `json:"UNIT_NM" db:"unit_nm"`
+    // AsblmNm : 의원명
+    AsblmNm string `json:"ASBLM_NM" db:"asblm_nm"`
+    // Quarter : 분기
+    Quarter string `json:"QUARTER" db:"quarter"`
+    // DivNm : 구분명
+    DivNm string `json:"DIV_NM" db:"div_nm"`
 }
 
-// IsValid checks the validity of NfvmtaqoaldzhobswParams.
-func (p *NfvmtaqoaldzhobswParams) IsValid() bool {
-    if p.UnitCd == "" {
-        return false
-    }
-    return true
+// GetRptNo returns the "다운로드" value.
+func (r *Nfvmtaqoaldzhobsw) GetRptNo() string {
+    return r.RptNo
 }
 
-// FetchNfvmtaqoaldzhobswBulkJson fetches data from the 국회의원 소규모 연구용역 결과보고서 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetYear returns the "년도" value.
+func (r *Nfvmtaqoaldzhobsw) GetYear() string {
+    return r.Year
+}
+
+// GetFileId returns the "파일ID" value.
+func (r *Nfvmtaqoaldzhobsw) GetFileId() string {
+    return r.FileId
+}
+
+// GetRptTitle returns the "보고서제목" value.
+func (r *Nfvmtaqoaldzhobsw) GetRptTitle() string {
+    return r.RptTitle
+}
+
+// GetRgDe returns the "등록일" value.
+func (r *Nfvmtaqoaldzhobsw) GetRgDe() string {
+    return r.RgDe
+}
+
+// GetUnitCd returns the "대별코드" value.
+func (r *Nfvmtaqoaldzhobsw) GetUnitCd() string {
+    return r.UnitCd
+}
+
+// GetUnitNm returns the "대" value.
+func (r *Nfvmtaqoaldzhobsw) GetUnitNm() string {
+    return r.UnitNm
+}
+
+// GetAsblmNm returns the "의원명" value.
+func (r *Nfvmtaqoaldzhobsw) GetAsblmNm() string {
+    return r.AsblmNm
+}
+
+// GetQuarter returns the "분기" value.
+func (r *Nfvmtaqoaldzhobsw) GetQuarter() string {
+    return r.Quarter
+}
+
+// GetDivNm returns the "구분명" value.
+func (r *Nfvmtaqoaldzhobsw) GetDivNm() string {
+    return r.DivNm
+}
+
+// NfvmtaqoaldzhobswBuilder is a builder for 국회의원 소규모 연구용역 결과보고서.
+type NfvmtaqoaldzhobswBuilder struct {
+    BaseAPIRequester[*NfvmtaqoaldzhobswParams, Nfvmtaqoaldzhobsw]
+}
+
+// Next increments the page index.
+func (b *NfvmtaqoaldzhobswBuilder) Next() *NfvmtaqoaldzhobswBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NfvmtaqoaldzhobswBuilder) PageIndex(index int) *NfvmtaqoaldzhobswBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NfvmtaqoaldzhobswBuilder) PageSize(size int) *NfvmtaqoaldzhobswBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Year sets the 년도 parameter.
+func (b *NfvmtaqoaldzhobswBuilder) Year(value string) *NfvmtaqoaldzhobswBuilder {
+    b.params.Year = value
+    return b
+}
+
+// AsblmNm sets the 의원명 parameter.
+func (b *NfvmtaqoaldzhobswBuilder) AsblmNm(value string) *NfvmtaqoaldzhobswBuilder {
+    b.params.AsblmNm = value
+    return b
+}
+
+// UnitNm sets the 대 parameter.
+func (b *NfvmtaqoaldzhobswBuilder) UnitNm(value string) *NfvmtaqoaldzhobswBuilder {
+    b.params.UnitNm = value
+    return b
+}
+
+// RptTitle sets the 보고서제목 parameter.
+func (b *NfvmtaqoaldzhobswBuilder) RptTitle(value string) *NfvmtaqoaldzhobswBuilder {
+    b.params.RptTitle = value
+    return b
+}
+
+// UnitCd sets the 대별코드 parameter.
+func (b *NfvmtaqoaldzhobswBuilder) UnitCd(value string) *NfvmtaqoaldzhobswBuilder {
+    b.params.UnitCd = value
+    return b
+}
+
+// Quarter sets the 분기 parameter.
+func (b *NfvmtaqoaldzhobswBuilder) Quarter(value string) *NfvmtaqoaldzhobswBuilder {
+    b.params.Quarter = value
+    return b
+}
+
+// DivNm sets the 구분명 parameter.
+func (b *NfvmtaqoaldzhobswBuilder) DivNm(value string) *NfvmtaqoaldzhobswBuilder {
+    b.params.DivNm = value
+    return b
+}
+
+// Fetch calls the 국회의원 소규모 연구용역 결과보고서 API.
+func (b *NfvmtaqoaldzhobswBuilder) Fetch(ctx context.Context) (Response[Nfvmtaqoaldzhobsw], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNfvmtaqoaldzhobswBulkJson fetches data from the 국회의원 소규모 연구용역 결과보고서 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNfvmtaqoaldzhobswBulkJson(
-    ctx context.Context,
-) (Response[Nfvmtaqoaldzhobsw], error) {
+func (b *NfvmtaqoaldzhobswBuilder) FetchBulkJson(ctx context.Context) (Response[Nfvmtaqoaldzhobsw], error) {
     return fetchBulkJson[Nfvmtaqoaldzhobsw](
         ctx,
-        c,
+        b.client,
         O8685D0008489413266InfId,
         "1",
-        NfvmtaqoaldzhobswParams{},
+        *b.params,
     )
+}
+
+// NewNfvmtaqoaldzhobswBuilder creates a new NfvmtaqoaldzhobswBuilder
+func (c *Client) NewNfvmtaqoaldzhobswBuilder() *NfvmtaqoaldzhobswBuilder {
+    return &NfvmtaqoaldzhobswBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NfvmtaqoaldzhobswParams, Nfvmtaqoaldzhobsw]{
+            client: c,
+            params: &NfvmtaqoaldzhobswParams{},
+            apiResKey: "nfvmtaqoaldzhobsw",
+        },
+    }
 }

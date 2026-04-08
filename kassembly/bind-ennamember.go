@@ -37,6 +37,21 @@ type ENNAMEMBERParams struct {
     NaasCd string `query:"NAAS_CD" db:"naas_cd"`
 }
 
+func (p *ENNAMEMBERParams) Next()               { p.Index += 1 }
+func (p *ENNAMEMBERParams) PageIndex(index int) { p.Index = index }
+func (p *ENNAMEMBERParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes ENNAMEMBERParams as URL query parameters.
+func (p *ENNAMEMBERParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.NaasEnNm != "" {
+        params.Add("NAAS_EN_NM", p.NaasEnNm)
+    }
+    if p.NaasCd != "" {
+        params.Add("NAAS_CD", p.NaasCd)
+    }
+}
+
 // ENNAMEMBER is a result struct for (영문)국회의원 정보.
 // API : (영문)국회의원 정보를 제공합니다.
 type ENNAMEMBER struct {
@@ -72,43 +87,141 @@ type ENNAMEMBER struct {
     NaasHpUrl string `json:"NAAS_HP_URL" db:"naas_hp_url"`
 }
 
-// Encode encodes ENNAMEMBERParams as URL query parameters.
-func (p *ENNAMEMBERParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.NaasEnNm != "" {
-        params.Add("NAAS_EN_NM", p.NaasEnNm)
-    }
-    if p.NaasCd != "" {
-        params.Add("NAAS_CD", p.NaasCd)
-    }
+// GetNaasEnNm returns the "국회의원 영문명" value.
+func (r *ENNAMEMBER) GetNaasEnNm() string {
+    return r.NaasEnNm
 }
 
-// FetchENNAMEMBER calls the (영문)국회의원 정보 API.
-func (c *KAssembly) FetchENNAMEMBER(
-    ctx context.Context,
-    params *ENNAMEMBERParams,
-) (Response[ENNAMEMBER], error) {
-    return fetchApi[ENNAMEMBER](ctx, c, "ENNAMEMBER", params)
+// GetNtrDiv returns the "성별" value.
+func (r *ENNAMEMBER) GetNtrDiv() string {
+    return r.NtrDiv
 }
 
-// IsValid checks the validity of ENNAMEMBERParams.
-func (p *ENNAMEMBERParams) IsValid() bool {
-    return true
+// GetBthGbnNm returns the "생일구분코드" value.
+func (r *ENNAMEMBER) GetBthGbnNm() string {
+    return r.BthGbnNm
 }
 
-// FetchENNAMEMBERBulkJson fetches data from the (영문)국회의원 정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBirdyDt returns the "생일일자" value.
+func (r *ENNAMEMBER) GetBirdyDt() string {
+    return r.BirdyDt
+}
+
+// GetPlptNm returns the "정당명" value.
+func (r *ENNAMEMBER) GetPlptNm() string {
+    return r.PlptNm
+}
+
+// GetElecdNm returns the "선거구명" value.
+func (r *ENNAMEMBER) GetElecdNm() string {
+    return r.ElecdNm
+}
+
+// GetElecdDivNm returns the "선거구구분명" value.
+func (r *ENNAMEMBER) GetElecdDivNm() string {
+    return r.ElecdDivNm
+}
+
+// GetCmitNm returns the "위원회명" value.
+func (r *ENNAMEMBER) GetCmitNm() string {
+    return r.CmitNm
+}
+
+// GetCmitDtyNm returns the "위원회 직책명" value.
+func (r *ENNAMEMBER) GetCmitDtyNm() string {
+    return r.CmitDtyNm
+}
+
+// GetBlngCmitNm returns the "소속위원회명" value.
+func (r *ENNAMEMBER) GetBlngCmitNm() string {
+    return r.BlngCmitNm
+}
+
+// GetRlctDivNm returns the "재선구분명" value.
+func (r *ENNAMEMBER) GetRlctDivNm() string {
+    return r.RlctDivNm
+}
+
+// GetGteltTms returns the "당선횟수" value.
+func (r *ENNAMEMBER) GetGteltTms() string {
+    return r.GteltTms
+}
+
+// GetNaasTelNo returns the "국회의원전화번호" value.
+func (r *ENNAMEMBER) GetNaasTelNo() string {
+    return r.NaasTelNo
+}
+
+// GetNaasEmailAddr returns the "국회의원이메일주소" value.
+func (r *ENNAMEMBER) GetNaasEmailAddr() string {
+    return r.NaasEmailAddr
+}
+
+// GetNaasHpUrl returns the "국회의원홈페이지URL" value.
+func (r *ENNAMEMBER) GetNaasHpUrl() string {
+    return r.NaasHpUrl
+}
+
+// ENNAMEMBERBuilder is a builder for (영문)국회의원 정보.
+type ENNAMEMBERBuilder struct {
+    BaseAPIRequester[*ENNAMEMBERParams, ENNAMEMBER]
+}
+
+// Next increments the page index.
+func (b *ENNAMEMBERBuilder) Next() *ENNAMEMBERBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *ENNAMEMBERBuilder) PageIndex(index int) *ENNAMEMBERBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *ENNAMEMBERBuilder) PageSize(size int) *ENNAMEMBERBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// NaasEnNm sets the 국회의원 영문명 parameter.
+func (b *ENNAMEMBERBuilder) NaasEnNm(value string) *ENNAMEMBERBuilder {
+    b.params.NaasEnNm = value
+    return b
+}
+
+// NaasCd sets the 국회의원 코드 parameter.
+func (b *ENNAMEMBERBuilder) NaasCd(value string) *ENNAMEMBERBuilder {
+    b.params.NaasCd = value
+    return b
+}
+
+// Fetch calls the (영문)국회의원 정보 API.
+func (b *ENNAMEMBERBuilder) Fetch(ctx context.Context) (Response[ENNAMEMBER], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchENNAMEMBERBulkJson fetches data from the (영문)국회의원 정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchENNAMEMBERBulkJson(
-    ctx context.Context,
-) (Response[ENNAMEMBER], error) {
+func (b *ENNAMEMBERBuilder) FetchBulkJson(ctx context.Context) (Response[ENNAMEMBER], error) {
     return fetchBulkJson[ENNAMEMBER](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11447InfId,
         "1",
-        ENNAMEMBERParams{},
+        *b.params,
     )
+}
+
+// NewENNAMEMBERBuilder creates a new ENNAMEMBERBuilder
+func (c *Client) NewENNAMEMBERBuilder() *ENNAMEMBERBuilder {
+    return &ENNAMEMBERBuilder{
+        BaseAPIRequester: BaseAPIRequester[*ENNAMEMBERParams, ENNAMEMBER]{
+            client: c,
+            params: &ENNAMEMBERParams{},
+            apiResKey: "ENNAMEMBER",
+        },
+    }
 }

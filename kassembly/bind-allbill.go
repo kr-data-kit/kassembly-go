@@ -55,6 +55,39 @@ type ALLBILLParams struct {
     RgsConfRslt string `query:"RGS_CONF_RSLT" db:"rgs_conf_rslt"`
 }
 
+func (p *ALLBILLParams) Next()               { p.Index += 1 }
+func (p *ALLBILLParams) PageIndex(index int) { p.Index = index }
+func (p *ALLBILLParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes ALLBILLParams as URL query parameters.
+func (p *ALLBILLParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+    if p.BillNo != "" {
+        params.Add("BILL_NO", p.BillNo)
+    }
+    if p.BillKnd != "" {
+        params.Add("BILL_KND", p.BillKnd)
+    }
+    if p.BillNm != "" {
+        params.Add("BILL_NM", p.BillNm)
+    }
+    if p.PpsrKnd != "" {
+        params.Add("PPSR_KND", p.PpsrKnd)
+    }
+    if p.PpslDt != "" {
+        params.Add("PPSL_DT", p.PpslDt)
+    }
+    if p.JrcmitNm != "" {
+        params.Add("JRCMIT_NM", p.JrcmitNm)
+    }
+    if p.RgsConfRslt != "" {
+        params.Add("RGS_CONF_RSLT", p.RgsConfRslt)
+    }
+}
+
 // ALLBILL is a result struct for 의안정보 통합 API (Version 1).
 // API : 의안정보 통합 API의 정보를 제공합니다. - Updated Version
 type ALLBILL struct {
@@ -114,64 +147,237 @@ type ALLBILL struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes ALLBILLParams as URL query parameters.
-func (p *ALLBILLParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
-    if p.BillNo != "" {
-        params.Add("BILL_NO", p.BillNo)
-    }
-    if p.BillKnd != "" {
-        params.Add("BILL_KND", p.BillKnd)
-    }
-    if p.BillNm != "" {
-        params.Add("BILL_NM", p.BillNm)
-    }
-    if p.PpsrKnd != "" {
-        params.Add("PPSR_KND", p.PpsrKnd)
-    }
-    if p.PpslDt != "" {
-        params.Add("PPSL_DT", p.PpslDt)
-    }
-    if p.JrcmitNm != "" {
-        params.Add("JRCMIT_NM", p.JrcmitNm)
-    }
-    if p.RgsConfRslt != "" {
-        params.Add("RGS_CONF_RSLT", p.RgsConfRslt)
-    }
+// GetEraco returns the "대수" value.
+func (r *ALLBILL) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchALLBILL calls the 의안정보 통합 API (Version 1) API.
-func (c *KAssembly) FetchALLBILL(
-    ctx context.Context,
-    params *ALLBILLParams,
-) (Response[ALLBILL], error) {
-    return fetchApi[ALLBILL](ctx, c, "ALLBILL", params)
+// GetBillId returns the "의안ID" value.
+func (r *ALLBILL) GetBillId() string {
+    return r.BillId
 }
 
-// IsValid checks the validity of ALLBILLParams.
-func (p *ALLBILLParams) IsValid() bool {
-    if p.BillNo == "" {
-        return false
-    }
-    return true
+// GetBillNo returns the "의안번호" value.
+func (r *ALLBILL) GetBillNo() string {
+    return r.BillNo
 }
 
-// FetchALLBILLBulkJson fetches data from the 의안정보 통합 API (Version 1) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBillKnd returns the "의안종류" value.
+func (r *ALLBILL) GetBillKnd() string {
+    return r.BillKnd
+}
+
+// GetBillNm returns the "의안명" value.
+func (r *ALLBILL) GetBillNm() string {
+    return r.BillNm
+}
+
+// GetPpsrKnd returns the "제안자구분" value.
+func (r *ALLBILL) GetPpsrKnd() string {
+    return r.PpsrKnd
+}
+
+// GetPpsrNm returns the "제안자명" value.
+func (r *ALLBILL) GetPpsrNm() string {
+    return r.PpsrNm
+}
+
+// GetPpslSess returns the "제안회기" value.
+func (r *ALLBILL) GetPpslSess() string {
+    return r.PpslSess
+}
+
+// GetPpslDt returns the "제안일" value.
+func (r *ALLBILL) GetPpslDt() string {
+    return r.PpslDt
+}
+
+// GetJrcmitNm returns the "소관위원회명" value.
+func (r *ALLBILL) GetJrcmitNm() string {
+    return r.JrcmitNm
+}
+
+// GetJrcmitCmmtDt returns the "소관위원회 회부일" value.
+func (r *ALLBILL) GetJrcmitCmmtDt() string {
+    return r.JrcmitCmmtDt
+}
+
+// GetJrcmitPrsntDt returns the "소관위원회 상정일" value.
+func (r *ALLBILL) GetJrcmitPrsntDt() string {
+    return r.JrcmitPrsntDt
+}
+
+// GetJrcmitProcDt returns the "소관위원회 처리일" value.
+func (r *ALLBILL) GetJrcmitProcDt() string {
+    return r.JrcmitProcDt
+}
+
+// GetJrcmitProcRslt returns the "소관위원회 처리결과" value.
+func (r *ALLBILL) GetJrcmitProcRslt() string {
+    return r.JrcmitProcRslt
+}
+
+// GetLawCmmtDt returns the "법사위 체계자구심사 회부일" value.
+func (r *ALLBILL) GetLawCmmtDt() string {
+    return r.LawCmmtDt
+}
+
+// GetLawPrsntDt returns the "법사위 체계자구심사 상정일" value.
+func (r *ALLBILL) GetLawPrsntDt() string {
+    return r.LawPrsntDt
+}
+
+// GetLawProcDt returns the "법사위 체계자구심사 처리일" value.
+func (r *ALLBILL) GetLawProcDt() string {
+    return r.LawProcDt
+}
+
+// GetLawProcRslt returns the "법사위 체계자구심사 처리결과" value.
+func (r *ALLBILL) GetLawProcRslt() string {
+    return r.LawProcRslt
+}
+
+// GetRgsPrsntDt returns the "본회의 심의 상정일" value.
+func (r *ALLBILL) GetRgsPrsntDt() string {
+    return r.RgsPrsntDt
+}
+
+// GetRgsRslnDt returns the "본회의 심의 의결일" value.
+func (r *ALLBILL) GetRgsRslnDt() string {
+    return r.RgsRslnDt
+}
+
+// GetRgsConfNm returns the "본회의 심의 회의명" value.
+func (r *ALLBILL) GetRgsConfNm() string {
+    return r.RgsConfNm
+}
+
+// GetRgsConfRslt returns the "본회의 심의결과" value.
+func (r *ALLBILL) GetRgsConfRslt() string {
+    return r.RgsConfRslt
+}
+
+// GetGvrnTrsfDt returns the "정부 이송일" value.
+func (r *ALLBILL) GetGvrnTrsfDt() string {
+    return r.GvrnTrsfDt
+}
+
+// GetPromLawNm returns the "공포 법률명" value.
+func (r *ALLBILL) GetPromLawNm() string {
+    return r.PromLawNm
+}
+
+// GetPromDt returns the "공포일" value.
+func (r *ALLBILL) GetPromDt() string {
+    return r.PromDt
+}
+
+// GetPromNo returns the "공포번호" value.
+func (r *ALLBILL) GetPromNo() string {
+    return r.PromNo
+}
+
+// GetLinkUrl returns the "링크URL" value.
+func (r *ALLBILL) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// ALLBILLBuilder is a builder for 의안정보 통합 API (Version 1).
+type ALLBILLBuilder struct {
+    BaseAPIRequester[*ALLBILLParams, ALLBILL]
+}
+
+// Next increments the page index.
+func (b *ALLBILLBuilder) Next() *ALLBILLBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *ALLBILLBuilder) PageIndex(index int) *ALLBILLBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *ALLBILLBuilder) PageSize(size int) *ALLBILLBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *ALLBILLBuilder) BillId(value string) *ALLBILLBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// BillNo sets the 의안번호 parameter.
+func (b *ALLBILLBuilder) BillNo(value string) *ALLBILLBuilder {
+    b.params.BillNo = value
+    return b
+}
+
+// BillKnd sets the 의안종류 parameter.
+func (b *ALLBILLBuilder) BillKnd(value string) *ALLBILLBuilder {
+    b.params.BillKnd = value
+    return b
+}
+
+// BillNm sets the 의안명 parameter.
+func (b *ALLBILLBuilder) BillNm(value string) *ALLBILLBuilder {
+    b.params.BillNm = value
+    return b
+}
+
+// PpsrKnd sets the 제안자구분 parameter.
+func (b *ALLBILLBuilder) PpsrKnd(value string) *ALLBILLBuilder {
+    b.params.PpsrKnd = value
+    return b
+}
+
+// PpslDt sets the 제안일 parameter.
+func (b *ALLBILLBuilder) PpslDt(value string) *ALLBILLBuilder {
+    b.params.PpslDt = value
+    return b
+}
+
+// JrcmitNm sets the 소관위원회명 parameter.
+func (b *ALLBILLBuilder) JrcmitNm(value string) *ALLBILLBuilder {
+    b.params.JrcmitNm = value
+    return b
+}
+
+// RgsConfRslt sets the 본회의 심의결과 parameter.
+func (b *ALLBILLBuilder) RgsConfRslt(value string) *ALLBILLBuilder {
+    b.params.RgsConfRslt = value
+    return b
+}
+
+// Fetch calls the 의안정보 통합 API (Version 1) API.
+func (b *ALLBILLBuilder) Fetch(ctx context.Context) (Response[ALLBILL], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchALLBILLBulkJson fetches data from the 의안정보 통합 API (Version 1) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchALLBILLBulkJson(
-    ctx context.Context,
-) (Response[ALLBILL], error) {
+func (b *ALLBILLBuilder) FetchBulkJson(ctx context.Context) (Response[ALLBILL], error) {
     return fetchBulkJson[ALLBILL](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11440InfId,
         "1",
-        ALLBILLParams{},
+        *b.params,
     )
+}
+
+// NewALLBILLBuilder creates a new ALLBILLBuilder
+func (c *Client) NewALLBILLBuilder() *ALLBILLBuilder {
+    return &ALLBILLBuilder{
+        BaseAPIRequester: BaseAPIRequester[*ALLBILLParams, ALLBILL]{
+            client: c,
+            params: &ALLBILLParams{},
+            apiResKey: "ALLBILL",
+        },
+    }
 }

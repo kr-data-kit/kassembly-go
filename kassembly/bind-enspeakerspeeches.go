@@ -34,6 +34,18 @@ type ENSPEAKERSPEECHESParams struct {
     SpcTtl string `query:"SPC_TTL" db:"spc_ttl"`
 }
 
+func (p *ENSPEAKERSPEECHESParams) Next()               { p.Index += 1 }
+func (p *ENSPEAKERSPEECHESParams) PageIndex(index int) { p.Index = index }
+func (p *ENSPEAKERSPEECHESParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes ENSPEAKERSPEECHESParams as URL query parameters.
+func (p *ENSPEAKERSPEECHESParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.SpcTtl != "" {
+        params.Add("SPC_TTL", p.SpcTtl)
+    }
+}
+
 // ENSPEAKERSPEECHES is a result struct for (영문)국회의장 연설문.
 // API : (영문)국회의장 연설문 정보를 제공합니다.
 type ENSPEAKERSPEECHES struct {
@@ -45,40 +57,75 @@ type ENSPEAKERSPEECHES struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes ENSPEAKERSPEECHESParams as URL query parameters.
-func (p *ENSPEAKERSPEECHESParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.SpcTtl != "" {
-        params.Add("SPC_TTL", p.SpcTtl)
-    }
+// GetSpcTtl returns the "연설문 제목" value.
+func (r *ENSPEAKERSPEECHES) GetSpcTtl() string {
+    return r.SpcTtl
 }
 
-// FetchENSPEAKERSPEECHES calls the (영문)국회의장 연설문 API.
-func (c *KAssembly) FetchENSPEAKERSPEECHES(
-    ctx context.Context,
-    params *ENSPEAKERSPEECHESParams,
-) (Response[ENSPEAKERSPEECHES], error) {
-    return fetchApi[ENSPEAKERSPEECHES](ctx, c, "ENSPEAKERSPEECHES", params)
+// GetWrtDt returns the "작성일자" value.
+func (r *ENSPEAKERSPEECHES) GetWrtDt() string {
+    return r.WrtDt
 }
 
-// IsValid checks the validity of ENSPEAKERSPEECHESParams.
-func (p *ENSPEAKERSPEECHESParams) IsValid() bool {
-    return true
+// GetLinkUrl returns the "링크URL" value.
+func (r *ENSPEAKERSPEECHES) GetLinkUrl() string {
+    return r.LinkUrl
 }
 
-// FetchENSPEAKERSPEECHESBulkJson fetches data from the (영문)국회의장 연설문 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// ENSPEAKERSPEECHESBuilder is a builder for (영문)국회의장 연설문.
+type ENSPEAKERSPEECHESBuilder struct {
+    BaseAPIRequester[*ENSPEAKERSPEECHESParams, ENSPEAKERSPEECHES]
+}
+
+// Next increments the page index.
+func (b *ENSPEAKERSPEECHESBuilder) Next() *ENSPEAKERSPEECHESBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *ENSPEAKERSPEECHESBuilder) PageIndex(index int) *ENSPEAKERSPEECHESBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *ENSPEAKERSPEECHESBuilder) PageSize(size int) *ENSPEAKERSPEECHESBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// SpcTtl sets the 연설문 제목 parameter.
+func (b *ENSPEAKERSPEECHESBuilder) SpcTtl(value string) *ENSPEAKERSPEECHESBuilder {
+    b.params.SpcTtl = value
+    return b
+}
+
+// Fetch calls the (영문)국회의장 연설문 API.
+func (b *ENSPEAKERSPEECHESBuilder) Fetch(ctx context.Context) (Response[ENSPEAKERSPEECHES], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchENSPEAKERSPEECHESBulkJson fetches data from the (영문)국회의장 연설문 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchENSPEAKERSPEECHESBulkJson(
-    ctx context.Context,
-) (Response[ENSPEAKERSPEECHES], error) {
+func (b *ENSPEAKERSPEECHESBuilder) FetchBulkJson(ctx context.Context) (Response[ENSPEAKERSPEECHES], error) {
     return fetchBulkJson[ENSPEAKERSPEECHES](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11445InfId,
         "1",
-        ENSPEAKERSPEECHESParams{},
+        *b.params,
     )
+}
+
+// NewENSPEAKERSPEECHESBuilder creates a new ENSPEAKERSPEECHESBuilder
+func (c *Client) NewENSPEAKERSPEECHESBuilder() *ENSPEAKERSPEECHESBuilder {
+    return &ENSPEAKERSPEECHESBuilder{
+        BaseAPIRequester: BaseAPIRequester[*ENSPEAKERSPEECHESParams, ENSPEAKERSPEECHES]{
+            client: c,
+            params: &ENSPEAKERSPEECHESParams{},
+            apiResKey: "ENSPEAKERSPEECHES",
+        },
+    }
 }

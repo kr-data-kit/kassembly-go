@@ -45,6 +45,30 @@ type NxrvzonlafugpqjuhParams struct {
     HgNmList string `query:"HG_NM_LIST" db:"hg_nm_list"`
 }
 
+func (p *NxrvzonlafugpqjuhParams) Next()               { p.Index += 1 }
+func (p *NxrvzonlafugpqjuhParams) PageIndex(index int) { p.Index = index }
+func (p *NxrvzonlafugpqjuhParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NxrvzonlafugpqjuhParams as URL query parameters.
+func (p *NxrvzonlafugpqjuhParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.CmtDivNm != "" {
+        params.Add("CMT_DIV_NM", p.CmtDivNm)
+    }
+    if p.HrDeptCd != "" {
+        params.Add("HR_DEPT_CD", p.HrDeptCd)
+    }
+    if p.CommitteeName != "" {
+        params.Add("COMMITTEE_NAME", p.CommitteeName)
+    }
+    if p.HgNm != "" {
+        params.Add("HG_NM", p.HgNm)
+    }
+    if p.HgNmList != "" {
+        params.Add("HG_NM_LIST", p.HgNmList)
+    }
+}
+
 // Nxrvzonlafugpqjuh is a result struct for 위원회 현황 정보.
 // API : 위원회별 위원장, 간사, 위원정수, 현원, 정당별 위원수 정보를 제공합니다. 
 type Nxrvzonlafugpqjuh struct {
@@ -70,52 +94,134 @@ type Nxrvzonlafugpqjuh struct {
     PolyCnt string `json:"POLY_CNT" db:"poly_cnt"`
 }
 
-// Encode encodes NxrvzonlafugpqjuhParams as URL query parameters.
-func (p *NxrvzonlafugpqjuhParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.CmtDivNm != "" {
-        params.Add("CMT_DIV_NM", p.CmtDivNm)
-    }
-    if p.HrDeptCd != "" {
-        params.Add("HR_DEPT_CD", p.HrDeptCd)
-    }
-    if p.CommitteeName != "" {
-        params.Add("COMMITTEE_NAME", p.CommitteeName)
-    }
-    if p.HgNm != "" {
-        params.Add("HG_NM", p.HgNm)
-    }
-    if p.HgNmList != "" {
-        params.Add("HG_NM_LIST", p.HgNmList)
-    }
+// GetCmtDivCd returns the "위원회구분코드" value.
+func (r *Nxrvzonlafugpqjuh) GetCmtDivCd() string {
+    return r.CmtDivCd
 }
 
-// FetchNxrvzonlafugpqjuh calls the 위원회 현황 정보 API.
-func (c *KAssembly) FetchNxrvzonlafugpqjuh(
-    ctx context.Context,
-    params *NxrvzonlafugpqjuhParams,
-) (Response[Nxrvzonlafugpqjuh], error) {
-    return fetchApi[Nxrvzonlafugpqjuh](ctx, c, "nxrvzonlafugpqjuh", params)
+// GetCmtDivNm returns the "위원회구분" value.
+func (r *Nxrvzonlafugpqjuh) GetCmtDivNm() string {
+    return r.CmtDivNm
 }
 
-// IsValid checks the validity of NxrvzonlafugpqjuhParams.
-func (p *NxrvzonlafugpqjuhParams) IsValid() bool {
-    return true
+// GetHrDeptCd returns the "위원회코드" value.
+func (r *Nxrvzonlafugpqjuh) GetHrDeptCd() string {
+    return r.HrDeptCd
 }
 
-// FetchNxrvzonlafugpqjuhBulkJson fetches data from the 위원회 현황 정보 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetCommitteeName returns the "위원회" value.
+func (r *Nxrvzonlafugpqjuh) GetCommitteeName() string {
+    return r.CommitteeName
+}
+
+// GetHgNm returns the "위원장" value.
+func (r *Nxrvzonlafugpqjuh) GetHgNm() string {
+    return r.HgNm
+}
+
+// GetHgNmList returns the "간사" value.
+func (r *Nxrvzonlafugpqjuh) GetHgNmList() string {
+    return r.HgNmList
+}
+
+// GetLimitCnt returns the "위원정수" value.
+func (r *Nxrvzonlafugpqjuh) GetLimitCnt() string {
+    return r.LimitCnt
+}
+
+// GetCurrCnt returns the "현원" value.
+func (r *Nxrvzonlafugpqjuh) GetCurrCnt() string {
+    return r.CurrCnt
+}
+
+// GetPoly99Cnt returns the "비교섭단체위원수" value.
+func (r *Nxrvzonlafugpqjuh) GetPoly99Cnt() string {
+    return r.Poly99Cnt
+}
+
+// GetPolyCnt returns the "교섭단체위원수" value.
+func (r *Nxrvzonlafugpqjuh) GetPolyCnt() string {
+    return r.PolyCnt
+}
+
+// NxrvzonlafugpqjuhBuilder is a builder for 위원회 현황 정보.
+type NxrvzonlafugpqjuhBuilder struct {
+    BaseAPIRequester[*NxrvzonlafugpqjuhParams, Nxrvzonlafugpqjuh]
+}
+
+// Next increments the page index.
+func (b *NxrvzonlafugpqjuhBuilder) Next() *NxrvzonlafugpqjuhBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NxrvzonlafugpqjuhBuilder) PageIndex(index int) *NxrvzonlafugpqjuhBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NxrvzonlafugpqjuhBuilder) PageSize(size int) *NxrvzonlafugpqjuhBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// CmtDivNm sets the 위원회구분 parameter.
+func (b *NxrvzonlafugpqjuhBuilder) CmtDivNm(value string) *NxrvzonlafugpqjuhBuilder {
+    b.params.CmtDivNm = value
+    return b
+}
+
+// HrDeptCd sets the 위원회코드 parameter.
+func (b *NxrvzonlafugpqjuhBuilder) HrDeptCd(value string) *NxrvzonlafugpqjuhBuilder {
+    b.params.HrDeptCd = value
+    return b
+}
+
+// CommitteeName sets the 위원회 parameter.
+func (b *NxrvzonlafugpqjuhBuilder) CommitteeName(value string) *NxrvzonlafugpqjuhBuilder {
+    b.params.CommitteeName = value
+    return b
+}
+
+// HgNm sets the 위원장 parameter.
+func (b *NxrvzonlafugpqjuhBuilder) HgNm(value string) *NxrvzonlafugpqjuhBuilder {
+    b.params.HgNm = value
+    return b
+}
+
+// HgNmList sets the 간사 parameter.
+func (b *NxrvzonlafugpqjuhBuilder) HgNmList(value string) *NxrvzonlafugpqjuhBuilder {
+    b.params.HgNmList = value
+    return b
+}
+
+// Fetch calls the 위원회 현황 정보 API.
+func (b *NxrvzonlafugpqjuhBuilder) Fetch(ctx context.Context) (Response[Nxrvzonlafugpqjuh], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNxrvzonlafugpqjuhBulkJson fetches data from the 위원회 현황 정보 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNxrvzonlafugpqjuhBulkJson(
-    ctx context.Context,
-) (Response[Nxrvzonlafugpqjuh], error) {
+func (b *NxrvzonlafugpqjuhBuilder) FetchBulkJson(ctx context.Context) (Response[Nxrvzonlafugpqjuh], error) {
     return fetchBulkJson[Nxrvzonlafugpqjuh](
         ctx,
-        c,
+        b.client,
         O2Q4ZT001004PV11014InfId,
         "1",
-        NxrvzonlafugpqjuhParams{},
+        *b.params,
     )
+}
+
+// NewNxrvzonlafugpqjuhBuilder creates a new NxrvzonlafugpqjuhBuilder
+func (c *Client) NewNxrvzonlafugpqjuhBuilder() *NxrvzonlafugpqjuhBuilder {
+    return &NxrvzonlafugpqjuhBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NxrvzonlafugpqjuhParams, Nxrvzonlafugpqjuh]{
+            client: c,
+            params: &NxrvzonlafugpqjuhParams{},
+            apiResKey: "nxrvzonlafugpqjuh",
+        },
+    }
 }

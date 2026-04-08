@@ -34,6 +34,18 @@ type BILLCNTPRPSRParams struct {
     Eraco string `query:"ERACO" db:"eraco"`
 }
 
+func (p *BILLCNTPRPSRParams) Next()               { p.Index += 1 }
+func (p *BILLCNTPRPSRParams) PageIndex(index int) { p.Index = index }
+func (p *BILLCNTPRPSRParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes BILLCNTPRPSRParams as URL query parameters.
+func (p *BILLCNTPRPSRParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+}
+
 // BILLCNTPRPSR is a result struct for 처리 의안통계(발의주체별 법률안).
 // API : 처리 의안통계(발의주체별 법률안) 정보를 제공합니다.
 type BILLCNTPRPSR struct {
@@ -69,43 +81,135 @@ type BILLCNTPRPSR struct {
     RsvtCnt string `json:"RSVT_CNT" db:"rsvt_cnt"`
 }
 
-// Encode encodes BILLCNTPRPSRParams as URL query parameters.
-func (p *BILLCNTPRPSRParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
+// GetPrpsrDivNm returns the "발의자구분명" value.
+func (r *BILLCNTPRPSR) GetPrpsrDivNm() string {
+    return r.PrpsrDivNm
 }
 
-// FetchBILLCNTPRPSR calls the 처리 의안통계(발의주체별 법률안) API.
-func (c *KAssembly) FetchBILLCNTPRPSR(
-    ctx context.Context,
-    params *BILLCNTPRPSRParams,
-) (Response[BILLCNTPRPSR], error) {
-    return fetchApi[BILLCNTPRPSR](ctx, c, "BILLCNTPRPSR", params)
+// GetRcpCnt returns the "접수건수" value.
+func (r *BILLCNTPRPSR) GetRcpCnt() string {
+    return r.RcpCnt
 }
 
-// IsValid checks the validity of BILLCNTPRPSRParams.
-func (p *BILLCNTPRPSRParams) IsValid() bool {
-    if p.Eraco == "" {
-        return false
-    }
-    return true
+// GetProcCnt returns the "처리건수" value.
+func (r *BILLCNTPRPSR) GetProcCnt() string {
+    return r.ProcCnt
 }
 
-// FetchBILLCNTPRPSRBulkJson fetches data from the 처리 의안통계(발의주체별 법률안) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetReftSubt returns the "반영소계" value.
+func (r *BILLCNTPRPSR) GetReftSubt() string {
+    return r.ReftSubt
+}
+
+// GetObilPssgCnt returns the "원안가결건수" value.
+func (r *BILLCNTPRPSR) GetObilPssgCnt() string {
+    return r.ObilPssgCnt
+}
+
+// GetAmndPssgCnt returns the "수정안가결건수" value.
+func (r *BILLCNTPRPSR) GetAmndPssgCnt() string {
+    return r.AmndPssgCnt
+}
+
+// GetAltplReftCnt returns the "대안반영건수" value.
+func (r *BILLCNTPRPSR) GetAltplReftCnt() string {
+    return r.AltplReftCnt
+}
+
+// GetAmndReftCnt returns the "수정안반영건수" value.
+func (r *BILLCNTPRPSR) GetAmndReftCnt() string {
+    return r.AmndReftCnt
+}
+
+// GetUnReftSubt returns the "미반영소계" value.
+func (r *BILLCNTPRPSR) GetUnReftSubt() string {
+    return r.UnReftSubt
+}
+
+// GetRjctnCnt returns the "부결건수" value.
+func (r *BILLCNTPRPSR) GetRjctnCnt() string {
+    return r.RjctnCnt
+}
+
+// GetDsuCnt returns the "폐기건수" value.
+func (r *BILLCNTPRPSR) GetDsuCnt() string {
+    return r.DsuCnt
+}
+
+// GetWthdCnt returns the "철회건수" value.
+func (r *BILLCNTPRPSR) GetWthdCnt() string {
+    return r.WthdCnt
+}
+
+// GetGvbCnt returns the "반려건수" value.
+func (r *BILLCNTPRPSR) GetGvbCnt() string {
+    return r.GvbCnt
+}
+
+// GetEtcCnt returns the "기타건수" value.
+func (r *BILLCNTPRPSR) GetEtcCnt() string {
+    return r.EtcCnt
+}
+
+// GetRsvtCnt returns the "보류건수" value.
+func (r *BILLCNTPRPSR) GetRsvtCnt() string {
+    return r.RsvtCnt
+}
+
+// BILLCNTPRPSRBuilder is a builder for 처리 의안통계(발의주체별 법률안).
+type BILLCNTPRPSRBuilder struct {
+    BaseAPIRequester[*BILLCNTPRPSRParams, BILLCNTPRPSR]
+}
+
+// Next increments the page index.
+func (b *BILLCNTPRPSRBuilder) Next() *BILLCNTPRPSRBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *BILLCNTPRPSRBuilder) PageIndex(index int) *BILLCNTPRPSRBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *BILLCNTPRPSRBuilder) PageSize(size int) *BILLCNTPRPSRBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *BILLCNTPRPSRBuilder) Eraco(value string) *BILLCNTPRPSRBuilder {
+    b.params.Eraco = value
+    return b
+}
+
+// Fetch calls the 처리 의안통계(발의주체별 법률안) API.
+func (b *BILLCNTPRPSRBuilder) Fetch(ctx context.Context) (Response[BILLCNTPRPSR], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchBILLCNTPRPSRBulkJson fetches data from the 처리 의안통계(발의주체별 법률안) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchBILLCNTPRPSRBulkJson(
-    ctx context.Context,
-) (Response[BILLCNTPRPSR], error) {
+func (b *BILLCNTPRPSRBuilder) FetchBulkJson(ctx context.Context) (Response[BILLCNTPRPSR], error) {
     return fetchBulkJson[BILLCNTPRPSR](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11477InfId,
         "1",
-        BILLCNTPRPSRParams{},
+        *b.params,
     )
+}
+
+// NewBILLCNTPRPSRBuilder creates a new BILLCNTPRPSRBuilder
+func (c *Client) NewBILLCNTPRPSRBuilder() *BILLCNTPRPSRBuilder {
+    return &BILLCNTPRPSRBuilder{
+        BaseAPIRequester: BaseAPIRequester[*BILLCNTPRPSRParams, BILLCNTPRPSR]{
+            client: c,
+            params: &BILLCNTPRPSRParams{},
+            apiResKey: "BILLCNTPRPSR",
+        },
+    }
 }

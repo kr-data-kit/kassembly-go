@@ -43,22 +43,9 @@ type NpvzeftnakulkqsfgParams struct {
     CreateDt string `query:"CREATE_DT" db:"create_dt"`
 }
 
-// Npvzeftnakulkqsfg is a result struct for 법제실 발간자료.
-// API : 국회사무처에서 발간한 법제기준 및 법제현안 자료, 헌법재판소 결정에 대한 법제적 분석자료 등 법제정보를 제공합니다.
-type Npvzeftnakulkqsfg struct {
-    // ArticleTitle : 제목
-    ArticleTitle string `json:"ARTICLE_TITLE" db:"article_title"`
-    // WriterNm : 작성자
-    WriterNm string `json:"WRITER_NM" db:"writer_nm"`
-    // CategoryId : 분류번호
-    CategoryId string `json:"CATEGORY_ID" db:"category_id"`
-    // CategoryNm : 구분
-    CategoryNm string `json:"CATEGORY_NM" db:"category_nm"`
-    // CreateDt : 등록일
-    CreateDt string `json:"CREATE_DT" db:"create_dt"`
-    // LinkUrl : 상세보기URL
-    LinkUrl string `json:"LINK_URL" db:"link_url"`
-}
+func (p *NpvzeftnakulkqsfgParams) Next()               { p.Index += 1 }
+func (p *NpvzeftnakulkqsfgParams) PageIndex(index int) { p.Index = index }
+func (p *NpvzeftnakulkqsfgParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NpvzeftnakulkqsfgParams as URL query parameters.
 func (p *NpvzeftnakulkqsfgParams) Encode(params *url.Values) {
@@ -77,32 +64,125 @@ func (p *NpvzeftnakulkqsfgParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNpvzeftnakulkqsfg calls the 법제실 발간자료 API.
-func (c *KAssembly) FetchNpvzeftnakulkqsfg(
-    ctx context.Context,
-    params *NpvzeftnakulkqsfgParams,
-) (Response[Npvzeftnakulkqsfg], error) {
-    return fetchApi[Npvzeftnakulkqsfg](ctx, c, "npvzeftnakulkqsfg", params)
+// Npvzeftnakulkqsfg is a result struct for 법제실 발간자료.
+// API : 국회사무처에서 발간한 법제기준 및 법제현안 자료, 헌법재판소 결정에 대한 법제적 분석자료 등 법제정보를 제공합니다.
+type Npvzeftnakulkqsfg struct {
+    // ArticleTitle : 제목
+    ArticleTitle string `json:"ARTICLE_TITLE" db:"article_title"`
+    // WriterNm : 작성자
+    WriterNm string `json:"WRITER_NM" db:"writer_nm"`
+    // CategoryId : 분류번호
+    CategoryId string `json:"CATEGORY_ID" db:"category_id"`
+    // CategoryNm : 구분
+    CategoryNm string `json:"CATEGORY_NM" db:"category_nm"`
+    // CreateDt : 등록일
+    CreateDt string `json:"CREATE_DT" db:"create_dt"`
+    // LinkUrl : 상세보기URL
+    LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// IsValid checks the validity of NpvzeftnakulkqsfgParams.
-func (p *NpvzeftnakulkqsfgParams) IsValid() bool {
-    return true
+// GetArticleTitle returns the "제목" value.
+func (r *Npvzeftnakulkqsfg) GetArticleTitle() string {
+    return r.ArticleTitle
 }
 
-// FetchNpvzeftnakulkqsfgBulkJson fetches data from the 법제실 발간자료 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetWriterNm returns the "작성자" value.
+func (r *Npvzeftnakulkqsfg) GetWriterNm() string {
+    return r.WriterNm
+}
+
+// GetCategoryId returns the "분류번호" value.
+func (r *Npvzeftnakulkqsfg) GetCategoryId() string {
+    return r.CategoryId
+}
+
+// GetCategoryNm returns the "구분" value.
+func (r *Npvzeftnakulkqsfg) GetCategoryNm() string {
+    return r.CategoryNm
+}
+
+// GetCreateDt returns the "등록일" value.
+func (r *Npvzeftnakulkqsfg) GetCreateDt() string {
+    return r.CreateDt
+}
+
+// GetLinkUrl returns the "상세보기URL" value.
+func (r *Npvzeftnakulkqsfg) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// NpvzeftnakulkqsfgBuilder is a builder for 법제실 발간자료.
+type NpvzeftnakulkqsfgBuilder struct {
+    BaseAPIRequester[*NpvzeftnakulkqsfgParams, Npvzeftnakulkqsfg]
+}
+
+// Next increments the page index.
+func (b *NpvzeftnakulkqsfgBuilder) Next() *NpvzeftnakulkqsfgBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NpvzeftnakulkqsfgBuilder) PageIndex(index int) *NpvzeftnakulkqsfgBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NpvzeftnakulkqsfgBuilder) PageSize(size int) *NpvzeftnakulkqsfgBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ArticleTitle sets the 제목 parameter.
+func (b *NpvzeftnakulkqsfgBuilder) ArticleTitle(value string) *NpvzeftnakulkqsfgBuilder {
+    b.params.ArticleTitle = value
+    return b
+}
+
+// CategoryId sets the 분류번호 parameter.
+func (b *NpvzeftnakulkqsfgBuilder) CategoryId(value string) *NpvzeftnakulkqsfgBuilder {
+    b.params.CategoryId = value
+    return b
+}
+
+// CategoryNm sets the 구분 parameter.
+func (b *NpvzeftnakulkqsfgBuilder) CategoryNm(value string) *NpvzeftnakulkqsfgBuilder {
+    b.params.CategoryNm = value
+    return b
+}
+
+// CreateDt sets the 등록일 parameter.
+func (b *NpvzeftnakulkqsfgBuilder) CreateDt(value string) *NpvzeftnakulkqsfgBuilder {
+    b.params.CreateDt = value
+    return b
+}
+
+// Fetch calls the 법제실 발간자료 API.
+func (b *NpvzeftnakulkqsfgBuilder) Fetch(ctx context.Context) (Response[Npvzeftnakulkqsfg], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNpvzeftnakulkqsfgBulkJson fetches data from the 법제실 발간자료 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNpvzeftnakulkqsfgBulkJson(
-    ctx context.Context,
-) (Response[Npvzeftnakulkqsfg], error) {
+func (b *NpvzeftnakulkqsfgBuilder) FetchBulkJson(ctx context.Context) (Response[Npvzeftnakulkqsfg], error) {
     return fetchBulkJson[Npvzeftnakulkqsfg](
         ctx,
-        c,
+        b.client,
         O6HDE2001161LX18191InfId,
         "1",
-        NpvzeftnakulkqsfgParams{},
+        *b.params,
     )
+}
+
+// NewNpvzeftnakulkqsfgBuilder creates a new NpvzeftnakulkqsfgBuilder
+func (c *Client) NewNpvzeftnakulkqsfgBuilder() *NpvzeftnakulkqsfgBuilder {
+    return &NpvzeftnakulkqsfgBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NpvzeftnakulkqsfgParams, Npvzeftnakulkqsfg]{
+            client: c,
+            params: &NpvzeftnakulkqsfgParams{},
+            apiResKey: "npvzeftnakulkqsfg",
+        },
+    }
 }

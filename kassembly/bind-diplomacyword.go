@@ -34,14 +34,9 @@ type DIPLOMACYWORDParams struct {
     DplmWord string `query:"DPLM_WORD" db:"dplm_word"`
 }
 
-// DIPLOMACYWORD is a result struct for 의회외교 영문의회용어검색.
-// API : 의회외교 영문의회용어 정보를 제공합니다.
-type DIPLOMACYWORD struct {
-    // DplmWord : 의회외교 단어
-    DplmWord string `json:"DPLM_WORD" db:"dplm_word"`
-    // DplmWordEn : 의회외교 영문단어
-    DplmWordEn string `json:"DPLM_WORD_EN" db:"dplm_word_en"`
-}
+func (p *DIPLOMACYWORDParams) Next()               { p.Index += 1 }
+func (p *DIPLOMACYWORDParams) PageIndex(index int) { p.Index = index }
+func (p *DIPLOMACYWORDParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes DIPLOMACYWORDParams as URL query parameters.
 func (p *DIPLOMACYWORDParams) Encode(params *url.Values) {
@@ -51,32 +46,79 @@ func (p *DIPLOMACYWORDParams) Encode(params *url.Values) {
     }
 }
 
-// FetchDIPLOMACYWORD calls the 의회외교 영문의회용어검색 API.
-func (c *KAssembly) FetchDIPLOMACYWORD(
-    ctx context.Context,
-    params *DIPLOMACYWORDParams,
-) (Response[DIPLOMACYWORD], error) {
-    return fetchApi[DIPLOMACYWORD](ctx, c, "DIPLOMACYWORD", params)
+// DIPLOMACYWORD is a result struct for 의회외교 영문의회용어검색.
+// API : 의회외교 영문의회용어 정보를 제공합니다.
+type DIPLOMACYWORD struct {
+    // DplmWord : 의회외교 단어
+    DplmWord string `json:"DPLM_WORD" db:"dplm_word"`
+    // DplmWordEn : 의회외교 영문단어
+    DplmWordEn string `json:"DPLM_WORD_EN" db:"dplm_word_en"`
 }
 
-// IsValid checks the validity of DIPLOMACYWORDParams.
-func (p *DIPLOMACYWORDParams) IsValid() bool {
-    return true
+// GetDplmWord returns the "의회외교 단어" value.
+func (r *DIPLOMACYWORD) GetDplmWord() string {
+    return r.DplmWord
 }
 
-// FetchDIPLOMACYWORDBulkJson fetches data from the 의회외교 영문의회용어검색 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDplmWordEn returns the "의회외교 영문단어" value.
+func (r *DIPLOMACYWORD) GetDplmWordEn() string {
+    return r.DplmWordEn
+}
+
+// DIPLOMACYWORDBuilder is a builder for 의회외교 영문의회용어검색.
+type DIPLOMACYWORDBuilder struct {
+    BaseAPIRequester[*DIPLOMACYWORDParams, DIPLOMACYWORD]
+}
+
+// Next increments the page index.
+func (b *DIPLOMACYWORDBuilder) Next() *DIPLOMACYWORDBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *DIPLOMACYWORDBuilder) PageIndex(index int) *DIPLOMACYWORDBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *DIPLOMACYWORDBuilder) PageSize(size int) *DIPLOMACYWORDBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// DplmWord sets the 의회외교 단어 parameter.
+func (b *DIPLOMACYWORDBuilder) DplmWord(value string) *DIPLOMACYWORDBuilder {
+    b.params.DplmWord = value
+    return b
+}
+
+// Fetch calls the 의회외교 영문의회용어검색 API.
+func (b *DIPLOMACYWORDBuilder) Fetch(ctx context.Context) (Response[DIPLOMACYWORD], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchDIPLOMACYWORDBulkJson fetches data from the 의회외교 영문의회용어검색 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchDIPLOMACYWORDBulkJson(
-    ctx context.Context,
-) (Response[DIPLOMACYWORD], error) {
+func (b *DIPLOMACYWORDBuilder) FetchBulkJson(ctx context.Context) (Response[DIPLOMACYWORD], error) {
     return fetchBulkJson[DIPLOMACYWORD](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11436InfId,
         "1",
-        DIPLOMACYWORDParams{},
+        *b.params,
     )
+}
+
+// NewDIPLOMACYWORDBuilder creates a new DIPLOMACYWORDBuilder
+func (c *Client) NewDIPLOMACYWORDBuilder() *DIPLOMACYWORDBuilder {
+    return &DIPLOMACYWORDBuilder{
+        BaseAPIRequester: BaseAPIRequester[*DIPLOMACYWORDParams, DIPLOMACYWORD]{
+            client: c,
+            params: &DIPLOMACYWORDParams{},
+            apiResKey: "DIPLOMACYWORD",
+        },
+    }
 }

@@ -55,30 +55,9 @@ type NknalejkafmvgzmptParams struct {
     CurrCommitteeId string `query:"CURR_COMMITTEE_ID" db:"curr_committee_id"`
 }
 
-// Nknalejkafmvgzmpt is a result struct for 진행중 입법예고.
-// API : 위원회에 회부된 법률안을 심사하기 전에 위원장이 법률안의 입법취지와 주요 내용과 관련된 진행중 입법예고 정보를 제공합니다. 
-type Nknalejkafmvgzmpt struct {
-    // BillId : 의안 ID
-    BillId string `json:"BILL_ID" db:"bill_id"`
-    // BillNo : 의안번호
-    BillNo string `json:"BILL_NO" db:"bill_no"`
-    // BillName : 법률안명
-    BillName string `json:"BILL_NAME" db:"bill_name"`
-    // Age : 대
-    Age string `json:"AGE" db:"age"`
-    // ProposerKindCd : 제안자구분
-    ProposerKindCd string `json:"PROPOSER_KIND_CD" db:"proposer_kind_cd"`
-    // CurrCommittee : 소관위원회
-    CurrCommittee string `json:"CURR_COMMITTEE" db:"curr_committee"`
-    // NotiEdDt : 게시종료일
-    NotiEdDt string `json:"NOTI_ED_DT" db:"noti_ed_dt"`
-    // LinkUrl : 링크주소
-    LinkUrl string `json:"LINK_URL" db:"link_url"`
-    // Proposer : 제안자
-    Proposer string `json:"PROPOSER" db:"proposer"`
-    // CurrCommitteeId : 소관위ID
-    CurrCommitteeId string `json:"CURR_COMMITTEE_ID" db:"curr_committee_id"`
-}
+func (p *NknalejkafmvgzmptParams) Next()               { p.Index += 1 }
+func (p *NknalejkafmvgzmptParams) PageIndex(index int) { p.Index = index }
+func (p *NknalejkafmvgzmptParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NknalejkafmvgzmptParams as URL query parameters.
 func (p *NknalejkafmvgzmptParams) Encode(params *url.Values) {
@@ -109,32 +88,177 @@ func (p *NknalejkafmvgzmptParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNknalejkafmvgzmpt calls the 진행중 입법예고 API.
-func (c *KAssembly) FetchNknalejkafmvgzmpt(
-    ctx context.Context,
-    params *NknalejkafmvgzmptParams,
-) (Response[Nknalejkafmvgzmpt], error) {
-    return fetchApi[Nknalejkafmvgzmpt](ctx, c, "nknalejkafmvgzmpt", params)
+// Nknalejkafmvgzmpt is a result struct for 진행중 입법예고.
+// API : 위원회에 회부된 법률안을 심사하기 전에 위원장이 법률안의 입법취지와 주요 내용과 관련된 진행중 입법예고 정보를 제공합니다. 
+type Nknalejkafmvgzmpt struct {
+    // BillId : 의안 ID
+    BillId string `json:"BILL_ID" db:"bill_id"`
+    // BillNo : 의안번호
+    BillNo string `json:"BILL_NO" db:"bill_no"`
+    // BillName : 법률안명
+    BillName string `json:"BILL_NAME" db:"bill_name"`
+    // Age : 대
+    Age string `json:"AGE" db:"age"`
+    // ProposerKindCd : 제안자구분
+    ProposerKindCd string `json:"PROPOSER_KIND_CD" db:"proposer_kind_cd"`
+    // CurrCommittee : 소관위원회
+    CurrCommittee string `json:"CURR_COMMITTEE" db:"curr_committee"`
+    // NotiEdDt : 게시종료일
+    NotiEdDt string `json:"NOTI_ED_DT" db:"noti_ed_dt"`
+    // LinkUrl : 링크주소
+    LinkUrl string `json:"LINK_URL" db:"link_url"`
+    // Proposer : 제안자
+    Proposer string `json:"PROPOSER" db:"proposer"`
+    // CurrCommitteeId : 소관위ID
+    CurrCommitteeId string `json:"CURR_COMMITTEE_ID" db:"curr_committee_id"`
 }
 
-// IsValid checks the validity of NknalejkafmvgzmptParams.
-func (p *NknalejkafmvgzmptParams) IsValid() bool {
-    return true
+// GetBillId returns the "의안 ID" value.
+func (r *Nknalejkafmvgzmpt) GetBillId() string {
+    return r.BillId
 }
 
-// FetchNknalejkafmvgzmptBulkJson fetches data from the 진행중 입법예고 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetBillNo returns the "의안번호" value.
+func (r *Nknalejkafmvgzmpt) GetBillNo() string {
+    return r.BillNo
+}
+
+// GetBillName returns the "법률안명" value.
+func (r *Nknalejkafmvgzmpt) GetBillName() string {
+    return r.BillName
+}
+
+// GetAge returns the "대" value.
+func (r *Nknalejkafmvgzmpt) GetAge() string {
+    return r.Age
+}
+
+// GetProposerKindCd returns the "제안자구분" value.
+func (r *Nknalejkafmvgzmpt) GetProposerKindCd() string {
+    return r.ProposerKindCd
+}
+
+// GetCurrCommittee returns the "소관위원회" value.
+func (r *Nknalejkafmvgzmpt) GetCurrCommittee() string {
+    return r.CurrCommittee
+}
+
+// GetNotiEdDt returns the "게시종료일" value.
+func (r *Nknalejkafmvgzmpt) GetNotiEdDt() string {
+    return r.NotiEdDt
+}
+
+// GetLinkUrl returns the "링크주소" value.
+func (r *Nknalejkafmvgzmpt) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// GetProposer returns the "제안자" value.
+func (r *Nknalejkafmvgzmpt) GetProposer() string {
+    return r.Proposer
+}
+
+// GetCurrCommitteeId returns the "소관위ID" value.
+func (r *Nknalejkafmvgzmpt) GetCurrCommitteeId() string {
+    return r.CurrCommitteeId
+}
+
+// NknalejkafmvgzmptBuilder is a builder for 진행중 입법예고.
+type NknalejkafmvgzmptBuilder struct {
+    BaseAPIRequester[*NknalejkafmvgzmptParams, Nknalejkafmvgzmpt]
+}
+
+// Next increments the page index.
+func (b *NknalejkafmvgzmptBuilder) Next() *NknalejkafmvgzmptBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NknalejkafmvgzmptBuilder) PageIndex(index int) *NknalejkafmvgzmptBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NknalejkafmvgzmptBuilder) PageSize(size int) *NknalejkafmvgzmptBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillId sets the 의안 ID parameter.
+func (b *NknalejkafmvgzmptBuilder) BillId(value string) *NknalejkafmvgzmptBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// BillNo sets the 의안번호 parameter.
+func (b *NknalejkafmvgzmptBuilder) BillNo(value string) *NknalejkafmvgzmptBuilder {
+    b.params.BillNo = value
+    return b
+}
+
+// BillName sets the 법률안명 parameter.
+func (b *NknalejkafmvgzmptBuilder) BillName(value string) *NknalejkafmvgzmptBuilder {
+    b.params.BillName = value
+    return b
+}
+
+// ProposerKindCd sets the 제안자구분 parameter.
+func (b *NknalejkafmvgzmptBuilder) ProposerKindCd(value string) *NknalejkafmvgzmptBuilder {
+    b.params.ProposerKindCd = value
+    return b
+}
+
+// CurrCommittee sets the 소관위원회 parameter.
+func (b *NknalejkafmvgzmptBuilder) CurrCommittee(value string) *NknalejkafmvgzmptBuilder {
+    b.params.CurrCommittee = value
+    return b
+}
+
+// NotiEdDt sets the 게시종료일 parameter.
+func (b *NknalejkafmvgzmptBuilder) NotiEdDt(value string) *NknalejkafmvgzmptBuilder {
+    b.params.NotiEdDt = value
+    return b
+}
+
+// Proposer sets the 제안자 parameter.
+func (b *NknalejkafmvgzmptBuilder) Proposer(value string) *NknalejkafmvgzmptBuilder {
+    b.params.Proposer = value
+    return b
+}
+
+// CurrCommitteeId sets the 소관위ID parameter.
+func (b *NknalejkafmvgzmptBuilder) CurrCommitteeId(value string) *NknalejkafmvgzmptBuilder {
+    b.params.CurrCommitteeId = value
+    return b
+}
+
+// Fetch calls the 진행중 입법예고 API.
+func (b *NknalejkafmvgzmptBuilder) Fetch(ctx context.Context) (Response[Nknalejkafmvgzmpt], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNknalejkafmvgzmptBulkJson fetches data from the 진행중 입법예고 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNknalejkafmvgzmptBulkJson(
-    ctx context.Context,
-) (Response[Nknalejkafmvgzmpt], error) {
+func (b *NknalejkafmvgzmptBuilder) FetchBulkJson(ctx context.Context) (Response[Nknalejkafmvgzmpt], error) {
     return fetchBulkJson[Nknalejkafmvgzmpt](
         ctx,
-        c,
+        b.client,
         OXJ0OE001002XA11874InfId,
         "1",
-        NknalejkafmvgzmptParams{},
+        *b.params,
     )
+}
+
+// NewNknalejkafmvgzmptBuilder creates a new NknalejkafmvgzmptBuilder
+func (c *Client) NewNknalejkafmvgzmptBuilder() *NknalejkafmvgzmptBuilder {
+    return &NknalejkafmvgzmptBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NknalejkafmvgzmptParams, Nknalejkafmvgzmpt]{
+            client: c,
+            params: &NknalejkafmvgzmptParams{},
+            apiResKey: "nknalejkafmvgzmpt",
+        },
+    }
 }

@@ -40,18 +40,9 @@ type NbiwfpqbaipwgkhfrParams struct {
     DeptCd string `query:"DEPT_CD" db:"dept_cd"`
 }
 
-// Nbiwfpqbaipwgkhfr is a result struct for 위원회 자료실.
-// API : 국회상임위원회 및 특별위원회에서 제공하는 각종 자료 정보를 제공합니다. 
-type Nbiwfpqbaipwgkhfr struct {
-    // WriterNm : 위원회명
-    WriterNm string `json:"WRITER_NM" db:"writer_nm"`
-    // ArticleTitle : 제목
-    ArticleTitle string `json:"ARTICLE_TITLE" db:"article_title"`
-    // CreateDt : 작성일
-    CreateDt string `json:"CREATE_DT" db:"create_dt"`
-    // DeptCd : 위원회코드
-    DeptCd string `json:"DEPT_CD" db:"dept_cd"`
-}
+func (p *NbiwfpqbaipwgkhfrParams) Next()               { p.Index += 1 }
+func (p *NbiwfpqbaipwgkhfrParams) PageIndex(index int) { p.Index = index }
+func (p *NbiwfpqbaipwgkhfrParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NbiwfpqbaipwgkhfrParams as URL query parameters.
 func (p *NbiwfpqbaipwgkhfrParams) Encode(params *url.Values) {
@@ -67,32 +58,105 @@ func (p *NbiwfpqbaipwgkhfrParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNbiwfpqbaipwgkhfr calls the 위원회 자료실 API.
-func (c *KAssembly) FetchNbiwfpqbaipwgkhfr(
-    ctx context.Context,
-    params *NbiwfpqbaipwgkhfrParams,
-) (Response[Nbiwfpqbaipwgkhfr], error) {
-    return fetchApi[Nbiwfpqbaipwgkhfr](ctx, c, "nbiwfpqbaipwgkhfr", params)
+// Nbiwfpqbaipwgkhfr is a result struct for 위원회 자료실.
+// API : 국회상임위원회 및 특별위원회에서 제공하는 각종 자료 정보를 제공합니다. 
+type Nbiwfpqbaipwgkhfr struct {
+    // WriterNm : 위원회명
+    WriterNm string `json:"WRITER_NM" db:"writer_nm"`
+    // ArticleTitle : 제목
+    ArticleTitle string `json:"ARTICLE_TITLE" db:"article_title"`
+    // CreateDt : 작성일
+    CreateDt string `json:"CREATE_DT" db:"create_dt"`
+    // DeptCd : 위원회코드
+    DeptCd string `json:"DEPT_CD" db:"dept_cd"`
 }
 
-// IsValid checks the validity of NbiwfpqbaipwgkhfrParams.
-func (p *NbiwfpqbaipwgkhfrParams) IsValid() bool {
-    return true
+// GetWriterNm returns the "위원회명" value.
+func (r *Nbiwfpqbaipwgkhfr) GetWriterNm() string {
+    return r.WriterNm
 }
 
-// FetchNbiwfpqbaipwgkhfrBulkJson fetches data from the 위원회 자료실 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetArticleTitle returns the "제목" value.
+func (r *Nbiwfpqbaipwgkhfr) GetArticleTitle() string {
+    return r.ArticleTitle
+}
+
+// GetCreateDt returns the "작성일" value.
+func (r *Nbiwfpqbaipwgkhfr) GetCreateDt() string {
+    return r.CreateDt
+}
+
+// GetDeptCd returns the "위원회코드" value.
+func (r *Nbiwfpqbaipwgkhfr) GetDeptCd() string {
+    return r.DeptCd
+}
+
+// NbiwfpqbaipwgkhfrBuilder is a builder for 위원회 자료실.
+type NbiwfpqbaipwgkhfrBuilder struct {
+    BaseAPIRequester[*NbiwfpqbaipwgkhfrParams, Nbiwfpqbaipwgkhfr]
+}
+
+// Next increments the page index.
+func (b *NbiwfpqbaipwgkhfrBuilder) Next() *NbiwfpqbaipwgkhfrBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NbiwfpqbaipwgkhfrBuilder) PageIndex(index int) *NbiwfpqbaipwgkhfrBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NbiwfpqbaipwgkhfrBuilder) PageSize(size int) *NbiwfpqbaipwgkhfrBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// WriterNm sets the 위원회명 parameter.
+func (b *NbiwfpqbaipwgkhfrBuilder) WriterNm(value string) *NbiwfpqbaipwgkhfrBuilder {
+    b.params.WriterNm = value
+    return b
+}
+
+// ArticleTitle sets the 제목 parameter.
+func (b *NbiwfpqbaipwgkhfrBuilder) ArticleTitle(value string) *NbiwfpqbaipwgkhfrBuilder {
+    b.params.ArticleTitle = value
+    return b
+}
+
+// DeptCd sets the 위원회코드 parameter.
+func (b *NbiwfpqbaipwgkhfrBuilder) DeptCd(value string) *NbiwfpqbaipwgkhfrBuilder {
+    b.params.DeptCd = value
+    return b
+}
+
+// Fetch calls the 위원회 자료실 API.
+func (b *NbiwfpqbaipwgkhfrBuilder) Fetch(ctx context.Context) (Response[Nbiwfpqbaipwgkhfr], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNbiwfpqbaipwgkhfrBulkJson fetches data from the 위원회 자료실 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNbiwfpqbaipwgkhfrBulkJson(
-    ctx context.Context,
-) (Response[Nbiwfpqbaipwgkhfr], error) {
+func (b *NbiwfpqbaipwgkhfrBuilder) FetchBulkJson(ctx context.Context) (Response[Nbiwfpqbaipwgkhfr], error) {
     return fetchBulkJson[Nbiwfpqbaipwgkhfr](
         ctx,
-        c,
+        b.client,
         OAFHCY001008NN11647InfId,
         "1",
-        NbiwfpqbaipwgkhfrParams{},
+        *b.params,
     )
+}
+
+// NewNbiwfpqbaipwgkhfrBuilder creates a new NbiwfpqbaipwgkhfrBuilder
+func (c *Client) NewNbiwfpqbaipwgkhfrBuilder() *NbiwfpqbaipwgkhfrBuilder {
+    return &NbiwfpqbaipwgkhfrBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NbiwfpqbaipwgkhfrParams, Nbiwfpqbaipwgkhfr]{
+            client: c,
+            params: &NbiwfpqbaipwgkhfrParams{},
+            apiResKey: "nbiwfpqbaipwgkhfr",
+        },
+    }
 }

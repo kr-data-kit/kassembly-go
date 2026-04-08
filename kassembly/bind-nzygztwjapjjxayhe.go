@@ -56,32 +56,9 @@ type NzygztwjapjjxayheParams struct {
     DcsNtcDt string `query:"DCS_NTC_DT" db:"dcs_ntc_dt"`
 }
 
-// Nzygztwjapjjxayhe is a result struct for 국회입법조사처 정보공개청구 처리현황 목록.
-// API : 국회입법조사처의 정보공개 처리현황을 제공합니다.
-type Nzygztwjapjjxayhe struct {
-    // Yr : 년도
-    Yr string `json:"YR" db:"yr"`
-    // Sn : 일련번호
-    Sn string `json:"SN" db:"sn"`
-    // DemdRson : 청구사항>청구내용
-    DemdRson string `json:"DEMD_RSON" db:"demd_rson"`
-    // OpbFomNm : 청구사항>공개형태
-    OpbFomNm string `json:"OPB_FOM_NM" db:"opb_fom_nm"`
-    // ChrgDeptNm : 결정내용>담당부서
-    ChrgDeptNm string `json:"CHRG_DEPT_NM" db:"chrg_dept_nm"`
-    // DcsDiv : 결정내용>결정구분
-    DcsDiv string `json:"DCS_DIV" db:"dcs_div"`
-    // OpbRson : 결정내용>공개내용
-    OpbRson string `json:"OPB_RSON" db:"opb_rson"`
-    // ClsdRson : 결정내용>비공개(부분공개) 내용 및 사유
-    ClsdRson string `json:"CLSD_RSON" db:"clsd_rson"`
-    // DcsNtcDt : 결정내용>결정통지일자
-    DcsNtcDt string `json:"DCS_NTC_DT" db:"dcs_ntc_dt"`
-    // OpbDt : 처리사항>공개일자
-    OpbDt string `json:"OPB_DT" db:"opb_dt"`
-    // OpbMth : 처리사항>공개방법
-    OpbMth string `json:"OPB_MTH" db:"opb_mth"`
-}
+func (p *NzygztwjapjjxayheParams) Next()               { p.Index += 1 }
+func (p *NzygztwjapjjxayheParams) PageIndex(index int) { p.Index = index }
+func (p *NzygztwjapjjxayheParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NzygztwjapjjxayheParams as URL query parameters.
 func (p *NzygztwjapjjxayheParams) Encode(params *url.Values) {
@@ -115,32 +92,190 @@ func (p *NzygztwjapjjxayheParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNzygztwjapjjxayhe calls the 국회입법조사처 정보공개청구 처리현황 목록 API.
-func (c *KAssembly) FetchNzygztwjapjjxayhe(
-    ctx context.Context,
-    params *NzygztwjapjjxayheParams,
-) (Response[Nzygztwjapjjxayhe], error) {
-    return fetchApi[Nzygztwjapjjxayhe](ctx, c, "nzygztwjapjjxayhe", params)
+// Nzygztwjapjjxayhe is a result struct for 국회입법조사처 정보공개청구 처리현황 목록.
+// API : 국회입법조사처의 정보공개 처리현황을 제공합니다.
+type Nzygztwjapjjxayhe struct {
+    // Yr : 년도
+    Yr string `json:"YR" db:"yr"`
+    // Sn : 일련번호
+    Sn string `json:"SN" db:"sn"`
+    // DemdRson : 청구사항>청구내용
+    DemdRson string `json:"DEMD_RSON" db:"demd_rson"`
+    // OpbFomNm : 청구사항>공개형태
+    OpbFomNm string `json:"OPB_FOM_NM" db:"opb_fom_nm"`
+    // ChrgDeptNm : 결정내용>담당부서
+    ChrgDeptNm string `json:"CHRG_DEPT_NM" db:"chrg_dept_nm"`
+    // DcsDiv : 결정내용>결정구분
+    DcsDiv string `json:"DCS_DIV" db:"dcs_div"`
+    // OpbRson : 결정내용>공개내용
+    OpbRson string `json:"OPB_RSON" db:"opb_rson"`
+    // ClsdRson : 결정내용>비공개(부분공개) 내용 및 사유
+    ClsdRson string `json:"CLSD_RSON" db:"clsd_rson"`
+    // DcsNtcDt : 결정내용>결정통지일자
+    DcsNtcDt string `json:"DCS_NTC_DT" db:"dcs_ntc_dt"`
+    // OpbDt : 처리사항>공개일자
+    OpbDt string `json:"OPB_DT" db:"opb_dt"`
+    // OpbMth : 처리사항>공개방법
+    OpbMth string `json:"OPB_MTH" db:"opb_mth"`
 }
 
-// IsValid checks the validity of NzygztwjapjjxayheParams.
-func (p *NzygztwjapjjxayheParams) IsValid() bool {
-    return true
+// GetYr returns the "년도" value.
+func (r *Nzygztwjapjjxayhe) GetYr() string {
+    return r.Yr
 }
 
-// FetchNzygztwjapjjxayheBulkJson fetches data from the 국회입법조사처 정보공개청구 처리현황 목록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetSn returns the "일련번호" value.
+func (r *Nzygztwjapjjxayhe) GetSn() string {
+    return r.Sn
+}
+
+// GetDemdRson returns the "청구사항>청구내용" value.
+func (r *Nzygztwjapjjxayhe) GetDemdRson() string {
+    return r.DemdRson
+}
+
+// GetOpbFomNm returns the "청구사항>공개형태" value.
+func (r *Nzygztwjapjjxayhe) GetOpbFomNm() string {
+    return r.OpbFomNm
+}
+
+// GetChrgDeptNm returns the "결정내용>담당부서" value.
+func (r *Nzygztwjapjjxayhe) GetChrgDeptNm() string {
+    return r.ChrgDeptNm
+}
+
+// GetDcsDiv returns the "결정내용>결정구분" value.
+func (r *Nzygztwjapjjxayhe) GetDcsDiv() string {
+    return r.DcsDiv
+}
+
+// GetOpbRson returns the "결정내용>공개내용" value.
+func (r *Nzygztwjapjjxayhe) GetOpbRson() string {
+    return r.OpbRson
+}
+
+// GetClsdRson returns the "결정내용>비공개(부분공개) 내용 및 사유" value.
+func (r *Nzygztwjapjjxayhe) GetClsdRson() string {
+    return r.ClsdRson
+}
+
+// GetDcsNtcDt returns the "결정내용>결정통지일자" value.
+func (r *Nzygztwjapjjxayhe) GetDcsNtcDt() string {
+    return r.DcsNtcDt
+}
+
+// GetOpbDt returns the "처리사항>공개일자" value.
+func (r *Nzygztwjapjjxayhe) GetOpbDt() string {
+    return r.OpbDt
+}
+
+// GetOpbMth returns the "처리사항>공개방법" value.
+func (r *Nzygztwjapjjxayhe) GetOpbMth() string {
+    return r.OpbMth
+}
+
+// NzygztwjapjjxayheBuilder is a builder for 국회입법조사처 정보공개청구 처리현황 목록.
+type NzygztwjapjjxayheBuilder struct {
+    BaseAPIRequester[*NzygztwjapjjxayheParams, Nzygztwjapjjxayhe]
+}
+
+// Next increments the page index.
+func (b *NzygztwjapjjxayheBuilder) Next() *NzygztwjapjjxayheBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NzygztwjapjjxayheBuilder) PageIndex(index int) *NzygztwjapjjxayheBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NzygztwjapjjxayheBuilder) PageSize(size int) *NzygztwjapjjxayheBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Yr sets the 년도 parameter.
+func (b *NzygztwjapjjxayheBuilder) Yr(value string) *NzygztwjapjjxayheBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// Sn sets the 일련번호 parameter.
+func (b *NzygztwjapjjxayheBuilder) Sn(value string) *NzygztwjapjjxayheBuilder {
+    b.params.Sn = value
+    return b
+}
+
+// DemdRson sets the 청구사항>청구내용 parameter.
+func (b *NzygztwjapjjxayheBuilder) DemdRson(value string) *NzygztwjapjjxayheBuilder {
+    b.params.DemdRson = value
+    return b
+}
+
+// OpbFomNm sets the 청구사항>공개형태 parameter.
+func (b *NzygztwjapjjxayheBuilder) OpbFomNm(value string) *NzygztwjapjjxayheBuilder {
+    b.params.OpbFomNm = value
+    return b
+}
+
+// ChrgDeptNm sets the 결정내용>담당부서 parameter.
+func (b *NzygztwjapjjxayheBuilder) ChrgDeptNm(value string) *NzygztwjapjjxayheBuilder {
+    b.params.ChrgDeptNm = value
+    return b
+}
+
+// DcsDiv sets the 결정내용>결정구분 parameter.
+func (b *NzygztwjapjjxayheBuilder) DcsDiv(value string) *NzygztwjapjjxayheBuilder {
+    b.params.DcsDiv = value
+    return b
+}
+
+// OpbRson sets the 결정내용>공개내용 parameter.
+func (b *NzygztwjapjjxayheBuilder) OpbRson(value string) *NzygztwjapjjxayheBuilder {
+    b.params.OpbRson = value
+    return b
+}
+
+// ClsdRson sets the 결정내용>비공개(부분공개) 내용 및 사유 parameter.
+func (b *NzygztwjapjjxayheBuilder) ClsdRson(value string) *NzygztwjapjjxayheBuilder {
+    b.params.ClsdRson = value
+    return b
+}
+
+// DcsNtcDt sets the 결정내용>결정통지일자 parameter.
+func (b *NzygztwjapjjxayheBuilder) DcsNtcDt(value string) *NzygztwjapjjxayheBuilder {
+    b.params.DcsNtcDt = value
+    return b
+}
+
+// Fetch calls the 국회입법조사처 정보공개청구 처리현황 목록 API.
+func (b *NzygztwjapjjxayheBuilder) Fetch(ctx context.Context) (Response[Nzygztwjapjjxayhe], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNzygztwjapjjxayheBulkJson fetches data from the 국회입법조사처 정보공개청구 처리현황 목록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNzygztwjapjjxayheBulkJson(
-    ctx context.Context,
-) (Response[Nzygztwjapjjxayhe], error) {
+func (b *NzygztwjapjjxayheBuilder) FetchBulkJson(ctx context.Context) (Response[Nzygztwjapjjxayhe], error) {
     return fetchBulkJson[Nzygztwjapjjxayhe](
         ctx,
-        c,
+        b.client,
         O0UBVR000906UG11689InfId,
         "1",
-        NzygztwjapjjxayheParams{},
+        *b.params,
     )
+}
+
+// NewNzygztwjapjjxayheBuilder creates a new NzygztwjapjjxayheBuilder
+func (c *Client) NewNzygztwjapjjxayheBuilder() *NzygztwjapjjxayheBuilder {
+    return &NzygztwjapjjxayheBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NzygztwjapjjxayheParams, Nzygztwjapjjxayhe]{
+            client: c,
+            params: &NzygztwjapjjxayheParams{},
+            apiResKey: "nzygztwjapjjxayhe",
+        },
+    }
 }

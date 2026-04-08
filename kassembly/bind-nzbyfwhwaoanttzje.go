@@ -48,6 +48,33 @@ type NzbyfwhwaoanttzjeParams struct {
     SubName string `query:"SUB_NAME" db:"sub_name"`
 }
 
+func (p *NzbyfwhwaoanttzjeParams) Next()               { p.Index += 1 }
+func (p *NzbyfwhwaoanttzjeParams) PageIndex(index int) { p.Index = index }
+func (p *NzbyfwhwaoanttzjeParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NzbyfwhwaoanttzjeParams as URL query parameters.
+func (p *NzbyfwhwaoanttzjeParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Title != "" {
+        params.Add("TITLE", p.Title)
+    }
+    if p.ClassName != "" {
+        params.Add("CLASS_NAME", p.ClassName)
+    }
+    if p.DaeNum != "" {
+        params.Add("DAE_NUM", p.DaeNum)
+    }
+    if p.ConfDate != "" {
+        params.Add("CONF_DATE", p.ConfDate)
+    }
+    if p.SubNum != "" {
+        params.Add("SUB_NUM", p.SubNum)
+    }
+    if p.SubName != "" {
+        params.Add("SUB_NAME", p.SubName)
+    }
+}
+
 // Nzbyfwhwaoanttzje is a result struct for 본회의 회의록.
 // API : 본회의 회의록 정보를 제공합니다. 
 type Nzbyfwhwaoanttzje struct {
@@ -73,61 +100,140 @@ type Nzbyfwhwaoanttzje struct {
     ConfId string `json:"CONF_ID" db:"conf_id"`
 }
 
-// Encode encodes NzbyfwhwaoanttzjeParams as URL query parameters.
-func (p *NzbyfwhwaoanttzjeParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Title != "" {
-        params.Add("TITLE", p.Title)
-    }
-    if p.ClassName != "" {
-        params.Add("CLASS_NAME", p.ClassName)
-    }
-    if p.DaeNum != "" {
-        params.Add("DAE_NUM", p.DaeNum)
-    }
-    if p.ConfDate != "" {
-        params.Add("CONF_DATE", p.ConfDate)
-    }
-    if p.SubNum != "" {
-        params.Add("SUB_NUM", p.SubNum)
-    }
-    if p.SubName != "" {
-        params.Add("SUB_NAME", p.SubName)
-    }
+// GetConferNum returns the "회의번호" value.
+func (r *Nzbyfwhwaoanttzje) GetConferNum() string {
+    return r.ConferNum
 }
 
-// FetchNzbyfwhwaoanttzje calls the 본회의 회의록 API.
-func (c *KAssembly) FetchNzbyfwhwaoanttzje(
-    ctx context.Context,
-    params *NzbyfwhwaoanttzjeParams,
-) (Response[Nzbyfwhwaoanttzje], error) {
-    return fetchApi[Nzbyfwhwaoanttzje](ctx, c, "nzbyfwhwaoanttzje", params)
+// GetTitle returns the "회의명" value.
+func (r *Nzbyfwhwaoanttzje) GetTitle() string {
+    return r.Title
 }
 
-// IsValid checks the validity of NzbyfwhwaoanttzjeParams.
-func (p *NzbyfwhwaoanttzjeParams) IsValid() bool {
-    if p.DaeNum == "" {
-        return false
-    }
-    if p.ConfDate == "" {
-        return false
-    }
-    return true
+// GetClassName returns the "회의종류명" value.
+func (r *Nzbyfwhwaoanttzje) GetClassName() string {
+    return r.ClassName
 }
 
-// FetchNzbyfwhwaoanttzjeBulkJson fetches data from the 본회의 회의록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDaeNum returns the "대수" value.
+func (r *Nzbyfwhwaoanttzje) GetDaeNum() string {
+    return r.DaeNum
+}
+
+// GetConfDate returns the "회의날짜" value.
+func (r *Nzbyfwhwaoanttzje) GetConfDate() string {
+    return r.ConfDate
+}
+
+// GetSubName returns the "안건명" value.
+func (r *Nzbyfwhwaoanttzje) GetSubName() string {
+    return r.SubName
+}
+
+// GetVodLinkUrl returns the "영상회의록 링크" value.
+func (r *Nzbyfwhwaoanttzje) GetVodLinkUrl() string {
+    return r.VodLinkUrl
+}
+
+// GetConfLinkUrl returns the "요약정보 팝업" value.
+func (r *Nzbyfwhwaoanttzje) GetConfLinkUrl() string {
+    return r.ConfLinkUrl
+}
+
+// GetPdfLinkUrl returns the "PDF파일 링크" value.
+func (r *Nzbyfwhwaoanttzje) GetPdfLinkUrl() string {
+    return r.PdfLinkUrl
+}
+
+// GetConfId returns the "회의ID" value.
+func (r *Nzbyfwhwaoanttzje) GetConfId() string {
+    return r.ConfId
+}
+
+// NzbyfwhwaoanttzjeBuilder is a builder for 본회의 회의록.
+type NzbyfwhwaoanttzjeBuilder struct {
+    BaseAPIRequester[*NzbyfwhwaoanttzjeParams, Nzbyfwhwaoanttzje]
+}
+
+// Next increments the page index.
+func (b *NzbyfwhwaoanttzjeBuilder) Next() *NzbyfwhwaoanttzjeBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NzbyfwhwaoanttzjeBuilder) PageIndex(index int) *NzbyfwhwaoanttzjeBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NzbyfwhwaoanttzjeBuilder) PageSize(size int) *NzbyfwhwaoanttzjeBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Title sets the 회의명 parameter.
+func (b *NzbyfwhwaoanttzjeBuilder) Title(value string) *NzbyfwhwaoanttzjeBuilder {
+    b.params.Title = value
+    return b
+}
+
+// ClassName sets the 회의종류명 parameter.
+func (b *NzbyfwhwaoanttzjeBuilder) ClassName(value string) *NzbyfwhwaoanttzjeBuilder {
+    b.params.ClassName = value
+    return b
+}
+
+// DaeNum sets the 대수 parameter.
+func (b *NzbyfwhwaoanttzjeBuilder) DaeNum(value string) *NzbyfwhwaoanttzjeBuilder {
+    b.params.DaeNum = value
+    return b
+}
+
+// ConfDate sets the 회의날짜 parameter.
+func (b *NzbyfwhwaoanttzjeBuilder) ConfDate(value string) *NzbyfwhwaoanttzjeBuilder {
+    b.params.ConfDate = value
+    return b
+}
+
+// SubNum sets the 안건번호 parameter.
+func (b *NzbyfwhwaoanttzjeBuilder) SubNum(value string) *NzbyfwhwaoanttzjeBuilder {
+    b.params.SubNum = value
+    return b
+}
+
+// SubName sets the 안건명 parameter.
+func (b *NzbyfwhwaoanttzjeBuilder) SubName(value string) *NzbyfwhwaoanttzjeBuilder {
+    b.params.SubName = value
+    return b
+}
+
+// Fetch calls the 본회의 회의록 API.
+func (b *NzbyfwhwaoanttzjeBuilder) Fetch(ctx context.Context) (Response[Nzbyfwhwaoanttzje], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNzbyfwhwaoanttzjeBulkJson fetches data from the 본회의 회의록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNzbyfwhwaoanttzjeBulkJson(
-    ctx context.Context,
-) (Response[Nzbyfwhwaoanttzje], error) {
+func (b *NzbyfwhwaoanttzjeBuilder) FetchBulkJson(ctx context.Context) (Response[Nzbyfwhwaoanttzje], error) {
     return fetchBulkJson[Nzbyfwhwaoanttzje](
         ctx,
-        c,
+        b.client,
         OO1X9P001017YF13038InfId,
         "1",
-        NzbyfwhwaoanttzjeParams{},
+        *b.params,
     )
+}
+
+// NewNzbyfwhwaoanttzjeBuilder creates a new NzbyfwhwaoanttzjeBuilder
+func (c *Client) NewNzbyfwhwaoanttzjeBuilder() *NzbyfwhwaoanttzjeBuilder {
+    return &NzbyfwhwaoanttzjeBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NzbyfwhwaoanttzjeParams, Nzbyfwhwaoanttzje]{
+            client: c,
+            params: &NzbyfwhwaoanttzjeParams{},
+            apiResKey: "nzbyfwhwaoanttzje",
+        },
+    }
 }

@@ -33,6 +33,18 @@ type VCONFBILLCONFLISTParams struct {
     BillId string `query:"BILL_ID" db:"bill_id"`
 }
 
+func (p *VCONFBILLCONFLISTParams) Next()               { p.Index += 1 }
+func (p *VCONFBILLCONFLISTParams) PageIndex(index int) { p.Index = index }
+func (p *VCONFBILLCONFLISTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes VCONFBILLCONFLISTParams as URL query parameters.
+func (p *VCONFBILLCONFLISTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+}
+
 // VCONFBILLCONFLIST is a result struct for 의안별 회의록 목록.
 // API : 의안별 회의록 목록 정보를 제공합니다.
 type VCONFBILLCONFLIST struct {
@@ -56,43 +68,105 @@ type VCONFBILLCONFLIST struct {
     DownUrl string `json:"DOWN_URL" db:"down_url"`
 }
 
-// Encode encodes VCONFBILLCONFLISTParams as URL query parameters.
-func (p *VCONFBILLCONFLISTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
+// GetBillId returns the "의안 ID" value.
+func (r *VCONFBILLCONFLIST) GetBillId() string {
+    return r.BillId
 }
 
-// FetchVCONFBILLCONFLIST calls the 의안별 회의록 목록 API.
-func (c *KAssembly) FetchVCONFBILLCONFLIST(
-    ctx context.Context,
-    params *VCONFBILLCONFLISTParams,
-) (Response[VCONFBILLCONFLIST], error) {
-    return fetchApi[VCONFBILLCONFLIST](ctx, c, "VCONFBILLCONFLIST", params)
+// GetBillNm returns the "의안명" value.
+func (r *VCONFBILLCONFLIST) GetBillNm() string {
+    return r.BillNm
 }
 
-// IsValid checks the validity of VCONFBILLCONFLISTParams.
-func (p *VCONFBILLCONFLISTParams) IsValid() bool {
-    if p.BillId == "" {
-        return false
-    }
-    return true
+// GetConfKnd returns the "회의 종류" value.
+func (r *VCONFBILLCONFLIST) GetConfKnd() string {
+    return r.ConfKnd
 }
 
-// FetchVCONFBILLCONFLISTBulkJson fetches data from the 의안별 회의록 목록 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetConfId returns the "회의 ID" value.
+func (r *VCONFBILLCONFLIST) GetConfId() string {
+    return r.ConfId
+}
+
+// GetEraco returns the "대수" value.
+func (r *VCONFBILLCONFLIST) GetEraco() string {
+    return r.Eraco
+}
+
+// GetSess returns the "회기" value.
+func (r *VCONFBILLCONFLIST) GetSess() string {
+    return r.Sess
+}
+
+// GetDgr returns the "차수" value.
+func (r *VCONFBILLCONFLIST) GetDgr() string {
+    return r.Dgr
+}
+
+// GetConfDt returns the "회의일자" value.
+func (r *VCONFBILLCONFLIST) GetConfDt() string {
+    return r.ConfDt
+}
+
+// GetDownUrl returns the "다운URL" value.
+func (r *VCONFBILLCONFLIST) GetDownUrl() string {
+    return r.DownUrl
+}
+
+// VCONFBILLCONFLISTBuilder is a builder for 의안별 회의록 목록.
+type VCONFBILLCONFLISTBuilder struct {
+    BaseAPIRequester[*VCONFBILLCONFLISTParams, VCONFBILLCONFLIST]
+}
+
+// Next increments the page index.
+func (b *VCONFBILLCONFLISTBuilder) Next() *VCONFBILLCONFLISTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *VCONFBILLCONFLISTBuilder) PageIndex(index int) *VCONFBILLCONFLISTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *VCONFBILLCONFLISTBuilder) PageSize(size int) *VCONFBILLCONFLISTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// BillId sets the 의안 ID parameter.
+func (b *VCONFBILLCONFLISTBuilder) BillId(value string) *VCONFBILLCONFLISTBuilder {
+    b.params.BillId = value
+    return b
+}
+
+// Fetch calls the 의안별 회의록 목록 API.
+func (b *VCONFBILLCONFLISTBuilder) Fetch(ctx context.Context) (Response[VCONFBILLCONFLIST], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchVCONFBILLCONFLISTBulkJson fetches data from the 의안별 회의록 목록 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchVCONFBILLCONFLISTBulkJson(
-    ctx context.Context,
-) (Response[VCONFBILLCONFLIST], error) {
+func (b *VCONFBILLCONFLISTBuilder) FetchBulkJson(ctx context.Context) (Response[VCONFBILLCONFLIST], error) {
     return fetchBulkJson[VCONFBILLCONFLIST](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11526InfId,
         "1",
-        VCONFBILLCONFLISTParams{},
+        *b.params,
     )
+}
+
+// NewVCONFBILLCONFLISTBuilder creates a new VCONFBILLCONFLISTBuilder
+func (c *Client) NewVCONFBILLCONFLISTBuilder() *VCONFBILLCONFLISTBuilder {
+    return &VCONFBILLCONFLISTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*VCONFBILLCONFLISTParams, VCONFBILLCONFLIST]{
+            client: c,
+            params: &VCONFBILLCONFLISTParams{},
+            apiResKey: "VCONFBILLCONFLIST",
+        },
+    }
 }

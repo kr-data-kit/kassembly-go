@@ -45,22 +45,9 @@ type NaqngwqyayereswloParams struct {
     PymMth string `query:"PYM_MTH" db:"pym_mth"`
 }
 
-// Naqngwqyayereswlo is a result struct for 의원실 지원경비 현황.
-// API : 의원실 입법 및 정책개발지원, 사무실 운영지원 등 지원경비 현황 및 지원 근거 규정 정보를 제공합니다. 
-type Naqngwqyayereswlo struct {
-    // Yr : 연도
-    Yr string `json:"YR" db:"yr"`
-    // FstDivEtc : 구분
-    FstDivEtc string `json:"FST_DIV_ETC" db:"fst_div_etc"`
-    // SndDivEtc : 구분
-    SndDivEtc string `json:"SND_DIV_ETC" db:"snd_div_etc"`
-    // TrdDivEtc : 구분
-    TrdDivEtc string `json:"TRD_DIV_ETC" db:"trd_div_etc"`
-    // PymExeamt : 지급액
-    PymExeamt string `json:"PYM_EXEAMT" db:"pym_exeamt"`
-    // PymMth : 지급방법
-    PymMth string `json:"PYM_MTH" db:"pym_mth"`
-}
+func (p *NaqngwqyayereswloParams) Next()               { p.Index += 1 }
+func (p *NaqngwqyayereswloParams) PageIndex(index int) { p.Index = index }
+func (p *NaqngwqyayereswloParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NaqngwqyayereswloParams as URL query parameters.
 func (p *NaqngwqyayereswloParams) Encode(params *url.Values) {
@@ -82,32 +69,131 @@ func (p *NaqngwqyayereswloParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNaqngwqyayereswlo calls the 의원실 지원경비 현황 API.
-func (c *KAssembly) FetchNaqngwqyayereswlo(
-    ctx context.Context,
-    params *NaqngwqyayereswloParams,
-) (Response[Naqngwqyayereswlo], error) {
-    return fetchApi[Naqngwqyayereswlo](ctx, c, "naqngwqyayereswlo", params)
+// Naqngwqyayereswlo is a result struct for 의원실 지원경비 현황.
+// API : 의원실 입법 및 정책개발지원, 사무실 운영지원 등 지원경비 현황 및 지원 근거 규정 정보를 제공합니다. 
+type Naqngwqyayereswlo struct {
+    // Yr : 연도
+    Yr string `json:"YR" db:"yr"`
+    // FstDivEtc : 구분
+    FstDivEtc string `json:"FST_DIV_ETC" db:"fst_div_etc"`
+    // SndDivEtc : 구분
+    SndDivEtc string `json:"SND_DIV_ETC" db:"snd_div_etc"`
+    // TrdDivEtc : 구분
+    TrdDivEtc string `json:"TRD_DIV_ETC" db:"trd_div_etc"`
+    // PymExeamt : 지급액
+    PymExeamt string `json:"PYM_EXEAMT" db:"pym_exeamt"`
+    // PymMth : 지급방법
+    PymMth string `json:"PYM_MTH" db:"pym_mth"`
 }
 
-// IsValid checks the validity of NaqngwqyayereswloParams.
-func (p *NaqngwqyayereswloParams) IsValid() bool {
-    return true
+// GetYr returns the "연도" value.
+func (r *Naqngwqyayereswlo) GetYr() string {
+    return r.Yr
 }
 
-// FetchNaqngwqyayereswloBulkJson fetches data from the 의원실 지원경비 현황 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetFstDivEtc returns the "구분" value.
+func (r *Naqngwqyayereswlo) GetFstDivEtc() string {
+    return r.FstDivEtc
+}
+
+// GetSndDivEtc returns the "구분" value.
+func (r *Naqngwqyayereswlo) GetSndDivEtc() string {
+    return r.SndDivEtc
+}
+
+// GetTrdDivEtc returns the "구분" value.
+func (r *Naqngwqyayereswlo) GetTrdDivEtc() string {
+    return r.TrdDivEtc
+}
+
+// GetPymExeamt returns the "지급액" value.
+func (r *Naqngwqyayereswlo) GetPymExeamt() string {
+    return r.PymExeamt
+}
+
+// GetPymMth returns the "지급방법" value.
+func (r *Naqngwqyayereswlo) GetPymMth() string {
+    return r.PymMth
+}
+
+// NaqngwqyayereswloBuilder is a builder for 의원실 지원경비 현황.
+type NaqngwqyayereswloBuilder struct {
+    BaseAPIRequester[*NaqngwqyayereswloParams, Naqngwqyayereswlo]
+}
+
+// Next increments the page index.
+func (b *NaqngwqyayereswloBuilder) Next() *NaqngwqyayereswloBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NaqngwqyayereswloBuilder) PageIndex(index int) *NaqngwqyayereswloBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NaqngwqyayereswloBuilder) PageSize(size int) *NaqngwqyayereswloBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Yr sets the 연도 parameter.
+func (b *NaqngwqyayereswloBuilder) Yr(value string) *NaqngwqyayereswloBuilder {
+    b.params.Yr = value
+    return b
+}
+
+// FstDivEtc sets the 구분 parameter.
+func (b *NaqngwqyayereswloBuilder) FstDivEtc(value string) *NaqngwqyayereswloBuilder {
+    b.params.FstDivEtc = value
+    return b
+}
+
+// SndDivEtc sets the 구분 parameter.
+func (b *NaqngwqyayereswloBuilder) SndDivEtc(value string) *NaqngwqyayereswloBuilder {
+    b.params.SndDivEtc = value
+    return b
+}
+
+// TrdDivEtc sets the 구분 parameter.
+func (b *NaqngwqyayereswloBuilder) TrdDivEtc(value string) *NaqngwqyayereswloBuilder {
+    b.params.TrdDivEtc = value
+    return b
+}
+
+// PymMth sets the 지급방법 parameter.
+func (b *NaqngwqyayereswloBuilder) PymMth(value string) *NaqngwqyayereswloBuilder {
+    b.params.PymMth = value
+    return b
+}
+
+// Fetch calls the 의원실 지원경비 현황 API.
+func (b *NaqngwqyayereswloBuilder) Fetch(ctx context.Context) (Response[Naqngwqyayereswlo], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNaqngwqyayereswloBulkJson fetches data from the 의원실 지원경비 현황 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNaqngwqyayereswloBulkJson(
-    ctx context.Context,
-) (Response[Naqngwqyayereswlo], error) {
+func (b *NaqngwqyayereswloBuilder) FetchBulkJson(ctx context.Context) (Response[Naqngwqyayereswlo], error) {
     return fetchBulkJson[Naqngwqyayereswlo](
         ctx,
-        c,
+        b.client,
         O1OS9V000880XH10851InfId,
         "1",
-        NaqngwqyayereswloParams{},
+        *b.params,
     )
+}
+
+// NewNaqngwqyayereswloBuilder creates a new NaqngwqyayereswloBuilder
+func (c *Client) NewNaqngwqyayereswloBuilder() *NaqngwqyayereswloBuilder {
+    return &NaqngwqyayereswloBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NaqngwqyayereswloParams, Naqngwqyayereswlo]{
+            client: c,
+            params: &NaqngwqyayereswloParams{},
+            apiResKey: "naqngwqyayereswlo",
+        },
+    }
 }

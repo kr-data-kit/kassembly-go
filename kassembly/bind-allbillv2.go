@@ -58,6 +58,42 @@ type ALLBILLV2Params struct {
     RgsConfRslt string `query:"RGS_CONF_RSLT" db:"rgs_conf_rslt"`
 }
 
+func (p *ALLBILLV2Params) Next()               { p.Index += 1 }
+func (p *ALLBILLV2Params) PageIndex(index int) { p.Index = index }
+func (p *ALLBILLV2Params) PageSize(size int)   { p.Size = size }
+
+// Encode encodes ALLBILLV2Params as URL query parameters.
+func (p *ALLBILLV2Params) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.Eraco != "" {
+        params.Add("ERACO", p.Eraco)
+    }
+    if p.BillId != "" {
+        params.Add("BILL_ID", p.BillId)
+    }
+    if p.BillNo != "" {
+        params.Add("BILL_NO", p.BillNo)
+    }
+    if p.BillKnd != "" {
+        params.Add("BILL_KND", p.BillKnd)
+    }
+    if p.BillNm != "" {
+        params.Add("BILL_NM", p.BillNm)
+    }
+    if p.PpsrKnd != "" {
+        params.Add("PPSR_KND", p.PpsrKnd)
+    }
+    if p.PpslDt != "" {
+        params.Add("PPSL_DT", p.PpslDt)
+    }
+    if p.JrcmitNm != "" {
+        params.Add("JRCMIT_NM", p.JrcmitNm)
+    }
+    if p.RgsConfRslt != "" {
+        params.Add("RGS_CONF_RSLT", p.RgsConfRslt)
+    }
+}
+
 // ALLBILLV2 is a result struct for 의안정보 통합 API.
 // API : 의안정보 통합 API의 정보를 제공합니다.
 type ALLBILLV2 struct {
@@ -119,53 +155,263 @@ type ALLBILLV2 struct {
     Passgubn string `json:"PASSGUBN" db:"passgubn"`
     // ProcStageCd : 심사진행상태
     ProcStageCd string `json:"PROC_STAGE_CD" db:"proc_stage_cd"`
+    // HwpUrl1 : 검토보고서, 심사보고서
+    HwpUrl1 string `json:"HWP_URL1" db:"hwp_url1"`
+    // HwpUrl2 : 체계자구검토보고서
+    HwpUrl2 string `json:"HWP_URL2" db:"hwp_url2"`
 }
 
-// Encode encodes ALLBILLV2Params as URL query parameters.
-func (p *ALLBILLV2Params) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.Eraco != "" {
-        params.Add("ERACO", p.Eraco)
-    }
-    if p.BillId != "" {
-        params.Add("BILL_ID", p.BillId)
-    }
-    if p.BillNo != "" {
-        params.Add("BILL_NO", p.BillNo)
-    }
-    if p.BillKnd != "" {
-        params.Add("BILL_KND", p.BillKnd)
-    }
-    if p.BillNm != "" {
-        params.Add("BILL_NM", p.BillNm)
-    }
-    if p.PpsrKnd != "" {
-        params.Add("PPSR_KND", p.PpsrKnd)
-    }
-    if p.PpslDt != "" {
-        params.Add("PPSL_DT", p.PpslDt)
-    }
-    if p.JrcmitNm != "" {
-        params.Add("JRCMIT_NM", p.JrcmitNm)
-    }
-    if p.RgsConfRslt != "" {
-        params.Add("RGS_CONF_RSLT", p.RgsConfRslt)
-    }
+// GetEraco returns the "대수" value.
+func (r *ALLBILLV2) GetEraco() string {
+    return r.Eraco
 }
 
-// FetchALLBILLV2 calls the 의안정보 통합 API API.
-func (c *KAssembly) FetchALLBILLV2(
-    ctx context.Context,
-    params *ALLBILLV2Params,
-) (Response[ALLBILLV2], error) {
-    return fetchApi[ALLBILLV2](ctx, c, "ALLBILLV2", params)
+// GetBillId returns the "의안ID" value.
+func (r *ALLBILLV2) GetBillId() string {
+    return r.BillId
 }
 
-// IsValid checks the validity of ALLBILLV2Params.
-func (p *ALLBILLV2Params) IsValid() bool {
-    if p.Eraco == "" {
-        return false
+// GetBillNo returns the "의안번호" value.
+func (r *ALLBILLV2) GetBillNo() string {
+    return r.BillNo
+}
+
+// GetBillKnd returns the "의안종류" value.
+func (r *ALLBILLV2) GetBillKnd() string {
+    return r.BillKnd
+}
+
+// GetBillNm returns the "의안명" value.
+func (r *ALLBILLV2) GetBillNm() string {
+    return r.BillNm
+}
+
+// GetPpsrKnd returns the "제안자구분" value.
+func (r *ALLBILLV2) GetPpsrKnd() string {
+    return r.PpsrKnd
+}
+
+// GetPpsrNm returns the "제안자명" value.
+func (r *ALLBILLV2) GetPpsrNm() string {
+    return r.PpsrNm
+}
+
+// GetPpslSess returns the "제안회기" value.
+func (r *ALLBILLV2) GetPpslSess() string {
+    return r.PpslSess
+}
+
+// GetPpslDt returns the "제안일" value.
+func (r *ALLBILLV2) GetPpslDt() string {
+    return r.PpslDt
+}
+
+// GetJrcmitNm returns the "소관위원회명" value.
+func (r *ALLBILLV2) GetJrcmitNm() string {
+    return r.JrcmitNm
+}
+
+// GetJrcmitCmmtDt returns the "소관위원회 회부일" value.
+func (r *ALLBILLV2) GetJrcmitCmmtDt() string {
+    return r.JrcmitCmmtDt
+}
+
+// GetJrcmitPrsntDt returns the "소관위원회 상정일" value.
+func (r *ALLBILLV2) GetJrcmitPrsntDt() string {
+    return r.JrcmitPrsntDt
+}
+
+// GetJrcmitProcDt returns the "소관위원회 처리일" value.
+func (r *ALLBILLV2) GetJrcmitProcDt() string {
+    return r.JrcmitProcDt
+}
+
+// GetJrcmitProcRslt returns the "소관위원회 처리결과" value.
+func (r *ALLBILLV2) GetJrcmitProcRslt() string {
+    return r.JrcmitProcRslt
+}
+
+// GetLawCmmtDt returns the "법사위 체계자구심사 회부일" value.
+func (r *ALLBILLV2) GetLawCmmtDt() string {
+    return r.LawCmmtDt
+}
+
+// GetLawPrsntDt returns the "법사위 체계자구심사 상정일" value.
+func (r *ALLBILLV2) GetLawPrsntDt() string {
+    return r.LawPrsntDt
+}
+
+// GetLawProcDt returns the "법사위 체계자구심사 처리일" value.
+func (r *ALLBILLV2) GetLawProcDt() string {
+    return r.LawProcDt
+}
+
+// GetLawProcRslt returns the "법사위 체계자구심사 처리결과" value.
+func (r *ALLBILLV2) GetLawProcRslt() string {
+    return r.LawProcRslt
+}
+
+// GetRgsPrsntDt returns the "본회의 심의 상정일" value.
+func (r *ALLBILLV2) GetRgsPrsntDt() string {
+    return r.RgsPrsntDt
+}
+
+// GetRgsRslnDt returns the "본회의 심의 의결일" value.
+func (r *ALLBILLV2) GetRgsRslnDt() string {
+    return r.RgsRslnDt
+}
+
+// GetRgsConfNm returns the "본회의 심의 회의명" value.
+func (r *ALLBILLV2) GetRgsConfNm() string {
+    return r.RgsConfNm
+}
+
+// GetRgsConfRslt returns the "본회의 심의결과" value.
+func (r *ALLBILLV2) GetRgsConfRslt() string {
+    return r.RgsConfRslt
+}
+
+// GetGvrnTrsfDt returns the "정부 이송일" value.
+func (r *ALLBILLV2) GetGvrnTrsfDt() string {
+    return r.GvrnTrsfDt
+}
+
+// GetPromLawNm returns the "공포 법률명" value.
+func (r *ALLBILLV2) GetPromLawNm() string {
+    return r.PromLawNm
+}
+
+// GetPromDt returns the "공포일" value.
+func (r *ALLBILLV2) GetPromDt() string {
+    return r.PromDt
+}
+
+// GetPromNo returns the "공포번호" value.
+func (r *ALLBILLV2) GetPromNo() string {
+    return r.PromNo
+}
+
+// GetLinkUrl returns the "링크URL" value.
+func (r *ALLBILLV2) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// GetPassgubn returns the "처리구분" value.
+func (r *ALLBILLV2) GetPassgubn() string {
+    return r.Passgubn
+}
+
+// GetProcStageCd returns the "심사진행상태" value.
+func (r *ALLBILLV2) GetProcStageCd() string {
+    return r.ProcStageCd
+}
+
+// GetHwpUrl1 returns the "검토보고서, 심사보고서" value.
+func (r *ALLBILLV2) GetHwpUrl1() string {
+    return r.HwpUrl1
+}
+
+// GetHwpUrl2 returns the "체계자구검토보고서" value.
+func (r *ALLBILLV2) GetHwpUrl2() string {
+    return r.HwpUrl2
+}
+
+// ALLBILLV2Builder is a builder for 의안정보 통합 API.
+type ALLBILLV2Builder struct {
+    BaseAPIRequester[*ALLBILLV2Params, ALLBILLV2]
+}
+
+// Next increments the page index.
+func (b *ALLBILLV2Builder) Next() *ALLBILLV2Builder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *ALLBILLV2Builder) PageIndex(index int) *ALLBILLV2Builder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *ALLBILLV2Builder) PageSize(size int) *ALLBILLV2Builder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Eraco sets the 대수 parameter.
+func (b *ALLBILLV2Builder) Eraco(value string) *ALLBILLV2Builder {
+    b.params.Eraco = value
+    return b
+}
+
+// BillId sets the 의안ID parameter.
+func (b *ALLBILLV2Builder) BillId(value string) *ALLBILLV2Builder {
+    b.params.BillId = value
+    return b
+}
+
+// BillNo sets the 의안번호 parameter.
+func (b *ALLBILLV2Builder) BillNo(value string) *ALLBILLV2Builder {
+    b.params.BillNo = value
+    return b
+}
+
+// BillKnd sets the 의안종류 parameter.
+func (b *ALLBILLV2Builder) BillKnd(value string) *ALLBILLV2Builder {
+    b.params.BillKnd = value
+    return b
+}
+
+// BillNm sets the 의안명 parameter.
+func (b *ALLBILLV2Builder) BillNm(value string) *ALLBILLV2Builder {
+    b.params.BillNm = value
+    return b
+}
+
+// PpsrKnd sets the 제안자구분 parameter.
+func (b *ALLBILLV2Builder) PpsrKnd(value string) *ALLBILLV2Builder {
+    b.params.PpsrKnd = value
+    return b
+}
+
+// PpslDt sets the 제안일 parameter.
+func (b *ALLBILLV2Builder) PpslDt(value string) *ALLBILLV2Builder {
+    b.params.PpslDt = value
+    return b
+}
+
+// JrcmitNm sets the 소관위원회명 parameter.
+func (b *ALLBILLV2Builder) JrcmitNm(value string) *ALLBILLV2Builder {
+    b.params.JrcmitNm = value
+    return b
+}
+
+// RgsConfRslt sets the 본회의 심의결과 parameter.
+func (b *ALLBILLV2Builder) RgsConfRslt(value string) *ALLBILLV2Builder {
+    b.params.RgsConfRslt = value
+    return b
+}
+
+// Fetch calls the 의안정보 통합 API API.
+func (b *ALLBILLV2Builder) Fetch(ctx context.Context) (Response[ALLBILLV2], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchALLBILLV2BulkJson fetches data from the 의안정보 통합 API API using the bulk JSON endpoint.
+// Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
+// Avoid frequent use on very large datasets to prevent performance and stability issues.
+func (b *ALLBILLV2Builder) FetchBulkJson(ctx context.Context) (Response[ALLBILLV2], error) {
+    return b.BaseAPIRequester.FetchBulkJson(ctx)
+}
+
+// NewALLBILLV2Builder creates a new ALLBILLV2Builder
+func (c *Client) NewALLBILLV2Builder() *ALLBILLV2Builder {
+    return &ALLBILLV2Builder{
+        BaseAPIRequester: BaseAPIRequester[*ALLBILLV2Params, ALLBILLV2]{
+            client: c,
+            params: &ALLBILLV2Params{},
+            apiResKey: "ALLBILLV2",
+        },
     }
-    return true
 }
-

@@ -43,22 +43,9 @@ type NcrwiahparxrpodcvParams struct {
     ReName string `query:"RE_NAME" db:"re_name"`
 }
 
-// Ncrwiahparxrpodcv is a result struct for 연구단체 연구활동 보고서.
-// API : 국회의원 연구단체 연구활동 보고서 정보를 제공합니다.
-type Ncrwiahparxrpodcv struct {
-    // Regdaesu : 대수
-    Regdaesu string `json:"REGDAESU" db:"regdaesu"`
-    // ReportTitle : 보고서명
-    ReportTitle string `json:"REPORT_TITLE" db:"report_title"`
-    // Year : 연도
-    Year string `json:"YEAR" db:"year"`
-    // ReName : 연구단체명
-    ReName string `json:"RE_NAME" db:"re_name"`
-    // PdfDownUrl : PDF_DOWN_URL
-    PdfDownUrl string `json:"PDF_DOWN_URL" db:"pdf_down_url"`
-    // ReportClassificationNm : 보고서분류
-    ReportClassificationNm string `json:"REPORT_CLASSIFICATION_NM" db:"report_classification_nm"`
-}
+func (p *NcrwiahparxrpodcvParams) Next()               { p.Index += 1 }
+func (p *NcrwiahparxrpodcvParams) PageIndex(index int) { p.Index = index }
+func (p *NcrwiahparxrpodcvParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NcrwiahparxrpodcvParams as URL query parameters.
 func (p *NcrwiahparxrpodcvParams) Encode(params *url.Values) {
@@ -77,35 +64,125 @@ func (p *NcrwiahparxrpodcvParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNcrwiahparxrpodcv calls the 연구단체 연구활동 보고서 API.
-func (c *KAssembly) FetchNcrwiahparxrpodcv(
-    ctx context.Context,
-    params *NcrwiahparxrpodcvParams,
-) (Response[Ncrwiahparxrpodcv], error) {
-    return fetchApi[Ncrwiahparxrpodcv](ctx, c, "ncrwiahparxrpodcv", params)
+// Ncrwiahparxrpodcv is a result struct for 연구단체 연구활동 보고서.
+// API : 국회의원 연구단체 연구활동 보고서 정보를 제공합니다.
+type Ncrwiahparxrpodcv struct {
+    // Regdaesu : 대수
+    Regdaesu string `json:"REGDAESU" db:"regdaesu"`
+    // ReportTitle : 보고서명
+    ReportTitle string `json:"REPORT_TITLE" db:"report_title"`
+    // Year : 연도
+    Year string `json:"YEAR" db:"year"`
+    // ReName : 연구단체명
+    ReName string `json:"RE_NAME" db:"re_name"`
+    // PdfDownUrl : PDF_DOWN_URL
+    PdfDownUrl string `json:"PDF_DOWN_URL" db:"pdf_down_url"`
+    // ReportClassificationNm : 보고서분류
+    ReportClassificationNm string `json:"REPORT_CLASSIFICATION_NM" db:"report_classification_nm"`
 }
 
-// IsValid checks the validity of NcrwiahparxrpodcvParams.
-func (p *NcrwiahparxrpodcvParams) IsValid() bool {
-    if p.Regdaesu == "" {
-        return false
-    }
-    return true
+// GetRegdaesu returns the "대수" value.
+func (r *Ncrwiahparxrpodcv) GetRegdaesu() string {
+    return r.Regdaesu
 }
 
-// FetchNcrwiahparxrpodcvBulkJson fetches data from the 연구단체 연구활동 보고서 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetReportTitle returns the "보고서명" value.
+func (r *Ncrwiahparxrpodcv) GetReportTitle() string {
+    return r.ReportTitle
+}
+
+// GetYear returns the "연도" value.
+func (r *Ncrwiahparxrpodcv) GetYear() string {
+    return r.Year
+}
+
+// GetReName returns the "연구단체명" value.
+func (r *Ncrwiahparxrpodcv) GetReName() string {
+    return r.ReName
+}
+
+// GetPdfDownUrl returns the "PDF_DOWN_URL" value.
+func (r *Ncrwiahparxrpodcv) GetPdfDownUrl() string {
+    return r.PdfDownUrl
+}
+
+// GetReportClassificationNm returns the "보고서분류" value.
+func (r *Ncrwiahparxrpodcv) GetReportClassificationNm() string {
+    return r.ReportClassificationNm
+}
+
+// NcrwiahparxrpodcvBuilder is a builder for 연구단체 연구활동 보고서.
+type NcrwiahparxrpodcvBuilder struct {
+    BaseAPIRequester[*NcrwiahparxrpodcvParams, Ncrwiahparxrpodcv]
+}
+
+// Next increments the page index.
+func (b *NcrwiahparxrpodcvBuilder) Next() *NcrwiahparxrpodcvBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NcrwiahparxrpodcvBuilder) PageIndex(index int) *NcrwiahparxrpodcvBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NcrwiahparxrpodcvBuilder) PageSize(size int) *NcrwiahparxrpodcvBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Regdaesu sets the 대수 parameter.
+func (b *NcrwiahparxrpodcvBuilder) Regdaesu(value string) *NcrwiahparxrpodcvBuilder {
+    b.params.Regdaesu = value
+    return b
+}
+
+// ReportTitle sets the 보고서명 parameter.
+func (b *NcrwiahparxrpodcvBuilder) ReportTitle(value string) *NcrwiahparxrpodcvBuilder {
+    b.params.ReportTitle = value
+    return b
+}
+
+// Year sets the 연도 parameter.
+func (b *NcrwiahparxrpodcvBuilder) Year(value string) *NcrwiahparxrpodcvBuilder {
+    b.params.Year = value
+    return b
+}
+
+// ReName sets the 연구단체명 parameter.
+func (b *NcrwiahparxrpodcvBuilder) ReName(value string) *NcrwiahparxrpodcvBuilder {
+    b.params.ReName = value
+    return b
+}
+
+// Fetch calls the 연구단체 연구활동 보고서 API.
+func (b *NcrwiahparxrpodcvBuilder) Fetch(ctx context.Context) (Response[Ncrwiahparxrpodcv], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNcrwiahparxrpodcvBulkJson fetches data from the 연구단체 연구활동 보고서 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNcrwiahparxrpodcvBulkJson(
-    ctx context.Context,
-) (Response[Ncrwiahparxrpodcv], error) {
+func (b *NcrwiahparxrpodcvBuilder) FetchBulkJson(ctx context.Context) (Response[Ncrwiahparxrpodcv], error) {
     return fetchBulkJson[Ncrwiahparxrpodcv](
         ctx,
-        c,
+        b.client,
         OEQ77R000942NL11530InfId,
         "1",
-        NcrwiahparxrpodcvParams{},
+        *b.params,
     )
+}
+
+// NewNcrwiahparxrpodcvBuilder creates a new NcrwiahparxrpodcvBuilder
+func (c *Client) NewNcrwiahparxrpodcvBuilder() *NcrwiahparxrpodcvBuilder {
+    return &NcrwiahparxrpodcvBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NcrwiahparxrpodcvParams, Ncrwiahparxrpodcv]{
+            client: c,
+            params: &NcrwiahparxrpodcvParams{},
+            apiResKey: "ncrwiahparxrpodcv",
+        },
+    }
 }

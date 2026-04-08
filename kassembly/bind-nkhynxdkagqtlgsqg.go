@@ -42,6 +42,27 @@ type NkhynxdkagqtlgsqgParams struct {
     Content string `query:"CONTENT" db:"content"`
 }
 
+func (p *NkhynxdkagqtlgsqgParams) Next()               { p.Index += 1 }
+func (p *NkhynxdkagqtlgsqgParams) PageIndex(index int) { p.Index = index }
+func (p *NkhynxdkagqtlgsqgParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NkhynxdkagqtlgsqgParams as URL query parameters.
+func (p *NkhynxdkagqtlgsqgParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.NoticeTitle != "" {
+        params.Add("NOTICE_TITLE", p.NoticeTitle)
+    }
+    if p.DeptName != "" {
+        params.Add("DEPT_NAME", p.DeptName)
+    }
+    if p.WriteDate != "" {
+        params.Add("WRITE_DATE", p.WriteDate)
+    }
+    if p.Content != "" {
+        params.Add("CONTENT", p.Content)
+    }
+}
+
 // Nkhynxdkagqtlgsqg is a result struct for 주요정치일정.
 // API : 국회 주요정치일정 정보를 매일 제공합니다. 
 type Nkhynxdkagqtlgsqg struct {
@@ -61,49 +82,113 @@ type Nkhynxdkagqtlgsqg struct {
     AttachFileUrl string `json:"ATTACH_FILE_URL" db:"attach_file_url"`
 }
 
-// Encode encodes NkhynxdkagqtlgsqgParams as URL query parameters.
-func (p *NkhynxdkagqtlgsqgParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.NoticeTitle != "" {
-        params.Add("NOTICE_TITLE", p.NoticeTitle)
-    }
-    if p.DeptName != "" {
-        params.Add("DEPT_NAME", p.DeptName)
-    }
-    if p.WriteDate != "" {
-        params.Add("WRITE_DATE", p.WriteDate)
-    }
-    if p.Content != "" {
-        params.Add("CONTENT", p.Content)
-    }
+// GetNoticeTitle returns the "제목" value.
+func (r *Nkhynxdkagqtlgsqg) GetNoticeTitle() string {
+    return r.NoticeTitle
 }
 
-// FetchNkhynxdkagqtlgsqg calls the 주요정치일정 API.
-func (c *KAssembly) FetchNkhynxdkagqtlgsqg(
-    ctx context.Context,
-    params *NkhynxdkagqtlgsqgParams,
-) (Response[Nkhynxdkagqtlgsqg], error) {
-    return fetchApi[Nkhynxdkagqtlgsqg](ctx, c, "nkhynxdkagqtlgsqg", params)
+// GetDeptName returns the "부서명" value.
+func (r *Nkhynxdkagqtlgsqg) GetDeptName() string {
+    return r.DeptName
 }
 
-// IsValid checks the validity of NkhynxdkagqtlgsqgParams.
-func (p *NkhynxdkagqtlgsqgParams) IsValid() bool {
-    return true
+// GetWriteDate returns the "작성일" value.
+func (r *Nkhynxdkagqtlgsqg) GetWriteDate() string {
+    return r.WriteDate
 }
 
-// FetchNkhynxdkagqtlgsqgBulkJson fetches data from the 주요정치일정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetNoticeNm returns the "구분명" value.
+func (r *Nkhynxdkagqtlgsqg) GetNoticeNm() string {
+    return r.NoticeNm
+}
+
+// GetContent returns the "내용" value.
+func (r *Nkhynxdkagqtlgsqg) GetContent() string {
+    return r.Content
+}
+
+// GetPdfFileUrl returns the "PDF첨부파일경로" value.
+func (r *Nkhynxdkagqtlgsqg) GetPdfFileUrl() string {
+    return r.PdfFileUrl
+}
+
+// GetAttachFileUrl returns the "첨부파일경로" value.
+func (r *Nkhynxdkagqtlgsqg) GetAttachFileUrl() string {
+    return r.AttachFileUrl
+}
+
+// NkhynxdkagqtlgsqgBuilder is a builder for 주요정치일정.
+type NkhynxdkagqtlgsqgBuilder struct {
+    BaseAPIRequester[*NkhynxdkagqtlgsqgParams, Nkhynxdkagqtlgsqg]
+}
+
+// Next increments the page index.
+func (b *NkhynxdkagqtlgsqgBuilder) Next() *NkhynxdkagqtlgsqgBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NkhynxdkagqtlgsqgBuilder) PageIndex(index int) *NkhynxdkagqtlgsqgBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NkhynxdkagqtlgsqgBuilder) PageSize(size int) *NkhynxdkagqtlgsqgBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// NoticeTitle sets the 제목 parameter.
+func (b *NkhynxdkagqtlgsqgBuilder) NoticeTitle(value string) *NkhynxdkagqtlgsqgBuilder {
+    b.params.NoticeTitle = value
+    return b
+}
+
+// DeptName sets the 부서명 parameter.
+func (b *NkhynxdkagqtlgsqgBuilder) DeptName(value string) *NkhynxdkagqtlgsqgBuilder {
+    b.params.DeptName = value
+    return b
+}
+
+// WriteDate sets the 작성일 parameter.
+func (b *NkhynxdkagqtlgsqgBuilder) WriteDate(value string) *NkhynxdkagqtlgsqgBuilder {
+    b.params.WriteDate = value
+    return b
+}
+
+// Content sets the 내용 parameter.
+func (b *NkhynxdkagqtlgsqgBuilder) Content(value string) *NkhynxdkagqtlgsqgBuilder {
+    b.params.Content = value
+    return b
+}
+
+// Fetch calls the 주요정치일정 API.
+func (b *NkhynxdkagqtlgsqgBuilder) Fetch(ctx context.Context) (Response[Nkhynxdkagqtlgsqg], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNkhynxdkagqtlgsqgBulkJson fetches data from the 주요정치일정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNkhynxdkagqtlgsqgBulkJson(
-    ctx context.Context,
-) (Response[Nkhynxdkagqtlgsqg], error) {
+func (b *NkhynxdkagqtlgsqgBuilder) FetchBulkJson(ctx context.Context) (Response[Nkhynxdkagqtlgsqg], error) {
     return fetchBulkJson[Nkhynxdkagqtlgsqg](
         ctx,
-        c,
+        b.client,
         OP7W8M000944IF15092InfId,
         "1",
-        NkhynxdkagqtlgsqgParams{},
+        *b.params,
     )
+}
+
+// NewNkhynxdkagqtlgsqgBuilder creates a new NkhynxdkagqtlgsqgBuilder
+func (c *Client) NewNkhynxdkagqtlgsqgBuilder() *NkhynxdkagqtlgsqgBuilder {
+    return &NkhynxdkagqtlgsqgBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NkhynxdkagqtlgsqgParams, Nkhynxdkagqtlgsqg]{
+            client: c,
+            params: &NkhynxdkagqtlgsqgParams{},
+            apiResKey: "nkhynxdkagqtlgsqg",
+        },
+    }
 }

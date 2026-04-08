@@ -37,6 +37,21 @@ type ALLNABOPBLMParams struct {
     MtrTtl string `query:"MTR_TTL" db:"mtr_ttl"`
 }
 
+func (p *ALLNABOPBLMParams) Next()               { p.Index += 1 }
+func (p *ALLNABOPBLMParams) PageIndex(index int) { p.Index = index }
+func (p *ALLNABOPBLMParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes ALLNABOPBLMParams as URL query parameters.
+func (p *ALLNABOPBLMParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.MtrDiv != "" {
+        params.Add("MTR_DIV", p.MtrDiv)
+    }
+    if p.MtrTtl != "" {
+        params.Add("MTR_TTL", p.MtrTtl)
+    }
+}
+
 // ALLNABOPBLM is a result struct for 국회예산정책처 제공 자료 통합 API.
 // API : 국회예산정책처 제공 자료 통합 API의 정보를 조회합니다.
 type ALLNABOPBLM struct {
@@ -52,43 +67,91 @@ type ALLNABOPBLM struct {
     LinkUrl string `json:"LINK_URL" db:"link_url"`
 }
 
-// Encode encodes ALLNABOPBLMParams as URL query parameters.
-func (p *ALLNABOPBLMParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.MtrDiv != "" {
-        params.Add("MTR_DIV", p.MtrDiv)
-    }
-    if p.MtrTtl != "" {
-        params.Add("MTR_TTL", p.MtrTtl)
-    }
+// GetMtrDiv returns the "발간자료구분" value.
+func (r *ALLNABOPBLM) GetMtrDiv() string {
+    return r.MtrDiv
 }
 
-// FetchALLNABOPBLM calls the 국회예산정책처 제공 자료 통합 API API.
-func (c *KAssembly) FetchALLNABOPBLM(
-    ctx context.Context,
-    params *ALLNABOPBLMParams,
-) (Response[ALLNABOPBLM], error) {
-    return fetchApi[ALLNABOPBLM](ctx, c, "ALLNABOPBLM", params)
+// GetMtrTtl returns the "발간자료제목" value.
+func (r *ALLNABOPBLM) GetMtrTtl() string {
+    return r.MtrTtl
 }
 
-// IsValid checks the validity of ALLNABOPBLMParams.
-func (p *ALLNABOPBLMParams) IsValid() bool {
-    return true
+// GetWrtDept returns the "작성부서" value.
+func (r *ALLNABOPBLM) GetWrtDept() string {
+    return r.WrtDept
 }
 
-// FetchALLNABOPBLMBulkJson fetches data from the 국회예산정책처 제공 자료 통합 API API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetWrtDt returns the "작성일" value.
+func (r *ALLNABOPBLM) GetWrtDt() string {
+    return r.WrtDt
+}
+
+// GetLinkUrl returns the "링크URL" value.
+func (r *ALLNABOPBLM) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// ALLNABOPBLMBuilder is a builder for 국회예산정책처 제공 자료 통합 API.
+type ALLNABOPBLMBuilder struct {
+    BaseAPIRequester[*ALLNABOPBLMParams, ALLNABOPBLM]
+}
+
+// Next increments the page index.
+func (b *ALLNABOPBLMBuilder) Next() *ALLNABOPBLMBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *ALLNABOPBLMBuilder) PageIndex(index int) *ALLNABOPBLMBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *ALLNABOPBLMBuilder) PageSize(size int) *ALLNABOPBLMBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// MtrDiv sets the 발간자료구분 parameter.
+func (b *ALLNABOPBLMBuilder) MtrDiv(value string) *ALLNABOPBLMBuilder {
+    b.params.MtrDiv = value
+    return b
+}
+
+// MtrTtl sets the 발간자료제목 parameter.
+func (b *ALLNABOPBLMBuilder) MtrTtl(value string) *ALLNABOPBLMBuilder {
+    b.params.MtrTtl = value
+    return b
+}
+
+// Fetch calls the 국회예산정책처 제공 자료 통합 API API.
+func (b *ALLNABOPBLMBuilder) Fetch(ctx context.Context) (Response[ALLNABOPBLM], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchALLNABOPBLMBulkJson fetches data from the 국회예산정책처 제공 자료 통합 API API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchALLNABOPBLMBulkJson(
-    ctx context.Context,
-) (Response[ALLNABOPBLM], error) {
+func (b *ALLNABOPBLMBuilder) FetchBulkJson(ctx context.Context) (Response[ALLNABOPBLM], error) {
     return fetchBulkJson[ALLNABOPBLM](
         ctx,
-        c,
+        b.client,
         OOWY4R001216HX11500InfId,
         "1",
-        ALLNABOPBLMParams{},
+        *b.params,
     )
+}
+
+// NewALLNABOPBLMBuilder creates a new ALLNABOPBLMBuilder
+func (c *Client) NewALLNABOPBLMBuilder() *ALLNABOPBLMBuilder {
+    return &ALLNABOPBLMBuilder{
+        BaseAPIRequester: BaseAPIRequester[*ALLNABOPBLMParams, ALLNABOPBLM]{
+            client: c,
+            params: &ALLNABOPBLMParams{},
+            apiResKey: "ALLNABOPBLM",
+        },
+    }
 }

@@ -46,26 +46,9 @@ type NryvgajaaeerxmdybParams struct {
     IhangNm string `query:"IHANG_NM" db:"ihang_nm"`
 }
 
-// Nryvgajaaeerxmdyb is a result struct for 수입징수현황(수입항별).
-// API : 국회 수입항별 수입징수 현황 정보를 제공합니다. (13월: 연이월액 등 포함)
-type Nryvgajaaeerxmdyb struct {
-    // FsclYy : 회계년도
-    FsclYy string `json:"FSCL_YY" db:"fscl_yy"`
-    // ExeM : 회계월
-    ExeM string `json:"EXE_M" db:"exe_m"`
-    // FsclNm : 회계명
-    FsclNm string `json:"FSCL_NM" db:"fscl_nm"`
-    // IkwanNm : 수입관명
-    IkwanNm string `json:"IKWAN_NM" db:"ikwan_nm"`
-    // IhangNm : 수입항명
-    IhangNm string `json:"IHANG_NM" db:"ihang_nm"`
-    // BdgAmt : 예산금액
-    BdgAmt string `json:"BDG_AMT" db:"bdg_amt"`
-    // RcAggrAmt : 수납누계금액
-    RcAggrAmt string `json:"RC_AGGR_AMT" db:"rc_aggr_amt"`
-    // RcAmt : 당월수납금액
-    RcAmt string `json:"RC_AMT" db:"rc_amt"`
-}
+func (p *NryvgajaaeerxmdybParams) Next()               { p.Index += 1 }
+func (p *NryvgajaaeerxmdybParams) PageIndex(index int) { p.Index = index }
+func (p *NryvgajaaeerxmdybParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NryvgajaaeerxmdybParams as URL query parameters.
 func (p *NryvgajaaeerxmdybParams) Encode(params *url.Values) {
@@ -87,32 +70,145 @@ func (p *NryvgajaaeerxmdybParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNryvgajaaeerxmdyb calls the 수입징수현황(수입항별) API.
-func (c *KAssembly) FetchNryvgajaaeerxmdyb(
-    ctx context.Context,
-    params *NryvgajaaeerxmdybParams,
-) (Response[Nryvgajaaeerxmdyb], error) {
-    return fetchApi[Nryvgajaaeerxmdyb](ctx, c, "nryvgajaaeerxmdyb", params)
+// Nryvgajaaeerxmdyb is a result struct for 수입징수현황(수입항별).
+// API : 국회 수입항별 수입징수 현황 정보를 제공합니다. (13월: 연이월액 등 포함)
+type Nryvgajaaeerxmdyb struct {
+    // FsclYy : 회계년도
+    FsclYy string `json:"FSCL_YY" db:"fscl_yy"`
+    // ExeM : 회계월
+    ExeM string `json:"EXE_M" db:"exe_m"`
+    // FsclNm : 회계명
+    FsclNm string `json:"FSCL_NM" db:"fscl_nm"`
+    // IkwanNm : 수입관명
+    IkwanNm string `json:"IKWAN_NM" db:"ikwan_nm"`
+    // IhangNm : 수입항명
+    IhangNm string `json:"IHANG_NM" db:"ihang_nm"`
+    // BdgAmt : 예산금액
+    BdgAmt string `json:"BDG_AMT" db:"bdg_amt"`
+    // RcAggrAmt : 수납누계금액
+    RcAggrAmt string `json:"RC_AGGR_AMT" db:"rc_aggr_amt"`
+    // RcAmt : 당월수납금액
+    RcAmt string `json:"RC_AMT" db:"rc_amt"`
 }
 
-// IsValid checks the validity of NryvgajaaeerxmdybParams.
-func (p *NryvgajaaeerxmdybParams) IsValid() bool {
-    return true
+// GetFsclYy returns the "회계년도" value.
+func (r *Nryvgajaaeerxmdyb) GetFsclYy() string {
+    return r.FsclYy
 }
 
-// FetchNryvgajaaeerxmdybBulkJson fetches data from the 수입징수현황(수입항별) API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetExeM returns the "회계월" value.
+func (r *Nryvgajaaeerxmdyb) GetExeM() string {
+    return r.ExeM
+}
+
+// GetFsclNm returns the "회계명" value.
+func (r *Nryvgajaaeerxmdyb) GetFsclNm() string {
+    return r.FsclNm
+}
+
+// GetIkwanNm returns the "수입관명" value.
+func (r *Nryvgajaaeerxmdyb) GetIkwanNm() string {
+    return r.IkwanNm
+}
+
+// GetIhangNm returns the "수입항명" value.
+func (r *Nryvgajaaeerxmdyb) GetIhangNm() string {
+    return r.IhangNm
+}
+
+// GetBdgAmt returns the "예산금액" value.
+func (r *Nryvgajaaeerxmdyb) GetBdgAmt() string {
+    return r.BdgAmt
+}
+
+// GetRcAggrAmt returns the "수납누계금액" value.
+func (r *Nryvgajaaeerxmdyb) GetRcAggrAmt() string {
+    return r.RcAggrAmt
+}
+
+// GetRcAmt returns the "당월수납금액" value.
+func (r *Nryvgajaaeerxmdyb) GetRcAmt() string {
+    return r.RcAmt
+}
+
+// NryvgajaaeerxmdybBuilder is a builder for 수입징수현황(수입항별).
+type NryvgajaaeerxmdybBuilder struct {
+    BaseAPIRequester[*NryvgajaaeerxmdybParams, Nryvgajaaeerxmdyb]
+}
+
+// Next increments the page index.
+func (b *NryvgajaaeerxmdybBuilder) Next() *NryvgajaaeerxmdybBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NryvgajaaeerxmdybBuilder) PageIndex(index int) *NryvgajaaeerxmdybBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NryvgajaaeerxmdybBuilder) PageSize(size int) *NryvgajaaeerxmdybBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// FsclYy sets the 회계년도 parameter.
+func (b *NryvgajaaeerxmdybBuilder) FsclYy(value string) *NryvgajaaeerxmdybBuilder {
+    b.params.FsclYy = value
+    return b
+}
+
+// ExeM sets the 회계월 parameter.
+func (b *NryvgajaaeerxmdybBuilder) ExeM(value string) *NryvgajaaeerxmdybBuilder {
+    b.params.ExeM = value
+    return b
+}
+
+// FsclNm sets the 회계명 parameter.
+func (b *NryvgajaaeerxmdybBuilder) FsclNm(value string) *NryvgajaaeerxmdybBuilder {
+    b.params.FsclNm = value
+    return b
+}
+
+// IkwanNm sets the 수입관명 parameter.
+func (b *NryvgajaaeerxmdybBuilder) IkwanNm(value string) *NryvgajaaeerxmdybBuilder {
+    b.params.IkwanNm = value
+    return b
+}
+
+// IhangNm sets the 수입항명 parameter.
+func (b *NryvgajaaeerxmdybBuilder) IhangNm(value string) *NryvgajaaeerxmdybBuilder {
+    b.params.IhangNm = value
+    return b
+}
+
+// Fetch calls the 수입징수현황(수입항별) API.
+func (b *NryvgajaaeerxmdybBuilder) Fetch(ctx context.Context) (Response[Nryvgajaaeerxmdyb], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNryvgajaaeerxmdybBulkJson fetches data from the 수입징수현황(수입항별) API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNryvgajaaeerxmdybBulkJson(
-    ctx context.Context,
-) (Response[Nryvgajaaeerxmdyb], error) {
+func (b *NryvgajaaeerxmdybBuilder) FetchBulkJson(ctx context.Context) (Response[Nryvgajaaeerxmdyb], error) {
     return fetchBulkJson[Nryvgajaaeerxmdyb](
         ctx,
-        c,
+        b.client,
         OT9767000930ZL12696InfId,
         "1",
-        NryvgajaaeerxmdybParams{},
+        *b.params,
     )
+}
+
+// NewNryvgajaaeerxmdybBuilder creates a new NryvgajaaeerxmdybBuilder
+func (c *Client) NewNryvgajaaeerxmdybBuilder() *NryvgajaaeerxmdybBuilder {
+    return &NryvgajaaeerxmdybBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NryvgajaaeerxmdybParams, Nryvgajaaeerxmdyb]{
+            client: c,
+            params: &NryvgajaaeerxmdybParams{},
+            apiResKey: "nryvgajaaeerxmdyb",
+        },
+    }
 }

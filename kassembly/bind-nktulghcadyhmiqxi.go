@@ -58,38 +58,9 @@ type NktulghcadyhmiqxiParams struct {
     MonaCd string `query:"MONA_CD" db:"mona_cd"`
 }
 
-// Nktulghcadyhmiqxi is a result struct for 위원회 위원 명단.
-// API : 국회상임위원회 및 특별위원회 위원 명단 및 연락처 정보를 제공합니다. 
-type Nktulghcadyhmiqxi struct {
-    // DeptCd : 위원회코드
-    DeptCd string `json:"DEPT_CD" db:"dept_cd"`
-    // DeptNm : 위원회명
-    DeptNm string `json:"DEPT_NM" db:"dept_nm"`
-    // JobResNm : 구성
-    JobResNm string `json:"JOB_RES_NM" db:"job_res_nm"`
-    // HgNm : 위원명
-    HgNm string `json:"HG_NM" db:"hg_nm"`
-    // OrigNm : 선거구
-    OrigNm string `json:"ORIG_NM" db:"orig_nm"`
-    // PolyNm : 정당
-    PolyNm string `json:"POLY_NM" db:"poly_nm"`
-    // AssemTel : 전화번호
-    AssemTel string `json:"ASSEM_TEL" db:"assem_tel"`
-    // AssemEmail : 이메일
-    AssemEmail string `json:"ASSEM_EMAIL" db:"assem_email"`
-    // HjNm : 위원명(한자)
-    HjNm string `json:"HJ_NM" db:"hj_nm"`
-    // RoomNo : 호실
-    RoomNo string `json:"ROOM_NO" db:"room_no"`
-    // Staff : 보좌관
-    Staff string `json:"STAFF" db:"staff"`
-    // Secretary : 비서관
-    Secretary string `json:"SECRETARY" db:"secretary"`
-    // Secretary2 : 비서
-    Secretary2 string `json:"SECRETARY2" db:"secretary2"`
-    // MonaCd : 국회의원코드
-    MonaCd string `json:"MONA_CD" db:"mona_cd"`
-}
+func (p *NktulghcadyhmiqxiParams) Next()               { p.Index += 1 }
+func (p *NktulghcadyhmiqxiParams) PageIndex(index int) { p.Index = index }
+func (p *NktulghcadyhmiqxiParams) PageSize(size int)   { p.Size = size }
 
 // Encode encodes NktulghcadyhmiqxiParams as URL query parameters.
 func (p *NktulghcadyhmiqxiParams) Encode(params *url.Values) {
@@ -123,32 +94,211 @@ func (p *NktulghcadyhmiqxiParams) Encode(params *url.Values) {
     }
 }
 
-// FetchNktulghcadyhmiqxi calls the 위원회 위원 명단 API.
-func (c *KAssembly) FetchNktulghcadyhmiqxi(
-    ctx context.Context,
-    params *NktulghcadyhmiqxiParams,
-) (Response[Nktulghcadyhmiqxi], error) {
-    return fetchApi[Nktulghcadyhmiqxi](ctx, c, "nktulghcadyhmiqxi", params)
+// Nktulghcadyhmiqxi is a result struct for 위원회 위원 명단.
+// API : 국회상임위원회 및 특별위원회 위원 명단 및 연락처 정보를 제공합니다. 
+type Nktulghcadyhmiqxi struct {
+    // DeptCd : 위원회코드
+    DeptCd string `json:"DEPT_CD" db:"dept_cd"`
+    // DeptNm : 위원회명
+    DeptNm string `json:"DEPT_NM" db:"dept_nm"`
+    // JobResNm : 구성
+    JobResNm string `json:"JOB_RES_NM" db:"job_res_nm"`
+    // HgNm : 위원명
+    HgNm string `json:"HG_NM" db:"hg_nm"`
+    // OrigNm : 선거구
+    OrigNm string `json:"ORIG_NM" db:"orig_nm"`
+    // PolyNm : 정당
+    PolyNm string `json:"POLY_NM" db:"poly_nm"`
+    // AssemTel : 전화번호
+    AssemTel string `json:"ASSEM_TEL" db:"assem_tel"`
+    // AssemEmail : 이메일
+    AssemEmail string `json:"ASSEM_EMAIL" db:"assem_email"`
+    // HjNm : 위원명(한자)
+    HjNm string `json:"HJ_NM" db:"hj_nm"`
+    // RoomNo : 호실
+    RoomNo string `json:"ROOM_NO" db:"room_no"`
+    // Staff : 보좌관
+    Staff string `json:"STAFF" db:"staff"`
+    // Secretary : 비서관
+    Secretary string `json:"SECRETARY" db:"secretary"`
+    // Secretary2 : 비서
+    Secretary2 string `json:"SECRETARY2" db:"secretary2"`
+    // MonaCd : 국회의원코드
+    MonaCd string `json:"MONA_CD" db:"mona_cd"`
 }
 
-// IsValid checks the validity of NktulghcadyhmiqxiParams.
-func (p *NktulghcadyhmiqxiParams) IsValid() bool {
-    return true
+// GetDeptCd returns the "위원회코드" value.
+func (r *Nktulghcadyhmiqxi) GetDeptCd() string {
+    return r.DeptCd
 }
 
-// FetchNktulghcadyhmiqxiBulkJson fetches data from the 위원회 위원 명단 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDeptNm returns the "위원회명" value.
+func (r *Nktulghcadyhmiqxi) GetDeptNm() string {
+    return r.DeptNm
+}
+
+// GetJobResNm returns the "구성" value.
+func (r *Nktulghcadyhmiqxi) GetJobResNm() string {
+    return r.JobResNm
+}
+
+// GetHgNm returns the "위원명" value.
+func (r *Nktulghcadyhmiqxi) GetHgNm() string {
+    return r.HgNm
+}
+
+// GetOrigNm returns the "선거구" value.
+func (r *Nktulghcadyhmiqxi) GetOrigNm() string {
+    return r.OrigNm
+}
+
+// GetPolyNm returns the "정당" value.
+func (r *Nktulghcadyhmiqxi) GetPolyNm() string {
+    return r.PolyNm
+}
+
+// GetAssemTel returns the "전화번호" value.
+func (r *Nktulghcadyhmiqxi) GetAssemTel() string {
+    return r.AssemTel
+}
+
+// GetAssemEmail returns the "이메일" value.
+func (r *Nktulghcadyhmiqxi) GetAssemEmail() string {
+    return r.AssemEmail
+}
+
+// GetHjNm returns the "위원명(한자)" value.
+func (r *Nktulghcadyhmiqxi) GetHjNm() string {
+    return r.HjNm
+}
+
+// GetRoomNo returns the "호실" value.
+func (r *Nktulghcadyhmiqxi) GetRoomNo() string {
+    return r.RoomNo
+}
+
+// GetStaff returns the "보좌관" value.
+func (r *Nktulghcadyhmiqxi) GetStaff() string {
+    return r.Staff
+}
+
+// GetSecretary returns the "비서관" value.
+func (r *Nktulghcadyhmiqxi) GetSecretary() string {
+    return r.Secretary
+}
+
+// GetSecretary2 returns the "비서" value.
+func (r *Nktulghcadyhmiqxi) GetSecretary2() string {
+    return r.Secretary2
+}
+
+// GetMonaCd returns the "국회의원코드" value.
+func (r *Nktulghcadyhmiqxi) GetMonaCd() string {
+    return r.MonaCd
+}
+
+// NktulghcadyhmiqxiBuilder is a builder for 위원회 위원 명단.
+type NktulghcadyhmiqxiBuilder struct {
+    BaseAPIRequester[*NktulghcadyhmiqxiParams, Nktulghcadyhmiqxi]
+}
+
+// Next increments the page index.
+func (b *NktulghcadyhmiqxiBuilder) Next() *NktulghcadyhmiqxiBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NktulghcadyhmiqxiBuilder) PageIndex(index int) *NktulghcadyhmiqxiBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NktulghcadyhmiqxiBuilder) PageSize(size int) *NktulghcadyhmiqxiBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// DeptCd sets the 위원회코드 parameter.
+func (b *NktulghcadyhmiqxiBuilder) DeptCd(value string) *NktulghcadyhmiqxiBuilder {
+    b.params.DeptCd = value
+    return b
+}
+
+// DeptNm sets the 위원회명 parameter.
+func (b *NktulghcadyhmiqxiBuilder) DeptNm(value string) *NktulghcadyhmiqxiBuilder {
+    b.params.DeptNm = value
+    return b
+}
+
+// JobResNm sets the 구성 parameter.
+func (b *NktulghcadyhmiqxiBuilder) JobResNm(value string) *NktulghcadyhmiqxiBuilder {
+    b.params.JobResNm = value
+    return b
+}
+
+// HgNm sets the 위원명 parameter.
+func (b *NktulghcadyhmiqxiBuilder) HgNm(value string) *NktulghcadyhmiqxiBuilder {
+    b.params.HgNm = value
+    return b
+}
+
+// OrigNm sets the 선거구 parameter.
+func (b *NktulghcadyhmiqxiBuilder) OrigNm(value string) *NktulghcadyhmiqxiBuilder {
+    b.params.OrigNm = value
+    return b
+}
+
+// PolyNm sets the 정당 parameter.
+func (b *NktulghcadyhmiqxiBuilder) PolyNm(value string) *NktulghcadyhmiqxiBuilder {
+    b.params.PolyNm = value
+    return b
+}
+
+// AssemTel sets the 전화번호 parameter.
+func (b *NktulghcadyhmiqxiBuilder) AssemTel(value string) *NktulghcadyhmiqxiBuilder {
+    b.params.AssemTel = value
+    return b
+}
+
+// AssemEmail sets the 이메일 parameter.
+func (b *NktulghcadyhmiqxiBuilder) AssemEmail(value string) *NktulghcadyhmiqxiBuilder {
+    b.params.AssemEmail = value
+    return b
+}
+
+// MonaCd sets the 국회의원코드 parameter.
+func (b *NktulghcadyhmiqxiBuilder) MonaCd(value string) *NktulghcadyhmiqxiBuilder {
+    b.params.MonaCd = value
+    return b
+}
+
+// Fetch calls the 위원회 위원 명단 API.
+func (b *NktulghcadyhmiqxiBuilder) Fetch(ctx context.Context) (Response[Nktulghcadyhmiqxi], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNktulghcadyhmiqxiBulkJson fetches data from the 위원회 위원 명단 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNktulghcadyhmiqxiBulkJson(
-    ctx context.Context,
-) (Response[Nktulghcadyhmiqxi], error) {
+func (b *NktulghcadyhmiqxiBuilder) FetchBulkJson(ctx context.Context) (Response[Nktulghcadyhmiqxi], error) {
     return fetchBulkJson[Nktulghcadyhmiqxi](
         ctx,
-        c,
+        b.client,
         OCAJQ4001000LI18751InfId,
         "1",
-        NktulghcadyhmiqxiParams{},
+        *b.params,
     )
+}
+
+// NewNktulghcadyhmiqxiBuilder creates a new NktulghcadyhmiqxiBuilder
+func (c *Client) NewNktulghcadyhmiqxiBuilder() *NktulghcadyhmiqxiBuilder {
+    return &NktulghcadyhmiqxiBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NktulghcadyhmiqxiParams, Nktulghcadyhmiqxi]{
+            client: c,
+            params: &NktulghcadyhmiqxiParams{},
+            apiResKey: "nktulghcadyhmiqxi",
+        },
+    }
 }

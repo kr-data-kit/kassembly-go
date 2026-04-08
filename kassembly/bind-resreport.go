@@ -31,6 +31,15 @@ type RESREPORTParams struct {
     CommonParams
 }
 
+func (p *RESREPORTParams) Next()               { p.Index += 1 }
+func (p *RESREPORTParams) PageIndex(index int) { p.Index = index }
+func (p *RESREPORTParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes RESREPORTParams as URL query parameters.
+func (p *RESREPORTParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+}
+
 // RESREPORT is a result struct for 국회미래연구원 연구보고서.
 // API : 미래 환경 변화의 예측·분석, 국가 중장기 발전전략, 미래 데이터 축적 및 활용 등의 연구결과 정보를 제공합니다.
 type RESREPORT struct {
@@ -44,37 +53,74 @@ type RESREPORT struct {
     DetailUrl string `json:"DETAIL_URL" db:"detail_url"`
 }
 
-// Encode encodes RESREPORTParams as URL query parameters.
-func (p *RESREPORTParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
+// GetTitle returns the "제목" value.
+func (r *RESREPORT) GetTitle() string {
+    return r.Title
 }
 
-// FetchRESREPORT calls the 국회미래연구원 연구보고서 API.
-func (c *KAssembly) FetchRESREPORT(
-    ctx context.Context,
-    params *RESREPORTParams,
-) (Response[RESREPORT], error) {
-    return fetchApi[RESREPORT](ctx, c, "RESREPORT", params)
+// GetChiefResrch returns the "연구 책임자" value.
+func (r *RESREPORT) GetChiefResrch() string {
+    return r.ChiefResrch
 }
 
-// IsValid checks the validity of RESREPORTParams.
-func (p *RESREPORTParams) IsValid() bool {
-    return true
+// GetRegDttm returns the "작성일" value.
+func (r *RESREPORT) GetRegDttm() string {
+    return r.RegDttm
 }
 
-// FetchRESREPORTBulkJson fetches data from the 국회미래연구원 연구보고서 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetDetailUrl returns the "상세 URL" value.
+func (r *RESREPORT) GetDetailUrl() string {
+    return r.DetailUrl
+}
+
+// RESREPORTBuilder is a builder for 국회미래연구원 연구보고서.
+type RESREPORTBuilder struct {
+    BaseAPIRequester[*RESREPORTParams, RESREPORT]
+}
+
+// Next increments the page index.
+func (b *RESREPORTBuilder) Next() *RESREPORTBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *RESREPORTBuilder) PageIndex(index int) *RESREPORTBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *RESREPORTBuilder) PageSize(size int) *RESREPORTBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// Fetch calls the 국회미래연구원 연구보고서 API.
+func (b *RESREPORTBuilder) Fetch(ctx context.Context) (Response[RESREPORT], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchRESREPORTBulkJson fetches data from the 국회미래연구원 연구보고서 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchRESREPORTBulkJson(
-    ctx context.Context,
-) (Response[RESREPORT], error) {
+func (b *RESREPORTBuilder) FetchBulkJson(ctx context.Context) (Response[RESREPORT], error) {
     return fetchBulkJson[RESREPORT](
         ctx,
-        c,
+        b.client,
         O6V35E001197UE12021InfId,
         "1",
-        RESREPORTParams{},
+        *b.params,
     )
+}
+
+// NewRESREPORTBuilder creates a new RESREPORTBuilder
+func (c *Client) NewRESREPORTBuilder() *RESREPORTBuilder {
+    return &RESREPORTBuilder{
+        BaseAPIRequester: BaseAPIRequester[*RESREPORTParams, RESREPORT]{
+            client: c,
+            params: &RESREPORTParams{},
+            apiResKey: "RESREPORT",
+        },
+    }
 }

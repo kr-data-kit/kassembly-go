@@ -37,6 +37,21 @@ type NneiozjtawpqhaidqParams struct {
     CategoryNm string `query:"CATEGORY_NM" db:"category_nm"`
 }
 
+func (p *NneiozjtawpqhaidqParams) Next()               { p.Index += 1 }
+func (p *NneiozjtawpqhaidqParams) PageIndex(index int) { p.Index = index }
+func (p *NneiozjtawpqhaidqParams) PageSize(size int)   { p.Size = size }
+
+// Encode encodes NneiozjtawpqhaidqParams as URL query parameters.
+func (p *NneiozjtawpqhaidqParams) Encode(params *url.Values) {
+    p.CommonParams.Encode(params)
+    if p.ArticleTitle != "" {
+        params.Add("ARTICLE_TITLE", p.ArticleTitle)
+    }
+    if p.CategoryNm != "" {
+        params.Add("CATEGORY_NM", p.CategoryNm)
+    }
+}
+
 // Nneiozjtawpqhaidq is a result struct for 국회개방행사 일정.
 // API : 국회에서 주최하는 국회개방행사 관련 정보를 제공합니다. 
 type Nneiozjtawpqhaidq struct {
@@ -56,43 +71,101 @@ type Nneiozjtawpqhaidq struct {
     CategoryNm string `json:"CATEGORY_NM" db:"category_nm"`
 }
 
-// Encode encodes NneiozjtawpqhaidqParams as URL query parameters.
-func (p *NneiozjtawpqhaidqParams) Encode(params *url.Values) {
-    p.CommonParams.Encode(params)
-    if p.ArticleTitle != "" {
-        params.Add("ARTICLE_TITLE", p.ArticleTitle)
-    }
-    if p.CategoryNm != "" {
-        params.Add("CATEGORY_NM", p.CategoryNm)
-    }
+// GetArticleTitle returns the "제목" value.
+func (r *Nneiozjtawpqhaidq) GetArticleTitle() string {
+    return r.ArticleTitle
 }
 
-// FetchNneiozjtawpqhaidq calls the 국회개방행사 일정 API.
-func (c *KAssembly) FetchNneiozjtawpqhaidq(
-    ctx context.Context,
-    params *NneiozjtawpqhaidqParams,
-) (Response[Nneiozjtawpqhaidq], error) {
-    return fetchApi[Nneiozjtawpqhaidq](ctx, c, "nneiozjtawpqhaidq", params)
+// GetDt returns the "일시" value.
+func (r *Nneiozjtawpqhaidq) GetDt() string {
+    return r.Dt
 }
 
-// IsValid checks the validity of NneiozjtawpqhaidqParams.
-func (p *NneiozjtawpqhaidqParams) IsValid() bool {
-    return true
+// GetEtcChar11 returns the "장소" value.
+func (r *Nneiozjtawpqhaidq) GetEtcChar11() string {
+    return r.EtcChar11
 }
 
-// FetchNneiozjtawpqhaidqBulkJson fetches data from the 국회개방행사 일정 API using bulk JSON endpoint.
-// BindTemplate renders the bind template to produce assembly binding code.
-// It consumes input data describing components and relationships and outputs the generated code.
+// GetArticleText returns the "내용" value.
+func (r *Nneiozjtawpqhaidq) GetArticleText() string {
+    return r.ArticleText
+}
+
+// GetLinkUrl returns the "링크주소" value.
+func (r *Nneiozjtawpqhaidq) GetLinkUrl() string {
+    return r.LinkUrl
+}
+
+// GetAttachUrl returns the "첨부파일URL" value.
+func (r *Nneiozjtawpqhaidq) GetAttachUrl() string {
+    return r.AttachUrl
+}
+
+// GetCategoryNm returns the "구분명" value.
+func (r *Nneiozjtawpqhaidq) GetCategoryNm() string {
+    return r.CategoryNm
+}
+
+// NneiozjtawpqhaidqBuilder is a builder for 국회개방행사 일정.
+type NneiozjtawpqhaidqBuilder struct {
+    BaseAPIRequester[*NneiozjtawpqhaidqParams, Nneiozjtawpqhaidq]
+}
+
+// Next increments the page index.
+func (b *NneiozjtawpqhaidqBuilder) Next() *NneiozjtawpqhaidqBuilder {
+	b.BaseAPIRequester.Next()
+	return b
+}
+
+// PageIndex sets the page index.
+func (b *NneiozjtawpqhaidqBuilder) PageIndex(index int) *NneiozjtawpqhaidqBuilder {
+	b.BaseAPIRequester.PageIndex(index)
+	return b
+}
+
+// PageSize sets the page size.
+func (b *NneiozjtawpqhaidqBuilder) PageSize(size int) *NneiozjtawpqhaidqBuilder {
+	b.BaseAPIRequester.PageSize(size)
+	return b
+}
+
+// ArticleTitle sets the 제목 parameter.
+func (b *NneiozjtawpqhaidqBuilder) ArticleTitle(value string) *NneiozjtawpqhaidqBuilder {
+    b.params.ArticleTitle = value
+    return b
+}
+
+// CategoryNm sets the 구분명 parameter.
+func (b *NneiozjtawpqhaidqBuilder) CategoryNm(value string) *NneiozjtawpqhaidqBuilder {
+    b.params.CategoryNm = value
+    return b
+}
+
+// Fetch calls the 국회개방행사 일정 API.
+func (b *NneiozjtawpqhaidqBuilder) Fetch(ctx context.Context) (Response[Nneiozjtawpqhaidq], error) {
+    return b.BaseAPIRequester.Fetch(ctx)
+}
+
+// FetchNneiozjtawpqhaidqBulkJson fetches data from the 국회개방행사 일정 API using the bulk JSON endpoint.
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
-func (c *KAssembly) FetchNneiozjtawpqhaidqBulkJson(
-    ctx context.Context,
-) (Response[Nneiozjtawpqhaidq], error) {
+func (b *NneiozjtawpqhaidqBuilder) FetchBulkJson(ctx context.Context) (Response[Nneiozjtawpqhaidq], error) {
     return fetchBulkJson[Nneiozjtawpqhaidq](
         ctx,
-        c,
+        b.client,
         O610V6000952AV17729InfId,
         "1",
-        NneiozjtawpqhaidqParams{},
+        *b.params,
     )
+}
+
+// NewNneiozjtawpqhaidqBuilder creates a new NneiozjtawpqhaidqBuilder
+func (c *Client) NewNneiozjtawpqhaidqBuilder() *NneiozjtawpqhaidqBuilder {
+    return &NneiozjtawpqhaidqBuilder{
+        BaseAPIRequester: BaseAPIRequester[*NneiozjtawpqhaidqParams, Nneiozjtawpqhaidq]{
+            client: c,
+            params: &NneiozjtawpqhaidqParams{},
+            apiResKey: "nneiozjtawpqhaidq",
+        },
+    }
 }
