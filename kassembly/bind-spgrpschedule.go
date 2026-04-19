@@ -53,6 +53,7 @@ func (p *SPGRPSCHEDULEParams) Encode(params *url.Values) {
 }
 
 // SPGRPSCHEDULE is a result struct for 의장단 주요일정.
+//
 // API : 의장단 주요일정 정보를 제공합니다.
 type SPGRPSCHEDULE struct {
     // SchDt : 일자
@@ -85,7 +86,11 @@ func (r *SPGRPSCHEDULE) GetSchCn() string {
     return r.SchCn
 }
 
-// SPGRPSCHEDULEBuilder is a builder for 의장단 주요일정.
+// SPGRPSCHEDULEBuilder builds requests for 의장단 주요일정.
+// 
+// API : 의장단 주요일정 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type SPGRPSCHEDULEBuilder struct {
     BaseAPIRequester[*SPGRPSCHEDULEParams, SPGRPSCHEDULE]
 }
@@ -126,6 +131,7 @@ func (b *SPGRPSCHEDULEBuilder) Fetch(ctx context.Context) (Response[SPGRPSCHEDUL
 }
 
 // FetchSPGRPSCHEDULEBulkJson fetches data from the 의장단 주요일정 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *SPGRPSCHEDULEBuilder) FetchBulkJson(ctx context.Context) (Response[SPGRPSCHEDULE], error) {
@@ -138,7 +144,11 @@ func (b *SPGRPSCHEDULEBuilder) FetchBulkJson(ctx context.Context) (Response[SPGR
     )
 }
 
-// NewSPGRPSCHEDULEBuilder creates a new SPGRPSCHEDULEBuilder
+// NewSPGRPSCHEDULEBuilder creates a new SPGRPSCHEDULEBuilder.
+//
+// API : 의장단 주요일정 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewSPGRPSCHEDULEBuilder() *SPGRPSCHEDULEBuilder {
     return &SPGRPSCHEDULEBuilder{
         BaseAPIRequester: BaseAPIRequester[*SPGRPSCHEDULEParams, SPGRPSCHEDULE]{

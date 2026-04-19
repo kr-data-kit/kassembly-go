@@ -76,6 +76,7 @@ func (p *NgytonzwavydlbbhaParams) Encode(params *url.Values) {
 }
 
 // Ngytonzwavydlbbha is a result struct for 전원위원회 회의록.
+//
 // API : 전원위원회 회의록 정보를 제공합니다.
 type Ngytonzwavydlbbha struct {
     // ConferNum : 회의번호
@@ -150,7 +151,11 @@ func (r *Ngytonzwavydlbbha) GetConfId() string {
     return r.ConfId
 }
 
-// NgytonzwavydlbbhaBuilder is a builder for 전원위원회 회의록.
+// NgytonzwavydlbbhaBuilder builds requests for 전원위원회 회의록.
+// 
+// API : 전원위원회 회의록 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NgytonzwavydlbbhaBuilder struct {
     BaseAPIRequester[*NgytonzwavydlbbhaParams, Ngytonzwavydlbbha]
 }
@@ -215,6 +220,7 @@ func (b *NgytonzwavydlbbhaBuilder) Fetch(ctx context.Context) (Response[Ngytonzw
 }
 
 // FetchNgytonzwavydlbbhaBulkJson fetches data from the 전원위원회 회의록 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NgytonzwavydlbbhaBuilder) FetchBulkJson(ctx context.Context) (Response[Ngytonzwavydlbbha], error) {
@@ -227,7 +233,11 @@ func (b *NgytonzwavydlbbhaBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNgytonzwavydlbbhaBuilder creates a new NgytonzwavydlbbhaBuilder
+// NewNgytonzwavydlbbhaBuilder creates a new NgytonzwavydlbbhaBuilder.
+//
+// API : 전원위원회 회의록 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNgytonzwavydlbbhaBuilder() *NgytonzwavydlbbhaBuilder {
     return &NgytonzwavydlbbhaBuilder{
         BaseAPIRequester: BaseAPIRequester[*NgytonzwavydlbbhaParams, Ngytonzwavydlbbha]{

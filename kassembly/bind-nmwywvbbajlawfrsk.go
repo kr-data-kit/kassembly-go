@@ -53,6 +53,7 @@ func (p *NmwywvbbajlawfrskParams) Encode(params *url.Values) {
 }
 
 // Nmwywvbbajlawfrsk is a result struct for NABO 대한민국 공공기관.
+//
 // API : NABO 대한민국 공공기관의 지정, 수입,지출, 재무, 인력, 인건비, 경영평가, 지방이전, 정부출자 등 다양한 정보를 제공합니다.
 type Nmwywvbbajlawfrsk struct {
     // RegDate : 발간일
@@ -85,7 +86,11 @@ func (r *Nmwywvbbajlawfrsk) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NmwywvbbajlawfrskBuilder is a builder for NABO 대한민국 공공기관.
+// NmwywvbbajlawfrskBuilder builds requests for NABO 대한민국 공공기관.
+// 
+// API : NABO 대한민국 공공기관의 지정, 수입,지출, 재무, 인력, 인건비, 경영평가, 지방이전, 정부출자 등 다양한 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NmwywvbbajlawfrskBuilder struct {
     BaseAPIRequester[*NmwywvbbajlawfrskParams, Nmwywvbbajlawfrsk]
 }
@@ -126,6 +131,7 @@ func (b *NmwywvbbajlawfrskBuilder) Fetch(ctx context.Context) (Response[Nmwywvbb
 }
 
 // FetchNmwywvbbajlawfrskBulkJson fetches data from the NABO 대한민국 공공기관 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NmwywvbbajlawfrskBuilder) FetchBulkJson(ctx context.Context) (Response[Nmwywvbbajlawfrsk], error) {
@@ -138,7 +144,11 @@ func (b *NmwywvbbajlawfrskBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNmwywvbbajlawfrskBuilder creates a new NmwywvbbajlawfrskBuilder
+// NewNmwywvbbajlawfrskBuilder creates a new NmwywvbbajlawfrskBuilder.
+//
+// API : NABO 대한민국 공공기관의 지정, 수입,지출, 재무, 인력, 인건비, 경영평가, 지방이전, 정부출자 등 다양한 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNmwywvbbajlawfrskBuilder() *NmwywvbbajlawfrskBuilder {
     return &NmwywvbbajlawfrskBuilder{
         BaseAPIRequester: BaseAPIRequester[*NmwywvbbajlawfrskParams, Nmwywvbbajlawfrsk]{

@@ -56,6 +56,7 @@ func (p *OPENSRVAPIParams) Encode(params *url.Values) {
 }
 
 // OPENSRVAPI is a result struct for OPEN API 전체 현황.
+//
 // API : OPEN API 전체현황
 type OPENSRVAPI struct {
     // InfId : 공공데이터ID
@@ -151,7 +152,11 @@ func (r *OPENSRVAPI) GetLoadCont() string {
     return r.LoadCont
 }
 
-// OPENSRVAPIBuilder is a builder for OPEN API 전체 현황.
+// OPENSRVAPIBuilder builds requests for OPEN API 전체 현황.
+// 
+// API : OPEN API 전체현황
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type OPENSRVAPIBuilder struct {
     BaseAPIRequester[*OPENSRVAPIParams, OPENSRVAPI]
 }
@@ -198,13 +203,18 @@ func (b *OPENSRVAPIBuilder) Fetch(ctx context.Context) (Response[OPENSRVAPI], er
 }
 
 // FetchOPENSRVAPIBulkJson fetches data from the OPEN API 전체 현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *OPENSRVAPIBuilder) FetchBulkJson(ctx context.Context) (Response[OPENSRVAPI], error) {
     return b.BaseAPIRequester.FetchBulkJson(ctx)
 }
 
-// NewOPENSRVAPIBuilder creates a new OPENSRVAPIBuilder
+// NewOPENSRVAPIBuilder creates a new OPENSRVAPIBuilder.
+//
+// API : OPEN API 전체현황
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewOPENSRVAPIBuilder() *OPENSRVAPIBuilder {
     return &OPENSRVAPIBuilder{
         BaseAPIRequester: BaseAPIRequester[*OPENSRVAPIParams, OPENSRVAPI]{

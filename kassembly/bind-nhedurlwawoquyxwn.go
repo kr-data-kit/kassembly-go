@@ -58,6 +58,7 @@ func (p *NhedurlwawoquyxwnParams) Encode(params *url.Values) {
 }
 
 // Nhedurlwawoquyxwn is a result struct for 국회의장 주요일정.
+//
 // API : 국회의장 주요 일정 정보를 제공합니다.  
 type Nhedurlwawoquyxwn struct {
     // Contents : 내용
@@ -83,7 +84,11 @@ func (r *Nhedurlwawoquyxwn) GetScheduletime() string {
     return r.Scheduletime
 }
 
-// NhedurlwawoquyxwnBuilder is a builder for 국회의장 주요일정.
+// NhedurlwawoquyxwnBuilder builds requests for 국회의장 주요일정.
+// 
+// API : 국회의장 주요 일정 정보를 제공합니다.  
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NhedurlwawoquyxwnBuilder struct {
     BaseAPIRequester[*NhedurlwawoquyxwnParams, Nhedurlwawoquyxwn]
 }
@@ -130,6 +135,7 @@ func (b *NhedurlwawoquyxwnBuilder) Fetch(ctx context.Context) (Response[Nhedurlw
 }
 
 // FetchNhedurlwawoquyxwnBulkJson fetches data from the 국회의장 주요일정 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NhedurlwawoquyxwnBuilder) FetchBulkJson(ctx context.Context) (Response[Nhedurlwawoquyxwn], error) {
@@ -142,7 +148,11 @@ func (b *NhedurlwawoquyxwnBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNhedurlwawoquyxwnBuilder creates a new NhedurlwawoquyxwnBuilder
+// NewNhedurlwawoquyxwnBuilder creates a new NhedurlwawoquyxwnBuilder.
+//
+// API : 국회의장 주요 일정 정보를 제공합니다.  
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNhedurlwawoquyxwnBuilder() *NhedurlwawoquyxwnBuilder {
     return &NhedurlwawoquyxwnBuilder{
         BaseAPIRequester: BaseAPIRequester[*NhedurlwawoquyxwnParams, Nhedurlwawoquyxwn]{

@@ -47,6 +47,7 @@ func (p *BUDGETJUDGECONFParams) Encode(params *url.Values) {
 }
 
 // BUDGETJUDGECONF is a result struct for 예결산 종합심사 회의정보 조회.
+//
 // API : 예결산 종합심사 회의정보를 제공합니다.
 type BUDGETJUDGECONF struct {
     // BdgConfRslt : 종합심사 회의결과
@@ -114,7 +115,11 @@ func (r *BUDGETJUDGECONF) GetEraco() string {
     return r.Eraco
 }
 
-// BUDGETJUDGECONFBuilder is a builder for 예결산 종합심사 회의정보 조회.
+// BUDGETJUDGECONFBuilder builds requests for 예결산 종합심사 회의정보 조회.
+// 
+// API : 예결산 종합심사 회의정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type BUDGETJUDGECONFBuilder struct {
     BaseAPIRequester[*BUDGETJUDGECONFParams, BUDGETJUDGECONF]
 }
@@ -149,6 +154,7 @@ func (b *BUDGETJUDGECONFBuilder) Fetch(ctx context.Context) (Response[BUDGETJUDG
 }
 
 // FetchBUDGETJUDGECONFBulkJson fetches data from the 예결산 종합심사 회의정보 조회 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *BUDGETJUDGECONFBuilder) FetchBulkJson(ctx context.Context) (Response[BUDGETJUDGECONF], error) {
@@ -161,7 +167,11 @@ func (b *BUDGETJUDGECONFBuilder) FetchBulkJson(ctx context.Context) (Response[BU
     )
 }
 
-// NewBUDGETJUDGECONFBuilder creates a new BUDGETJUDGECONFBuilder
+// NewBUDGETJUDGECONFBuilder creates a new BUDGETJUDGECONFBuilder.
+//
+// API : 예결산 종합심사 회의정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewBUDGETJUDGECONFBuilder() *BUDGETJUDGECONFBuilder {
     return &BUDGETJUDGECONFBuilder{
         BaseAPIRequester: BaseAPIRequester[*BUDGETJUDGECONFParams, BUDGETJUDGECONF]{

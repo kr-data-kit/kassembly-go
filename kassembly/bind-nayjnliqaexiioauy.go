@@ -77,6 +77,7 @@ func (p *NayjnliqaexiioauyParams) Encode(params *url.Values) {
 }
 
 // Nayjnliqaexiioauy is a result struct for 법률안 심사 및 처리(본회의부의안건).
+//
 // API : 법률안 심사 및 처리 결과 중 본회의부의안건 정보를 제공합니다. 
 type Nayjnliqaexiioauy struct {
     // BillId : 의안ID
@@ -193,7 +194,11 @@ func (r *Nayjnliqaexiioauy) GetCommitteeDt() string {
     return r.CommitteeDt
 }
 
-// NayjnliqaexiioauyBuilder is a builder for 법률안 심사 및 처리(본회의부의안건).
+// NayjnliqaexiioauyBuilder builds requests for 법률안 심사 및 처리(본회의부의안건).
+// 
+// API : 법률안 심사 및 처리 결과 중 본회의부의안건 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NayjnliqaexiioauyBuilder struct {
     BaseAPIRequester[*NayjnliqaexiioauyParams, Nayjnliqaexiioauy]
 }
@@ -258,6 +263,7 @@ func (b *NayjnliqaexiioauyBuilder) Fetch(ctx context.Context) (Response[Nayjnliq
 }
 
 // FetchNayjnliqaexiioauyBulkJson fetches data from the 법률안 심사 및 처리(본회의부의안건) API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NayjnliqaexiioauyBuilder) FetchBulkJson(ctx context.Context) (Response[Nayjnliqaexiioauy], error) {
@@ -270,7 +276,11 @@ func (b *NayjnliqaexiioauyBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNayjnliqaexiioauyBuilder creates a new NayjnliqaexiioauyBuilder
+// NewNayjnliqaexiioauyBuilder creates a new NayjnliqaexiioauyBuilder.
+//
+// API : 법률안 심사 및 처리 결과 중 본회의부의안건 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNayjnliqaexiioauyBuilder() *NayjnliqaexiioauyBuilder {
     return &NayjnliqaexiioauyBuilder{
         BaseAPIRequester: BaseAPIRequester[*NayjnliqaexiioauyParams, Nayjnliqaexiioauy]{

@@ -51,6 +51,7 @@ func (p *VCONFATTATBLISTParams) Encode(params *url.Values) {
 }
 
 // VCONFATTATBLIST is a result struct for 시정조치 결과보고서 목록.
+//
 // API : 시정조치 결과보고서 목록 정보를 제공합니다.
 type VCONFATTATBLIST struct {
     // ConfId : 회의ID
@@ -97,7 +98,11 @@ func (r *VCONFATTATBLIST) GetDownUrl() string {
     return r.DownUrl
 }
 
-// VCONFATTATBLISTBuilder is a builder for 시정조치 결과보고서 목록.
+// VCONFATTATBLISTBuilder builds requests for 시정조치 결과보고서 목록.
+// 
+// API : 시정조치 결과보고서 목록 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type VCONFATTATBLISTBuilder struct {
     BaseAPIRequester[*VCONFATTATBLISTParams, VCONFATTATBLIST]
 }
@@ -138,6 +143,7 @@ func (b *VCONFATTATBLISTBuilder) Fetch(ctx context.Context) (Response[VCONFATTAT
 }
 
 // FetchVCONFATTATBLISTBulkJson fetches data from the 시정조치 결과보고서 목록 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *VCONFATTATBLISTBuilder) FetchBulkJson(ctx context.Context) (Response[VCONFATTATBLIST], error) {
@@ -150,7 +156,11 @@ func (b *VCONFATTATBLISTBuilder) FetchBulkJson(ctx context.Context) (Response[VC
     )
 }
 
-// NewVCONFATTATBLISTBuilder creates a new VCONFATTATBLISTBuilder
+// NewVCONFATTATBLISTBuilder creates a new VCONFATTATBLISTBuilder.
+//
+// API : 시정조치 결과보고서 목록 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewVCONFATTATBLISTBuilder() *VCONFATTATBLISTBuilder {
     return &VCONFATTATBLISTBuilder{
         BaseAPIRequester: BaseAPIRequester[*VCONFATTATBLISTParams, VCONFATTATBLIST]{

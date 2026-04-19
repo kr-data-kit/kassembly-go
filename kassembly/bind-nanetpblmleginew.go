@@ -47,6 +47,7 @@ func (p *NANETPBLMLEGINEWParams) Encode(params *url.Values) {
 }
 
 // NANETPBLMLEGINEW is a result struct for 최신외국입법정보.
+//
 // API : 최신외국입법정보의 정보를 제공합니다.
 type NANETPBLMLEGINEW struct {
     // PblmTtl : 발간물 제목
@@ -72,7 +73,11 @@ func (r *NANETPBLMLEGINEW) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NANETPBLMLEGINEWBuilder is a builder for 최신외국입법정보.
+// NANETPBLMLEGINEWBuilder builds requests for 최신외국입법정보.
+// 
+// API : 최신외국입법정보의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NANETPBLMLEGINEWBuilder struct {
     BaseAPIRequester[*NANETPBLMLEGINEWParams, NANETPBLMLEGINEW]
 }
@@ -107,6 +112,7 @@ func (b *NANETPBLMLEGINEWBuilder) Fetch(ctx context.Context) (Response[NANETPBLM
 }
 
 // FetchNANETPBLMLEGINEWBulkJson fetches data from the 최신외국입법정보 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NANETPBLMLEGINEWBuilder) FetchBulkJson(ctx context.Context) (Response[NANETPBLMLEGINEW], error) {
@@ -119,7 +125,11 @@ func (b *NANETPBLMLEGINEWBuilder) FetchBulkJson(ctx context.Context) (Response[N
     )
 }
 
-// NewNANETPBLMLEGINEWBuilder creates a new NANETPBLMLEGINEWBuilder
+// NewNANETPBLMLEGINEWBuilder creates a new NANETPBLMLEGINEWBuilder.
+//
+// API : 최신외국입법정보의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNANETPBLMLEGINEWBuilder() *NANETPBLMLEGINEWBuilder {
     return &NANETPBLMLEGINEWBuilder{
         BaseAPIRequester: BaseAPIRequester[*NANETPBLMLEGINEWParams, NANETPBLMLEGINEW]{

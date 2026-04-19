@@ -53,6 +53,7 @@ func (p *SPGRPPRESSParams) Encode(params *url.Values) {
 }
 
 // SPGRPPRESS is a result struct for 의장단 보도자료.
+//
 // API : 의장단 보도자료 정보를 제공합니다.
 type SPGRPPRESS struct {
     // ChmDiv : 의장단구분 (의장, 부의장 구분)
@@ -85,7 +86,11 @@ func (r *SPGRPPRESS) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// SPGRPPRESSBuilder is a builder for 의장단 보도자료.
+// SPGRPPRESSBuilder builds requests for 의장단 보도자료.
+// 
+// API : 의장단 보도자료 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type SPGRPPRESSBuilder struct {
     BaseAPIRequester[*SPGRPPRESSParams, SPGRPPRESS]
 }
@@ -126,6 +131,7 @@ func (b *SPGRPPRESSBuilder) Fetch(ctx context.Context) (Response[SPGRPPRESS], er
 }
 
 // FetchSPGRPPRESSBulkJson fetches data from the 의장단 보도자료 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *SPGRPPRESSBuilder) FetchBulkJson(ctx context.Context) (Response[SPGRPPRESS], error) {
@@ -138,7 +144,11 @@ func (b *SPGRPPRESSBuilder) FetchBulkJson(ctx context.Context) (Response[SPGRPPR
     )
 }
 
-// NewSPGRPPRESSBuilder creates a new SPGRPPRESSBuilder
+// NewSPGRPPRESSBuilder creates a new SPGRPPRESSBuilder.
+//
+// API : 의장단 보도자료 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewSPGRPPRESSBuilder() *SPGRPPRESSBuilder {
     return &SPGRPPRESSBuilder{
         BaseAPIRequester: BaseAPIRequester[*SPGRPPRESSParams, SPGRPPRESS]{

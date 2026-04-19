@@ -76,6 +76,7 @@ func (p *NbdlhufiaebnmjfxfParams) Encode(params *url.Values) {
 }
 
 // Nbdlhufiaebnmjfxf is a result struct for 국회의원 보좌직원 채용.
+//
 // API : 국회의원 보좌직원 채용 정보를 제공합니다. 
 type Nbdlhufiaebnmjfxf struct {
     // TitleV : 제목
@@ -122,7 +123,11 @@ func (r *Nbdlhufiaebnmjfxf) GetDeptNmV() string {
     return r.DeptNmV
 }
 
-// NbdlhufiaebnmjfxfBuilder is a builder for 국회의원 보좌직원 채용.
+// NbdlhufiaebnmjfxfBuilder builds requests for 국회의원 보좌직원 채용.
+// 
+// API : 국회의원 보좌직원 채용 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NbdlhufiaebnmjfxfBuilder struct {
     BaseAPIRequester[*NbdlhufiaebnmjfxfParams, Nbdlhufiaebnmjfxf]
 }
@@ -187,6 +192,7 @@ func (b *NbdlhufiaebnmjfxfBuilder) Fetch(ctx context.Context) (Response[Nbdlhufi
 }
 
 // FetchNbdlhufiaebnmjfxfBulkJson fetches data from the 국회의원 보좌직원 채용 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NbdlhufiaebnmjfxfBuilder) FetchBulkJson(ctx context.Context) (Response[Nbdlhufiaebnmjfxf], error) {
@@ -199,7 +205,11 @@ func (b *NbdlhufiaebnmjfxfBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNbdlhufiaebnmjfxfBuilder creates a new NbdlhufiaebnmjfxfBuilder
+// NewNbdlhufiaebnmjfxfBuilder creates a new NbdlhufiaebnmjfxfBuilder.
+//
+// API : 국회의원 보좌직원 채용 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNbdlhufiaebnmjfxfBuilder() *NbdlhufiaebnmjfxfBuilder {
     return &NbdlhufiaebnmjfxfBuilder{
         BaseAPIRequester: BaseAPIRequester[*NbdlhufiaebnmjfxfParams, Nbdlhufiaebnmjfxf]{

@@ -70,6 +70,7 @@ func (p *NasnutdbapnfphwyrParams) Encode(params *url.Values) {
 }
 
 // Nasnutdbapnfphwyr is a result struct for 국회의원 직무상 국외활동 신고 내역.
+//
 // API : 국회의원의 직무상 국외활동신고서 제출 정보를 제공합니다.
 type Nasnutdbapnfphwyr struct {
     // UnitCd : 대별코드
@@ -130,7 +131,11 @@ func (r *Nasnutdbapnfphwyr) GetUnitNm() string {
     return r.UnitNm
 }
 
-// NasnutdbapnfphwyrBuilder is a builder for 국회의원 직무상 국외활동 신고 내역.
+// NasnutdbapnfphwyrBuilder builds requests for 국회의원 직무상 국외활동 신고 내역.
+// 
+// API : 국회의원의 직무상 국외활동신고서 제출 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NasnutdbapnfphwyrBuilder struct {
     BaseAPIRequester[*NasnutdbapnfphwyrParams, Nasnutdbapnfphwyr]
 }
@@ -189,6 +194,7 @@ func (b *NasnutdbapnfphwyrBuilder) Fetch(ctx context.Context) (Response[Nasnutdb
 }
 
 // FetchNasnutdbapnfphwyrBulkJson fetches data from the 국회의원 직무상 국외활동 신고 내역 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NasnutdbapnfphwyrBuilder) FetchBulkJson(ctx context.Context) (Response[Nasnutdbapnfphwyr], error) {
@@ -201,7 +207,11 @@ func (b *NasnutdbapnfphwyrBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNasnutdbapnfphwyrBuilder creates a new NasnutdbapnfphwyrBuilder
+// NewNasnutdbapnfphwyrBuilder creates a new NasnutdbapnfphwyrBuilder.
+//
+// API : 국회의원의 직무상 국외활동신고서 제출 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNasnutdbapnfphwyrBuilder() *NasnutdbapnfphwyrBuilder {
     return &NasnutdbapnfphwyrBuilder{
         BaseAPIRequester: BaseAPIRequester[*NasnutdbapnfphwyrParams, Nasnutdbapnfphwyr]{

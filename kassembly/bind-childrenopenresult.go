@@ -47,6 +47,7 @@ func (p *CHILDRENOPENRESULTParams) Encode(params *url.Values) {
 }
 
 // CHILDRENOPENRESULT is a result struct for 어린이국회 개최 결과.
+//
 // API : 어린이국회 개최 결과의 정보를 제공합니다.
 type CHILDRENOPENRESULT struct {
     // BrdiTtl : 행사개최결과 제목
@@ -72,7 +73,11 @@ func (r *CHILDRENOPENRESULT) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// CHILDRENOPENRESULTBuilder is a builder for 어린이국회 개최 결과.
+// CHILDRENOPENRESULTBuilder builds requests for 어린이국회 개최 결과.
+// 
+// API : 어린이국회 개최 결과의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type CHILDRENOPENRESULTBuilder struct {
     BaseAPIRequester[*CHILDRENOPENRESULTParams, CHILDRENOPENRESULT]
 }
@@ -107,6 +112,7 @@ func (b *CHILDRENOPENRESULTBuilder) Fetch(ctx context.Context) (Response[CHILDRE
 }
 
 // FetchCHILDRENOPENRESULTBulkJson fetches data from the 어린이국회 개최 결과 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *CHILDRENOPENRESULTBuilder) FetchBulkJson(ctx context.Context) (Response[CHILDRENOPENRESULT], error) {
@@ -119,7 +125,11 @@ func (b *CHILDRENOPENRESULTBuilder) FetchBulkJson(ctx context.Context) (Response
     )
 }
 
-// NewCHILDRENOPENRESULTBuilder creates a new CHILDRENOPENRESULTBuilder
+// NewCHILDRENOPENRESULTBuilder creates a new CHILDRENOPENRESULTBuilder.
+//
+// API : 어린이국회 개최 결과의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewCHILDRENOPENRESULTBuilder() *CHILDRENOPENRESULTBuilder {
     return &CHILDRENOPENRESULTBuilder{
         BaseAPIRequester: BaseAPIRequester[*CHILDRENOPENRESULTParams, CHILDRENOPENRESULT]{

@@ -52,6 +52,7 @@ func (p *NgsyzvtlaqffhhthcParams) Encode(params *url.Values) {
 }
 
 // Ngsyzvtlaqffhhthc is a result struct for 국회입법조사처 기타자료.
+//
 // API : 국회입법조사처 출장보고서 등 기타자료 정보를 제공합니다. 
 type Ngsyzvtlaqffhhthc struct {
     // Pdffileurl : PDF파일URL
@@ -84,7 +85,11 @@ func (r *Ngsyzvtlaqffhhthc) GetInsertdt() string {
     return r.Insertdt
 }
 
-// NgsyzvtlaqffhhthcBuilder is a builder for 국회입법조사처 기타자료.
+// NgsyzvtlaqffhhthcBuilder builds requests for 국회입법조사처 기타자료.
+// 
+// API : 국회입법조사처 출장보고서 등 기타자료 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NgsyzvtlaqffhhthcBuilder struct {
     BaseAPIRequester[*NgsyzvtlaqffhhthcParams, Ngsyzvtlaqffhhthc]
 }
@@ -125,6 +130,7 @@ func (b *NgsyzvtlaqffhhthcBuilder) Fetch(ctx context.Context) (Response[Ngsyzvtl
 }
 
 // FetchNgsyzvtlaqffhhthcBulkJson fetches data from the 국회입법조사처 기타자료 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NgsyzvtlaqffhhthcBuilder) FetchBulkJson(ctx context.Context) (Response[Ngsyzvtlaqffhhthc], error) {
@@ -137,7 +143,11 @@ func (b *NgsyzvtlaqffhhthcBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNgsyzvtlaqffhhthcBuilder creates a new NgsyzvtlaqffhhthcBuilder
+// NewNgsyzvtlaqffhhthcBuilder creates a new NgsyzvtlaqffhhthcBuilder.
+//
+// API : 국회입법조사처 출장보고서 등 기타자료 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNgsyzvtlaqffhhthcBuilder() *NgsyzvtlaqffhhthcBuilder {
     return &NgsyzvtlaqffhhthcBuilder{
         BaseAPIRequester: BaseAPIRequester[*NgsyzvtlaqffhhthcParams, Ngsyzvtlaqffhhthc]{

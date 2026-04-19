@@ -47,6 +47,7 @@ func (p *NANETPBLMYEARParams) Encode(params *url.Values) {
 }
 
 // NANETPBLMYEAR is a result struct for 국회도서관 연간보고서.
+//
 // API : 국회도서관 연간보고서의 정보를 제공합니다.
 type NANETPBLMYEAR struct {
     // PblmTtl : 발간물 제목
@@ -72,7 +73,11 @@ func (r *NANETPBLMYEAR) GetDwldUrl() string {
     return r.DwldUrl
 }
 
-// NANETPBLMYEARBuilder is a builder for 국회도서관 연간보고서.
+// NANETPBLMYEARBuilder builds requests for 국회도서관 연간보고서.
+// 
+// API : 국회도서관 연간보고서의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NANETPBLMYEARBuilder struct {
     BaseAPIRequester[*NANETPBLMYEARParams, NANETPBLMYEAR]
 }
@@ -107,6 +112,7 @@ func (b *NANETPBLMYEARBuilder) Fetch(ctx context.Context) (Response[NANETPBLMYEA
 }
 
 // FetchNANETPBLMYEARBulkJson fetches data from the 국회도서관 연간보고서 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NANETPBLMYEARBuilder) FetchBulkJson(ctx context.Context) (Response[NANETPBLMYEAR], error) {
@@ -119,7 +125,11 @@ func (b *NANETPBLMYEARBuilder) FetchBulkJson(ctx context.Context) (Response[NANE
     )
 }
 
-// NewNANETPBLMYEARBuilder creates a new NANETPBLMYEARBuilder
+// NewNANETPBLMYEARBuilder creates a new NANETPBLMYEARBuilder.
+//
+// API : 국회도서관 연간보고서의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNANETPBLMYEARBuilder() *NANETPBLMYEARBuilder {
     return &NANETPBLMYEARBuilder{
         BaseAPIRequester: BaseAPIRequester[*NANETPBLMYEARParams, NANETPBLMYEAR]{

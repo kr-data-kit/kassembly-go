@@ -58,6 +58,7 @@ func (p *NuizrfvoaepvwrjtzParams) Encode(params *url.Values) {
 }
 
 // Nuizrfvoaepvwrjtz is a result struct for NATV 뉴스_위원회.
+//
 // API : 국회방송국에서 제공하는 "위원회" 뉴스 정보를 제공합니다. 
 type Nuizrfvoaepvwrjtz struct {
     // CompMainTitle : 제목
@@ -90,7 +91,11 @@ func (r *Nuizrfvoaepvwrjtz) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NuizrfvoaepvwrjtzBuilder is a builder for NATV 뉴스_위원회.
+// NuizrfvoaepvwrjtzBuilder builds requests for NATV 뉴스_위원회.
+// 
+// API : 국회방송국에서 제공하는 "위원회" 뉴스 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NuizrfvoaepvwrjtzBuilder struct {
     BaseAPIRequester[*NuizrfvoaepvwrjtzParams, Nuizrfvoaepvwrjtz]
 }
@@ -137,6 +142,7 @@ func (b *NuizrfvoaepvwrjtzBuilder) Fetch(ctx context.Context) (Response[Nuizrfvo
 }
 
 // FetchNuizrfvoaepvwrjtzBulkJson fetches data from the NATV 뉴스_위원회 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NuizrfvoaepvwrjtzBuilder) FetchBulkJson(ctx context.Context) (Response[Nuizrfvoaepvwrjtz], error) {
@@ -149,7 +155,11 @@ func (b *NuizrfvoaepvwrjtzBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNuizrfvoaepvwrjtzBuilder creates a new NuizrfvoaepvwrjtzBuilder
+// NewNuizrfvoaepvwrjtzBuilder creates a new NuizrfvoaepvwrjtzBuilder.
+//
+// API : 국회방송국에서 제공하는 "위원회" 뉴스 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNuizrfvoaepvwrjtzBuilder() *NuizrfvoaepvwrjtzBuilder {
     return &NuizrfvoaepvwrjtzBuilder{
         BaseAPIRequester: BaseAPIRequester[*NuizrfvoaepvwrjtzParams, Nuizrfvoaepvwrjtz]{

@@ -47,6 +47,7 @@ func (p *NzivskufaliivfhpbParams) Encode(params *url.Values) {
 }
 
 // Nzivskufaliivfhpb is a result struct for 역대 의안 통계.
+//
 // API : 제헌국회부터 현재까지 역대 국회 의안 관련 통계 정보를 제공합니다. 
 type Nzivskufaliivfhpb struct {
     // Eraco : 대수
@@ -122,7 +123,11 @@ func (r *Nzivskufaliivfhpb) GetTermExprDsu() string {
     return r.TermExprDsu
 }
 
-// NzivskufaliivfhpbBuilder is a builder for 역대 의안 통계.
+// NzivskufaliivfhpbBuilder builds requests for 역대 의안 통계.
+// 
+// API : 제헌국회부터 현재까지 역대 국회 의안 관련 통계 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NzivskufaliivfhpbBuilder struct {
     BaseAPIRequester[*NzivskufaliivfhpbParams, Nzivskufaliivfhpb]
 }
@@ -157,6 +162,7 @@ func (b *NzivskufaliivfhpbBuilder) Fetch(ctx context.Context) (Response[Nzivskuf
 }
 
 // FetchNzivskufaliivfhpbBulkJson fetches data from the 역대 의안 통계 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NzivskufaliivfhpbBuilder) FetchBulkJson(ctx context.Context) (Response[Nzivskufaliivfhpb], error) {
@@ -169,7 +175,11 @@ func (b *NzivskufaliivfhpbBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNzivskufaliivfhpbBuilder creates a new NzivskufaliivfhpbBuilder
+// NewNzivskufaliivfhpbBuilder creates a new NzivskufaliivfhpbBuilder.
+//
+// API : 제헌국회부터 현재까지 역대 국회 의안 관련 통계 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNzivskufaliivfhpbBuilder() *NzivskufaliivfhpbBuilder {
     return &NzivskufaliivfhpbBuilder{
         BaseAPIRequester: BaseAPIRequester[*NzivskufaliivfhpbParams, Nzivskufaliivfhpb]{

@@ -52,6 +52,7 @@ func (p *BUDGETJUDGEParams) Encode(params *url.Values) {
 }
 
 // BUDGETJUDGE is a result struct for 예결산 심사정보.
+//
 // API : 예결산 심사정보를 제공합니다.
 type BUDGETJUDGE struct {
     // Eraco : 대수
@@ -147,7 +148,11 @@ func (r *BUDGETJUDGE) GetHwpUrl() string {
     return r.HwpUrl
 }
 
-// BUDGETJUDGEBuilder is a builder for 예결산 심사정보.
+// BUDGETJUDGEBuilder builds requests for 예결산 심사정보.
+// 
+// API : 예결산 심사정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type BUDGETJUDGEBuilder struct {
     BaseAPIRequester[*BUDGETJUDGEParams, BUDGETJUDGE]
 }
@@ -188,6 +193,7 @@ func (b *BUDGETJUDGEBuilder) Fetch(ctx context.Context) (Response[BUDGETJUDGE], 
 }
 
 // FetchBUDGETJUDGEBulkJson fetches data from the 예결산 심사정보 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *BUDGETJUDGEBuilder) FetchBulkJson(ctx context.Context) (Response[BUDGETJUDGE], error) {
@@ -200,7 +206,11 @@ func (b *BUDGETJUDGEBuilder) FetchBulkJson(ctx context.Context) (Response[BUDGET
     )
 }
 
-// NewBUDGETJUDGEBuilder creates a new BUDGETJUDGEBuilder
+// NewBUDGETJUDGEBuilder creates a new BUDGETJUDGEBuilder.
+//
+// API : 예결산 심사정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewBUDGETJUDGEBuilder() *BUDGETJUDGEBuilder {
     return &BUDGETJUDGEBuilder{
         BaseAPIRequester: BaseAPIRequester[*BUDGETJUDGEParams, BUDGETJUDGE]{

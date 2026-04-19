@@ -56,6 +56,7 @@ func (p *NkimylolanvseqagqParams) Encode(params *url.Values) {
 }
 
 // Nkimylolanvseqagq is a result struct for 회의록 대별 위원회 목록.
+//
 // API : 회의록 대별 위원회 코드 정보를 제공합니다.
 type Nkimylolanvseqagq struct {
     // Th : 대수
@@ -109,7 +110,11 @@ func (r *Nkimylolanvseqagq) GetSubCmitNm() string {
     return r.SubCmitNm
 }
 
-// NkimylolanvseqagqBuilder is a builder for 회의록 대별 위원회 목록.
+// NkimylolanvseqagqBuilder builds requests for 회의록 대별 위원회 목록.
+// 
+// API : 회의록 대별 위원회 코드 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NkimylolanvseqagqBuilder struct {
     BaseAPIRequester[*NkimylolanvseqagqParams, Nkimylolanvseqagq]
 }
@@ -156,6 +161,7 @@ func (b *NkimylolanvseqagqBuilder) Fetch(ctx context.Context) (Response[Nkimylol
 }
 
 // FetchNkimylolanvseqagqBulkJson fetches data from the 회의록 대별 위원회 목록 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NkimylolanvseqagqBuilder) FetchBulkJson(ctx context.Context) (Response[Nkimylolanvseqagq], error) {
@@ -168,7 +174,11 @@ func (b *NkimylolanvseqagqBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNkimylolanvseqagqBuilder creates a new NkimylolanvseqagqBuilder
+// NewNkimylolanvseqagqBuilder creates a new NkimylolanvseqagqBuilder.
+//
+// API : 회의록 대별 위원회 코드 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNkimylolanvseqagqBuilder() *NkimylolanvseqagqBuilder {
     return &NkimylolanvseqagqBuilder{
         BaseAPIRequester: BaseAPIRequester[*NkimylolanvseqagqParams, Nkimylolanvseqagq]{

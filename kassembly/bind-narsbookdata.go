@@ -46,6 +46,7 @@ func (p *NARSBOOKDATAParams) Encode(params *url.Values) {
 }
 
 // NARSBOOKDATA is a result struct for 국회입법조사처 연구보고서(외국입법·정책 분석).
+//
 // API : 국회입법조사처 외국입법·정책 분석 관련 연구보고서 정보를 제공합니다.
 type NARSBOOKDATA struct {
     // DataSeqceNo : 데이터수집번호
@@ -120,7 +121,11 @@ func (r *NARSBOOKDATA) GetInsertdt() string {
     return r.Insertdt
 }
 
-// NARSBOOKDATABuilder is a builder for 국회입법조사처 연구보고서(외국입법·정책 분석).
+// NARSBOOKDATABuilder builds requests for 국회입법조사처 연구보고서(외국입법·정책 분석).
+// 
+// API : 국회입법조사처 외국입법·정책 분석 관련 연구보고서 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NARSBOOKDATABuilder struct {
     BaseAPIRequester[*NARSBOOKDATAParams, NARSBOOKDATA]
 }
@@ -155,6 +160,7 @@ func (b *NARSBOOKDATABuilder) Fetch(ctx context.Context) (Response[NARSBOOKDATA]
 }
 
 // FetchNARSBOOKDATABulkJson fetches data from the 국회입법조사처 연구보고서(외국입법·정책 분석) API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NARSBOOKDATABuilder) FetchBulkJson(ctx context.Context) (Response[NARSBOOKDATA], error) {
@@ -167,7 +173,11 @@ func (b *NARSBOOKDATABuilder) FetchBulkJson(ctx context.Context) (Response[NARSB
     )
 }
 
-// NewNARSBOOKDATABuilder creates a new NARSBOOKDATABuilder
+// NewNARSBOOKDATABuilder creates a new NARSBOOKDATABuilder.
+//
+// API : 국회입법조사처 외국입법·정책 분석 관련 연구보고서 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNARSBOOKDATABuilder() *NARSBOOKDATABuilder {
     return &NARSBOOKDATABuilder{
         BaseAPIRequester: BaseAPIRequester[*NARSBOOKDATAParams, NARSBOOKDATA]{

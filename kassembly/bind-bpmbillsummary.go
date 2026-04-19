@@ -46,6 +46,7 @@ func (p *BPMBILLSUMMARYParams) Encode(params *url.Values) {
 }
 
 // BPMBILLSUMMARY is a result struct for 법률안 제안이유 및 주요내용.
+//
 // API : 법률안 주요내용
 type BPMBILLSUMMARY struct {
     // BillNo : 의안번호
@@ -85,7 +86,11 @@ func (r *BPMBILLSUMMARY) GetAge() string {
     return r.Age
 }
 
-// BPMBILLSUMMARYBuilder is a builder for 법률안 제안이유 및 주요내용.
+// BPMBILLSUMMARYBuilder builds requests for 법률안 제안이유 및 주요내용.
+// 
+// API : 법률안 주요내용
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type BPMBILLSUMMARYBuilder struct {
     BaseAPIRequester[*BPMBILLSUMMARYParams, BPMBILLSUMMARY]
 }
@@ -120,13 +125,18 @@ func (b *BPMBILLSUMMARYBuilder) Fetch(ctx context.Context) (Response[BPMBILLSUMM
 }
 
 // FetchBPMBILLSUMMARYBulkJson fetches data from the 법률안 제안이유 및 주요내용 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *BPMBILLSUMMARYBuilder) FetchBulkJson(ctx context.Context) (Response[BPMBILLSUMMARY], error) {
     return b.BaseAPIRequester.FetchBulkJson(ctx)
 }
 
-// NewBPMBILLSUMMARYBuilder creates a new BPMBILLSUMMARYBuilder
+// NewBPMBILLSUMMARYBuilder creates a new BPMBILLSUMMARYBuilder.
+//
+// API : 법률안 주요내용
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewBPMBILLSUMMARYBuilder() *BPMBILLSUMMARYBuilder {
     return &BPMBILLSUMMARYBuilder{
         BaseAPIRequester: BaseAPIRequester[*BPMBILLSUMMARYParams, BPMBILLSUMMARY]{

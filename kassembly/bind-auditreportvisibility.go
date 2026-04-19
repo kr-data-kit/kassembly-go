@@ -51,6 +51,7 @@ func (p *AUDITREPORTVISIBILITYParams) Encode(params *url.Values) {
 }
 
 // AUDITREPORTVISIBILITY is a result struct for 시정 및 처리 요구사항에 대한 결과보고서.
+//
 // API : 시정 및 처리 요구사항에 대한 결과보고서의 정보를 제공합니다.
 type AUDITREPORTVISIBILITY struct {
     // RptYr : 보고서 년도
@@ -90,7 +91,11 @@ func (r *AUDITREPORTVISIBILITY) GetHwpDwldUrl() string {
     return r.HwpDwldUrl
 }
 
-// AUDITREPORTVISIBILITYBuilder is a builder for 시정 및 처리 요구사항에 대한 결과보고서.
+// AUDITREPORTVISIBILITYBuilder builds requests for 시정 및 처리 요구사항에 대한 결과보고서.
+// 
+// API : 시정 및 처리 요구사항에 대한 결과보고서의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type AUDITREPORTVISIBILITYBuilder struct {
     BaseAPIRequester[*AUDITREPORTVISIBILITYParams, AUDITREPORTVISIBILITY]
 }
@@ -131,6 +136,7 @@ func (b *AUDITREPORTVISIBILITYBuilder) Fetch(ctx context.Context) (Response[AUDI
 }
 
 // FetchAUDITREPORTVISIBILITYBulkJson fetches data from the 시정 및 처리 요구사항에 대한 결과보고서 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *AUDITREPORTVISIBILITYBuilder) FetchBulkJson(ctx context.Context) (Response[AUDITREPORTVISIBILITY], error) {
@@ -143,7 +149,11 @@ func (b *AUDITREPORTVISIBILITYBuilder) FetchBulkJson(ctx context.Context) (Respo
     )
 }
 
-// NewAUDITREPORTVISIBILITYBuilder creates a new AUDITREPORTVISIBILITYBuilder
+// NewAUDITREPORTVISIBILITYBuilder creates a new AUDITREPORTVISIBILITYBuilder.
+//
+// API : 시정 및 처리 요구사항에 대한 결과보고서의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewAUDITREPORTVISIBILITYBuilder() *AUDITREPORTVISIBILITYBuilder {
     return &AUDITREPORTVISIBILITYBuilder{
         BaseAPIRequester: BaseAPIRequester[*AUDITREPORTVISIBILITYParams, AUDITREPORTVISIBILITY]{

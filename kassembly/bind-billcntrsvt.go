@@ -41,6 +41,7 @@ func (p *BILLCNTRSVTParams) Encode(params *url.Values) {
 }
 
 // BILLCNTRSVT is a result struct for 계류의안 통계.
+//
 // API : 계류의안 통계 정보를 제공합니다.
 type BILLCNTRSVT struct {
     // CmitNm : 위원회명
@@ -164,7 +165,11 @@ func (r *BILLCNTRSVT) GetCmitBySum() string {
     return r.CmitBySum
 }
 
-// BILLCNTRSVTBuilder is a builder for 계류의안 통계.
+// BILLCNTRSVTBuilder builds requests for 계류의안 통계.
+// 
+// API : 계류의안 통계 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type BILLCNTRSVTBuilder struct {
     BaseAPIRequester[*BILLCNTRSVTParams, BILLCNTRSVT]
 }
@@ -193,6 +198,7 @@ func (b *BILLCNTRSVTBuilder) Fetch(ctx context.Context) (Response[BILLCNTRSVT], 
 }
 
 // FetchBILLCNTRSVTBulkJson fetches data from the 계류의안 통계 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *BILLCNTRSVTBuilder) FetchBulkJson(ctx context.Context) (Response[BILLCNTRSVT], error) {
@@ -205,7 +211,11 @@ func (b *BILLCNTRSVTBuilder) FetchBulkJson(ctx context.Context) (Response[BILLCN
     )
 }
 
-// NewBILLCNTRSVTBuilder creates a new BILLCNTRSVTBuilder
+// NewBILLCNTRSVTBuilder creates a new BILLCNTRSVTBuilder.
+//
+// API : 계류의안 통계 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewBILLCNTRSVTBuilder() *BILLCNTRSVTBuilder {
     return &BILLCNTRSVTBuilder{
         BaseAPIRequester: BaseAPIRequester[*BILLCNTRSVTParams, BILLCNTRSVT]{

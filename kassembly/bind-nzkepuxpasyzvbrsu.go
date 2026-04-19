@@ -68,6 +68,7 @@ func (p *NzkepuxpasyzvbrsuParams) Encode(params *url.Values) {
 }
 
 // Nzkepuxpasyzvbrsu is a result struct for 퇴직 공직자 취업이력 공시.
+//
 // API : 취업제한기관에 취업한 국회 퇴직공직자(2급 이상)의 퇴직 시 직위, 취업기관, 취업일, 취업직위 등의 정보를 제공합니다.
 type Nzkepuxpasyzvbrsu struct {
     // Yr : 연도
@@ -121,7 +122,11 @@ func (r *Nzkepuxpasyzvbrsu) GetPsitNm() string {
     return r.PsitNm
 }
 
-// NzkepuxpasyzvbrsuBuilder is a builder for 퇴직 공직자 취업이력 공시.
+// NzkepuxpasyzvbrsuBuilder builds requests for 퇴직 공직자 취업이력 공시.
+// 
+// API : 취업제한기관에 취업한 국회 퇴직공직자(2급 이상)의 퇴직 시 직위, 취업기관, 취업일, 취업직위 등의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NzkepuxpasyzvbrsuBuilder struct {
     BaseAPIRequester[*NzkepuxpasyzvbrsuParams, Nzkepuxpasyzvbrsu]
 }
@@ -180,6 +185,7 @@ func (b *NzkepuxpasyzvbrsuBuilder) Fetch(ctx context.Context) (Response[Nzkepuxp
 }
 
 // FetchNzkepuxpasyzvbrsuBulkJson fetches data from the 퇴직 공직자 취업이력 공시 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NzkepuxpasyzvbrsuBuilder) FetchBulkJson(ctx context.Context) (Response[Nzkepuxpasyzvbrsu], error) {
@@ -192,7 +198,11 @@ func (b *NzkepuxpasyzvbrsuBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNzkepuxpasyzvbrsuBuilder creates a new NzkepuxpasyzvbrsuBuilder
+// NewNzkepuxpasyzvbrsuBuilder creates a new NzkepuxpasyzvbrsuBuilder.
+//
+// API : 취업제한기관에 취업한 국회 퇴직공직자(2급 이상)의 퇴직 시 직위, 취업기관, 취업일, 취업직위 등의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNzkepuxpasyzvbrsuBuilder() *NzkepuxpasyzvbrsuBuilder {
     return &NzkepuxpasyzvbrsuBuilder{
         BaseAPIRequester: BaseAPIRequester[*NzkepuxpasyzvbrsuParams, Nzkepuxpasyzvbrsu]{

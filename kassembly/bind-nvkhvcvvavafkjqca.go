@@ -58,6 +58,7 @@ func (p *NvkhvcvvavafkjqcaParams) Encode(params *url.Values) {
 }
 
 // Nvkhvcvvavafkjqca is a result struct for 국회 보유 자산(토지).
+//
 // API : 국회 보유 토지에 대한 주소, 면적, 금액 정보를 제공합니다. 
 type Nvkhvcvvavafkjqca struct {
     // DivNm : 구분
@@ -104,7 +105,11 @@ func (r *Nvkhvcvvavafkjqca) GetYr() string {
     return r.Yr
 }
 
-// NvkhvcvvavafkjqcaBuilder is a builder for 국회 보유 자산(토지).
+// NvkhvcvvavafkjqcaBuilder builds requests for 국회 보유 자산(토지).
+// 
+// API : 국회 보유 토지에 대한 주소, 면적, 금액 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NvkhvcvvavafkjqcaBuilder struct {
     BaseAPIRequester[*NvkhvcvvavafkjqcaParams, Nvkhvcvvavafkjqca]
 }
@@ -151,6 +156,7 @@ func (b *NvkhvcvvavafkjqcaBuilder) Fetch(ctx context.Context) (Response[Nvkhvcvv
 }
 
 // FetchNvkhvcvvavafkjqcaBulkJson fetches data from the 국회 보유 자산(토지) API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NvkhvcvvavafkjqcaBuilder) FetchBulkJson(ctx context.Context) (Response[Nvkhvcvvavafkjqca], error) {
@@ -163,7 +169,11 @@ func (b *NvkhvcvvavafkjqcaBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNvkhvcvvavafkjqcaBuilder creates a new NvkhvcvvavafkjqcaBuilder
+// NewNvkhvcvvavafkjqcaBuilder creates a new NvkhvcvvavafkjqcaBuilder.
+//
+// API : 국회 보유 토지에 대한 주소, 면적, 금액 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNvkhvcvvavafkjqcaBuilder() *NvkhvcvvavafkjqcaBuilder {
     return &NvkhvcvvavafkjqcaBuilder{
         BaseAPIRequester: BaseAPIRequester[*NvkhvcvvavafkjqcaParams, Nvkhvcvvavafkjqca]{

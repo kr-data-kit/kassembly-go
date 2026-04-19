@@ -113,6 +113,7 @@ func (p *NxjuyqnxadtotdrbwParams) Encode(params *url.Values) {
 }
 
 // Nxjuyqnxadtotdrbw is a result struct for 법률안 심사 및 처리(최근 본회의처리 의안).
+//
 // API : 법률안 심사 및 처리 결과 중 최근 본회의처리 의안 정보를 제공합니다. 
 type Nxjuyqnxadtotdrbw struct {
     // BillId : 의안ID
@@ -257,7 +258,11 @@ func (r *Nxjuyqnxadtotdrbw) GetCmtProcDt() string {
     return r.CmtProcDt
 }
 
-// NxjuyqnxadtotdrbwBuilder is a builder for 법률안 심사 및 처리(최근 본회의처리 의안).
+// NxjuyqnxadtotdrbwBuilder builds requests for 법률안 심사 및 처리(최근 본회의처리 의안).
+// 
+// API : 법률안 심사 및 처리 결과 중 최근 본회의처리 의안 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NxjuyqnxadtotdrbwBuilder struct {
     BaseAPIRequester[*NxjuyqnxadtotdrbwParams, Nxjuyqnxadtotdrbw]
 }
@@ -358,6 +363,7 @@ func (b *NxjuyqnxadtotdrbwBuilder) Fetch(ctx context.Context) (Response[Nxjuyqnx
 }
 
 // FetchNxjuyqnxadtotdrbwBulkJson fetches data from the 법률안 심사 및 처리(최근 본회의처리 의안) API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NxjuyqnxadtotdrbwBuilder) FetchBulkJson(ctx context.Context) (Response[Nxjuyqnxadtotdrbw], error) {
@@ -370,7 +376,11 @@ func (b *NxjuyqnxadtotdrbwBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNxjuyqnxadtotdrbwBuilder creates a new NxjuyqnxadtotdrbwBuilder
+// NewNxjuyqnxadtotdrbwBuilder creates a new NxjuyqnxadtotdrbwBuilder.
+//
+// API : 법률안 심사 및 처리 결과 중 최근 본회의처리 의안 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNxjuyqnxadtotdrbwBuilder() *NxjuyqnxadtotdrbwBuilder {
     return &NxjuyqnxadtotdrbwBuilder{
         BaseAPIRequester: BaseAPIRequester[*NxjuyqnxadtotdrbwParams, Nxjuyqnxadtotdrbw]{

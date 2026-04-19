@@ -52,6 +52,7 @@ func (p *NujtkaefaqkaqvsdmParams) Encode(params *url.Values) {
 }
 
 // Nujtkaefaqkaqvsdm is a result struct for 입법고시(5급) 채용현황.
+//
 // API : 연도별 입법고시(5급) 채용 직류별 채용인원 및 경쟁률 정보를 제공합니다. 
 type Nujtkaefaqkaqvsdm struct {
     // Yr : 연도
@@ -84,7 +85,11 @@ func (r *Nujtkaefaqkaqvsdm) GetCmptRt() string {
     return r.CmptRt
 }
 
-// NujtkaefaqkaqvsdmBuilder is a builder for 입법고시(5급) 채용현황.
+// NujtkaefaqkaqvsdmBuilder builds requests for 입법고시(5급) 채용현황.
+// 
+// API : 연도별 입법고시(5급) 채용 직류별 채용인원 및 경쟁률 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NujtkaefaqkaqvsdmBuilder struct {
     BaseAPIRequester[*NujtkaefaqkaqvsdmParams, Nujtkaefaqkaqvsdm]
 }
@@ -125,6 +130,7 @@ func (b *NujtkaefaqkaqvsdmBuilder) Fetch(ctx context.Context) (Response[Nujtkaef
 }
 
 // FetchNujtkaefaqkaqvsdmBulkJson fetches data from the 입법고시(5급) 채용현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NujtkaefaqkaqvsdmBuilder) FetchBulkJson(ctx context.Context) (Response[Nujtkaefaqkaqvsdm], error) {
@@ -137,7 +143,11 @@ func (b *NujtkaefaqkaqvsdmBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNujtkaefaqkaqvsdmBuilder creates a new NujtkaefaqkaqvsdmBuilder
+// NewNujtkaefaqkaqvsdmBuilder creates a new NujtkaefaqkaqvsdmBuilder.
+//
+// API : 연도별 입법고시(5급) 채용 직류별 채용인원 및 경쟁률 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNujtkaefaqkaqvsdmBuilder() *NujtkaefaqkaqvsdmBuilder {
     return &NujtkaefaqkaqvsdmBuilder{
         BaseAPIRequester: BaseAPIRequester[*NujtkaefaqkaqvsdmParams, Nujtkaefaqkaqvsdm]{

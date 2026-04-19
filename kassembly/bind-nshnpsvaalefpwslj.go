@@ -52,6 +52,7 @@ func (p *NshnpsvaalefpwsljParams) Encode(params *url.Values) {
 }
 
 // Nshnpsvaalefpwslj is a result struct for NATV 뉴스_기타.
+//
 // API : 국회방송국에서 제공하는 "기타" 뉴스 정보를 제공합니다. 
 type Nshnpsvaalefpwslj struct {
     // CompMainTitle : 제목
@@ -84,7 +85,11 @@ func (r *Nshnpsvaalefpwslj) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NshnpsvaalefpwsljBuilder is a builder for NATV 뉴스_기타.
+// NshnpsvaalefpwsljBuilder builds requests for NATV 뉴스_기타.
+// 
+// API : 국회방송국에서 제공하는 "기타" 뉴스 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NshnpsvaalefpwsljBuilder struct {
     BaseAPIRequester[*NshnpsvaalefpwsljParams, Nshnpsvaalefpwslj]
 }
@@ -125,6 +130,7 @@ func (b *NshnpsvaalefpwsljBuilder) Fetch(ctx context.Context) (Response[Nshnpsva
 }
 
 // FetchNshnpsvaalefpwsljBulkJson fetches data from the NATV 뉴스_기타 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NshnpsvaalefpwsljBuilder) FetchBulkJson(ctx context.Context) (Response[Nshnpsvaalefpwslj], error) {
@@ -137,7 +143,11 @@ func (b *NshnpsvaalefpwsljBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNshnpsvaalefpwsljBuilder creates a new NshnpsvaalefpwsljBuilder
+// NewNshnpsvaalefpwsljBuilder creates a new NshnpsvaalefpwsljBuilder.
+//
+// API : 국회방송국에서 제공하는 "기타" 뉴스 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNshnpsvaalefpwsljBuilder() *NshnpsvaalefpwsljBuilder {
     return &NshnpsvaalefpwsljBuilder{
         BaseAPIRequester: BaseAPIRequester[*NshnpsvaalefpwsljParams, Nshnpsvaalefpwslj]{

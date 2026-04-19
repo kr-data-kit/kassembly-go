@@ -76,6 +76,7 @@ func (p *NzbyfwhwaoanttzjeParams) Encode(params *url.Values) {
 }
 
 // Nzbyfwhwaoanttzje is a result struct for 본회의 회의록.
+//
 // API : 본회의 회의록 정보를 제공합니다. 
 type Nzbyfwhwaoanttzje struct {
     // ConferNum : 회의번호
@@ -150,7 +151,11 @@ func (r *Nzbyfwhwaoanttzje) GetConfId() string {
     return r.ConfId
 }
 
-// NzbyfwhwaoanttzjeBuilder is a builder for 본회의 회의록.
+// NzbyfwhwaoanttzjeBuilder builds requests for 본회의 회의록.
+// 
+// API : 본회의 회의록 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NzbyfwhwaoanttzjeBuilder struct {
     BaseAPIRequester[*NzbyfwhwaoanttzjeParams, Nzbyfwhwaoanttzje]
 }
@@ -215,6 +220,7 @@ func (b *NzbyfwhwaoanttzjeBuilder) Fetch(ctx context.Context) (Response[Nzbyfwhw
 }
 
 // FetchNzbyfwhwaoanttzjeBulkJson fetches data from the 본회의 회의록 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NzbyfwhwaoanttzjeBuilder) FetchBulkJson(ctx context.Context) (Response[Nzbyfwhwaoanttzje], error) {
@@ -227,7 +233,11 @@ func (b *NzbyfwhwaoanttzjeBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNzbyfwhwaoanttzjeBuilder creates a new NzbyfwhwaoanttzjeBuilder
+// NewNzbyfwhwaoanttzjeBuilder creates a new NzbyfwhwaoanttzjeBuilder.
+//
+// API : 본회의 회의록 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNzbyfwhwaoanttzjeBuilder() *NzbyfwhwaoanttzjeBuilder {
     return &NzbyfwhwaoanttzjeBuilder{
         BaseAPIRequester: BaseAPIRequester[*NzbyfwhwaoanttzjeParams, Nzbyfwhwaoanttzje]{

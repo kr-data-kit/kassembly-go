@@ -65,6 +65,7 @@ func (p *ALLNAMEMBERParams) Encode(params *url.Values) {
 }
 
 // ALLNAMEMBER is a result struct for 국회의원 정보 통합 API.
+//
 // API : 국회의원 정보 통합 API의 정보를 제공합니다.
 type ALLNAMEMBER struct {
     // NaasCd : 국회의원코드
@@ -237,7 +238,11 @@ func (r *ALLNAMEMBER) GetNaasPic() string {
     return r.NaasPic
 }
 
-// ALLNAMEMBERBuilder is a builder for 국회의원 정보 통합 API.
+// ALLNAMEMBERBuilder builds requests for 국회의원 정보 통합 API.
+// 
+// API : 국회의원 정보 통합 API의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type ALLNAMEMBERBuilder struct {
     BaseAPIRequester[*ALLNAMEMBERParams, ALLNAMEMBER]
 }
@@ -290,6 +295,7 @@ func (b *ALLNAMEMBERBuilder) Fetch(ctx context.Context) (Response[ALLNAMEMBER], 
 }
 
 // FetchALLNAMEMBERBulkJson fetches data from the 국회의원 정보 통합 API API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *ALLNAMEMBERBuilder) FetchBulkJson(ctx context.Context) (Response[ALLNAMEMBER], error) {
@@ -302,7 +308,11 @@ func (b *ALLNAMEMBERBuilder) FetchBulkJson(ctx context.Context) (Response[ALLNAM
     )
 }
 
-// NewALLNAMEMBERBuilder creates a new ALLNAMEMBERBuilder
+// NewALLNAMEMBERBuilder creates a new ALLNAMEMBERBuilder.
+//
+// API : 국회의원 정보 통합 API의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewALLNAMEMBERBuilder() *ALLNAMEMBERBuilder {
     return &ALLNAMEMBERBuilder{
         BaseAPIRequester: BaseAPIRequester[*ALLNAMEMBERParams, ALLNAMEMBER]{

@@ -47,6 +47,7 @@ func (p *PTTJUDGEParams) Encode(params *url.Values) {
 }
 
 // PTTJUDGE is a result struct for 청원 심사정보.
+//
 // API : 청원 심사정보를 제공합니다.
 type PTTJUDGE struct {
     // Eraco : 대수
@@ -156,7 +157,11 @@ func (r *PTTJUDGE) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// PTTJUDGEBuilder is a builder for 청원 심사정보.
+// PTTJUDGEBuilder builds requests for 청원 심사정보.
+// 
+// API : 청원 심사정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type PTTJUDGEBuilder struct {
     BaseAPIRequester[*PTTJUDGEParams, PTTJUDGE]
 }
@@ -191,6 +196,7 @@ func (b *PTTJUDGEBuilder) Fetch(ctx context.Context) (Response[PTTJUDGE], error)
 }
 
 // FetchPTTJUDGEBulkJson fetches data from the 청원 심사정보 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *PTTJUDGEBuilder) FetchBulkJson(ctx context.Context) (Response[PTTJUDGE], error) {
@@ -203,7 +209,11 @@ func (b *PTTJUDGEBuilder) FetchBulkJson(ctx context.Context) (Response[PTTJUDGE]
     )
 }
 
-// NewPTTJUDGEBuilder creates a new PTTJUDGEBuilder
+// NewPTTJUDGEBuilder creates a new PTTJUDGEBuilder.
+//
+// API : 청원 심사정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewPTTJUDGEBuilder() *PTTJUDGEBuilder {
     return &PTTJUDGEBuilder{
         BaseAPIRequester: BaseAPIRequester[*PTTJUDGEParams, PTTJUDGE]{

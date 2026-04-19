@@ -47,6 +47,7 @@ func (p *PTTRCPParams) Encode(params *url.Values) {
 }
 
 // PTTRCP is a result struct for 청원 접수목록.
+//
 // API : 청원 접수목록을 제공합니다.
 type PTTRCP struct {
     // CitznAgmCnt : 국민동의건수
@@ -121,7 +122,11 @@ func (r *PTTRCP) GetPttKind() string {
     return r.PttKind
 }
 
-// PTTRCPBuilder is a builder for 청원 접수목록.
+// PTTRCPBuilder builds requests for 청원 접수목록.
+// 
+// API : 청원 접수목록을 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type PTTRCPBuilder struct {
     BaseAPIRequester[*PTTRCPParams, PTTRCP]
 }
@@ -156,6 +161,7 @@ func (b *PTTRCPBuilder) Fetch(ctx context.Context) (Response[PTTRCP], error) {
 }
 
 // FetchPTTRCPBulkJson fetches data from the 청원 접수목록 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *PTTRCPBuilder) FetchBulkJson(ctx context.Context) (Response[PTTRCP], error) {
@@ -168,7 +174,11 @@ func (b *PTTRCPBuilder) FetchBulkJson(ctx context.Context) (Response[PTTRCP], er
     )
 }
 
-// NewPTTRCPBuilder creates a new PTTRCPBuilder
+// NewPTTRCPBuilder creates a new PTTRCPBuilder.
+//
+// API : 청원 접수목록을 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewPTTRCPBuilder() *PTTRCPBuilder {
     return &PTTRCPBuilder{
         BaseAPIRequester: BaseAPIRequester[*PTTRCPParams, PTTRCP]{

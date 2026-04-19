@@ -77,6 +77,7 @@ func (p *NuvypcdgahexhvrjtParams) Encode(params *url.Values) {
 }
 
 // Nuvypcdgahexhvrjt is a result struct for 국회의원 상임위 활동.
+//
 // API : 국회의원 상임위별 회의 안건 정보를 제공합니다. 
 type Nuvypcdgahexhvrjt struct {
     // DaeNum : 대수
@@ -130,7 +131,11 @@ func (r *Nuvypcdgahexhvrjt) GetClassName() string {
     return r.ClassName
 }
 
-// NuvypcdgahexhvrjtBuilder is a builder for 국회의원 상임위 활동.
+// NuvypcdgahexhvrjtBuilder builds requests for 국회의원 상임위 활동.
+// 
+// API : 국회의원 상임위별 회의 안건 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NuvypcdgahexhvrjtBuilder struct {
     BaseAPIRequester[*NuvypcdgahexhvrjtParams, Nuvypcdgahexhvrjt]
 }
@@ -195,6 +200,7 @@ func (b *NuvypcdgahexhvrjtBuilder) Fetch(ctx context.Context) (Response[Nuvypcdg
 }
 
 // FetchNuvypcdgahexhvrjtBulkJson fetches data from the 국회의원 상임위 활동 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NuvypcdgahexhvrjtBuilder) FetchBulkJson(ctx context.Context) (Response[Nuvypcdgahexhvrjt], error) {
@@ -207,7 +213,11 @@ func (b *NuvypcdgahexhvrjtBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNuvypcdgahexhvrjtBuilder creates a new NuvypcdgahexhvrjtBuilder
+// NewNuvypcdgahexhvrjtBuilder creates a new NuvypcdgahexhvrjtBuilder.
+//
+// API : 국회의원 상임위별 회의 안건 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNuvypcdgahexhvrjtBuilder() *NuvypcdgahexhvrjtBuilder {
     return &NuvypcdgahexhvrjtBuilder{
         BaseAPIRequester: BaseAPIRequester[*NuvypcdgahexhvrjtParams, Nuvypcdgahexhvrjt]{

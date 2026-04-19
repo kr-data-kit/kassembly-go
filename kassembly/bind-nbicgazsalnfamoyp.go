@@ -65,6 +65,7 @@ func (p *NbicgazsalnfamoypParams) Encode(params *url.Values) {
 }
 
 // Nbicgazsalnfamoyp is a result struct for 의원친선협회 임·회원 명단.
+//
 // API : 국회의원친 협회 임원,회원 명단 정보를 제공합니다. 
 type Nbicgazsalnfamoyp struct {
     // RptNo : 다운로드
@@ -118,7 +119,11 @@ func (r *Nbicgazsalnfamoyp) GetFileId() string {
     return r.FileId
 }
 
-// NbicgazsalnfamoypBuilder is a builder for 의원친선협회 임·회원 명단.
+// NbicgazsalnfamoypBuilder builds requests for 의원친선협회 임·회원 명단.
+// 
+// API : 국회의원친 협회 임원,회원 명단 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NbicgazsalnfamoypBuilder struct {
     BaseAPIRequester[*NbicgazsalnfamoypParams, Nbicgazsalnfamoyp]
 }
@@ -171,6 +176,7 @@ func (b *NbicgazsalnfamoypBuilder) Fetch(ctx context.Context) (Response[Nbicgazs
 }
 
 // FetchNbicgazsalnfamoypBulkJson fetches data from the 의원친선협회 임·회원 명단 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NbicgazsalnfamoypBuilder) FetchBulkJson(ctx context.Context) (Response[Nbicgazsalnfamoyp], error) {
@@ -183,7 +189,11 @@ func (b *NbicgazsalnfamoypBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNbicgazsalnfamoypBuilder creates a new NbicgazsalnfamoypBuilder
+// NewNbicgazsalnfamoypBuilder creates a new NbicgazsalnfamoypBuilder.
+//
+// API : 국회의원친 협회 임원,회원 명단 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNbicgazsalnfamoypBuilder() *NbicgazsalnfamoypBuilder {
     return &NbicgazsalnfamoypBuilder{
         BaseAPIRequester: BaseAPIRequester[*NbicgazsalnfamoypParams, Nbicgazsalnfamoyp]{

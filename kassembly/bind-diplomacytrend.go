@@ -47,6 +47,7 @@ func (p *DIPLOMACYTRENDParams) Encode(params *url.Values) {
 }
 
 // DIPLOMACYTREND is a result struct for 의회외교 동향.
+//
 // API : 의회외교 동향 정보를 제공합니다.
 type DIPLOMACYTREND struct {
     // DplmTrdTtl : 의회외교 동향 제목
@@ -72,7 +73,11 @@ func (r *DIPLOMACYTREND) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// DIPLOMACYTRENDBuilder is a builder for 의회외교 동향.
+// DIPLOMACYTRENDBuilder builds requests for 의회외교 동향.
+// 
+// API : 의회외교 동향 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type DIPLOMACYTRENDBuilder struct {
     BaseAPIRequester[*DIPLOMACYTRENDParams, DIPLOMACYTREND]
 }
@@ -107,6 +112,7 @@ func (b *DIPLOMACYTRENDBuilder) Fetch(ctx context.Context) (Response[DIPLOMACYTR
 }
 
 // FetchDIPLOMACYTRENDBulkJson fetches data from the 의회외교 동향 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *DIPLOMACYTRENDBuilder) FetchBulkJson(ctx context.Context) (Response[DIPLOMACYTREND], error) {
@@ -119,7 +125,11 @@ func (b *DIPLOMACYTRENDBuilder) FetchBulkJson(ctx context.Context) (Response[DIP
     )
 }
 
-// NewDIPLOMACYTRENDBuilder creates a new DIPLOMACYTRENDBuilder
+// NewDIPLOMACYTRENDBuilder creates a new DIPLOMACYTRENDBuilder.
+//
+// API : 의회외교 동향 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewDIPLOMACYTRENDBuilder() *DIPLOMACYTRENDBuilder {
     return &DIPLOMACYTRENDBuilder{
         BaseAPIRequester: BaseAPIRequester[*DIPLOMACYTRENDParams, DIPLOMACYTREND]{

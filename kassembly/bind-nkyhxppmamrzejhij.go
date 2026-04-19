@@ -46,6 +46,7 @@ func (p *NkyhxppmamrzejhijParams) Encode(params *url.Values) {
 }
 
 // Nkyhxppmamrzejhij is a result struct for 국회뉴스ON_국회는 지금.
+//
 // API : 바르고 공정한 국회소식인 국회뉴스ON의 "국회는 지금" 과 관련된 뉴스 정보를 제공합니다. 
 type Nkyhxppmamrzejhij struct {
     // VTitle : 제목
@@ -85,7 +86,11 @@ func (r *Nkyhxppmamrzejhij) GetVBody() string {
     return r.VBody
 }
 
-// NkyhxppmamrzejhijBuilder is a builder for 국회뉴스ON_국회는 지금.
+// NkyhxppmamrzejhijBuilder builds requests for 국회뉴스ON_국회는 지금.
+// 
+// API : 바르고 공정한 국회소식인 국회뉴스ON의 "국회는 지금" 과 관련된 뉴스 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NkyhxppmamrzejhijBuilder struct {
     BaseAPIRequester[*NkyhxppmamrzejhijParams, Nkyhxppmamrzejhij]
 }
@@ -120,6 +125,7 @@ func (b *NkyhxppmamrzejhijBuilder) Fetch(ctx context.Context) (Response[Nkyhxppm
 }
 
 // FetchNkyhxppmamrzejhijBulkJson fetches data from the 국회뉴스ON_국회는 지금 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NkyhxppmamrzejhijBuilder) FetchBulkJson(ctx context.Context) (Response[Nkyhxppmamrzejhij], error) {
@@ -132,7 +138,11 @@ func (b *NkyhxppmamrzejhijBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNkyhxppmamrzejhijBuilder creates a new NkyhxppmamrzejhijBuilder
+// NewNkyhxppmamrzejhijBuilder creates a new NkyhxppmamrzejhijBuilder.
+//
+// API : 바르고 공정한 국회소식인 국회뉴스ON의 "국회는 지금" 과 관련된 뉴스 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNkyhxppmamrzejhijBuilder() *NkyhxppmamrzejhijBuilder {
     return &NkyhxppmamrzejhijBuilder{
         BaseAPIRequester: BaseAPIRequester[*NkyhxppmamrzejhijParams, Nkyhxppmamrzejhij]{

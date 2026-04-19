@@ -82,6 +82,7 @@ func (p *NcwgseseafwbuhephParams) Encode(params *url.Values) {
 }
 
 // Ncwgseseafwbuheph is a result struct for 위원회 회의록.
+//
 // API : 국회상임위원회 및 특별위원회별 회의록 정보를 제공합니다. 
 type Ncwgseseafwbuheph struct {
     // ConferNum : 회의번호
@@ -184,7 +185,11 @@ func (r *Ncwgseseafwbuheph) GetConfId() string {
     return r.ConfId
 }
 
-// NcwgseseafwbuhephBuilder is a builder for 위원회 회의록.
+// NcwgseseafwbuhephBuilder builds requests for 위원회 회의록.
+// 
+// API : 국회상임위원회 및 특별위원회별 회의록 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NcwgseseafwbuhephBuilder struct {
     BaseAPIRequester[*NcwgseseafwbuhephParams, Ncwgseseafwbuheph]
 }
@@ -255,6 +260,7 @@ func (b *NcwgseseafwbuhephBuilder) Fetch(ctx context.Context) (Response[Ncwgsese
 }
 
 // FetchNcwgseseafwbuhephBulkJson fetches data from the 위원회 회의록 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NcwgseseafwbuhephBuilder) FetchBulkJson(ctx context.Context) (Response[Ncwgseseafwbuheph], error) {
@@ -267,7 +273,11 @@ func (b *NcwgseseafwbuhephBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNcwgseseafwbuhephBuilder creates a new NcwgseseafwbuhephBuilder
+// NewNcwgseseafwbuhephBuilder creates a new NcwgseseafwbuhephBuilder.
+//
+// API : 국회상임위원회 및 특별위원회별 회의록 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNcwgseseafwbuhephBuilder() *NcwgseseafwbuhephBuilder {
     return &NcwgseseafwbuhephBuilder{
         BaseAPIRequester: BaseAPIRequester[*NcwgseseafwbuhephParams, Ncwgseseafwbuheph]{

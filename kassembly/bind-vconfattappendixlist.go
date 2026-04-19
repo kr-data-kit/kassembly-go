@@ -46,6 +46,7 @@ func (p *VCONFATTAPPENDIXLISTParams) Encode(params *url.Values) {
 }
 
 // VCONFATTAPPENDIXLIST is a result struct for 회의록별 부록 정보.
+//
 // API : 회의록별 부록 정보를 제공합니다.
 type VCONFATTAPPENDIXLIST struct {
     // ConfKnd : 회의종류
@@ -120,7 +121,11 @@ func (r *VCONFATTAPPENDIXLIST) GetConferNum() string {
     return r.ConferNum
 }
 
-// VCONFATTAPPENDIXLISTBuilder is a builder for 회의록별 부록 정보.
+// VCONFATTAPPENDIXLISTBuilder builds requests for 회의록별 부록 정보.
+// 
+// API : 회의록별 부록 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type VCONFATTAPPENDIXLISTBuilder struct {
     BaseAPIRequester[*VCONFATTAPPENDIXLISTParams, VCONFATTAPPENDIXLIST]
 }
@@ -155,6 +160,7 @@ func (b *VCONFATTAPPENDIXLISTBuilder) Fetch(ctx context.Context) (Response[VCONF
 }
 
 // FetchVCONFATTAPPENDIXLISTBulkJson fetches data from the 회의록별 부록 정보 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *VCONFATTAPPENDIXLISTBuilder) FetchBulkJson(ctx context.Context) (Response[VCONFATTAPPENDIXLIST], error) {
@@ -167,7 +173,11 @@ func (b *VCONFATTAPPENDIXLISTBuilder) FetchBulkJson(ctx context.Context) (Respon
     )
 }
 
-// NewVCONFATTAPPENDIXLISTBuilder creates a new VCONFATTAPPENDIXLISTBuilder
+// NewVCONFATTAPPENDIXLISTBuilder creates a new VCONFATTAPPENDIXLISTBuilder.
+//
+// API : 회의록별 부록 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewVCONFATTAPPENDIXLISTBuilder() *VCONFATTAPPENDIXLISTBuilder {
     return &VCONFATTAPPENDIXLISTBuilder{
         BaseAPIRequester: BaseAPIRequester[*VCONFATTAPPENDIXLISTParams, VCONFATTAPPENDIXLIST]{

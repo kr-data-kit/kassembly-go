@@ -53,6 +53,7 @@ func (p *NaqdzohuagtisumcwParams) Encode(params *url.Values) {
 }
 
 // Naqdzohuagtisumcw is a result struct for NABO 대한민국 지방재정.
+//
 // API : NABO 대한민국 지방재정은 지방재정의 의의, 지방재정 현황, 지방재정의 성립과 관리 등 다양한 정보를 제공합니다.
 type Naqdzohuagtisumcw struct {
     // RegDate : 발간일
@@ -85,7 +86,11 @@ func (r *Naqdzohuagtisumcw) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NaqdzohuagtisumcwBuilder is a builder for NABO 대한민국 지방재정.
+// NaqdzohuagtisumcwBuilder builds requests for NABO 대한민국 지방재정.
+// 
+// API : NABO 대한민국 지방재정은 지방재정의 의의, 지방재정 현황, 지방재정의 성립과 관리 등 다양한 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NaqdzohuagtisumcwBuilder struct {
     BaseAPIRequester[*NaqdzohuagtisumcwParams, Naqdzohuagtisumcw]
 }
@@ -126,6 +131,7 @@ func (b *NaqdzohuagtisumcwBuilder) Fetch(ctx context.Context) (Response[Naqdzohu
 }
 
 // FetchNaqdzohuagtisumcwBulkJson fetches data from the NABO 대한민국 지방재정 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NaqdzohuagtisumcwBuilder) FetchBulkJson(ctx context.Context) (Response[Naqdzohuagtisumcw], error) {
@@ -138,7 +144,11 @@ func (b *NaqdzohuagtisumcwBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNaqdzohuagtisumcwBuilder creates a new NaqdzohuagtisumcwBuilder
+// NewNaqdzohuagtisumcwBuilder creates a new NaqdzohuagtisumcwBuilder.
+//
+// API : NABO 대한민국 지방재정은 지방재정의 의의, 지방재정 현황, 지방재정의 성립과 관리 등 다양한 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNaqdzohuagtisumcwBuilder() *NaqdzohuagtisumcwBuilder {
     return &NaqdzohuagtisumcwBuilder{
         BaseAPIRequester: BaseAPIRequester[*NaqdzohuagtisumcwParams, Naqdzohuagtisumcw]{

@@ -53,6 +53,7 @@ func (p *NtexdxjbamdpccvntParams) Encode(params *url.Values) {
 }
 
 // Ntexdxjbamdpccvnt is a result struct for 국회 및 국회사무처 소관 법인별 보조금 예산.
+//
 // API : 국회 및 국회사무처 소관 법인별 보조금 예산 정보를 제공합니다.
 type Ntexdxjbamdpccvnt struct {
     // Yr : 년도
@@ -79,7 +80,11 @@ func (r *Ntexdxjbamdpccvnt) GetBdgTamt() string {
     return r.BdgTamt
 }
 
-// NtexdxjbamdpccvntBuilder is a builder for 국회 및 국회사무처 소관 법인별 보조금 예산.
+// NtexdxjbamdpccvntBuilder builds requests for 국회 및 국회사무처 소관 법인별 보조금 예산.
+// 
+// API : 국회 및 국회사무처 소관 법인별 보조금 예산 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NtexdxjbamdpccvntBuilder struct {
     BaseAPIRequester[*NtexdxjbamdpccvntParams, Ntexdxjbamdpccvnt]
 }
@@ -120,6 +125,7 @@ func (b *NtexdxjbamdpccvntBuilder) Fetch(ctx context.Context) (Response[Ntexdxjb
 }
 
 // FetchNtexdxjbamdpccvntBulkJson fetches data from the 국회 및 국회사무처 소관 법인별 보조금 예산 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NtexdxjbamdpccvntBuilder) FetchBulkJson(ctx context.Context) (Response[Ntexdxjbamdpccvnt], error) {
@@ -132,7 +138,11 @@ func (b *NtexdxjbamdpccvntBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNtexdxjbamdpccvntBuilder creates a new NtexdxjbamdpccvntBuilder
+// NewNtexdxjbamdpccvntBuilder creates a new NtexdxjbamdpccvntBuilder.
+//
+// API : 국회 및 국회사무처 소관 법인별 보조금 예산 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNtexdxjbamdpccvntBuilder() *NtexdxjbamdpccvntBuilder {
     return &NtexdxjbamdpccvntBuilder{
         BaseAPIRequester: BaseAPIRequester[*NtexdxjbamdpccvntParams, Ntexdxjbamdpccvnt]{

@@ -58,6 +58,7 @@ func (p *NpggiwnfaihlruysoParams) Encode(params *url.Values) {
 }
 
 // Npggiwnfaihlruyso is a result struct for 국회의원 정책자료실.
+//
 // API : 국회도서관에서 제공하는 국회의원 정책자료집 원문 열람 및 파일입니다. 
 type Npggiwnfaihlruyso struct {
     // Title : 제목
@@ -97,7 +98,11 @@ func (r *Npggiwnfaihlruyso) GetPublishDt() string {
     return r.PublishDt
 }
 
-// NpggiwnfaihlruysoBuilder is a builder for 국회의원 정책자료실.
+// NpggiwnfaihlruysoBuilder builds requests for 국회의원 정책자료실.
+// 
+// API : 국회도서관에서 제공하는 국회의원 정책자료집 원문 열람 및 파일입니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NpggiwnfaihlruysoBuilder struct {
     BaseAPIRequester[*NpggiwnfaihlruysoParams, Npggiwnfaihlruyso]
 }
@@ -144,6 +149,7 @@ func (b *NpggiwnfaihlruysoBuilder) Fetch(ctx context.Context) (Response[Npggiwnf
 }
 
 // FetchNpggiwnfaihlruysoBulkJson fetches data from the 국회의원 정책자료실 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NpggiwnfaihlruysoBuilder) FetchBulkJson(ctx context.Context) (Response[Npggiwnfaihlruyso], error) {
@@ -156,7 +162,11 @@ func (b *NpggiwnfaihlruysoBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNpggiwnfaihlruysoBuilder creates a new NpggiwnfaihlruysoBuilder
+// NewNpggiwnfaihlruysoBuilder creates a new NpggiwnfaihlruysoBuilder.
+//
+// API : 국회도서관에서 제공하는 국회의원 정책자료집 원문 열람 및 파일입니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNpggiwnfaihlruysoBuilder() *NpggiwnfaihlruysoBuilder {
     return &NpggiwnfaihlruysoBuilder{
         BaseAPIRequester: BaseAPIRequester[*NpggiwnfaihlruysoParams, Npggiwnfaihlruyso]{

@@ -88,6 +88,7 @@ func (p *NzmimeepazxkubdpnParams) Encode(params *url.Values) {
 }
 
 // Nzmimeepazxkubdpn is a result struct for 국회의원 발의법률안.
+//
 // API : 국회의원별 대표발의법률안 정보를 제공합니다.
 type Nzmimeepazxkubdpn struct {
     // BillId : 의안ID
@@ -260,7 +261,11 @@ func (r *Nzmimeepazxkubdpn) GetPublProposer() string {
     return r.PublProposer
 }
 
-// NzmimeepazxkubdpnBuilder is a builder for 국회의원 발의법률안.
+// NzmimeepazxkubdpnBuilder builds requests for 국회의원 발의법률안.
+// 
+// API : 국회의원별 대표발의법률안 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NzmimeepazxkubdpnBuilder struct {
     BaseAPIRequester[*NzmimeepazxkubdpnParams, Nzmimeepazxkubdpn]
 }
@@ -337,6 +342,7 @@ func (b *NzmimeepazxkubdpnBuilder) Fetch(ctx context.Context) (Response[Nzmimeep
 }
 
 // FetchNzmimeepazxkubdpnBulkJson fetches data from the 국회의원 발의법률안 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NzmimeepazxkubdpnBuilder) FetchBulkJson(ctx context.Context) (Response[Nzmimeepazxkubdpn], error) {
@@ -349,7 +355,11 @@ func (b *NzmimeepazxkubdpnBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNzmimeepazxkubdpnBuilder creates a new NzmimeepazxkubdpnBuilder
+// NewNzmimeepazxkubdpnBuilder creates a new NzmimeepazxkubdpnBuilder.
+//
+// API : 국회의원별 대표발의법률안 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNzmimeepazxkubdpnBuilder() *NzmimeepazxkubdpnBuilder {
     return &NzmimeepazxkubdpnBuilder{
         BaseAPIRequester: BaseAPIRequester[*NzmimeepazxkubdpnParams, Nzmimeepazxkubdpn]{

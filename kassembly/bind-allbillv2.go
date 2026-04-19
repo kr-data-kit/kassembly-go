@@ -95,6 +95,7 @@ func (p *ALLBILLV2Params) Encode(params *url.Values) {
 }
 
 // ALLBILLV2 is a result struct for 의안정보 통합 API.
+//
 // API : 의안정보 통합 API의 정보를 제공합니다.
 type ALLBILLV2 struct {
     // Eraco : 대수
@@ -316,7 +317,11 @@ func (r *ALLBILLV2) GetHwpUrl2() string {
     return r.HwpUrl2
 }
 
-// ALLBILLV2Builder is a builder for 의안정보 통합 API.
+// ALLBILLV2Builder builds requests for 의안정보 통합 API.
+// 
+// API : 의안정보 통합 API의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type ALLBILLV2Builder struct {
     BaseAPIRequester[*ALLBILLV2Params, ALLBILLV2]
 }
@@ -399,13 +404,18 @@ func (b *ALLBILLV2Builder) Fetch(ctx context.Context) (Response[ALLBILLV2], erro
 }
 
 // FetchALLBILLV2BulkJson fetches data from the 의안정보 통합 API API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *ALLBILLV2Builder) FetchBulkJson(ctx context.Context) (Response[ALLBILLV2], error) {
     return b.BaseAPIRequester.FetchBulkJson(ctx)
 }
 
-// NewALLBILLV2Builder creates a new ALLBILLV2Builder
+// NewALLBILLV2Builder creates a new ALLBILLV2Builder.
+//
+// API : 의안정보 통합 API의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewALLBILLV2Builder() *ALLBILLV2Builder {
     return &ALLBILLV2Builder{
         BaseAPIRequester: BaseAPIRequester[*ALLBILLV2Params, ALLBILLV2]{

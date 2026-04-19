@@ -53,6 +53,7 @@ func (p *NpsofwddayuhqhfghParams) Encode(params *url.Values) {
 }
 
 // Npsofwddayuhqhfgh is a result struct for NABO 비용추계 및 재정전망.
+//
 // API : NABO 비용추계 및 재정전망 입니다.
 type Npsofwddayuhqhfgh struct {
     // RegDate : 발간일
@@ -85,7 +86,11 @@ func (r *Npsofwddayuhqhfgh) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NpsofwddayuhqhfghBuilder is a builder for NABO 비용추계 및 재정전망.
+// NpsofwddayuhqhfghBuilder builds requests for NABO 비용추계 및 재정전망.
+// 
+// API : NABO 비용추계 및 재정전망 입니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NpsofwddayuhqhfghBuilder struct {
     BaseAPIRequester[*NpsofwddayuhqhfghParams, Npsofwddayuhqhfgh]
 }
@@ -126,6 +131,7 @@ func (b *NpsofwddayuhqhfghBuilder) Fetch(ctx context.Context) (Response[Npsofwdd
 }
 
 // FetchNpsofwddayuhqhfghBulkJson fetches data from the NABO 비용추계 및 재정전망 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NpsofwddayuhqhfghBuilder) FetchBulkJson(ctx context.Context) (Response[Npsofwddayuhqhfgh], error) {
@@ -138,7 +144,11 @@ func (b *NpsofwddayuhqhfghBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNpsofwddayuhqhfghBuilder creates a new NpsofwddayuhqhfghBuilder
+// NewNpsofwddayuhqhfghBuilder creates a new NpsofwddayuhqhfghBuilder.
+//
+// API : NABO 비용추계 및 재정전망 입니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNpsofwddayuhqhfghBuilder() *NpsofwddayuhqhfghBuilder {
     return &NpsofwddayuhqhfghBuilder{
         BaseAPIRequester: BaseAPIRequester[*NpsofwddayuhqhfghParams, Npsofwddayuhqhfgh]{

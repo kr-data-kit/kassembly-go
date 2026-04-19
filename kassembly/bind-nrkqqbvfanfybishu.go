@@ -89,6 +89,7 @@ func (p *NrkqqbvfanfybishuParams) Encode(params *url.Values) {
 }
 
 // Nrkqqbvfanfybishu is a result struct for 위원회별 소위원회 일정.
+//
 // API : 위원회별 소위원회  일정 정보를 제공합니다.  
 type Nrkqqbvfanfybishu struct {
     // MeetingDate : 회의일자
@@ -170,7 +171,11 @@ func (r *Nrkqqbvfanfybishu) GetAngun() string {
     return r.Angun
 }
 
-// NrkqqbvfanfybishuBuilder is a builder for 위원회별 소위원회 일정.
+// NrkqqbvfanfybishuBuilder builds requests for 위원회별 소위원회 일정.
+// 
+// API : 위원회별 소위원회  일정 정보를 제공합니다.  
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NrkqqbvfanfybishuBuilder struct {
     BaseAPIRequester[*NrkqqbvfanfybishuParams, Nrkqqbvfanfybishu]
 }
@@ -247,6 +252,7 @@ func (b *NrkqqbvfanfybishuBuilder) Fetch(ctx context.Context) (Response[Nrkqqbvf
 }
 
 // FetchNrkqqbvfanfybishuBulkJson fetches data from the 위원회별 소위원회 일정 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NrkqqbvfanfybishuBuilder) FetchBulkJson(ctx context.Context) (Response[Nrkqqbvfanfybishu], error) {
@@ -259,7 +265,11 @@ func (b *NrkqqbvfanfybishuBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNrkqqbvfanfybishuBuilder creates a new NrkqqbvfanfybishuBuilder
+// NewNrkqqbvfanfybishuBuilder creates a new NrkqqbvfanfybishuBuilder.
+//
+// API : 위원회별 소위원회  일정 정보를 제공합니다.  
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNrkqqbvfanfybishuBuilder() *NrkqqbvfanfybishuBuilder {
     return &NrkqqbvfanfybishuBuilder{
         BaseAPIRequester: BaseAPIRequester[*NrkqqbvfanfybishuParams, Nrkqqbvfanfybishu]{

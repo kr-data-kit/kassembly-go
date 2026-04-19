@@ -41,6 +41,7 @@ func (p *WEBCASTREALTIEMParams) Encode(params *url.Values) {
 }
 
 // WEBCASTREALTIEM is a result struct for 실시간 의사중계 현황.
+//
 // API : 실시간 의사중계 현황의 정보를 제공합니다.
 type WEBCASTREALTIEM struct {
     // CmitNm : 위원회명
@@ -66,7 +67,11 @@ func (r *WEBCASTREALTIEM) GetLbrdStat() string {
     return r.LbrdStat
 }
 
-// WEBCASTREALTIEMBuilder is a builder for 실시간 의사중계 현황.
+// WEBCASTREALTIEMBuilder builds requests for 실시간 의사중계 현황.
+// 
+// API : 실시간 의사중계 현황의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type WEBCASTREALTIEMBuilder struct {
     BaseAPIRequester[*WEBCASTREALTIEMParams, WEBCASTREALTIEM]
 }
@@ -95,6 +100,7 @@ func (b *WEBCASTREALTIEMBuilder) Fetch(ctx context.Context) (Response[WEBCASTREA
 }
 
 // FetchWEBCASTREALTIEMBulkJson fetches data from the 실시간 의사중계 현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *WEBCASTREALTIEMBuilder) FetchBulkJson(ctx context.Context) (Response[WEBCASTREALTIEM], error) {
@@ -107,7 +113,11 @@ func (b *WEBCASTREALTIEMBuilder) FetchBulkJson(ctx context.Context) (Response[WE
     )
 }
 
-// NewWEBCASTREALTIEMBuilder creates a new WEBCASTREALTIEMBuilder
+// NewWEBCASTREALTIEMBuilder creates a new WEBCASTREALTIEMBuilder.
+//
+// API : 실시간 의사중계 현황의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewWEBCASTREALTIEMBuilder() *WEBCASTREALTIEMBuilder {
     return &WEBCASTREALTIEMBuilder{
         BaseAPIRequester: BaseAPIRequester[*WEBCASTREALTIEMParams, WEBCASTREALTIEM]{

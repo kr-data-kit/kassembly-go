@@ -53,6 +53,7 @@ func (p *NokivirranikoinnkParams) Encode(params *url.Values) {
 }
 
 // Nokivirranikoinnk is a result struct for 역대 국회 선거일, 의원정수, 임기정보.
+//
 // API : 역대 국회의 선거일, 의원정수, 임기 정보를 제공합니다.
 type Nokivirranikoinnk struct {
     // Eraco : 대수
@@ -113,7 +114,11 @@ func (r *Nokivirranikoinnk) GetRmk() string {
     return r.Rmk
 }
 
-// NokivirranikoinnkBuilder is a builder for 역대 국회 선거일, 의원정수, 임기정보.
+// NokivirranikoinnkBuilder builds requests for 역대 국회 선거일, 의원정수, 임기정보.
+// 
+// API : 역대 국회의 선거일, 의원정수, 임기 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NokivirranikoinnkBuilder struct {
     BaseAPIRequester[*NokivirranikoinnkParams, Nokivirranikoinnk]
 }
@@ -154,6 +159,7 @@ func (b *NokivirranikoinnkBuilder) Fetch(ctx context.Context) (Response[Nokivirr
 }
 
 // FetchNokivirranikoinnkBulkJson fetches data from the 역대 국회 선거일, 의원정수, 임기정보 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NokivirranikoinnkBuilder) FetchBulkJson(ctx context.Context) (Response[Nokivirranikoinnk], error) {
@@ -166,7 +172,11 @@ func (b *NokivirranikoinnkBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNokivirranikoinnkBuilder creates a new NokivirranikoinnkBuilder
+// NewNokivirranikoinnkBuilder creates a new NokivirranikoinnkBuilder.
+//
+// API : 역대 국회의 선거일, 의원정수, 임기 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNokivirranikoinnkBuilder() *NokivirranikoinnkBuilder {
     return &NokivirranikoinnkBuilder{
         BaseAPIRequester: BaseAPIRequester[*NokivirranikoinnkParams, Nokivirranikoinnk]{

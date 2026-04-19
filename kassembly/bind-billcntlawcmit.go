@@ -47,6 +47,7 @@ func (p *BILLCNTLAWCMITParams) Encode(params *url.Values) {
 }
 
 // BILLCNTLAWCMIT is a result struct for 처리 의안통계(위원회별 법률안).
+//
 // API : 처리 의안통계(위원회별 법률안) 정보를 제공합니다.
 type BILLCNTLAWCMIT struct {
     // CmitNm : 위원회명
@@ -156,7 +157,11 @@ func (r *BILLCNTLAWCMIT) GetRsvtCnt() string {
     return r.RsvtCnt
 }
 
-// BILLCNTLAWCMITBuilder is a builder for 처리 의안통계(위원회별 법률안).
+// BILLCNTLAWCMITBuilder builds requests for 처리 의안통계(위원회별 법률안).
+// 
+// API : 처리 의안통계(위원회별 법률안) 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type BILLCNTLAWCMITBuilder struct {
     BaseAPIRequester[*BILLCNTLAWCMITParams, BILLCNTLAWCMIT]
 }
@@ -191,6 +196,7 @@ func (b *BILLCNTLAWCMITBuilder) Fetch(ctx context.Context) (Response[BILLCNTLAWC
 }
 
 // FetchBILLCNTLAWCMITBulkJson fetches data from the 처리 의안통계(위원회별 법률안) API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *BILLCNTLAWCMITBuilder) FetchBulkJson(ctx context.Context) (Response[BILLCNTLAWCMIT], error) {
@@ -203,7 +209,11 @@ func (b *BILLCNTLAWCMITBuilder) FetchBulkJson(ctx context.Context) (Response[BIL
     )
 }
 
-// NewBILLCNTLAWCMITBuilder creates a new BILLCNTLAWCMITBuilder
+// NewBILLCNTLAWCMITBuilder creates a new BILLCNTLAWCMITBuilder.
+//
+// API : 처리 의안통계(위원회별 법률안) 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewBILLCNTLAWCMITBuilder() *BILLCNTLAWCMITBuilder {
     return &BILLCNTLAWCMITBuilder{
         BaseAPIRequester: BaseAPIRequester[*BILLCNTLAWCMITParams, BILLCNTLAWCMIT]{

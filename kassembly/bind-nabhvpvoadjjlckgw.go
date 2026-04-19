@@ -52,6 +52,7 @@ func (p *NabhvpvoadjjlckgwParams) Encode(params *url.Values) {
 }
 
 // Nabhvpvoadjjlckgw is a result struct for 국회 시설물 안내.
+//
 // API : 국회의사당, 의원회관, 국회도서관, 국회의정관, 방문자센터 시설물 정보를 제공합니다. 
 type Nabhvpvoadjjlckgw struct {
     // FcltNm : 시설물명
@@ -98,7 +99,11 @@ func (r *Nabhvpvoadjjlckgw) GetRmk() string {
     return r.Rmk
 }
 
-// NabhvpvoadjjlckgwBuilder is a builder for 국회 시설물 안내.
+// NabhvpvoadjjlckgwBuilder builds requests for 국회 시설물 안내.
+// 
+// API : 국회의사당, 의원회관, 국회도서관, 국회의정관, 방문자센터 시설물 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NabhvpvoadjjlckgwBuilder struct {
     BaseAPIRequester[*NabhvpvoadjjlckgwParams, Nabhvpvoadjjlckgw]
 }
@@ -139,6 +144,7 @@ func (b *NabhvpvoadjjlckgwBuilder) Fetch(ctx context.Context) (Response[Nabhvpvo
 }
 
 // FetchNabhvpvoadjjlckgwBulkJson fetches data from the 국회 시설물 안내 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NabhvpvoadjjlckgwBuilder) FetchBulkJson(ctx context.Context) (Response[Nabhvpvoadjjlckgw], error) {
@@ -151,7 +157,11 @@ func (b *NabhvpvoadjjlckgwBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNabhvpvoadjjlckgwBuilder creates a new NabhvpvoadjjlckgwBuilder
+// NewNabhvpvoadjjlckgwBuilder creates a new NabhvpvoadjjlckgwBuilder.
+//
+// API : 국회의사당, 의원회관, 국회도서관, 국회의정관, 방문자센터 시설물 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNabhvpvoadjjlckgwBuilder() *NabhvpvoadjjlckgwBuilder {
     return &NabhvpvoadjjlckgwBuilder{
         BaseAPIRequester: BaseAPIRequester[*NabhvpvoadjjlckgwParams, Nabhvpvoadjjlckgw]{

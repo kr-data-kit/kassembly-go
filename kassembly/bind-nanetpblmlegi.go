@@ -47,6 +47,7 @@ func (p *NANETPBLMLEGIParams) Encode(params *url.Values) {
 }
 
 // NANETPBLMLEGI is a result struct for 현안,외국에선.
+//
 // API : 현안,외국에선의 정보를 제공합니다.
 type NANETPBLMLEGI struct {
     // PblmTtl : 발간물 제목
@@ -72,7 +73,11 @@ func (r *NANETPBLMLEGI) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NANETPBLMLEGIBuilder is a builder for 현안,외국에선.
+// NANETPBLMLEGIBuilder builds requests for 현안,외국에선.
+// 
+// API : 현안,외국에선의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NANETPBLMLEGIBuilder struct {
     BaseAPIRequester[*NANETPBLMLEGIParams, NANETPBLMLEGI]
 }
@@ -107,6 +112,7 @@ func (b *NANETPBLMLEGIBuilder) Fetch(ctx context.Context) (Response[NANETPBLMLEG
 }
 
 // FetchNANETPBLMLEGIBulkJson fetches data from the 현안,외국에선 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NANETPBLMLEGIBuilder) FetchBulkJson(ctx context.Context) (Response[NANETPBLMLEGI], error) {
@@ -119,7 +125,11 @@ func (b *NANETPBLMLEGIBuilder) FetchBulkJson(ctx context.Context) (Response[NANE
     )
 }
 
-// NewNANETPBLMLEGIBuilder creates a new NANETPBLMLEGIBuilder
+// NewNANETPBLMLEGIBuilder creates a new NANETPBLMLEGIBuilder.
+//
+// API : 현안,외국에선의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNANETPBLMLEGIBuilder() *NANETPBLMLEGIBuilder {
     return &NANETPBLMLEGIBuilder{
         BaseAPIRequester: BaseAPIRequester[*NANETPBLMLEGIParams, NANETPBLMLEGI]{

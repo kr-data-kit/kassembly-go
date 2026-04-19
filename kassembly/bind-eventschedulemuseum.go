@@ -47,6 +47,7 @@ func (p *EVENTSCHEDULEMUSEUMParams) Encode(params *url.Values) {
 }
 
 // EVENTSCHEDULEMUSEUM is a result struct for 국회박물관 행사 일정.
+//
 // API : 국회박물관 행사 일정 정보를 제공합니다.
 type EVENTSCHEDULEMUSEUM struct {
     // ArtcTtl : 행사제목
@@ -86,7 +87,11 @@ func (r *EVENTSCHEDULEMUSEUM) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// EVENTSCHEDULEMUSEUMBuilder is a builder for 국회박물관 행사 일정.
+// EVENTSCHEDULEMUSEUMBuilder builds requests for 국회박물관 행사 일정.
+// 
+// API : 국회박물관 행사 일정 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type EVENTSCHEDULEMUSEUMBuilder struct {
     BaseAPIRequester[*EVENTSCHEDULEMUSEUMParams, EVENTSCHEDULEMUSEUM]
 }
@@ -121,6 +126,7 @@ func (b *EVENTSCHEDULEMUSEUMBuilder) Fetch(ctx context.Context) (Response[EVENTS
 }
 
 // FetchEVENTSCHEDULEMUSEUMBulkJson fetches data from the 국회박물관 행사 일정 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *EVENTSCHEDULEMUSEUMBuilder) FetchBulkJson(ctx context.Context) (Response[EVENTSCHEDULEMUSEUM], error) {
@@ -133,7 +139,11 @@ func (b *EVENTSCHEDULEMUSEUMBuilder) FetchBulkJson(ctx context.Context) (Respons
     )
 }
 
-// NewEVENTSCHEDULEMUSEUMBuilder creates a new EVENTSCHEDULEMUSEUMBuilder
+// NewEVENTSCHEDULEMUSEUMBuilder creates a new EVENTSCHEDULEMUSEUMBuilder.
+//
+// API : 국회박물관 행사 일정 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewEVENTSCHEDULEMUSEUMBuilder() *EVENTSCHEDULEMUSEUMBuilder {
     return &EVENTSCHEDULEMUSEUMBuilder{
         BaseAPIRequester: BaseAPIRequester[*EVENTSCHEDULEMUSEUMParams, EVENTSCHEDULEMUSEUM]{

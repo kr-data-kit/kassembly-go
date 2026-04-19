@@ -83,6 +83,7 @@ func (p *NrvsawtaauyihadijParams) Encode(params *url.Values) {
 }
 
 // Nrvsawtaauyihadij is a result struct for 인사청문회.
+//
 // API : 인사청문회 입니다.
 type Nrvsawtaauyihadij struct {
     // AppointGrade : 직위정보
@@ -192,7 +193,11 @@ func (r *Nrvsawtaauyihadij) GetBillNo() string {
     return r.BillNo
 }
 
-// NrvsawtaauyihadijBuilder is a builder for 인사청문회.
+// NrvsawtaauyihadijBuilder builds requests for 인사청문회.
+// 
+// API : 인사청문회 입니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NrvsawtaauyihadijBuilder struct {
     BaseAPIRequester[*NrvsawtaauyihadijParams, Nrvsawtaauyihadij]
 }
@@ -263,6 +268,7 @@ func (b *NrvsawtaauyihadijBuilder) Fetch(ctx context.Context) (Response[Nrvsawta
 }
 
 // FetchNrvsawtaauyihadijBulkJson fetches data from the 인사청문회 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NrvsawtaauyihadijBuilder) FetchBulkJson(ctx context.Context) (Response[Nrvsawtaauyihadij], error) {
@@ -275,7 +281,11 @@ func (b *NrvsawtaauyihadijBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNrvsawtaauyihadijBuilder creates a new NrvsawtaauyihadijBuilder
+// NewNrvsawtaauyihadijBuilder creates a new NrvsawtaauyihadijBuilder.
+//
+// API : 인사청문회 입니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNrvsawtaauyihadijBuilder() *NrvsawtaauyihadijBuilder {
     return &NrvsawtaauyihadijBuilder{
         BaseAPIRequester: BaseAPIRequester[*NrvsawtaauyihadijParams, Nrvsawtaauyihadij]{

@@ -65,6 +65,7 @@ func (p *NpfoswpxawimahqltParams) Encode(params *url.Values) {
 }
 
 // Npfoswpxawimahqlt is a result struct for 국회문화극장 공연 일정.
+//
 // API : 국회에서 주최하는 공연 관련 정보를 제공합니다. 
 type Npfoswpxawimahqlt struct {
     // ArticleTitle : 제목
@@ -104,7 +105,11 @@ func (r *Npfoswpxawimahqlt) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NpfoswpxawimahqltBuilder is a builder for 국회문화극장 공연 일정.
+// NpfoswpxawimahqltBuilder builds requests for 국회문화극장 공연 일정.
+// 
+// API : 국회에서 주최하는 공연 관련 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NpfoswpxawimahqltBuilder struct {
     BaseAPIRequester[*NpfoswpxawimahqltParams, Npfoswpxawimahqlt]
 }
@@ -157,6 +162,7 @@ func (b *NpfoswpxawimahqltBuilder) Fetch(ctx context.Context) (Response[Npfoswpx
 }
 
 // FetchNpfoswpxawimahqltBulkJson fetches data from the 국회문화극장 공연 일정 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NpfoswpxawimahqltBuilder) FetchBulkJson(ctx context.Context) (Response[Npfoswpxawimahqlt], error) {
@@ -169,7 +175,11 @@ func (b *NpfoswpxawimahqltBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNpfoswpxawimahqltBuilder creates a new NpfoswpxawimahqltBuilder
+// NewNpfoswpxawimahqltBuilder creates a new NpfoswpxawimahqltBuilder.
+//
+// API : 국회에서 주최하는 공연 관련 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNpfoswpxawimahqltBuilder() *NpfoswpxawimahqltBuilder {
     return &NpfoswpxawimahqltBuilder{
         BaseAPIRequester: BaseAPIRequester[*NpfoswpxawimahqltParams, Npfoswpxawimahqlt]{

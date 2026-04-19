@@ -46,6 +46,7 @@ func (p *NgnldmexasfdsgjaaParams) Encode(params *url.Values) {
 }
 
 // Ngnldmexasfdsgjaa is a result struct for 국회뉴스ON_상임위·본회의.
+//
 // API : 바르고 공정한 국회소식인 국회뉴스ON의 "상임위·본회의" 와 관련된 뉴스 정보를 제공합니다. 
 type Ngnldmexasfdsgjaa struct {
     // VTitle : 제목
@@ -85,7 +86,11 @@ func (r *Ngnldmexasfdsgjaa) GetVBody() string {
     return r.VBody
 }
 
-// NgnldmexasfdsgjaaBuilder is a builder for 국회뉴스ON_상임위·본회의.
+// NgnldmexasfdsgjaaBuilder builds requests for 국회뉴스ON_상임위·본회의.
+// 
+// API : 바르고 공정한 국회소식인 국회뉴스ON의 "상임위·본회의" 와 관련된 뉴스 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NgnldmexasfdsgjaaBuilder struct {
     BaseAPIRequester[*NgnldmexasfdsgjaaParams, Ngnldmexasfdsgjaa]
 }
@@ -120,6 +125,7 @@ func (b *NgnldmexasfdsgjaaBuilder) Fetch(ctx context.Context) (Response[Ngnldmex
 }
 
 // FetchNgnldmexasfdsgjaaBulkJson fetches data from the 국회뉴스ON_상임위·본회의 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NgnldmexasfdsgjaaBuilder) FetchBulkJson(ctx context.Context) (Response[Ngnldmexasfdsgjaa], error) {
@@ -132,7 +138,11 @@ func (b *NgnldmexasfdsgjaaBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNgnldmexasfdsgjaaBuilder creates a new NgnldmexasfdsgjaaBuilder
+// NewNgnldmexasfdsgjaaBuilder creates a new NgnldmexasfdsgjaaBuilder.
+//
+// API : 바르고 공정한 국회소식인 국회뉴스ON의 "상임위·본회의" 와 관련된 뉴스 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNgnldmexasfdsgjaaBuilder() *NgnldmexasfdsgjaaBuilder {
     return &NgnldmexasfdsgjaaBuilder{
         BaseAPIRequester: BaseAPIRequester[*NgnldmexasfdsgjaaParams, Ngnldmexasfdsgjaa]{

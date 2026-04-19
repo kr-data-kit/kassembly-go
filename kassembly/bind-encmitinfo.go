@@ -53,6 +53,7 @@ func (p *ENCMITINFOParams) Encode(params *url.Values) {
 }
 
 // ENCMITINFO is a result struct for (영문)위원회 정보.
+//
 // API : (영문)위원회 정보를 제공합니다.
 type ENCMITINFO struct {
     // CmitDivCd : 위원회구분코드
@@ -99,7 +100,11 @@ func (r *ENCMITINFO) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// ENCMITINFOBuilder is a builder for (영문)위원회 정보.
+// ENCMITINFOBuilder builds requests for (영문)위원회 정보.
+// 
+// API : (영문)위원회 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type ENCMITINFOBuilder struct {
     BaseAPIRequester[*ENCMITINFOParams, ENCMITINFO]
 }
@@ -140,6 +145,7 @@ func (b *ENCMITINFOBuilder) Fetch(ctx context.Context) (Response[ENCMITINFO], er
 }
 
 // FetchENCMITINFOBulkJson fetches data from the (영문)위원회 정보 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *ENCMITINFOBuilder) FetchBulkJson(ctx context.Context) (Response[ENCMITINFO], error) {
@@ -152,7 +158,11 @@ func (b *ENCMITINFOBuilder) FetchBulkJson(ctx context.Context) (Response[ENCMITI
     )
 }
 
-// NewENCMITINFOBuilder creates a new ENCMITINFOBuilder
+// NewENCMITINFOBuilder creates a new ENCMITINFOBuilder.
+//
+// API : (영문)위원회 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewENCMITINFOBuilder() *ENCMITINFOBuilder {
     return &ENCMITINFOBuilder{
         BaseAPIRequester: BaseAPIRequester[*ENCMITINFOParams, ENCMITINFO]{

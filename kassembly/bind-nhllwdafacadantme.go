@@ -53,6 +53,7 @@ func (p *NhllwdafacadantmeParams) Encode(params *url.Values) {
 }
 
 // Nhllwdafacadantme is a result struct for 연도별 연구단체 건수.
+//
 // API : 대별, 연도별 연구단체수 현황 정보를 제공합니다.
 type Nhllwdafacadantme struct {
     // Gubun : 구분
@@ -79,7 +80,11 @@ func (r *Nhllwdafacadantme) GetGroupCnt() string {
     return r.GroupCnt
 }
 
-// NhllwdafacadantmeBuilder is a builder for 연도별 연구단체 건수.
+// NhllwdafacadantmeBuilder builds requests for 연도별 연구단체 건수.
+// 
+// API : 대별, 연도별 연구단체수 현황 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NhllwdafacadantmeBuilder struct {
     BaseAPIRequester[*NhllwdafacadantmeParams, Nhllwdafacadantme]
 }
@@ -120,6 +125,7 @@ func (b *NhllwdafacadantmeBuilder) Fetch(ctx context.Context) (Response[Nhllwdaf
 }
 
 // FetchNhllwdafacadantmeBulkJson fetches data from the 연도별 연구단체 건수 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NhllwdafacadantmeBuilder) FetchBulkJson(ctx context.Context) (Response[Nhllwdafacadantme], error) {
@@ -132,7 +138,11 @@ func (b *NhllwdafacadantmeBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNhllwdafacadantmeBuilder creates a new NhllwdafacadantmeBuilder
+// NewNhllwdafacadantmeBuilder creates a new NhllwdafacadantmeBuilder.
+//
+// API : 대별, 연도별 연구단체수 현황 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNhllwdafacadantmeBuilder() *NhllwdafacadantmeBuilder {
     return &NhllwdafacadantmeBuilder{
         BaseAPIRequester: BaseAPIRequester[*NhllwdafacadantmeParams, Nhllwdafacadantme]{

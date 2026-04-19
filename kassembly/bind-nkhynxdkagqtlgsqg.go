@@ -64,6 +64,7 @@ func (p *NkhynxdkagqtlgsqgParams) Encode(params *url.Values) {
 }
 
 // Nkhynxdkagqtlgsqg is a result struct for 주요정치일정.
+//
 // API : 국회 주요정치일정 정보를 매일 제공합니다. 
 type Nkhynxdkagqtlgsqg struct {
     // NoticeTitle : 제목
@@ -117,7 +118,11 @@ func (r *Nkhynxdkagqtlgsqg) GetAttachFileUrl() string {
     return r.AttachFileUrl
 }
 
-// NkhynxdkagqtlgsqgBuilder is a builder for 주요정치일정.
+// NkhynxdkagqtlgsqgBuilder builds requests for 주요정치일정.
+// 
+// API : 국회 주요정치일정 정보를 매일 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NkhynxdkagqtlgsqgBuilder struct {
     BaseAPIRequester[*NkhynxdkagqtlgsqgParams, Nkhynxdkagqtlgsqg]
 }
@@ -170,6 +175,7 @@ func (b *NkhynxdkagqtlgsqgBuilder) Fetch(ctx context.Context) (Response[Nkhynxdk
 }
 
 // FetchNkhynxdkagqtlgsqgBulkJson fetches data from the 주요정치일정 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NkhynxdkagqtlgsqgBuilder) FetchBulkJson(ctx context.Context) (Response[Nkhynxdkagqtlgsqg], error) {
@@ -182,7 +188,11 @@ func (b *NkhynxdkagqtlgsqgBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNkhynxdkagqtlgsqgBuilder creates a new NkhynxdkagqtlgsqgBuilder
+// NewNkhynxdkagqtlgsqgBuilder creates a new NkhynxdkagqtlgsqgBuilder.
+//
+// API : 국회 주요정치일정 정보를 매일 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNkhynxdkagqtlgsqgBuilder() *NkhynxdkagqtlgsqgBuilder {
     return &NkhynxdkagqtlgsqgBuilder{
         BaseAPIRequester: BaseAPIRequester[*NkhynxdkagqtlgsqgParams, Nkhynxdkagqtlgsqg]{

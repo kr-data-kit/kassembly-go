@@ -53,6 +53,7 @@ func (p *BILLREPORTParams) Encode(params *url.Values) {
 }
 
 // BILLREPORT is a result struct for 연차보고서.
+//
 // API : 연차보고서의 정보를 제공합니다.
 type BILLREPORT struct {
     // Eraco : 대수
@@ -106,7 +107,11 @@ func (r *BILLREPORT) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// BILLREPORTBuilder is a builder for 연차보고서.
+// BILLREPORTBuilder builds requests for 연차보고서.
+// 
+// API : 연차보고서의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type BILLREPORTBuilder struct {
     BaseAPIRequester[*BILLREPORTParams, BILLREPORT]
 }
@@ -147,6 +152,7 @@ func (b *BILLREPORTBuilder) Fetch(ctx context.Context) (Response[BILLREPORT], er
 }
 
 // FetchBILLREPORTBulkJson fetches data from the 연차보고서 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *BILLREPORTBuilder) FetchBulkJson(ctx context.Context) (Response[BILLREPORT], error) {
@@ -159,7 +165,11 @@ func (b *BILLREPORTBuilder) FetchBulkJson(ctx context.Context) (Response[BILLREP
     )
 }
 
-// NewBILLREPORTBuilder creates a new BILLREPORTBuilder
+// NewBILLREPORTBuilder creates a new BILLREPORTBuilder.
+//
+// API : 연차보고서의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewBILLREPORTBuilder() *BILLREPORTBuilder {
     return &BILLREPORTBuilder{
         BaseAPIRequester: BaseAPIRequester[*BILLREPORTParams, BILLREPORT]{

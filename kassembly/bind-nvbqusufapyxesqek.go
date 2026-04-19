@@ -71,6 +71,7 @@ func (p *NvbqusufapyxesqekParams) Encode(params *url.Values) {
 }
 
 // Nvbqusufapyxesqek is a result struct for 우수연구단체 현황.
+//
 // API : 연도별 국회의원 우수연구단체 현황 정보를 제공합니다. 
 type Nvbqusufapyxesqek struct {
     // Year : 연도
@@ -117,7 +118,11 @@ func (r *Nvbqusufapyxesqek) GetPrzMoney() string {
     return r.PrzMoney
 }
 
-// NvbqusufapyxesqekBuilder is a builder for 우수연구단체 현황.
+// NvbqusufapyxesqekBuilder builds requests for 우수연구단체 현황.
+// 
+// API : 연도별 국회의원 우수연구단체 현황 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NvbqusufapyxesqekBuilder struct {
     BaseAPIRequester[*NvbqusufapyxesqekParams, Nvbqusufapyxesqek]
 }
@@ -176,6 +181,7 @@ func (b *NvbqusufapyxesqekBuilder) Fetch(ctx context.Context) (Response[Nvbqusuf
 }
 
 // FetchNvbqusufapyxesqekBulkJson fetches data from the 우수연구단체 현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NvbqusufapyxesqekBuilder) FetchBulkJson(ctx context.Context) (Response[Nvbqusufapyxesqek], error) {
@@ -188,7 +194,11 @@ func (b *NvbqusufapyxesqekBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNvbqusufapyxesqekBuilder creates a new NvbqusufapyxesqekBuilder
+// NewNvbqusufapyxesqekBuilder creates a new NvbqusufapyxesqekBuilder.
+//
+// API : 연도별 국회의원 우수연구단체 현황 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNvbqusufapyxesqekBuilder() *NvbqusufapyxesqekBuilder {
     return &NvbqusufapyxesqekBuilder{
         BaseAPIRequester: BaseAPIRequester[*NvbqusufapyxesqekParams, Nvbqusufapyxesqek]{

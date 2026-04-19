@@ -47,6 +47,7 @@ func (p *PTTINFOPPSRParams) Encode(params *url.Values) {
 }
 
 // PTTINFOPPSR is a result struct for 청원 소개의원 정보.
+//
 // API : 청원 소개의원의 정보를 제공합니다.
 type PTTINFOPPSR struct {
     // PttId : 청원ID
@@ -86,7 +87,11 @@ func (r *PTTINFOPPSR) GetIntdAsblmNm() string {
     return r.IntdAsblmNm
 }
 
-// PTTINFOPPSRBuilder is a builder for 청원 소개의원 정보.
+// PTTINFOPPSRBuilder builds requests for 청원 소개의원 정보.
+// 
+// API : 청원 소개의원의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type PTTINFOPPSRBuilder struct {
     BaseAPIRequester[*PTTINFOPPSRParams, PTTINFOPPSR]
 }
@@ -121,6 +126,7 @@ func (b *PTTINFOPPSRBuilder) Fetch(ctx context.Context) (Response[PTTINFOPPSR], 
 }
 
 // FetchPTTINFOPPSRBulkJson fetches data from the 청원 소개의원 정보 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *PTTINFOPPSRBuilder) FetchBulkJson(ctx context.Context) (Response[PTTINFOPPSR], error) {
@@ -133,7 +139,11 @@ func (b *PTTINFOPPSRBuilder) FetchBulkJson(ctx context.Context) (Response[PTTINF
     )
 }
 
-// NewPTTINFOPPSRBuilder creates a new PTTINFOPPSRBuilder
+// NewPTTINFOPPSRBuilder creates a new PTTINFOPPSRBuilder.
+//
+// API : 청원 소개의원의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewPTTINFOPPSRBuilder() *PTTINFOPPSRBuilder {
     return &PTTINFOPPSRBuilder{
         BaseAPIRequester: BaseAPIRequester[*PTTINFOPPSRParams, PTTINFOPPSR]{

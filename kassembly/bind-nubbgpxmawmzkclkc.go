@@ -65,6 +65,7 @@ func (p *NubbgpxmawmzkclkcParams) Encode(params *url.Values) {
 }
 
 // Nubbgpxmawmzkclkc is a result struct for 역대 국회의장단 정보.
+//
 // API : 역대 국회의장단 정보 입니다
 type Nubbgpxmawmzkclkc struct {
     // Div : 구분
@@ -104,7 +105,11 @@ func (r *Nubbgpxmawmzkclkc) GetUnitNm() string {
     return r.UnitNm
 }
 
-// NubbgpxmawmzkclkcBuilder is a builder for 역대 국회의장단 정보.
+// NubbgpxmawmzkclkcBuilder builds requests for 역대 국회의장단 정보.
+// 
+// API : 역대 국회의장단 정보 입니다
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NubbgpxmawmzkclkcBuilder struct {
     BaseAPIRequester[*NubbgpxmawmzkclkcParams, Nubbgpxmawmzkclkc]
 }
@@ -157,6 +162,7 @@ func (b *NubbgpxmawmzkclkcBuilder) Fetch(ctx context.Context) (Response[Nubbgpxm
 }
 
 // FetchNubbgpxmawmzkclkcBulkJson fetches data from the 역대 국회의장단 정보 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NubbgpxmawmzkclkcBuilder) FetchBulkJson(ctx context.Context) (Response[Nubbgpxmawmzkclkc], error) {
@@ -169,7 +175,11 @@ func (b *NubbgpxmawmzkclkcBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNubbgpxmawmzkclkcBuilder creates a new NubbgpxmawmzkclkcBuilder
+// NewNubbgpxmawmzkclkcBuilder creates a new NubbgpxmawmzkclkcBuilder.
+//
+// API : 역대 국회의장단 정보 입니다
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNubbgpxmawmzkclkcBuilder() *NubbgpxmawmzkclkcBuilder {
     return &NubbgpxmawmzkclkcBuilder{
         BaseAPIRequester: BaseAPIRequester[*NubbgpxmawmzkclkcParams, Nubbgpxmawmzkclkc]{

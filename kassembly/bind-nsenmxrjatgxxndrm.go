@@ -53,6 +53,7 @@ func (p *NsenmxrjatgxxndrmParams) Encode(params *url.Values) {
 }
 
 // Nsenmxrjatgxxndrm is a result struct for NABO 경제ㆍ산업동향 이슈.
+//
 // API : NABO 경제ㆍ산업동향 & 이슈는 국내경제동향, 해외경제동향 및 시점별 이슈 분석 정보, 최신 산업별 이슈 등 다양한 정보를 제공합니다.
 type Nsenmxrjatgxxndrm struct {
     // RegDate : 발간일
@@ -85,7 +86,11 @@ func (r *Nsenmxrjatgxxndrm) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NsenmxrjatgxxndrmBuilder is a builder for NABO 경제ㆍ산업동향 이슈.
+// NsenmxrjatgxxndrmBuilder builds requests for NABO 경제ㆍ산업동향 이슈.
+// 
+// API : NABO 경제ㆍ산업동향 & 이슈는 국내경제동향, 해외경제동향 및 시점별 이슈 분석 정보, 최신 산업별 이슈 등 다양한 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NsenmxrjatgxxndrmBuilder struct {
     BaseAPIRequester[*NsenmxrjatgxxndrmParams, Nsenmxrjatgxxndrm]
 }
@@ -126,6 +131,7 @@ func (b *NsenmxrjatgxxndrmBuilder) Fetch(ctx context.Context) (Response[Nsenmxrj
 }
 
 // FetchNsenmxrjatgxxndrmBulkJson fetches data from the NABO 경제ㆍ산업동향 이슈 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NsenmxrjatgxxndrmBuilder) FetchBulkJson(ctx context.Context) (Response[Nsenmxrjatgxxndrm], error) {
@@ -138,7 +144,11 @@ func (b *NsenmxrjatgxxndrmBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNsenmxrjatgxxndrmBuilder creates a new NsenmxrjatgxxndrmBuilder
+// NewNsenmxrjatgxxndrmBuilder creates a new NsenmxrjatgxxndrmBuilder.
+//
+// API : NABO 경제ㆍ산업동향 & 이슈는 국내경제동향, 해외경제동향 및 시점별 이슈 분석 정보, 최신 산업별 이슈 등 다양한 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNsenmxrjatgxxndrmBuilder() *NsenmxrjatgxxndrmBuilder {
     return &NsenmxrjatgxxndrmBuilder{
         BaseAPIRequester: BaseAPIRequester[*NsenmxrjatgxxndrmParams, Nsenmxrjatgxxndrm]{

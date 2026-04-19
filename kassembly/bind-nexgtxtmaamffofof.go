@@ -59,6 +59,7 @@ func (p *NexgtxtmaamffofofParams) Encode(params *url.Values) {
 }
 
 // Nexgtxtmaamffofof is a result struct for 국회의원 의원이력.
+//
 // API : 국회의원별 국회의원 이력 정보를 제공합니다. 
 type Nexgtxtmaamffofof struct {
     // HgNm : 의원이름(한글)
@@ -112,7 +113,11 @@ func (r *Nexgtxtmaamffofof) GetUnitNm() string {
     return r.UnitNm
 }
 
-// NexgtxtmaamffofofBuilder is a builder for 국회의원 의원이력.
+// NexgtxtmaamffofofBuilder builds requests for 국회의원 의원이력.
+// 
+// API : 국회의원별 국회의원 이력 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NexgtxtmaamffofofBuilder struct {
     BaseAPIRequester[*NexgtxtmaamffofofParams, Nexgtxtmaamffofof]
 }
@@ -159,6 +164,7 @@ func (b *NexgtxtmaamffofofBuilder) Fetch(ctx context.Context) (Response[Nexgtxtm
 }
 
 // FetchNexgtxtmaamffofofBulkJson fetches data from the 국회의원 의원이력 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NexgtxtmaamffofofBuilder) FetchBulkJson(ctx context.Context) (Response[Nexgtxtmaamffofof], error) {
@@ -171,7 +177,11 @@ func (b *NexgtxtmaamffofofBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNexgtxtmaamffofofBuilder creates a new NexgtxtmaamffofofBuilder
+// NewNexgtxtmaamffofofBuilder creates a new NexgtxtmaamffofofBuilder.
+//
+// API : 국회의원별 국회의원 이력 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNexgtxtmaamffofofBuilder() *NexgtxtmaamffofofBuilder {
     return &NexgtxtmaamffofofBuilder{
         BaseAPIRequester: BaseAPIRequester[*NexgtxtmaamffofofParams, Nexgtxtmaamffofof]{

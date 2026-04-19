@@ -89,6 +89,7 @@ func (p *NapvpafracrdkxmoqParams) Encode(params *url.Values) {
 }
 
 // Napvpafracrdkxmoq is a result struct for 위원회별 공청회 일정.
+//
 // API : 위원회별 공청회 일정 정보를 제공합니다. 
 type Napvpafracrdkxmoq struct {
     // MeetingDate : 회의일자
@@ -170,7 +171,11 @@ func (r *Napvpafracrdkxmoq) GetAngun() string {
     return r.Angun
 }
 
-// NapvpafracrdkxmoqBuilder is a builder for 위원회별 공청회 일정.
+// NapvpafracrdkxmoqBuilder builds requests for 위원회별 공청회 일정.
+// 
+// API : 위원회별 공청회 일정 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NapvpafracrdkxmoqBuilder struct {
     BaseAPIRequester[*NapvpafracrdkxmoqParams, Napvpafracrdkxmoq]
 }
@@ -247,6 +252,7 @@ func (b *NapvpafracrdkxmoqBuilder) Fetch(ctx context.Context) (Response[Napvpafr
 }
 
 // FetchNapvpafracrdkxmoqBulkJson fetches data from the 위원회별 공청회 일정 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NapvpafracrdkxmoqBuilder) FetchBulkJson(ctx context.Context) (Response[Napvpafracrdkxmoq], error) {
@@ -259,7 +265,11 @@ func (b *NapvpafracrdkxmoqBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNapvpafracrdkxmoqBuilder creates a new NapvpafracrdkxmoqBuilder
+// NewNapvpafracrdkxmoqBuilder creates a new NapvpafracrdkxmoqBuilder.
+//
+// API : 위원회별 공청회 일정 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNapvpafracrdkxmoqBuilder() *NapvpafracrdkxmoqBuilder {
     return &NapvpafracrdkxmoqBuilder{
         BaseAPIRequester: BaseAPIRequester[*NapvpafracrdkxmoqParams, Napvpafracrdkxmoq]{

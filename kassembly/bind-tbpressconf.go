@@ -41,6 +41,7 @@ func (p *TBPRESSCONFParams) Encode(params *url.Values) {
 }
 
 // TBPRESSCONF is a result struct for 국회 기자회견장 사용현황.
+//
 // API : 국회 기자회견장 월별 사용 현황을 공개합니다.
 type TBPRESSCONF struct {
     // UseStartDt : 일시
@@ -73,7 +74,11 @@ func (r *TBPRESSCONF) GetCont() string {
     return r.Cont
 }
 
-// TBPRESSCONFBuilder is a builder for 국회 기자회견장 사용현황.
+// TBPRESSCONFBuilder builds requests for 국회 기자회견장 사용현황.
+// 
+// API : 국회 기자회견장 월별 사용 현황을 공개합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type TBPRESSCONFBuilder struct {
     BaseAPIRequester[*TBPRESSCONFParams, TBPRESSCONF]
 }
@@ -102,6 +107,7 @@ func (b *TBPRESSCONFBuilder) Fetch(ctx context.Context) (Response[TBPRESSCONF], 
 }
 
 // FetchTBPRESSCONFBulkJson fetches data from the 국회 기자회견장 사용현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *TBPRESSCONFBuilder) FetchBulkJson(ctx context.Context) (Response[TBPRESSCONF], error) {
@@ -114,7 +120,11 @@ func (b *TBPRESSCONFBuilder) FetchBulkJson(ctx context.Context) (Response[TBPRES
     )
 }
 
-// NewTBPRESSCONFBuilder creates a new TBPRESSCONFBuilder
+// NewTBPRESSCONFBuilder creates a new TBPRESSCONFBuilder.
+//
+// API : 국회 기자회견장 월별 사용 현황을 공개합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewTBPRESSCONFBuilder() *TBPRESSCONFBuilder {
     return &TBPRESSCONFBuilder{
         BaseAPIRequester: BaseAPIRequester[*TBPRESSCONFParams, TBPRESSCONF]{

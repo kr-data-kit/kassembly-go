@@ -113,6 +113,7 @@ func (p *NojepdqqaweusdfbiParams) Encode(params *url.Values) {
 }
 
 // Nojepdqqaweusdfbi is a result struct for 국회의원 본회의 표결정보.
+//
 // API : 국회의원별 본회의 표결(찬성, 반대, 기권) 정보를 제공합니다.        </br>※ 표: 22대 국회 표결 정보 제공</br>※ 파일,API : 20대 국회 이상  표결 정보 제공
 type Nojepdqqaweusdfbi struct {
     // HgNm : 의원
@@ -278,7 +279,11 @@ func (r *Nojepdqqaweusdfbi) GetMonaCd() string {
     return r.MonaCd
 }
 
-// NojepdqqaweusdfbiBuilder is a builder for 국회의원 본회의 표결정보.
+// NojepdqqaweusdfbiBuilder builds requests for 국회의원 본회의 표결정보.
+// 
+// API : 국회의원별 본회의 표결(찬성, 반대, 기권) 정보를 제공합니다.        </br>※ 표: 22대 국회 표결 정보 제공</br>※ 파일,API : 20대 국회 이상  표결 정보 제공
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NojepdqqaweusdfbiBuilder struct {
     BaseAPIRequester[*NojepdqqaweusdfbiParams, Nojepdqqaweusdfbi]
 }
@@ -379,6 +384,7 @@ func (b *NojepdqqaweusdfbiBuilder) Fetch(ctx context.Context) (Response[Nojepdqq
 }
 
 // FetchNojepdqqaweusdfbiBulkJson fetches data from the 국회의원 본회의 표결정보 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NojepdqqaweusdfbiBuilder) FetchBulkJson(ctx context.Context) (Response[Nojepdqqaweusdfbi], error) {
@@ -391,7 +397,11 @@ func (b *NojepdqqaweusdfbiBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNojepdqqaweusdfbiBuilder creates a new NojepdqqaweusdfbiBuilder
+// NewNojepdqqaweusdfbiBuilder creates a new NojepdqqaweusdfbiBuilder.
+//
+// API : 국회의원별 본회의 표결(찬성, 반대, 기권) 정보를 제공합니다.        </br>※ 표: 22대 국회 표결 정보 제공</br>※ 파일,API : 20대 국회 이상  표결 정보 제공
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNojepdqqaweusdfbiBuilder() *NojepdqqaweusdfbiBuilder {
     return &NojepdqqaweusdfbiBuilder{
         BaseAPIRequester: BaseAPIRequester[*NojepdqqaweusdfbiParams, Nojepdqqaweusdfbi]{

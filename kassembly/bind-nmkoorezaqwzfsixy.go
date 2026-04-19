@@ -71,6 +71,7 @@ func (p *NmkoorezaqwzfsixyParams) Encode(params *url.Values) {
 }
 
 // Nmkoorezaqwzfsixy is a result struct for 지방의회 연수 교육일정.
+//
 // API : 지방의회연수 월별 교육일정 정보를 제공합니다. 
 type Nmkoorezaqwzfsixy struct {
     // EduTitleNm : 연수명
@@ -152,7 +153,11 @@ func (r *Nmkoorezaqwzfsixy) GetEduAplCncDt() string {
     return r.EduAplCncDt
 }
 
-// NmkoorezaqwzfsixyBuilder is a builder for 지방의회 연수 교육일정.
+// NmkoorezaqwzfsixyBuilder builds requests for 지방의회 연수 교육일정.
+// 
+// API : 지방의회연수 월별 교육일정 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NmkoorezaqwzfsixyBuilder struct {
     BaseAPIRequester[*NmkoorezaqwzfsixyParams, Nmkoorezaqwzfsixy]
 }
@@ -211,6 +216,7 @@ func (b *NmkoorezaqwzfsixyBuilder) Fetch(ctx context.Context) (Response[Nmkoorez
 }
 
 // FetchNmkoorezaqwzfsixyBulkJson fetches data from the 지방의회 연수 교육일정 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NmkoorezaqwzfsixyBuilder) FetchBulkJson(ctx context.Context) (Response[Nmkoorezaqwzfsixy], error) {
@@ -223,7 +229,11 @@ func (b *NmkoorezaqwzfsixyBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNmkoorezaqwzfsixyBuilder creates a new NmkoorezaqwzfsixyBuilder
+// NewNmkoorezaqwzfsixyBuilder creates a new NmkoorezaqwzfsixyBuilder.
+//
+// API : 지방의회연수 월별 교육일정 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNmkoorezaqwzfsixyBuilder() *NmkoorezaqwzfsixyBuilder {
     return &NmkoorezaqwzfsixyBuilder{
         BaseAPIRequester: BaseAPIRequester[*NmkoorezaqwzfsixyParams, Nmkoorezaqwzfsixy]{

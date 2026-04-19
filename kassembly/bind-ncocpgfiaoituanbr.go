@@ -89,6 +89,7 @@ func (p *NcocpgfiaoituanbrParams) Encode(params *url.Values) {
 }
 
 // Ncocpgfiaoituanbr is a result struct for 의안별 표결현황.
+//
 // API : 의안별 표결 현황 정보를 제공합니다.  ※ 표결정보는 20대 부터 검색이 가능합니다.
 type Ncocpgfiaoituanbr struct {
     // BillId : 의안ID
@@ -198,7 +199,11 @@ func (r *Ncocpgfiaoituanbr) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NcocpgfiaoituanbrBuilder is a builder for 의안별 표결현황.
+// NcocpgfiaoituanbrBuilder builds requests for 의안별 표결현황.
+// 
+// API : 의안별 표결 현황 정보를 제공합니다.  ※ 표결정보는 20대 부터 검색이 가능합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NcocpgfiaoituanbrBuilder struct {
     BaseAPIRequester[*NcocpgfiaoituanbrParams, Ncocpgfiaoituanbr]
 }
@@ -275,6 +280,7 @@ func (b *NcocpgfiaoituanbrBuilder) Fetch(ctx context.Context) (Response[Ncocpgfi
 }
 
 // FetchNcocpgfiaoituanbrBulkJson fetches data from the 의안별 표결현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NcocpgfiaoituanbrBuilder) FetchBulkJson(ctx context.Context) (Response[Ncocpgfiaoituanbr], error) {
@@ -287,7 +293,11 @@ func (b *NcocpgfiaoituanbrBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNcocpgfiaoituanbrBuilder creates a new NcocpgfiaoituanbrBuilder
+// NewNcocpgfiaoituanbrBuilder creates a new NcocpgfiaoituanbrBuilder.
+//
+// API : 의안별 표결 현황 정보를 제공합니다.  ※ 표결정보는 20대 부터 검색이 가능합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNcocpgfiaoituanbrBuilder() *NcocpgfiaoituanbrBuilder {
     return &NcocpgfiaoituanbrBuilder{
         BaseAPIRequester: BaseAPIRequester[*NcocpgfiaoituanbrParams, Ncocpgfiaoituanbr]{

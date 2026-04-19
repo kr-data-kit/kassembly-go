@@ -47,6 +47,7 @@ func (p *DIPLOMACYREVLAWParams) Encode(params *url.Values) {
 }
 
 // DIPLOMACYREVLAW is a result struct for 의회외교 해외주요법률 제개정.
+//
 // API : 의회외교 해외주요법률 제개정 정보를 제공합니다.
 type DIPLOMACYREVLAW struct {
     // FrLawRevTtl : 해외주요법률 제개정 제목
@@ -79,7 +80,11 @@ func (r *DIPLOMACYREVLAW) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// DIPLOMACYREVLAWBuilder is a builder for 의회외교 해외주요법률 제개정.
+// DIPLOMACYREVLAWBuilder builds requests for 의회외교 해외주요법률 제개정.
+// 
+// API : 의회외교 해외주요법률 제개정 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type DIPLOMACYREVLAWBuilder struct {
     BaseAPIRequester[*DIPLOMACYREVLAWParams, DIPLOMACYREVLAW]
 }
@@ -114,6 +119,7 @@ func (b *DIPLOMACYREVLAWBuilder) Fetch(ctx context.Context) (Response[DIPLOMACYR
 }
 
 // FetchDIPLOMACYREVLAWBulkJson fetches data from the 의회외교 해외주요법률 제개정 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *DIPLOMACYREVLAWBuilder) FetchBulkJson(ctx context.Context) (Response[DIPLOMACYREVLAW], error) {
@@ -126,7 +132,11 @@ func (b *DIPLOMACYREVLAWBuilder) FetchBulkJson(ctx context.Context) (Response[DI
     )
 }
 
-// NewDIPLOMACYREVLAWBuilder creates a new DIPLOMACYREVLAWBuilder
+// NewDIPLOMACYREVLAWBuilder creates a new DIPLOMACYREVLAWBuilder.
+//
+// API : 의회외교 해외주요법률 제개정 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewDIPLOMACYREVLAWBuilder() *DIPLOMACYREVLAWBuilder {
     return &DIPLOMACYREVLAWBuilder{
         BaseAPIRequester: BaseAPIRequester[*DIPLOMACYREVLAWParams, DIPLOMACYREVLAW]{

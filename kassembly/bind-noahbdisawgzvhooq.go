@@ -57,6 +57,7 @@ func (p *NoahbdisawgzvhooqParams) Encode(params *url.Values) {
 }
 
 // Noahbdisawgzvhooq is a result struct for 국회 보유 자산(건물).
+//
 // API : 국회 보유 건물에 대한 주소, 면적, 금액 정보를 제공합니다. 
 type Noahbdisawgzvhooq struct {
     // DivNm : 구분
@@ -103,7 +104,11 @@ func (r *Noahbdisawgzvhooq) GetYr() string {
     return r.Yr
 }
 
-// NoahbdisawgzvhooqBuilder is a builder for 국회 보유 자산(건물).
+// NoahbdisawgzvhooqBuilder builds requests for 국회 보유 자산(건물).
+// 
+// API : 국회 보유 건물에 대한 주소, 면적, 금액 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NoahbdisawgzvhooqBuilder struct {
     BaseAPIRequester[*NoahbdisawgzvhooqParams, Noahbdisawgzvhooq]
 }
@@ -150,6 +155,7 @@ func (b *NoahbdisawgzvhooqBuilder) Fetch(ctx context.Context) (Response[Noahbdis
 }
 
 // FetchNoahbdisawgzvhooqBulkJson fetches data from the 국회 보유 자산(건물) API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NoahbdisawgzvhooqBuilder) FetchBulkJson(ctx context.Context) (Response[Noahbdisawgzvhooq], error) {
@@ -162,7 +168,11 @@ func (b *NoahbdisawgzvhooqBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNoahbdisawgzvhooqBuilder creates a new NoahbdisawgzvhooqBuilder
+// NewNoahbdisawgzvhooqBuilder creates a new NoahbdisawgzvhooqBuilder.
+//
+// API : 국회 보유 건물에 대한 주소, 면적, 금액 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNoahbdisawgzvhooqBuilder() *NoahbdisawgzvhooqBuilder {
     return &NoahbdisawgzvhooqBuilder{
         BaseAPIRequester: BaseAPIRequester[*NoahbdisawgzvhooqParams, Noahbdisawgzvhooq]{

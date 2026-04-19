@@ -65,6 +65,7 @@ func (p *NfzxkpetatunooatqParams) Encode(params *url.Values) {
 }
 
 // Nfzxkpetatunooatq is a result struct for 국회문화극장 영화 일정.
+//
 // API : 국회에서 주최하는 영화 상영 관련 정보를 제공합니다. 
 type Nfzxkpetatunooatq struct {
     // ArticleTitle : 제목
@@ -104,7 +105,11 @@ func (r *Nfzxkpetatunooatq) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NfzxkpetatunooatqBuilder is a builder for 국회문화극장 영화 일정.
+// NfzxkpetatunooatqBuilder builds requests for 국회문화극장 영화 일정.
+// 
+// API : 국회에서 주최하는 영화 상영 관련 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NfzxkpetatunooatqBuilder struct {
     BaseAPIRequester[*NfzxkpetatunooatqParams, Nfzxkpetatunooatq]
 }
@@ -157,6 +162,7 @@ func (b *NfzxkpetatunooatqBuilder) Fetch(ctx context.Context) (Response[Nfzxkpet
 }
 
 // FetchNfzxkpetatunooatqBulkJson fetches data from the 국회문화극장 영화 일정 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NfzxkpetatunooatqBuilder) FetchBulkJson(ctx context.Context) (Response[Nfzxkpetatunooatq], error) {
@@ -169,7 +175,11 @@ func (b *NfzxkpetatunooatqBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNfzxkpetatunooatqBuilder creates a new NfzxkpetatunooatqBuilder
+// NewNfzxkpetatunooatqBuilder creates a new NfzxkpetatunooatqBuilder.
+//
+// API : 국회에서 주최하는 영화 상영 관련 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNfzxkpetatunooatqBuilder() *NfzxkpetatunooatqBuilder {
     return &NfzxkpetatunooatqBuilder{
         BaseAPIRequester: BaseAPIRequester[*NfzxkpetatunooatqParams, Nfzxkpetatunooatq]{

@@ -53,6 +53,7 @@ func (p *NxeytfqvawilyincpParams) Encode(params *url.Values) {
 }
 
 // Nxeytfqvawilyincp is a result struct for NABO 예산 분석.
+//
 // API : NABO 예산안분석시리즈는 예산안 총평, 주요정책과제별, 위원회별, 공공기관, 성인지 예산에 대한 다양한 분석 정보를 제공합니다.
 type Nxeytfqvawilyincp struct {
     // RegDate : 발간일
@@ -85,7 +86,11 @@ func (r *Nxeytfqvawilyincp) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NxeytfqvawilyincpBuilder is a builder for NABO 예산 분석.
+// NxeytfqvawilyincpBuilder builds requests for NABO 예산 분석.
+// 
+// API : NABO 예산안분석시리즈는 예산안 총평, 주요정책과제별, 위원회별, 공공기관, 성인지 예산에 대한 다양한 분석 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NxeytfqvawilyincpBuilder struct {
     BaseAPIRequester[*NxeytfqvawilyincpParams, Nxeytfqvawilyincp]
 }
@@ -126,6 +131,7 @@ func (b *NxeytfqvawilyincpBuilder) Fetch(ctx context.Context) (Response[Nxeytfqv
 }
 
 // FetchNxeytfqvawilyincpBulkJson fetches data from the NABO 예산 분석 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NxeytfqvawilyincpBuilder) FetchBulkJson(ctx context.Context) (Response[Nxeytfqvawilyincp], error) {
@@ -138,7 +144,11 @@ func (b *NxeytfqvawilyincpBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNxeytfqvawilyincpBuilder creates a new NxeytfqvawilyincpBuilder
+// NewNxeytfqvawilyincpBuilder creates a new NxeytfqvawilyincpBuilder.
+//
+// API : NABO 예산안분석시리즈는 예산안 총평, 주요정책과제별, 위원회별, 공공기관, 성인지 예산에 대한 다양한 분석 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNxeytfqvawilyincpBuilder() *NxeytfqvawilyincpBuilder {
     return &NxeytfqvawilyincpBuilder{
         BaseAPIRequester: BaseAPIRequester[*NxeytfqvawilyincpParams, Nxeytfqvawilyincp]{

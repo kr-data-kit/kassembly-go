@@ -53,6 +53,7 @@ func (p *NgqoyjbkaxutcpmotParams) Encode(params *url.Values) {
 }
 
 // Ngqoyjbkaxutcpmot is a result struct for 국회도서관 업무추진비 집행현황.
+//
 // API : 국회도서관 실·국장급 부서장 업무추진비 집행내역 정보를 제공합니다.
 type Ngqoyjbkaxutcpmot struct {
     // PrdcYmNm : 생산년월
@@ -99,7 +100,11 @@ func (r *Ngqoyjbkaxutcpmot) GetFileId() string {
     return r.FileId
 }
 
-// NgqoyjbkaxutcpmotBuilder is a builder for 국회도서관 업무추진비 집행현황.
+// NgqoyjbkaxutcpmotBuilder builds requests for 국회도서관 업무추진비 집행현황.
+// 
+// API : 국회도서관 실·국장급 부서장 업무추진비 집행내역 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NgqoyjbkaxutcpmotBuilder struct {
     BaseAPIRequester[*NgqoyjbkaxutcpmotParams, Ngqoyjbkaxutcpmot]
 }
@@ -140,6 +145,7 @@ func (b *NgqoyjbkaxutcpmotBuilder) Fetch(ctx context.Context) (Response[Ngqoyjbk
 }
 
 // FetchNgqoyjbkaxutcpmotBulkJson fetches data from the 국회도서관 업무추진비 집행현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NgqoyjbkaxutcpmotBuilder) FetchBulkJson(ctx context.Context) (Response[Ngqoyjbkaxutcpmot], error) {
@@ -152,7 +158,11 @@ func (b *NgqoyjbkaxutcpmotBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNgqoyjbkaxutcpmotBuilder creates a new NgqoyjbkaxutcpmotBuilder
+// NewNgqoyjbkaxutcpmotBuilder creates a new NgqoyjbkaxutcpmotBuilder.
+//
+// API : 국회도서관 실·국장급 부서장 업무추진비 집행내역 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNgqoyjbkaxutcpmotBuilder() *NgqoyjbkaxutcpmotBuilder {
     return &NgqoyjbkaxutcpmotBuilder{
         BaseAPIRequester: BaseAPIRequester[*NgqoyjbkaxutcpmotParams, Ngqoyjbkaxutcpmot]{

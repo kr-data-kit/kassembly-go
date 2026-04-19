@@ -53,6 +53,7 @@ func (p *ENNAMEMBERParams) Encode(params *url.Values) {
 }
 
 // ENNAMEMBER is a result struct for (영문)국회의원 정보.
+//
 // API : (영문)국회의원 정보를 제공합니다.
 type ENNAMEMBER struct {
     // NaasEnNm : 국회의원 영문명
@@ -162,7 +163,11 @@ func (r *ENNAMEMBER) GetNaasHpUrl() string {
     return r.NaasHpUrl
 }
 
-// ENNAMEMBERBuilder is a builder for (영문)국회의원 정보.
+// ENNAMEMBERBuilder builds requests for (영문)국회의원 정보.
+// 
+// API : (영문)국회의원 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type ENNAMEMBERBuilder struct {
     BaseAPIRequester[*ENNAMEMBERParams, ENNAMEMBER]
 }
@@ -203,6 +208,7 @@ func (b *ENNAMEMBERBuilder) Fetch(ctx context.Context) (Response[ENNAMEMBER], er
 }
 
 // FetchENNAMEMBERBulkJson fetches data from the (영문)국회의원 정보 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *ENNAMEMBERBuilder) FetchBulkJson(ctx context.Context) (Response[ENNAMEMBER], error) {
@@ -215,7 +221,11 @@ func (b *ENNAMEMBERBuilder) FetchBulkJson(ctx context.Context) (Response[ENNAMEM
     )
 }
 
-// NewENNAMEMBERBuilder creates a new ENNAMEMBERBuilder
+// NewENNAMEMBERBuilder creates a new ENNAMEMBERBuilder.
+//
+// API : (영문)국회의원 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewENNAMEMBERBuilder() *ENNAMEMBERBuilder {
     return &ENNAMEMBERBuilder{
         BaseAPIRequester: BaseAPIRequester[*ENNAMEMBERParams, ENNAMEMBER]{

@@ -51,6 +51,7 @@ func (p *VCONFPHCONFLISTParams) Encode(params *url.Values) {
 }
 
 // VCONFPHCONFLIST is a result struct for 공청회 회의록.
+//
 // API : 공청회 회의록 정보를 제공합니다.
 type VCONFPHCONFLIST struct {
     // ConfId : 회의ID
@@ -118,7 +119,11 @@ func (r *VCONFPHCONFLIST) GetDownUrl() string {
     return r.DownUrl
 }
 
-// VCONFPHCONFLISTBuilder is a builder for 공청회 회의록.
+// VCONFPHCONFLISTBuilder builds requests for 공청회 회의록.
+// 
+// API : 공청회 회의록 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type VCONFPHCONFLISTBuilder struct {
     BaseAPIRequester[*VCONFPHCONFLISTParams, VCONFPHCONFLIST]
 }
@@ -159,6 +164,7 @@ func (b *VCONFPHCONFLISTBuilder) Fetch(ctx context.Context) (Response[VCONFPHCON
 }
 
 // FetchVCONFPHCONFLISTBulkJson fetches data from the 공청회 회의록 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *VCONFPHCONFLISTBuilder) FetchBulkJson(ctx context.Context) (Response[VCONFPHCONFLIST], error) {
@@ -171,7 +177,11 @@ func (b *VCONFPHCONFLISTBuilder) FetchBulkJson(ctx context.Context) (Response[VC
     )
 }
 
-// NewVCONFPHCONFLISTBuilder creates a new VCONFPHCONFLISTBuilder
+// NewVCONFPHCONFLISTBuilder creates a new VCONFPHCONFLISTBuilder.
+//
+// API : 공청회 회의록 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewVCONFPHCONFLISTBuilder() *VCONFPHCONFLISTBuilder {
     return &VCONFPHCONFLISTBuilder{
         BaseAPIRequester: BaseAPIRequester[*VCONFPHCONFLISTParams, VCONFPHCONFLIST]{

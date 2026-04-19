@@ -53,6 +53,7 @@ func (p *ALLNASPBLMParams) Encode(params *url.Values) {
 }
 
 // ALLNASPBLM is a result struct for 국회발간물 통합 API.
+//
 // API : 국회발간물 통합 API의 정보를 제공합니다.
 type ALLNASPBLM struct {
     // MtrDiv : 발간자료구분
@@ -85,7 +86,11 @@ func (r *ALLNASPBLM) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// ALLNASPBLMBuilder is a builder for 국회발간물 통합 API.
+// ALLNASPBLMBuilder builds requests for 국회발간물 통합 API.
+// 
+// API : 국회발간물 통합 API의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type ALLNASPBLMBuilder struct {
     BaseAPIRequester[*ALLNASPBLMParams, ALLNASPBLM]
 }
@@ -126,6 +131,7 @@ func (b *ALLNASPBLMBuilder) Fetch(ctx context.Context) (Response[ALLNASPBLM], er
 }
 
 // FetchALLNASPBLMBulkJson fetches data from the 국회발간물 통합 API API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *ALLNASPBLMBuilder) FetchBulkJson(ctx context.Context) (Response[ALLNASPBLM], error) {
@@ -138,7 +144,11 @@ func (b *ALLNASPBLMBuilder) FetchBulkJson(ctx context.Context) (Response[ALLNASP
     )
 }
 
-// NewALLNASPBLMBuilder creates a new ALLNASPBLMBuilder
+// NewALLNASPBLMBuilder creates a new ALLNASPBLMBuilder.
+//
+// API : 국회발간물 통합 API의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewALLNASPBLMBuilder() *ALLNASPBLMBuilder {
     return &ALLNASPBLMBuilder{
         BaseAPIRequester: BaseAPIRequester[*ALLNASPBLMParams, ALLNASPBLM]{

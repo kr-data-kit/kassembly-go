@@ -47,6 +47,7 @@ func (p *NABOPBLMECNGOVParams) Encode(params *url.Values) {
 }
 
 // NABOPBLMECNGOV is a result struct for 대한민국 경제.
+//
 // API : 대한민국 경제의 정보를 제공합니다.
 type NABOPBLMECNGOV struct {
     // PblmTtl : 발간물 제목
@@ -79,7 +80,11 @@ func (r *NABOPBLMECNGOV) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NABOPBLMECNGOVBuilder is a builder for 대한민국 경제.
+// NABOPBLMECNGOVBuilder builds requests for 대한민국 경제.
+// 
+// API : 대한민국 경제의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NABOPBLMECNGOVBuilder struct {
     BaseAPIRequester[*NABOPBLMECNGOVParams, NABOPBLMECNGOV]
 }
@@ -114,6 +119,7 @@ func (b *NABOPBLMECNGOVBuilder) Fetch(ctx context.Context) (Response[NABOPBLMECN
 }
 
 // FetchNABOPBLMECNGOVBulkJson fetches data from the 대한민국 경제 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NABOPBLMECNGOVBuilder) FetchBulkJson(ctx context.Context) (Response[NABOPBLMECNGOV], error) {
@@ -126,7 +132,11 @@ func (b *NABOPBLMECNGOVBuilder) FetchBulkJson(ctx context.Context) (Response[NAB
     )
 }
 
-// NewNABOPBLMECNGOVBuilder creates a new NABOPBLMECNGOVBuilder
+// NewNABOPBLMECNGOVBuilder creates a new NABOPBLMECNGOVBuilder.
+//
+// API : 대한민국 경제의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNABOPBLMECNGOVBuilder() *NABOPBLMECNGOVBuilder {
     return &NABOPBLMECNGOVBuilder{
         BaseAPIRequester: BaseAPIRequester[*NABOPBLMECNGOVParams, NABOPBLMECNGOV]{

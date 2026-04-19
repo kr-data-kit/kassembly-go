@@ -53,6 +53,7 @@ func (p *NsjmwljyauxvdodghParams) Encode(params *url.Values) {
 }
 
 // Nsjmwljyauxvdodgh is a result struct for NABO 재정동향 이슈.
+//
 // API : NABO 재정동향 & 이슈는 주요 재정지표, 주요 재정이슈,외국의 재정동향 등 다양한 정보를 제공합니다.
 type Nsjmwljyauxvdodgh struct {
     // RegDate : 발간일
@@ -85,7 +86,11 @@ func (r *Nsjmwljyauxvdodgh) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NsjmwljyauxvdodghBuilder is a builder for NABO 재정동향 이슈.
+// NsjmwljyauxvdodghBuilder builds requests for NABO 재정동향 이슈.
+// 
+// API : NABO 재정동향 & 이슈는 주요 재정지표, 주요 재정이슈,외국의 재정동향 등 다양한 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NsjmwljyauxvdodghBuilder struct {
     BaseAPIRequester[*NsjmwljyauxvdodghParams, Nsjmwljyauxvdodgh]
 }
@@ -126,6 +131,7 @@ func (b *NsjmwljyauxvdodghBuilder) Fetch(ctx context.Context) (Response[Nsjmwljy
 }
 
 // FetchNsjmwljyauxvdodghBulkJson fetches data from the NABO 재정동향 이슈 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NsjmwljyauxvdodghBuilder) FetchBulkJson(ctx context.Context) (Response[Nsjmwljyauxvdodgh], error) {
@@ -138,7 +144,11 @@ func (b *NsjmwljyauxvdodghBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNsjmwljyauxvdodghBuilder creates a new NsjmwljyauxvdodghBuilder
+// NewNsjmwljyauxvdodghBuilder creates a new NsjmwljyauxvdodghBuilder.
+//
+// API : NABO 재정동향 & 이슈는 주요 재정지표, 주요 재정이슈,외국의 재정동향 등 다양한 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNsjmwljyauxvdodghBuilder() *NsjmwljyauxvdodghBuilder {
     return &NsjmwljyauxvdodghBuilder{
         BaseAPIRequester: BaseAPIRequester[*NsjmwljyauxvdodghParams, Nsjmwljyauxvdodgh]{

@@ -91,6 +91,7 @@ func (p *NpryvxppapmxgwpxwParams) Encode(params *url.Values) {
 }
 
 // Npryvxppapmxgwpxw is a result struct for 정보공개청구 행정심판 결과현황.
+//
 // API : 국회 정보공개 관련 행정심판 청구현황 및 심판결과를 제공합니다.
 type Npryvxppapmxgwpxw struct {
     // Yr : 년도
@@ -158,7 +159,11 @@ func (r *Npryvxppapmxgwpxw) GetJudRsltMth() string {
     return r.JudRsltMth
 }
 
-// NpryvxppapmxgwpxwBuilder is a builder for 정보공개청구 행정심판 결과현황.
+// NpryvxppapmxgwpxwBuilder builds requests for 정보공개청구 행정심판 결과현황.
+// 
+// API : 국회 정보공개 관련 행정심판 청구현황 및 심판결과를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NpryvxppapmxgwpxwBuilder struct {
     BaseAPIRequester[*NpryvxppapmxgwpxwParams, Npryvxppapmxgwpxw]
 }
@@ -241,6 +246,7 @@ func (b *NpryvxppapmxgwpxwBuilder) Fetch(ctx context.Context) (Response[Npryvxpp
 }
 
 // FetchNpryvxppapmxgwpxwBulkJson fetches data from the 정보공개청구 행정심판 결과현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NpryvxppapmxgwpxwBuilder) FetchBulkJson(ctx context.Context) (Response[Npryvxppapmxgwpxw], error) {
@@ -253,7 +259,11 @@ func (b *NpryvxppapmxgwpxwBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNpryvxppapmxgwpxwBuilder creates a new NpryvxppapmxgwpxwBuilder
+// NewNpryvxppapmxgwpxwBuilder creates a new NpryvxppapmxgwpxwBuilder.
+//
+// API : 국회 정보공개 관련 행정심판 청구현황 및 심판결과를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNpryvxppapmxgwpxwBuilder() *NpryvxppapmxgwpxwBuilder {
     return &NpryvxppapmxgwpxwBuilder{
         BaseAPIRequester: BaseAPIRequester[*NpryvxppapmxgwpxwParams, Npryvxppapmxgwpxw]{

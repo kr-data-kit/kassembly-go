@@ -41,6 +41,7 @@ func (p *RESREPORTParams) Encode(params *url.Values) {
 }
 
 // RESREPORT is a result struct for 국회미래연구원 연구보고서.
+//
 // API : 미래 환경 변화의 예측·분석, 국가 중장기 발전전략, 미래 데이터 축적 및 활용 등의 연구결과 정보를 제공합니다.
 type RESREPORT struct {
     // Title : 제목
@@ -73,7 +74,11 @@ func (r *RESREPORT) GetDetailUrl() string {
     return r.DetailUrl
 }
 
-// RESREPORTBuilder is a builder for 국회미래연구원 연구보고서.
+// RESREPORTBuilder builds requests for 국회미래연구원 연구보고서.
+// 
+// API : 미래 환경 변화의 예측·분석, 국가 중장기 발전전략, 미래 데이터 축적 및 활용 등의 연구결과 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type RESREPORTBuilder struct {
     BaseAPIRequester[*RESREPORTParams, RESREPORT]
 }
@@ -102,6 +107,7 @@ func (b *RESREPORTBuilder) Fetch(ctx context.Context) (Response[RESREPORT], erro
 }
 
 // FetchRESREPORTBulkJson fetches data from the 국회미래연구원 연구보고서 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *RESREPORTBuilder) FetchBulkJson(ctx context.Context) (Response[RESREPORT], error) {
@@ -114,7 +120,11 @@ func (b *RESREPORTBuilder) FetchBulkJson(ctx context.Context) (Response[RESREPOR
     )
 }
 
-// NewRESREPORTBuilder creates a new RESREPORTBuilder
+// NewRESREPORTBuilder creates a new RESREPORTBuilder.
+//
+// API : 미래 환경 변화의 예측·분석, 국가 중장기 발전전략, 미래 데이터 축적 및 활용 등의 연구결과 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewRESREPORTBuilder() *RESREPORTBuilder {
     return &RESREPORTBuilder{
         BaseAPIRequester: BaseAPIRequester[*RESREPORTParams, RESREPORT]{

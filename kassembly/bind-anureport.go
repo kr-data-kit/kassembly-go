@@ -51,6 +51,7 @@ func (p *ANUREPORTParams) Encode(params *url.Values) {
 }
 
 // ANUREPORT is a result struct for 국회미래연구원 연차보고서.
+//
 // API : 국회미래연구원의 연도별 연구사업, 주요활동, 연구사업 방향 등을 제공합니다.
 type ANUREPORT struct {
     // Title : 제목
@@ -83,7 +84,11 @@ func (r *ANUREPORT) GetDetailUrl() string {
     return r.DetailUrl
 }
 
-// ANUREPORTBuilder is a builder for 국회미래연구원 연차보고서.
+// ANUREPORTBuilder builds requests for 국회미래연구원 연차보고서.
+// 
+// API : 국회미래연구원의 연도별 연구사업, 주요활동, 연구사업 방향 등을 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type ANUREPORTBuilder struct {
     BaseAPIRequester[*ANUREPORTParams, ANUREPORT]
 }
@@ -124,6 +129,7 @@ func (b *ANUREPORTBuilder) Fetch(ctx context.Context) (Response[ANUREPORT], erro
 }
 
 // FetchANUREPORTBulkJson fetches data from the 국회미래연구원 연차보고서 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *ANUREPORTBuilder) FetchBulkJson(ctx context.Context) (Response[ANUREPORT], error) {
@@ -136,7 +142,11 @@ func (b *ANUREPORTBuilder) FetchBulkJson(ctx context.Context) (Response[ANUREPOR
     )
 }
 
-// NewANUREPORTBuilder creates a new ANUREPORTBuilder
+// NewANUREPORTBuilder creates a new ANUREPORTBuilder.
+//
+// API : 국회미래연구원의 연도별 연구사업, 주요활동, 연구사업 방향 등을 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewANUREPORTBuilder() *ANUREPORTBuilder {
     return &ANUREPORTBuilder{
         BaseAPIRequester: BaseAPIRequester[*ANUREPORTParams, ANUREPORT]{

@@ -53,6 +53,7 @@ func (p *NknmvzexapgiarqcdParams) Encode(params *url.Values) {
 }
 
 // Nknmvzexapgiarqcd is a result struct for 국회예산정책처 업무추진비 집행현황.
+//
 // API : 국회예산정책처 실·국장급 부서장 업무추진비 집행내역 정보를 제공합니다. 
 type Nknmvzexapgiarqcd struct {
     // PrdcYmNm : 생산년월
@@ -99,7 +100,11 @@ func (r *Nknmvzexapgiarqcd) GetFileId() string {
     return r.FileId
 }
 
-// NknmvzexapgiarqcdBuilder is a builder for 국회예산정책처 업무추진비 집행현황.
+// NknmvzexapgiarqcdBuilder builds requests for 국회예산정책처 업무추진비 집행현황.
+// 
+// API : 국회예산정책처 실·국장급 부서장 업무추진비 집행내역 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NknmvzexapgiarqcdBuilder struct {
     BaseAPIRequester[*NknmvzexapgiarqcdParams, Nknmvzexapgiarqcd]
 }
@@ -140,6 +145,7 @@ func (b *NknmvzexapgiarqcdBuilder) Fetch(ctx context.Context) (Response[Nknmvzex
 }
 
 // FetchNknmvzexapgiarqcdBulkJson fetches data from the 국회예산정책처 업무추진비 집행현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NknmvzexapgiarqcdBuilder) FetchBulkJson(ctx context.Context) (Response[Nknmvzexapgiarqcd], error) {
@@ -152,7 +158,11 @@ func (b *NknmvzexapgiarqcdBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNknmvzexapgiarqcdBuilder creates a new NknmvzexapgiarqcdBuilder
+// NewNknmvzexapgiarqcdBuilder creates a new NknmvzexapgiarqcdBuilder.
+//
+// API : 국회예산정책처 실·국장급 부서장 업무추진비 집행내역 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNknmvzexapgiarqcdBuilder() *NknmvzexapgiarqcdBuilder {
     return &NknmvzexapgiarqcdBuilder{
         BaseAPIRequester: BaseAPIRequester[*NknmvzexapgiarqcdParams, Nknmvzexapgiarqcd]{

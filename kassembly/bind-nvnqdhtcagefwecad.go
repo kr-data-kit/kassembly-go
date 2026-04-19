@@ -52,6 +52,7 @@ func (p *NvnqdhtcagefwecadParams) Encode(params *url.Values) {
 }
 
 // Nvnqdhtcagefwecad is a result struct for 의원연맹별 보조금 예산.
+//
 // API : 의원연맹별 보조금 예산 정보를 제공합니다. 
 type Nvnqdhtcagefwecad struct {
     // Yr : 년도
@@ -77,7 +78,11 @@ func (r *Nvnqdhtcagefwecad) GetBdgTamt() string {
     return r.BdgTamt
 }
 
-// NvnqdhtcagefwecadBuilder is a builder for 의원연맹별 보조금 예산.
+// NvnqdhtcagefwecadBuilder builds requests for 의원연맹별 보조금 예산.
+// 
+// API : 의원연맹별 보조금 예산 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NvnqdhtcagefwecadBuilder struct {
     BaseAPIRequester[*NvnqdhtcagefwecadParams, Nvnqdhtcagefwecad]
 }
@@ -118,6 +123,7 @@ func (b *NvnqdhtcagefwecadBuilder) Fetch(ctx context.Context) (Response[Nvnqdhtc
 }
 
 // FetchNvnqdhtcagefwecadBulkJson fetches data from the 의원연맹별 보조금 예산 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NvnqdhtcagefwecadBuilder) FetchBulkJson(ctx context.Context) (Response[Nvnqdhtcagefwecad], error) {
@@ -130,7 +136,11 @@ func (b *NvnqdhtcagefwecadBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNvnqdhtcagefwecadBuilder creates a new NvnqdhtcagefwecadBuilder
+// NewNvnqdhtcagefwecadBuilder creates a new NvnqdhtcagefwecadBuilder.
+//
+// API : 의원연맹별 보조금 예산 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNvnqdhtcagefwecadBuilder() *NvnqdhtcagefwecadBuilder {
     return &NvnqdhtcagefwecadBuilder{
         BaseAPIRequester: BaseAPIRequester[*NvnqdhtcagefwecadParams, Nvnqdhtcagefwecad]{

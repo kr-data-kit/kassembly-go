@@ -83,6 +83,7 @@ func (p *NprlapfmaufmqytetParams) Encode(params *url.Values) {
 }
 
 // Nprlapfmaufmqytet is a result struct for 역대 국회의원 현황.
+//
 // API : 헌정회에서 제공하는 역대 국회의원 목록과 학력/경력, 소속정당 정보 등을 제공합니다. 
 type Nprlapfmaufmqytet struct {
     // Daesu : 대수
@@ -199,7 +200,11 @@ func (r *Nprlapfmaufmqytet) GetUrl() string {
     return r.Url
 }
 
-// NprlapfmaufmqytetBuilder is a builder for 역대 국회의원 현황.
+// NprlapfmaufmqytetBuilder builds requests for 역대 국회의원 현황.
+// 
+// API : 헌정회에서 제공하는 역대 국회의원 목록과 학력/경력, 소속정당 정보 등을 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NprlapfmaufmqytetBuilder struct {
     BaseAPIRequester[*NprlapfmaufmqytetParams, Nprlapfmaufmqytet]
 }
@@ -270,6 +275,7 @@ func (b *NprlapfmaufmqytetBuilder) Fetch(ctx context.Context) (Response[Nprlapfm
 }
 
 // FetchNprlapfmaufmqytetBulkJson fetches data from the 역대 국회의원 현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NprlapfmaufmqytetBuilder) FetchBulkJson(ctx context.Context) (Response[Nprlapfmaufmqytet], error) {
@@ -282,7 +288,11 @@ func (b *NprlapfmaufmqytetBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNprlapfmaufmqytetBuilder creates a new NprlapfmaufmqytetBuilder
+// NewNprlapfmaufmqytetBuilder creates a new NprlapfmaufmqytetBuilder.
+//
+// API : 헌정회에서 제공하는 역대 국회의원 목록과 학력/경력, 소속정당 정보 등을 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNprlapfmaufmqytetBuilder() *NprlapfmaufmqytetBuilder {
     return &NprlapfmaufmqytetBuilder{
         BaseAPIRequester: BaseAPIRequester[*NprlapfmaufmqytetParams, Nprlapfmaufmqytet]{

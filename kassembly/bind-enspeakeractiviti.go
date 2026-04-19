@@ -47,6 +47,7 @@ func (p *ENSPEAKERACTIVITIParams) Encode(params *url.Values) {
 }
 
 // ENSPEAKERACTIVITI is a result struct for (영문)국회의장 주요동정.
+//
 // API : (영문)국회의장 주요동정 정보를 제공합니다.
 type ENSPEAKERACTIVITI struct {
     // MnActvTtl : 주요동정 제목
@@ -72,7 +73,11 @@ func (r *ENSPEAKERACTIVITI) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// ENSPEAKERACTIVITIBuilder is a builder for (영문)국회의장 주요동정.
+// ENSPEAKERACTIVITIBuilder builds requests for (영문)국회의장 주요동정.
+// 
+// API : (영문)국회의장 주요동정 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type ENSPEAKERACTIVITIBuilder struct {
     BaseAPIRequester[*ENSPEAKERACTIVITIParams, ENSPEAKERACTIVITI]
 }
@@ -107,6 +112,7 @@ func (b *ENSPEAKERACTIVITIBuilder) Fetch(ctx context.Context) (Response[ENSPEAKE
 }
 
 // FetchENSPEAKERACTIVITIBulkJson fetches data from the (영문)국회의장 주요동정 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *ENSPEAKERACTIVITIBuilder) FetchBulkJson(ctx context.Context) (Response[ENSPEAKERACTIVITI], error) {
@@ -119,7 +125,11 @@ func (b *ENSPEAKERACTIVITIBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewENSPEAKERACTIVITIBuilder creates a new ENSPEAKERACTIVITIBuilder
+// NewENSPEAKERACTIVITIBuilder creates a new ENSPEAKERACTIVITIBuilder.
+//
+// API : (영문)국회의장 주요동정 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewENSPEAKERACTIVITIBuilder() *ENSPEAKERACTIVITIBuilder {
     return &ENSPEAKERACTIVITIBuilder{
         BaseAPIRequester: BaseAPIRequester[*ENSPEAKERACTIVITIParams, ENSPEAKERACTIVITI]{

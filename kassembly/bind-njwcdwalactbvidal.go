@@ -53,6 +53,7 @@ func (p *NjwcdwalactbvidalParams) Encode(params *url.Values) {
 }
 
 // Njwcdwalactbvidal is a result struct for 행정입법 분석연구.
+//
 // API : 국회사무처에서 행정입법(대통령령, 총리령, 부령 등)에 대해 분석ㆍ연구한 자료를 제공합니다.
 type Njwcdwalactbvidal struct {
     // ArticleTitle : 제목
@@ -92,7 +93,11 @@ func (r *Njwcdwalactbvidal) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NjwcdwalactbvidalBuilder is a builder for 행정입법 분석연구.
+// NjwcdwalactbvidalBuilder builds requests for 행정입법 분석연구.
+// 
+// API : 국회사무처에서 행정입법(대통령령, 총리령, 부령 등)에 대해 분석ㆍ연구한 자료를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NjwcdwalactbvidalBuilder struct {
     BaseAPIRequester[*NjwcdwalactbvidalParams, Njwcdwalactbvidal]
 }
@@ -133,6 +138,7 @@ func (b *NjwcdwalactbvidalBuilder) Fetch(ctx context.Context) (Response[Njwcdwal
 }
 
 // FetchNjwcdwalactbvidalBulkJson fetches data from the 행정입법 분석연구 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NjwcdwalactbvidalBuilder) FetchBulkJson(ctx context.Context) (Response[Njwcdwalactbvidal], error) {
@@ -145,7 +151,11 @@ func (b *NjwcdwalactbvidalBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNjwcdwalactbvidalBuilder creates a new NjwcdwalactbvidalBuilder
+// NewNjwcdwalactbvidalBuilder creates a new NjwcdwalactbvidalBuilder.
+//
+// API : 국회사무처에서 행정입법(대통령령, 총리령, 부령 등)에 대해 분석ㆍ연구한 자료를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNjwcdwalactbvidalBuilder() *NjwcdwalactbvidalBuilder {
     return &NjwcdwalactbvidalBuilder{
         BaseAPIRequester: BaseAPIRequester[*NjwcdwalactbvidalParams, Njwcdwalactbvidal]{

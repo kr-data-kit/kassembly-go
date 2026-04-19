@@ -83,6 +83,7 @@ func (p *NdiwuqmpambgvnfsjParams) Encode(params *url.Values) {
 }
 
 // Ndiwuqmpambgvnfsj is a result struct for 위원회 계류법률안.
+//
 // API : 위원회별 계류 의안 정보를 제공합니다. 
 type Ndiwuqmpambgvnfsj struct {
     // BillId : 의안ID
@@ -220,7 +221,11 @@ func (r *Ndiwuqmpambgvnfsj) GetCommitteeDt() string {
     return r.CommitteeDt
 }
 
-// NdiwuqmpambgvnfsjBuilder is a builder for 위원회 계류법률안.
+// NdiwuqmpambgvnfsjBuilder builds requests for 위원회 계류법률안.
+// 
+// API : 위원회별 계류 의안 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NdiwuqmpambgvnfsjBuilder struct {
     BaseAPIRequester[*NdiwuqmpambgvnfsjParams, Ndiwuqmpambgvnfsj]
 }
@@ -291,6 +296,7 @@ func (b *NdiwuqmpambgvnfsjBuilder) Fetch(ctx context.Context) (Response[Ndiwuqmp
 }
 
 // FetchNdiwuqmpambgvnfsjBulkJson fetches data from the 위원회 계류법률안 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NdiwuqmpambgvnfsjBuilder) FetchBulkJson(ctx context.Context) (Response[Ndiwuqmpambgvnfsj], error) {
@@ -303,7 +309,11 @@ func (b *NdiwuqmpambgvnfsjBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNdiwuqmpambgvnfsjBuilder creates a new NdiwuqmpambgvnfsjBuilder
+// NewNdiwuqmpambgvnfsjBuilder creates a new NdiwuqmpambgvnfsjBuilder.
+//
+// API : 위원회별 계류 의안 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNdiwuqmpambgvnfsjBuilder() *NdiwuqmpambgvnfsjBuilder {
     return &NdiwuqmpambgvnfsjBuilder{
         BaseAPIRequester: BaseAPIRequester[*NdiwuqmpambgvnfsjParams, Ndiwuqmpambgvnfsj]{

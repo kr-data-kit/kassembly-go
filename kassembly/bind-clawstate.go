@@ -41,6 +41,7 @@ func (p *CLAWSTATEParams) Encode(params *url.Values) {
 }
 
 // CLAWSTATE is a result struct for 위원회별 개정대상 법률 현황.
+//
 // API : 위원회별 개정대상 법률 현황의 정보를 제공합니다.
 type CLAWSTATE struct {
     // CmitNm : 위원회명
@@ -73,7 +74,11 @@ func (r *CLAWSTATE) GetOverClawMisCnt() string {
     return r.OverClawMisCnt
 }
 
-// CLAWSTATEBuilder is a builder for 위원회별 개정대상 법률 현황.
+// CLAWSTATEBuilder builds requests for 위원회별 개정대상 법률 현황.
+// 
+// API : 위원회별 개정대상 법률 현황의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type CLAWSTATEBuilder struct {
     BaseAPIRequester[*CLAWSTATEParams, CLAWSTATE]
 }
@@ -102,6 +107,7 @@ func (b *CLAWSTATEBuilder) Fetch(ctx context.Context) (Response[CLAWSTATE], erro
 }
 
 // FetchCLAWSTATEBulkJson fetches data from the 위원회별 개정대상 법률 현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *CLAWSTATEBuilder) FetchBulkJson(ctx context.Context) (Response[CLAWSTATE], error) {
@@ -114,7 +120,11 @@ func (b *CLAWSTATEBuilder) FetchBulkJson(ctx context.Context) (Response[CLAWSTAT
     )
 }
 
-// NewCLAWSTATEBuilder creates a new CLAWSTATEBuilder
+// NewCLAWSTATEBuilder creates a new CLAWSTATEBuilder.
+//
+// API : 위원회별 개정대상 법률 현황의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewCLAWSTATEBuilder() *CLAWSTATEBuilder {
     return &CLAWSTATEBuilder{
         BaseAPIRequester: BaseAPIRequester[*CLAWSTATEParams, CLAWSTATE]{

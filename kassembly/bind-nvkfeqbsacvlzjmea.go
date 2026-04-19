@@ -52,6 +52,7 @@ func (p *NvkfeqbsacvlzjmeaParams) Encode(params *url.Values) {
 }
 
 // Nvkfeqbsacvlzjmea is a result struct for 국회입법조사처 연구보고서(NARS 현안분석).
+//
 // API : 국회입법조사처 정치행정, 경제산업, 사회문화와 관련된 NARS 현안분석 연구보고서 정보를 제공합니다. 
 type Nvkfeqbsacvlzjmea struct {
     // Pdffileurl : PDF파일URL
@@ -84,7 +85,11 @@ func (r *Nvkfeqbsacvlzjmea) GetInsertdt() string {
     return r.Insertdt
 }
 
-// NvkfeqbsacvlzjmeaBuilder is a builder for 국회입법조사처 연구보고서(NARS 현안분석).
+// NvkfeqbsacvlzjmeaBuilder builds requests for 국회입법조사처 연구보고서(NARS 현안분석).
+// 
+// API : 국회입법조사처 정치행정, 경제산업, 사회문화와 관련된 NARS 현안분석 연구보고서 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NvkfeqbsacvlzjmeaBuilder struct {
     BaseAPIRequester[*NvkfeqbsacvlzjmeaParams, Nvkfeqbsacvlzjmea]
 }
@@ -125,6 +130,7 @@ func (b *NvkfeqbsacvlzjmeaBuilder) Fetch(ctx context.Context) (Response[Nvkfeqbs
 }
 
 // FetchNvkfeqbsacvlzjmeaBulkJson fetches data from the 국회입법조사처 연구보고서(NARS 현안분석) API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NvkfeqbsacvlzjmeaBuilder) FetchBulkJson(ctx context.Context) (Response[Nvkfeqbsacvlzjmea], error) {
@@ -137,7 +143,11 @@ func (b *NvkfeqbsacvlzjmeaBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNvkfeqbsacvlzjmeaBuilder creates a new NvkfeqbsacvlzjmeaBuilder
+// NewNvkfeqbsacvlzjmeaBuilder creates a new NvkfeqbsacvlzjmeaBuilder.
+//
+// API : 국회입법조사처 정치행정, 경제산업, 사회문화와 관련된 NARS 현안분석 연구보고서 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNvkfeqbsacvlzjmeaBuilder() *NvkfeqbsacvlzjmeaBuilder {
     return &NvkfeqbsacvlzjmeaBuilder{
         BaseAPIRequester: BaseAPIRequester[*NvkfeqbsacvlzjmeaParams, Nvkfeqbsacvlzjmea]{

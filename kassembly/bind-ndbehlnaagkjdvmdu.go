@@ -52,6 +52,7 @@ func (p *NdbehlnaagkjdvmduParams) Encode(params *url.Values) {
 }
 
 // Ndbehlnaagkjdvmdu is a result struct for 국회입법조사처 알림지(홍보책자).
+//
 // API : 국회입법조사처 홍보책자인 홍보리플릿과, 홍보브로셔를 국문, 영문으로 제공합니다. 
 type Ndbehlnaagkjdvmdu struct {
     // Pdffileurl : PDF파일URL
@@ -84,7 +85,11 @@ func (r *Ndbehlnaagkjdvmdu) GetInsertdt() string {
     return r.Insertdt
 }
 
-// NdbehlnaagkjdvmduBuilder is a builder for 국회입법조사처 알림지(홍보책자).
+// NdbehlnaagkjdvmduBuilder builds requests for 국회입법조사처 알림지(홍보책자).
+// 
+// API : 국회입법조사처 홍보책자인 홍보리플릿과, 홍보브로셔를 국문, 영문으로 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NdbehlnaagkjdvmduBuilder struct {
     BaseAPIRequester[*NdbehlnaagkjdvmduParams, Ndbehlnaagkjdvmdu]
 }
@@ -125,6 +130,7 @@ func (b *NdbehlnaagkjdvmduBuilder) Fetch(ctx context.Context) (Response[Ndbehlna
 }
 
 // FetchNdbehlnaagkjdvmduBulkJson fetches data from the 국회입법조사처 알림지(홍보책자) API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NdbehlnaagkjdvmduBuilder) FetchBulkJson(ctx context.Context) (Response[Ndbehlnaagkjdvmdu], error) {
@@ -137,7 +143,11 @@ func (b *NdbehlnaagkjdvmduBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNdbehlnaagkjdvmduBuilder creates a new NdbehlnaagkjdvmduBuilder
+// NewNdbehlnaagkjdvmduBuilder creates a new NdbehlnaagkjdvmduBuilder.
+//
+// API : 국회입법조사처 홍보책자인 홍보리플릿과, 홍보브로셔를 국문, 영문으로 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNdbehlnaagkjdvmduBuilder() *NdbehlnaagkjdvmduBuilder {
     return &NdbehlnaagkjdvmduBuilder{
         BaseAPIRequester: BaseAPIRequester[*NdbehlnaagkjdvmduParams, Ndbehlnaagkjdvmdu]{

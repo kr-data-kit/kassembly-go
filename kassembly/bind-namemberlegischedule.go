@@ -46,6 +46,7 @@ func (p *NAMEMBERLEGISCHEDULEParams) Encode(params *url.Values) {
 }
 
 // NAMEMBERLEGISCHEDULE is a result struct for 국회의원 본회의 의사일정.
+//
 // API : 국회의원 본회의 의사일정 정보를 제공합니다.
 type NAMEMBERLEGISCHEDULE struct {
     // SchKind : 일정종류
@@ -106,7 +107,11 @@ func (r *NAMEMBERLEGISCHEDULE) GetConfDgr() string {
     return r.ConfDgr
 }
 
-// NAMEMBERLEGISCHEDULEBuilder is a builder for 국회의원 본회의 의사일정.
+// NAMEMBERLEGISCHEDULEBuilder builds requests for 국회의원 본회의 의사일정.
+// 
+// API : 국회의원 본회의 의사일정 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NAMEMBERLEGISCHEDULEBuilder struct {
     BaseAPIRequester[*NAMEMBERLEGISCHEDULEParams, NAMEMBERLEGISCHEDULE]
 }
@@ -141,6 +146,7 @@ func (b *NAMEMBERLEGISCHEDULEBuilder) Fetch(ctx context.Context) (Response[NAMEM
 }
 
 // FetchNAMEMBERLEGISCHEDULEBulkJson fetches data from the 국회의원 본회의 의사일정 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NAMEMBERLEGISCHEDULEBuilder) FetchBulkJson(ctx context.Context) (Response[NAMEMBERLEGISCHEDULE], error) {
@@ -153,7 +159,11 @@ func (b *NAMEMBERLEGISCHEDULEBuilder) FetchBulkJson(ctx context.Context) (Respon
     )
 }
 
-// NewNAMEMBERLEGISCHEDULEBuilder creates a new NAMEMBERLEGISCHEDULEBuilder
+// NewNAMEMBERLEGISCHEDULEBuilder creates a new NAMEMBERLEGISCHEDULEBuilder.
+//
+// API : 국회의원 본회의 의사일정 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNAMEMBERLEGISCHEDULEBuilder() *NAMEMBERLEGISCHEDULEBuilder {
     return &NAMEMBERLEGISCHEDULEBuilder{
         BaseAPIRequester: BaseAPIRequester[*NAMEMBERLEGISCHEDULEParams, NAMEMBERLEGISCHEDULE]{

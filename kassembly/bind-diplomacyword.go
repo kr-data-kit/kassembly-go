@@ -47,6 +47,7 @@ func (p *DIPLOMACYWORDParams) Encode(params *url.Values) {
 }
 
 // DIPLOMACYWORD is a result struct for 의회외교 영문의회용어검색.
+//
 // API : 의회외교 영문의회용어 정보를 제공합니다.
 type DIPLOMACYWORD struct {
     // DplmWord : 의회외교 단어
@@ -65,7 +66,11 @@ func (r *DIPLOMACYWORD) GetDplmWordEn() string {
     return r.DplmWordEn
 }
 
-// DIPLOMACYWORDBuilder is a builder for 의회외교 영문의회용어검색.
+// DIPLOMACYWORDBuilder builds requests for 의회외교 영문의회용어검색.
+// 
+// API : 의회외교 영문의회용어 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type DIPLOMACYWORDBuilder struct {
     BaseAPIRequester[*DIPLOMACYWORDParams, DIPLOMACYWORD]
 }
@@ -100,6 +105,7 @@ func (b *DIPLOMACYWORDBuilder) Fetch(ctx context.Context) (Response[DIPLOMACYWOR
 }
 
 // FetchDIPLOMACYWORDBulkJson fetches data from the 의회외교 영문의회용어검색 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *DIPLOMACYWORDBuilder) FetchBulkJson(ctx context.Context) (Response[DIPLOMACYWORD], error) {
@@ -112,7 +118,11 @@ func (b *DIPLOMACYWORDBuilder) FetchBulkJson(ctx context.Context) (Response[DIPL
     )
 }
 
-// NewDIPLOMACYWORDBuilder creates a new DIPLOMACYWORDBuilder
+// NewDIPLOMACYWORDBuilder creates a new DIPLOMACYWORDBuilder.
+//
+// API : 의회외교 영문의회용어 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewDIPLOMACYWORDBuilder() *DIPLOMACYWORDBuilder {
     return &DIPLOMACYWORDBuilder{
         BaseAPIRequester: BaseAPIRequester[*DIPLOMACYWORDParams, DIPLOMACYWORD]{

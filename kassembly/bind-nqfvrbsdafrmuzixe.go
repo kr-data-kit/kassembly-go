@@ -107,6 +107,7 @@ func (p *NqfvrbsdafrmuzixeParams) Encode(params *url.Values) {
 }
 
 // Nqfvrbsdafrmuzixe is a result struct for 날짜별 의정활동.
+//
 // API : 날짜별 법률안, 예산안, 결산, 기타 의안에 대한 의정 활동 정보를 제공합니다. 
 type Nqfvrbsdafrmuzixe struct {
     // Seq : 순번
@@ -202,7 +203,11 @@ func (r *Nqfvrbsdafrmuzixe) GetCommitteeId() string {
     return r.CommitteeId
 }
 
-// NqfvrbsdafrmuzixeBuilder is a builder for 날짜별 의정활동.
+// NqfvrbsdafrmuzixeBuilder builds requests for 날짜별 의정활동.
+// 
+// API : 날짜별 법률안, 예산안, 결산, 기타 의안에 대한 의정 활동 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NqfvrbsdafrmuzixeBuilder struct {
     BaseAPIRequester[*NqfvrbsdafrmuzixeParams, Nqfvrbsdafrmuzixe]
 }
@@ -297,6 +302,7 @@ func (b *NqfvrbsdafrmuzixeBuilder) Fetch(ctx context.Context) (Response[Nqfvrbsd
 }
 
 // FetchNqfvrbsdafrmuzixeBulkJson fetches data from the 날짜별 의정활동 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NqfvrbsdafrmuzixeBuilder) FetchBulkJson(ctx context.Context) (Response[Nqfvrbsdafrmuzixe], error) {
@@ -309,7 +315,11 @@ func (b *NqfvrbsdafrmuzixeBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNqfvrbsdafrmuzixeBuilder creates a new NqfvrbsdafrmuzixeBuilder
+// NewNqfvrbsdafrmuzixeBuilder creates a new NqfvrbsdafrmuzixeBuilder.
+//
+// API : 날짜별 법률안, 예산안, 결산, 기타 의안에 대한 의정 활동 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNqfvrbsdafrmuzixeBuilder() *NqfvrbsdafrmuzixeBuilder {
     return &NqfvrbsdafrmuzixeBuilder{
         BaseAPIRequester: BaseAPIRequester[*NqfvrbsdafrmuzixeParams, Nqfvrbsdafrmuzixe]{

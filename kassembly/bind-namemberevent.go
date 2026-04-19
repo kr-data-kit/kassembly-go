@@ -41,6 +41,7 @@ func (p *NAMEMBEREVENTParams) Encode(params *url.Values) {
 }
 
 // NAMEMBEREVENT is a result struct for 의원실 행사 정보.
+//
 // API : 의원실 행사 정보를 조회합니다.
 type NAMEMBEREVENT struct {
     // NaasNm : 국회의원명
@@ -80,7 +81,11 @@ func (r *NAMEMBEREVENT) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NAMEMBEREVENTBuilder is a builder for 의원실 행사 정보.
+// NAMEMBEREVENTBuilder builds requests for 의원실 행사 정보.
+// 
+// API : 의원실 행사 정보를 조회합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NAMEMBEREVENTBuilder struct {
     BaseAPIRequester[*NAMEMBEREVENTParams, NAMEMBEREVENT]
 }
@@ -109,6 +114,7 @@ func (b *NAMEMBEREVENTBuilder) Fetch(ctx context.Context) (Response[NAMEMBEREVEN
 }
 
 // FetchNAMEMBEREVENTBulkJson fetches data from the 의원실 행사 정보 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NAMEMBEREVENTBuilder) FetchBulkJson(ctx context.Context) (Response[NAMEMBEREVENT], error) {
@@ -121,7 +127,11 @@ func (b *NAMEMBEREVENTBuilder) FetchBulkJson(ctx context.Context) (Response[NAME
     )
 }
 
-// NewNAMEMBEREVENTBuilder creates a new NAMEMBEREVENTBuilder
+// NewNAMEMBEREVENTBuilder creates a new NAMEMBEREVENTBuilder.
+//
+// API : 의원실 행사 정보를 조회합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNAMEMBEREVENTBuilder() *NAMEMBEREVENTBuilder {
     return &NAMEMBEREVENTBuilder{
         BaseAPIRequester: BaseAPIRequester[*NAMEMBEREVENTParams, NAMEMBEREVENT]{

@@ -59,6 +59,7 @@ func (p *NakxneqwaouwyagimParams) Encode(params *url.Values) {
 }
 
 // Nakxneqwaouwyagim is a result struct for 정책연구용역.
+//
 // API : 국회예산정책처 정책연구용역 입니다.
 type Nakxneqwaouwyagim struct {
     // RegDate : 발간일
@@ -84,7 +85,11 @@ func (r *Nakxneqwaouwyagim) GetSubject() string {
     return r.Subject
 }
 
-// NakxneqwaouwyagimBuilder is a builder for 정책연구용역.
+// NakxneqwaouwyagimBuilder builds requests for 정책연구용역.
+// 
+// API : 국회예산정책처 정책연구용역 입니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NakxneqwaouwyagimBuilder struct {
     BaseAPIRequester[*NakxneqwaouwyagimParams, Nakxneqwaouwyagim]
 }
@@ -131,6 +136,7 @@ func (b *NakxneqwaouwyagimBuilder) Fetch(ctx context.Context) (Response[Nakxneqw
 }
 
 // FetchNakxneqwaouwyagimBulkJson fetches data from the 정책연구용역 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NakxneqwaouwyagimBuilder) FetchBulkJson(ctx context.Context) (Response[Nakxneqwaouwyagim], error) {
@@ -143,7 +149,11 @@ func (b *NakxneqwaouwyagimBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNakxneqwaouwyagimBuilder creates a new NakxneqwaouwyagimBuilder
+// NewNakxneqwaouwyagimBuilder creates a new NakxneqwaouwyagimBuilder.
+//
+// API : 국회예산정책처 정책연구용역 입니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNakxneqwaouwyagimBuilder() *NakxneqwaouwyagimBuilder {
     return &NakxneqwaouwyagimBuilder{
         BaseAPIRequester: BaseAPIRequester[*NakxneqwaouwyagimParams, Nakxneqwaouwyagim]{

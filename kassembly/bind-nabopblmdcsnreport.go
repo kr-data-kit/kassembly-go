@@ -47,6 +47,7 @@ func (p *NABOPBLMDCSNREPORTParams) Encode(params *url.Values) {
 }
 
 // NABOPBLMDCSNREPORT is a result struct for 토론회 결과보고서.
+//
 // API : 토론회 결과보고서의 정보를 제공합니다.
 type NABOPBLMDCSNREPORT struct {
     // PblmTtl : 발간물 제목
@@ -79,7 +80,11 @@ func (r *NABOPBLMDCSNREPORT) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NABOPBLMDCSNREPORTBuilder is a builder for 토론회 결과보고서.
+// NABOPBLMDCSNREPORTBuilder builds requests for 토론회 결과보고서.
+// 
+// API : 토론회 결과보고서의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NABOPBLMDCSNREPORTBuilder struct {
     BaseAPIRequester[*NABOPBLMDCSNREPORTParams, NABOPBLMDCSNREPORT]
 }
@@ -114,6 +119,7 @@ func (b *NABOPBLMDCSNREPORTBuilder) Fetch(ctx context.Context) (Response[NABOPBL
 }
 
 // FetchNABOPBLMDCSNREPORTBulkJson fetches data from the 토론회 결과보고서 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NABOPBLMDCSNREPORTBuilder) FetchBulkJson(ctx context.Context) (Response[NABOPBLMDCSNREPORT], error) {
@@ -126,7 +132,11 @@ func (b *NABOPBLMDCSNREPORTBuilder) FetchBulkJson(ctx context.Context) (Response
     )
 }
 
-// NewNABOPBLMDCSNREPORTBuilder creates a new NABOPBLMDCSNREPORTBuilder
+// NewNABOPBLMDCSNREPORTBuilder creates a new NABOPBLMDCSNREPORTBuilder.
+//
+// API : 토론회 결과보고서의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNABOPBLMDCSNREPORTBuilder() *NABOPBLMDCSNREPORTBuilder {
     return &NABOPBLMDCSNREPORTBuilder{
         BaseAPIRequester: BaseAPIRequester[*NABOPBLMDCSNREPORTParams, NABOPBLMDCSNREPORT]{

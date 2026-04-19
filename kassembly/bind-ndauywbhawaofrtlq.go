@@ -53,6 +53,7 @@ func (p *NdauywbhawaofrtlqParams) Encode(params *url.Values) {
 }
 
 // Ndauywbhawaofrtlq is a result struct for 국회도서관 행정정보 공표목록.
+//
 // API : 국회도서관은 「공공기관의 정보공개에 관한 법률」 제7조에 따라 국민생활에 큰 영향을 미치는 주요 정책에 관한 정보, 대규모 예산이 투입되는 주요 사업에 관한 정보, 예산집행의 내용과 사업명 등 행정감시를 위하여 필요한 정보, 그 밖에 공공기관의 장이 정보 등에 대하여 국민의 정보공개 청구가 없더라도 사전에 공개 범위, 주기, 시기, 방법 등 행정정보를 제공합니다. 
 type Ndauywbhawaofrtlq struct {
     // PrdcYmNm : 생산년월
@@ -113,7 +114,11 @@ func (r *Ndauywbhawaofrtlq) GetFileId() string {
     return r.FileId
 }
 
-// NdauywbhawaofrtlqBuilder is a builder for 국회도서관 행정정보 공표목록.
+// NdauywbhawaofrtlqBuilder builds requests for 국회도서관 행정정보 공표목록.
+// 
+// API : 국회도서관은 「공공기관의 정보공개에 관한 법률」 제7조에 따라 국민생활에 큰 영향을 미치는 주요 정책에 관한 정보, 대규모 예산이 투입되는 주요 사업에 관한 정보, 예산집행의 내용과 사업명 등 행정감시를 위하여 필요한 정보, 그 밖에 공공기관의 장이 정보 등에 대하여 국민의 정보공개 청구가 없더라도 사전에 공개 범위, 주기, 시기, 방법 등 행정정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NdauywbhawaofrtlqBuilder struct {
     BaseAPIRequester[*NdauywbhawaofrtlqParams, Ndauywbhawaofrtlq]
 }
@@ -154,6 +159,7 @@ func (b *NdauywbhawaofrtlqBuilder) Fetch(ctx context.Context) (Response[Ndauywbh
 }
 
 // FetchNdauywbhawaofrtlqBulkJson fetches data from the 국회도서관 행정정보 공표목록 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NdauywbhawaofrtlqBuilder) FetchBulkJson(ctx context.Context) (Response[Ndauywbhawaofrtlq], error) {
@@ -166,7 +172,11 @@ func (b *NdauywbhawaofrtlqBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNdauywbhawaofrtlqBuilder creates a new NdauywbhawaofrtlqBuilder
+// NewNdauywbhawaofrtlqBuilder creates a new NdauywbhawaofrtlqBuilder.
+//
+// API : 국회도서관은 「공공기관의 정보공개에 관한 법률」 제7조에 따라 국민생활에 큰 영향을 미치는 주요 정책에 관한 정보, 대규모 예산이 투입되는 주요 사업에 관한 정보, 예산집행의 내용과 사업명 등 행정감시를 위하여 필요한 정보, 그 밖에 공공기관의 장이 정보 등에 대하여 국민의 정보공개 청구가 없더라도 사전에 공개 범위, 주기, 시기, 방법 등 행정정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNdauywbhawaofrtlqBuilder() *NdauywbhawaofrtlqBuilder {
     return &NdauywbhawaofrtlqBuilder{
         BaseAPIRequester: BaseAPIRequester[*NdauywbhawaofrtlqParams, Ndauywbhawaofrtlq]{

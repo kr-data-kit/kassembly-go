@@ -59,6 +59,7 @@ func (p *NbiwfpqbaipwgkhfrParams) Encode(params *url.Values) {
 }
 
 // Nbiwfpqbaipwgkhfr is a result struct for 위원회 자료실.
+//
 // API : 국회상임위원회 및 특별위원회에서 제공하는 각종 자료 정보를 제공합니다. 
 type Nbiwfpqbaipwgkhfr struct {
     // WriterNm : 위원회명
@@ -91,7 +92,11 @@ func (r *Nbiwfpqbaipwgkhfr) GetDeptCd() string {
     return r.DeptCd
 }
 
-// NbiwfpqbaipwgkhfrBuilder is a builder for 위원회 자료실.
+// NbiwfpqbaipwgkhfrBuilder builds requests for 위원회 자료실.
+// 
+// API : 국회상임위원회 및 특별위원회에서 제공하는 각종 자료 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NbiwfpqbaipwgkhfrBuilder struct {
     BaseAPIRequester[*NbiwfpqbaipwgkhfrParams, Nbiwfpqbaipwgkhfr]
 }
@@ -138,6 +143,7 @@ func (b *NbiwfpqbaipwgkhfrBuilder) Fetch(ctx context.Context) (Response[Nbiwfpqb
 }
 
 // FetchNbiwfpqbaipwgkhfrBulkJson fetches data from the 위원회 자료실 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NbiwfpqbaipwgkhfrBuilder) FetchBulkJson(ctx context.Context) (Response[Nbiwfpqbaipwgkhfr], error) {
@@ -150,7 +156,11 @@ func (b *NbiwfpqbaipwgkhfrBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNbiwfpqbaipwgkhfrBuilder creates a new NbiwfpqbaipwgkhfrBuilder
+// NewNbiwfpqbaipwgkhfrBuilder creates a new NbiwfpqbaipwgkhfrBuilder.
+//
+// API : 국회상임위원회 및 특별위원회에서 제공하는 각종 자료 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNbiwfpqbaipwgkhfrBuilder() *NbiwfpqbaipwgkhfrBuilder {
     return &NbiwfpqbaipwgkhfrBuilder{
         BaseAPIRequester: BaseAPIRequester[*NbiwfpqbaipwgkhfrParams, Nbiwfpqbaipwgkhfr]{

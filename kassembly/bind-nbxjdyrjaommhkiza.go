@@ -59,6 +59,7 @@ func (p *NbxjdyrjaommhkizaParams) Encode(params *url.Values) {
 }
 
 // Nbxjdyrjaommhkiza is a result struct for 예산춘추.
+//
 // API : 2005년부터 분기별로 예산춘추를 발간물을 발행하고 있으며, NABO 칼럼, NABO Work & report, NABO Life 등 다양한 정보를 제공합니다.
 type Nbxjdyrjaommhkiza struct {
     // RegDate : 발간일
@@ -91,7 +92,11 @@ func (r *Nbxjdyrjaommhkiza) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NbxjdyrjaommhkizaBuilder is a builder for 예산춘추.
+// NbxjdyrjaommhkizaBuilder builds requests for 예산춘추.
+// 
+// API : 2005년부터 분기별로 예산춘추를 발간물을 발행하고 있으며, NABO 칼럼, NABO Work & report, NABO Life 등 다양한 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NbxjdyrjaommhkizaBuilder struct {
     BaseAPIRequester[*NbxjdyrjaommhkizaParams, Nbxjdyrjaommhkiza]
 }
@@ -138,6 +143,7 @@ func (b *NbxjdyrjaommhkizaBuilder) Fetch(ctx context.Context) (Response[Nbxjdyrj
 }
 
 // FetchNbxjdyrjaommhkizaBulkJson fetches data from the 예산춘추 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NbxjdyrjaommhkizaBuilder) FetchBulkJson(ctx context.Context) (Response[Nbxjdyrjaommhkiza], error) {
@@ -150,7 +156,11 @@ func (b *NbxjdyrjaommhkizaBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNbxjdyrjaommhkizaBuilder creates a new NbxjdyrjaommhkizaBuilder
+// NewNbxjdyrjaommhkizaBuilder creates a new NbxjdyrjaommhkizaBuilder.
+//
+// API : 2005년부터 분기별로 예산춘추를 발간물을 발행하고 있으며, NABO 칼럼, NABO Work & report, NABO Life 등 다양한 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNbxjdyrjaommhkizaBuilder() *NbxjdyrjaommhkizaBuilder {
     return &NbxjdyrjaommhkizaBuilder{
         BaseAPIRequester: BaseAPIRequester[*NbxjdyrjaommhkizaParams, Nbxjdyrjaommhkiza]{

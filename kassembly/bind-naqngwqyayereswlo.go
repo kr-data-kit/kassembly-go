@@ -70,6 +70,7 @@ func (p *NaqngwqyayereswloParams) Encode(params *url.Values) {
 }
 
 // Naqngwqyayereswlo is a result struct for 의원실 지원경비 현황.
+//
 // API : 의원실 입법 및 정책개발지원, 사무실 운영지원 등 지원경비 현황 및 지원 근거 규정 정보를 제공합니다. 
 type Naqngwqyayereswlo struct {
     // Yr : 연도
@@ -116,7 +117,11 @@ func (r *Naqngwqyayereswlo) GetPymMth() string {
     return r.PymMth
 }
 
-// NaqngwqyayereswloBuilder is a builder for 의원실 지원경비 현황.
+// NaqngwqyayereswloBuilder builds requests for 의원실 지원경비 현황.
+// 
+// API : 의원실 입법 및 정책개발지원, 사무실 운영지원 등 지원경비 현황 및 지원 근거 규정 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NaqngwqyayereswloBuilder struct {
     BaseAPIRequester[*NaqngwqyayereswloParams, Naqngwqyayereswlo]
 }
@@ -175,6 +180,7 @@ func (b *NaqngwqyayereswloBuilder) Fetch(ctx context.Context) (Response[Naqngwqy
 }
 
 // FetchNaqngwqyayereswloBulkJson fetches data from the 의원실 지원경비 현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NaqngwqyayereswloBuilder) FetchBulkJson(ctx context.Context) (Response[Naqngwqyayereswlo], error) {
@@ -187,7 +193,11 @@ func (b *NaqngwqyayereswloBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNaqngwqyayereswloBuilder creates a new NaqngwqyayereswloBuilder
+// NewNaqngwqyayereswloBuilder creates a new NaqngwqyayereswloBuilder.
+//
+// API : 의원실 입법 및 정책개발지원, 사무실 운영지원 등 지원경비 현황 및 지원 근거 규정 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNaqngwqyayereswloBuilder() *NaqngwqyayereswloBuilder {
     return &NaqngwqyayereswloBuilder{
         BaseAPIRequester: BaseAPIRequester[*NaqngwqyayereswloParams, Naqngwqyayereswlo]{

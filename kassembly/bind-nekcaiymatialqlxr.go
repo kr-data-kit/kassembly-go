@@ -70,6 +70,7 @@ func (p *NekcaiymatialqlxrParams) Encode(params *url.Values) {
 }
 
 // Nekcaiymatialqlxr is a result struct for 본회의 일정.
+//
 // API : 국회 본회의 의사일정 정보를 제공합니다. 
 type Nekcaiymatialqlxr struct {
     // Meetingsession : 회기
@@ -137,7 +138,11 @@ func (r *Nekcaiymatialqlxr) GetConts() string {
     return r.Conts
 }
 
-// NekcaiymatialqlxrBuilder is a builder for 본회의 일정.
+// NekcaiymatialqlxrBuilder builds requests for 본회의 일정.
+// 
+// API : 국회 본회의 의사일정 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NekcaiymatialqlxrBuilder struct {
     BaseAPIRequester[*NekcaiymatialqlxrParams, Nekcaiymatialqlxr]
 }
@@ -196,6 +201,7 @@ func (b *NekcaiymatialqlxrBuilder) Fetch(ctx context.Context) (Response[Nekcaiym
 }
 
 // FetchNekcaiymatialqlxrBulkJson fetches data from the 본회의 일정 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NekcaiymatialqlxrBuilder) FetchBulkJson(ctx context.Context) (Response[Nekcaiymatialqlxr], error) {
@@ -208,7 +214,11 @@ func (b *NekcaiymatialqlxrBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNekcaiymatialqlxrBuilder creates a new NekcaiymatialqlxrBuilder
+// NewNekcaiymatialqlxrBuilder creates a new NekcaiymatialqlxrBuilder.
+//
+// API : 국회 본회의 의사일정 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNekcaiymatialqlxrBuilder() *NekcaiymatialqlxrBuilder {
     return &NekcaiymatialqlxrBuilder{
         BaseAPIRequester: BaseAPIRequester[*NekcaiymatialqlxrParams, Nekcaiymatialqlxr]{

@@ -46,6 +46,7 @@ func (p *NgwksdbiacfrifqsiParams) Encode(params *url.Values) {
 }
 
 // Ngwksdbiacfrifqsi is a result struct for 국회뉴스ON_그건 이렇습니다.
+//
 // API : 바르고 공정한 국회소식인 국회뉴스ON의 "그건 이렇습니다" 와 관련된 뉴스 정보를 제공합니다. 
 type Ngwksdbiacfrifqsi struct {
     // VTitle : 제목
@@ -85,7 +86,11 @@ func (r *Ngwksdbiacfrifqsi) GetVBody() string {
     return r.VBody
 }
 
-// NgwksdbiacfrifqsiBuilder is a builder for 국회뉴스ON_그건 이렇습니다.
+// NgwksdbiacfrifqsiBuilder builds requests for 국회뉴스ON_그건 이렇습니다.
+// 
+// API : 바르고 공정한 국회소식인 국회뉴스ON의 "그건 이렇습니다" 와 관련된 뉴스 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NgwksdbiacfrifqsiBuilder struct {
     BaseAPIRequester[*NgwksdbiacfrifqsiParams, Ngwksdbiacfrifqsi]
 }
@@ -120,6 +125,7 @@ func (b *NgwksdbiacfrifqsiBuilder) Fetch(ctx context.Context) (Response[Ngwksdbi
 }
 
 // FetchNgwksdbiacfrifqsiBulkJson fetches data from the 국회뉴스ON_그건 이렇습니다 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NgwksdbiacfrifqsiBuilder) FetchBulkJson(ctx context.Context) (Response[Ngwksdbiacfrifqsi], error) {
@@ -132,7 +138,11 @@ func (b *NgwksdbiacfrifqsiBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNgwksdbiacfrifqsiBuilder creates a new NgwksdbiacfrifqsiBuilder
+// NewNgwksdbiacfrifqsiBuilder creates a new NgwksdbiacfrifqsiBuilder.
+//
+// API : 바르고 공정한 국회소식인 국회뉴스ON의 "그건 이렇습니다" 와 관련된 뉴스 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNgwksdbiacfrifqsiBuilder() *NgwksdbiacfrifqsiBuilder {
     return &NgwksdbiacfrifqsiBuilder{
         BaseAPIRequester: BaseAPIRequester[*NgwksdbiacfrifqsiParams, Ngwksdbiacfrifqsi]{

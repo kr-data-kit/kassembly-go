@@ -53,6 +53,7 @@ func (p *NpbizvcmabezbhcezParams) Encode(params *url.Values) {
 }
 
 // Npbizvcmabezbhcez is a result struct for NABO Focus.
+//
 // API : NABO Focus는 최신 국회예산정책처에서 수시로 재정/경제 이슈에 대한 분석 정보를 제공합니다.
 type Npbizvcmabezbhcez struct {
     // RegDate : 발간일
@@ -85,7 +86,11 @@ func (r *Npbizvcmabezbhcez) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NpbizvcmabezbhcezBuilder is a builder for NABO Focus.
+// NpbizvcmabezbhcezBuilder builds requests for NABO Focus.
+// 
+// API : NABO Focus는 최신 국회예산정책처에서 수시로 재정/경제 이슈에 대한 분석 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NpbizvcmabezbhcezBuilder struct {
     BaseAPIRequester[*NpbizvcmabezbhcezParams, Npbizvcmabezbhcez]
 }
@@ -126,6 +131,7 @@ func (b *NpbizvcmabezbhcezBuilder) Fetch(ctx context.Context) (Response[Npbizvcm
 }
 
 // FetchNpbizvcmabezbhcezBulkJson fetches data from the NABO Focus API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NpbizvcmabezbhcezBuilder) FetchBulkJson(ctx context.Context) (Response[Npbizvcmabezbhcez], error) {
@@ -138,7 +144,11 @@ func (b *NpbizvcmabezbhcezBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNpbizvcmabezbhcezBuilder creates a new NpbizvcmabezbhcezBuilder
+// NewNpbizvcmabezbhcezBuilder creates a new NpbizvcmabezbhcezBuilder.
+//
+// API : NABO Focus는 최신 국회예산정책처에서 수시로 재정/경제 이슈에 대한 분석 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNpbizvcmabezbhcezBuilder() *NpbizvcmabezbhcezBuilder {
     return &NpbizvcmabezbhcezBuilder{
         BaseAPIRequester: BaseAPIRequester[*NpbizvcmabezbhcezParams, Npbizvcmabezbhcez]{

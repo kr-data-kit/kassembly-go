@@ -89,6 +89,7 @@ func (p *NohgwtzsamojdozkyParams) Encode(params *url.Values) {
 }
 
 // Nohgwtzsamojdozky is a result struct for 종료된 입법예고.
+//
 // API : 위원회에 회부된 법률안을 심사하기 전에 위원장이 법률안의 입법취지와 주요 내용과 관련된 종료된 입법예고 정보를 제공합니다. 
 type Nohgwtzsamojdozky struct {
     // BillId : 의안 ID
@@ -163,7 +164,11 @@ func (r *Nohgwtzsamojdozky) GetCurrCommitteeId() string {
     return r.CurrCommitteeId
 }
 
-// NohgwtzsamojdozkyBuilder is a builder for 종료된 입법예고.
+// NohgwtzsamojdozkyBuilder builds requests for 종료된 입법예고.
+// 
+// API : 위원회에 회부된 법률안을 심사하기 전에 위원장이 법률안의 입법취지와 주요 내용과 관련된 종료된 입법예고 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NohgwtzsamojdozkyBuilder struct {
     BaseAPIRequester[*NohgwtzsamojdozkyParams, Nohgwtzsamojdozky]
 }
@@ -240,6 +245,7 @@ func (b *NohgwtzsamojdozkyBuilder) Fetch(ctx context.Context) (Response[Nohgwtzs
 }
 
 // FetchNohgwtzsamojdozkyBulkJson fetches data from the 종료된 입법예고 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NohgwtzsamojdozkyBuilder) FetchBulkJson(ctx context.Context) (Response[Nohgwtzsamojdozky], error) {
@@ -252,7 +258,11 @@ func (b *NohgwtzsamojdozkyBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNohgwtzsamojdozkyBuilder creates a new NohgwtzsamojdozkyBuilder
+// NewNohgwtzsamojdozkyBuilder creates a new NohgwtzsamojdozkyBuilder.
+//
+// API : 위원회에 회부된 법률안을 심사하기 전에 위원장이 법률안의 입법취지와 주요 내용과 관련된 종료된 입법예고 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNohgwtzsamojdozkyBuilder() *NohgwtzsamojdozkyBuilder {
     return &NohgwtzsamojdozkyBuilder{
         BaseAPIRequester: BaseAPIRequester[*NohgwtzsamojdozkyParams, Nohgwtzsamojdozky]{

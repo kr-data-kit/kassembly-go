@@ -67,6 +67,7 @@ func (p *NbqbmccpamsvwebknParams) Encode(params *url.Values) {
 }
 
 // Nbqbmccpamsvwebkn is a result struct for 국회의원 정책 세미나 개최 현황.
+//
 // API : 국회도서관에서 제공하는 국회의원 정책세미나 정보입니다.
 type Nbqbmccpamsvwebkn struct {
     // Title : 제목
@@ -127,7 +128,11 @@ func (r *Nbqbmccpamsvwebkn) GetDetailViewUrl() string {
     return r.DetailViewUrl
 }
 
-// NbqbmccpamsvwebknBuilder is a builder for 국회의원 정책 세미나 개최 현황.
+// NbqbmccpamsvwebknBuilder builds requests for 국회의원 정책 세미나 개최 현황.
+// 
+// API : 국회도서관에서 제공하는 국회의원 정책세미나 정보입니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NbqbmccpamsvwebknBuilder struct {
     BaseAPIRequester[*NbqbmccpamsvwebknParams, Nbqbmccpamsvwebkn]
 }
@@ -186,6 +191,7 @@ func (b *NbqbmccpamsvwebknBuilder) Fetch(ctx context.Context) (Response[Nbqbmccp
 }
 
 // FetchNbqbmccpamsvwebknBulkJson fetches data from the 국회의원 정책 세미나 개최 현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NbqbmccpamsvwebknBuilder) FetchBulkJson(ctx context.Context) (Response[Nbqbmccpamsvwebkn], error) {
@@ -198,7 +204,11 @@ func (b *NbqbmccpamsvwebknBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNbqbmccpamsvwebknBuilder creates a new NbqbmccpamsvwebknBuilder
+// NewNbqbmccpamsvwebknBuilder creates a new NbqbmccpamsvwebknBuilder.
+//
+// API : 국회도서관에서 제공하는 국회의원 정책세미나 정보입니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNbqbmccpamsvwebknBuilder() *NbqbmccpamsvwebknBuilder {
     return &NbqbmccpamsvwebknBuilder{
         BaseAPIRequester: BaseAPIRequester[*NbqbmccpamsvwebknParams, Nbqbmccpamsvwebkn]{

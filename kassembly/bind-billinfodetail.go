@@ -47,6 +47,7 @@ func (p *BILLINFODETAILParams) Encode(params *url.Values) {
 }
 
 // BILLINFODETAIL is a result struct for 의안 상세정보.
+//
 // API : 의안 상세정보를 제공합니다,.
 type BILLINFODETAIL struct {
     // BillId : 의안ID
@@ -219,7 +220,11 @@ func (r *BILLINFODETAIL) GetPromNo() string {
     return r.PromNo
 }
 
-// BILLINFODETAILBuilder is a builder for 의안 상세정보.
+// BILLINFODETAILBuilder builds requests for 의안 상세정보.
+// 
+// API : 의안 상세정보를 제공합니다,.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type BILLINFODETAILBuilder struct {
     BaseAPIRequester[*BILLINFODETAILParams, BILLINFODETAIL]
 }
@@ -254,6 +259,7 @@ func (b *BILLINFODETAILBuilder) Fetch(ctx context.Context) (Response[BILLINFODET
 }
 
 // FetchBILLINFODETAILBulkJson fetches data from the 의안 상세정보 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *BILLINFODETAILBuilder) FetchBulkJson(ctx context.Context) (Response[BILLINFODETAIL], error) {
@@ -266,7 +272,11 @@ func (b *BILLINFODETAILBuilder) FetchBulkJson(ctx context.Context) (Response[BIL
     )
 }
 
-// NewBILLINFODETAILBuilder creates a new BILLINFODETAILBuilder
+// NewBILLINFODETAILBuilder creates a new BILLINFODETAILBuilder.
+//
+// API : 의안 상세정보를 제공합니다,.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewBILLINFODETAILBuilder() *BILLINFODETAILBuilder {
     return &BILLINFODETAILBuilder{
         BaseAPIRequester: BaseAPIRequester[*BILLINFODETAILParams, BILLINFODETAIL]{

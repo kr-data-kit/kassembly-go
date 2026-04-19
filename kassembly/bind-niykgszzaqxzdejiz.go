@@ -87,6 +87,7 @@ func (p *NiykgszzaqxzdejizParams) Encode(params *url.Values) {
 }
 
 // Niykgszzaqxzdejiz is a result struct for 국회예산정책처 정보공개청구 처리현황 목록.
+//
 // API : 국회예산정책처의 정보공개 처리현황을 제공합니다.
 type Niykgszzaqxzdejiz struct {
     // Yr : 년도
@@ -168,7 +169,11 @@ func (r *Niykgszzaqxzdejiz) GetOpbMth() string {
     return r.OpbMth
 }
 
-// NiykgszzaqxzdejizBuilder is a builder for 국회예산정책처 정보공개청구 처리현황 목록.
+// NiykgszzaqxzdejizBuilder builds requests for 국회예산정책처 정보공개청구 처리현황 목록.
+// 
+// API : 국회예산정책처의 정보공개 처리현황을 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NiykgszzaqxzdejizBuilder struct {
     BaseAPIRequester[*NiykgszzaqxzdejizParams, Niykgszzaqxzdejiz]
 }
@@ -245,6 +250,7 @@ func (b *NiykgszzaqxzdejizBuilder) Fetch(ctx context.Context) (Response[Niykgszz
 }
 
 // FetchNiykgszzaqxzdejizBulkJson fetches data from the 국회예산정책처 정보공개청구 처리현황 목록 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NiykgszzaqxzdejizBuilder) FetchBulkJson(ctx context.Context) (Response[Niykgszzaqxzdejiz], error) {
@@ -257,7 +263,11 @@ func (b *NiykgszzaqxzdejizBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNiykgszzaqxzdejizBuilder creates a new NiykgszzaqxzdejizBuilder
+// NewNiykgszzaqxzdejizBuilder creates a new NiykgszzaqxzdejizBuilder.
+//
+// API : 국회예산정책처의 정보공개 처리현황을 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNiykgszzaqxzdejizBuilder() *NiykgszzaqxzdejizBuilder {
     return &NiykgszzaqxzdejizBuilder{
         BaseAPIRequester: BaseAPIRequester[*NiykgszzaqxzdejizParams, Niykgszzaqxzdejiz]{

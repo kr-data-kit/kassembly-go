@@ -53,6 +53,7 @@ func (p *NxycgjkkayfqaynjzParams) Encode(params *url.Values) {
 }
 
 // Nxycgjkkayfqaynjz is a result struct for 국회도서관 정책에 관한 행정정보 공표.
+//
 // API : 국회도서관은 「공공기관의 정보공개에 관한 법률」 제7조에 따라 국민생활에 매우 큰 영향을 미치는 정책에 관한 정보 등에 대하여 국민의 정보공개 청구가 없더라도 사전에 공개 범위, 주기, 시기 및 방법 등 행정정보를 제공합니다. 
 type Nxycgjkkayfqaynjz struct {
     // PrdcYmNm : 생산년월
@@ -113,7 +114,11 @@ func (r *Nxycgjkkayfqaynjz) GetFileId() string {
     return r.FileId
 }
 
-// NxycgjkkayfqaynjzBuilder is a builder for 국회도서관 정책에 관한 행정정보 공표.
+// NxycgjkkayfqaynjzBuilder builds requests for 국회도서관 정책에 관한 행정정보 공표.
+// 
+// API : 국회도서관은 「공공기관의 정보공개에 관한 법률」 제7조에 따라 국민생활에 매우 큰 영향을 미치는 정책에 관한 정보 등에 대하여 국민의 정보공개 청구가 없더라도 사전에 공개 범위, 주기, 시기 및 방법 등 행정정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NxycgjkkayfqaynjzBuilder struct {
     BaseAPIRequester[*NxycgjkkayfqaynjzParams, Nxycgjkkayfqaynjz]
 }
@@ -154,6 +159,7 @@ func (b *NxycgjkkayfqaynjzBuilder) Fetch(ctx context.Context) (Response[Nxycgjkk
 }
 
 // FetchNxycgjkkayfqaynjzBulkJson fetches data from the 국회도서관 정책에 관한 행정정보 공표 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NxycgjkkayfqaynjzBuilder) FetchBulkJson(ctx context.Context) (Response[Nxycgjkkayfqaynjz], error) {
@@ -166,7 +172,11 @@ func (b *NxycgjkkayfqaynjzBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNxycgjkkayfqaynjzBuilder creates a new NxycgjkkayfqaynjzBuilder
+// NewNxycgjkkayfqaynjzBuilder creates a new NxycgjkkayfqaynjzBuilder.
+//
+// API : 국회도서관은 「공공기관의 정보공개에 관한 법률」 제7조에 따라 국민생활에 매우 큰 영향을 미치는 정책에 관한 정보 등에 대하여 국민의 정보공개 청구가 없더라도 사전에 공개 범위, 주기, 시기 및 방법 등 행정정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNxycgjkkayfqaynjzBuilder() *NxycgjkkayfqaynjzBuilder {
     return &NxycgjkkayfqaynjzBuilder{
         BaseAPIRequester: BaseAPIRequester[*NxycgjkkayfqaynjzParams, Nxycgjkkayfqaynjz]{

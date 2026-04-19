@@ -52,6 +52,7 @@ func (p *NjythywqasrxkjxpvParams) Encode(params *url.Values) {
 }
 
 // Njythywqasrxkjxpv is a result struct for 국회입법조사처 연구보고서(입법·정책보고서).
+//
 // API : 국회입법조사처 정치행정, 경제산업, 사회문화와 관련된 입법정책 연구보고서 정보를 제공합니다. 
 type Njythywqasrxkjxpv struct {
     // Pdffileurl : PDF파일URL
@@ -84,7 +85,11 @@ func (r *Njythywqasrxkjxpv) GetInsertdt() string {
     return r.Insertdt
 }
 
-// NjythywqasrxkjxpvBuilder is a builder for 국회입법조사처 연구보고서(입법·정책보고서).
+// NjythywqasrxkjxpvBuilder builds requests for 국회입법조사처 연구보고서(입법·정책보고서).
+// 
+// API : 국회입법조사처 정치행정, 경제산업, 사회문화와 관련된 입법정책 연구보고서 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NjythywqasrxkjxpvBuilder struct {
     BaseAPIRequester[*NjythywqasrxkjxpvParams, Njythywqasrxkjxpv]
 }
@@ -125,6 +130,7 @@ func (b *NjythywqasrxkjxpvBuilder) Fetch(ctx context.Context) (Response[Njythywq
 }
 
 // FetchNjythywqasrxkjxpvBulkJson fetches data from the 국회입법조사처 연구보고서(입법·정책보고서) API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NjythywqasrxkjxpvBuilder) FetchBulkJson(ctx context.Context) (Response[Njythywqasrxkjxpv], error) {
@@ -137,7 +143,11 @@ func (b *NjythywqasrxkjxpvBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNjythywqasrxkjxpvBuilder creates a new NjythywqasrxkjxpvBuilder
+// NewNjythywqasrxkjxpvBuilder creates a new NjythywqasrxkjxpvBuilder.
+//
+// API : 국회입법조사처 정치행정, 경제산업, 사회문화와 관련된 입법정책 연구보고서 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNjythywqasrxkjxpvBuilder() *NjythywqasrxkjxpvBuilder {
     return &NjythywqasrxkjxpvBuilder{
         BaseAPIRequester: BaseAPIRequester[*NjythywqasrxkjxpvParams, Njythywqasrxkjxpv]{

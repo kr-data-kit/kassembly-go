@@ -87,6 +87,7 @@ func (p *NasphyhkaiaivedefParams) Encode(params *url.Values) {
 }
 
 // Nasphyhkaiaivedef is a result struct for 정보공개청구 행정소송 판결현황.
+//
 // API : 국회 정보공개 관련 행정소송 제기현황 및 판결결과를 제공합니다.
 type Nasphyhkaiaivedef struct {
     // Yr : 년도
@@ -154,7 +155,11 @@ func (r *Nasphyhkaiaivedef) GetRsltMth() string {
     return r.RsltMth
 }
 
-// NasphyhkaiaivedefBuilder is a builder for 정보공개청구 행정소송 판결현황.
+// NasphyhkaiaivedefBuilder builds requests for 정보공개청구 행정소송 판결현황.
+// 
+// API : 국회 정보공개 관련 행정소송 제기현황 및 판결결과를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NasphyhkaiaivedefBuilder struct {
     BaseAPIRequester[*NasphyhkaiaivedefParams, Nasphyhkaiaivedef]
 }
@@ -231,6 +236,7 @@ func (b *NasphyhkaiaivedefBuilder) Fetch(ctx context.Context) (Response[Nasphyhk
 }
 
 // FetchNasphyhkaiaivedefBulkJson fetches data from the 정보공개청구 행정소송 판결현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NasphyhkaiaivedefBuilder) FetchBulkJson(ctx context.Context) (Response[Nasphyhkaiaivedef], error) {
@@ -243,7 +249,11 @@ func (b *NasphyhkaiaivedefBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNasphyhkaiaivedefBuilder creates a new NasphyhkaiaivedefBuilder
+// NewNasphyhkaiaivedefBuilder creates a new NasphyhkaiaivedefBuilder.
+//
+// API : 국회 정보공개 관련 행정소송 제기현황 및 판결결과를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNasphyhkaiaivedefBuilder() *NasphyhkaiaivedefBuilder {
     return &NasphyhkaiaivedefBuilder{
         BaseAPIRequester: BaseAPIRequester[*NasphyhkaiaivedefParams, Nasphyhkaiaivedef]{

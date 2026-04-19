@@ -47,6 +47,7 @@ func (p *ENBCONFBILLParams) Encode(params *url.Values) {
 }
 
 // ENBCONFBILL is a result struct for (영문)최신 처리 의안.
+//
 // API : (영문)최신 처리 의안 정보를 조회합니다.
 type ENBCONFBILL struct {
     // BillNm : 의안명
@@ -93,7 +94,11 @@ func (r *ENBCONFBILL) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// ENBCONFBILLBuilder is a builder for (영문)최신 처리 의안.
+// ENBCONFBILLBuilder builds requests for (영문)최신 처리 의안.
+// 
+// API : (영문)최신 처리 의안 정보를 조회합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type ENBCONFBILLBuilder struct {
     BaseAPIRequester[*ENBCONFBILLParams, ENBCONFBILL]
 }
@@ -128,6 +133,7 @@ func (b *ENBCONFBILLBuilder) Fetch(ctx context.Context) (Response[ENBCONFBILL], 
 }
 
 // FetchENBCONFBILLBulkJson fetches data from the (영문)최신 처리 의안 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *ENBCONFBILLBuilder) FetchBulkJson(ctx context.Context) (Response[ENBCONFBILL], error) {
@@ -140,7 +146,11 @@ func (b *ENBCONFBILLBuilder) FetchBulkJson(ctx context.Context) (Response[ENBCON
     )
 }
 
-// NewENBCONFBILLBuilder creates a new ENBCONFBILLBuilder
+// NewENBCONFBILLBuilder creates a new ENBCONFBILLBuilder.
+//
+// API : (영문)최신 처리 의안 정보를 조회합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewENBCONFBILLBuilder() *ENBCONFBILLBuilder {
     return &ENBCONFBILLBuilder{
         BaseAPIRequester: BaseAPIRequester[*ENBCONFBILLParams, ENBCONFBILL]{

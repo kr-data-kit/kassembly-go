@@ -52,6 +52,7 @@ func (p *NedjqrnlavrvcycueParams) Encode(params *url.Values) {
 }
 
 // Nedjqrnlavrvcycue is a result struct for 역대 정당별 국회의원 선거결과.
+//
 // API : 역대 정당별 득표율, 의석수, 비례대표수 정보를 제공합니다. 
 type Nedjqrnlavrvcycue struct {
     // OrdNo : 대수
@@ -91,7 +92,11 @@ func (r *Nedjqrnlavrvcycue) GetPrprrPsncnt() string {
     return r.PrprrPsncnt
 }
 
-// NedjqrnlavrvcycueBuilder is a builder for 역대 정당별 국회의원 선거결과.
+// NedjqrnlavrvcycueBuilder builds requests for 역대 정당별 국회의원 선거결과.
+// 
+// API : 역대 정당별 득표율, 의석수, 비례대표수 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NedjqrnlavrvcycueBuilder struct {
     BaseAPIRequester[*NedjqrnlavrvcycueParams, Nedjqrnlavrvcycue]
 }
@@ -132,6 +137,7 @@ func (b *NedjqrnlavrvcycueBuilder) Fetch(ctx context.Context) (Response[Nedjqrnl
 }
 
 // FetchNedjqrnlavrvcycueBulkJson fetches data from the 역대 정당별 국회의원 선거결과 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NedjqrnlavrvcycueBuilder) FetchBulkJson(ctx context.Context) (Response[Nedjqrnlavrvcycue], error) {
@@ -144,7 +150,11 @@ func (b *NedjqrnlavrvcycueBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNedjqrnlavrvcycueBuilder creates a new NedjqrnlavrvcycueBuilder
+// NewNedjqrnlavrvcycueBuilder creates a new NedjqrnlavrvcycueBuilder.
+//
+// API : 역대 정당별 득표율, 의석수, 비례대표수 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNedjqrnlavrvcycueBuilder() *NedjqrnlavrvcycueBuilder {
     return &NedjqrnlavrvcycueBuilder{
         BaseAPIRequester: BaseAPIRequester[*NedjqrnlavrvcycueParams, Nedjqrnlavrvcycue]{

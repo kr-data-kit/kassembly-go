@@ -83,6 +83,7 @@ func (p *NqflguqiachajqpaqParams) Encode(params *url.Values) {
 }
 
 // Nqflguqiachajqpaq is a result struct for 지출집행현황(단위사업별).
+//
 // API : 국회 단위사업별 지출집행 현황 정보를 제공합니다. (13월: 연이월액 등 포함)
 type Nqflguqiachajqpaq struct {
     // FsclYy : 회계년도
@@ -157,7 +158,11 @@ func (r *Nqflguqiachajqpaq) GetThismAggrEpAmt() string {
     return r.ThismAggrEpAmt
 }
 
-// NqflguqiachajqpaqBuilder is a builder for 지출집행현황(단위사업별).
+// NqflguqiachajqpaqBuilder builds requests for 지출집행현황(단위사업별).
+// 
+// API : 국회 단위사업별 지출집행 현황 정보를 제공합니다. (13월: 연이월액 등 포함)
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NqflguqiachajqpaqBuilder struct {
     BaseAPIRequester[*NqflguqiachajqpaqParams, Nqflguqiachajqpaq]
 }
@@ -228,6 +233,7 @@ func (b *NqflguqiachajqpaqBuilder) Fetch(ctx context.Context) (Response[Nqflguqi
 }
 
 // FetchNqflguqiachajqpaqBulkJson fetches data from the 지출집행현황(단위사업별) API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NqflguqiachajqpaqBuilder) FetchBulkJson(ctx context.Context) (Response[Nqflguqiachajqpaq], error) {
@@ -240,7 +246,11 @@ func (b *NqflguqiachajqpaqBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNqflguqiachajqpaqBuilder creates a new NqflguqiachajqpaqBuilder
+// NewNqflguqiachajqpaqBuilder creates a new NqflguqiachajqpaqBuilder.
+//
+// API : 국회 단위사업별 지출집행 현황 정보를 제공합니다. (13월: 연이월액 등 포함)
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNqflguqiachajqpaqBuilder() *NqflguqiachajqpaqBuilder {
     return &NqflguqiachajqpaqBuilder{
         BaseAPIRequester: BaseAPIRequester[*NqflguqiachajqpaqParams, Nqflguqiachajqpaq]{

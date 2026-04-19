@@ -47,6 +47,7 @@ func (p *PTTINFODETAILParams) Encode(params *url.Values) {
 }
 
 // PTTINFODETAIL is a result struct for 청원 상세정보.
+//
 // API : 청원 상세정보를 제공합니다.
 type PTTINFODETAIL struct {
     // PttId : 청원ID
@@ -205,7 +206,11 @@ func (r *PTTINFODETAIL) GetAchvRatio() string {
     return r.AchvRatio
 }
 
-// PTTINFODETAILBuilder is a builder for 청원 상세정보.
+// PTTINFODETAILBuilder builds requests for 청원 상세정보.
+// 
+// API : 청원 상세정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type PTTINFODETAILBuilder struct {
     BaseAPIRequester[*PTTINFODETAILParams, PTTINFODETAIL]
 }
@@ -240,6 +245,7 @@ func (b *PTTINFODETAILBuilder) Fetch(ctx context.Context) (Response[PTTINFODETAI
 }
 
 // FetchPTTINFODETAILBulkJson fetches data from the 청원 상세정보 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *PTTINFODETAILBuilder) FetchBulkJson(ctx context.Context) (Response[PTTINFODETAIL], error) {
@@ -252,7 +258,11 @@ func (b *PTTINFODETAILBuilder) FetchBulkJson(ctx context.Context) (Response[PTTI
     )
 }
 
-// NewPTTINFODETAILBuilder creates a new PTTINFODETAILBuilder
+// NewPTTINFODETAILBuilder creates a new PTTINFODETAILBuilder.
+//
+// API : 청원 상세정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewPTTINFODETAILBuilder() *PTTINFODETAILBuilder {
     return &PTTINFODETAILBuilder{
         BaseAPIRequester: BaseAPIRequester[*PTTINFODETAILParams, PTTINFODETAIL]{

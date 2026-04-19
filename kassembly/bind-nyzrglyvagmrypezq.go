@@ -65,6 +65,7 @@ func (p *NyzrglyvagmrypezqParams) Encode(params *url.Values) {
 }
 
 // Nyzrglyvagmrypezq is a result struct for 국회의원 위원회 경력.
+//
 // API : 국회의원별 위원회 경력 정보를 제공합니다. 
 type Nyzrglyvagmrypezq struct {
     // HgNm : 의원이름(한글)
@@ -118,7 +119,11 @@ func (r *Nyzrglyvagmrypezq) GetProfileUnitNm() string {
     return r.ProfileUnitNm
 }
 
-// NyzrglyvagmrypezqBuilder is a builder for 국회의원 위원회 경력.
+// NyzrglyvagmrypezqBuilder builds requests for 국회의원 위원회 경력.
+// 
+// API : 국회의원별 위원회 경력 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NyzrglyvagmrypezqBuilder struct {
     BaseAPIRequester[*NyzrglyvagmrypezqParams, Nyzrglyvagmrypezq]
 }
@@ -171,6 +176,7 @@ func (b *NyzrglyvagmrypezqBuilder) Fetch(ctx context.Context) (Response[Nyzrglyv
 }
 
 // FetchNyzrglyvagmrypezqBulkJson fetches data from the 국회의원 위원회 경력 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NyzrglyvagmrypezqBuilder) FetchBulkJson(ctx context.Context) (Response[Nyzrglyvagmrypezq], error) {
@@ -183,7 +189,11 @@ func (b *NyzrglyvagmrypezqBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNyzrglyvagmrypezqBuilder creates a new NyzrglyvagmrypezqBuilder
+// NewNyzrglyvagmrypezqBuilder creates a new NyzrglyvagmrypezqBuilder.
+//
+// API : 국회의원별 위원회 경력 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNyzrglyvagmrypezqBuilder() *NyzrglyvagmrypezqBuilder {
     return &NyzrglyvagmrypezqBuilder{
         BaseAPIRequester: BaseAPIRequester[*NyzrglyvagmrypezqParams, Nyzrglyvagmrypezq]{

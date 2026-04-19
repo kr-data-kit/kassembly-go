@@ -53,6 +53,7 @@ func (p *ALLNABOPBLMParams) Encode(params *url.Values) {
 }
 
 // ALLNABOPBLM is a result struct for 국회예산정책처 제공 자료 통합 API.
+//
 // API : 국회예산정책처 제공 자료 통합 API의 정보를 조회합니다.
 type ALLNABOPBLM struct {
     // MtrDiv : 발간자료구분
@@ -92,7 +93,11 @@ func (r *ALLNABOPBLM) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// ALLNABOPBLMBuilder is a builder for 국회예산정책처 제공 자료 통합 API.
+// ALLNABOPBLMBuilder builds requests for 국회예산정책처 제공 자료 통합 API.
+// 
+// API : 국회예산정책처 제공 자료 통합 API의 정보를 조회합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type ALLNABOPBLMBuilder struct {
     BaseAPIRequester[*ALLNABOPBLMParams, ALLNABOPBLM]
 }
@@ -133,6 +138,7 @@ func (b *ALLNABOPBLMBuilder) Fetch(ctx context.Context) (Response[ALLNABOPBLM], 
 }
 
 // FetchALLNABOPBLMBulkJson fetches data from the 국회예산정책처 제공 자료 통합 API API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *ALLNABOPBLMBuilder) FetchBulkJson(ctx context.Context) (Response[ALLNABOPBLM], error) {
@@ -145,7 +151,11 @@ func (b *ALLNABOPBLMBuilder) FetchBulkJson(ctx context.Context) (Response[ALLNAB
     )
 }
 
-// NewALLNABOPBLMBuilder creates a new ALLNABOPBLMBuilder
+// NewALLNABOPBLMBuilder creates a new ALLNABOPBLMBuilder.
+//
+// API : 국회예산정책처 제공 자료 통합 API의 정보를 조회합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewALLNABOPBLMBuilder() *ALLNABOPBLMBuilder {
     return &ALLNABOPBLMBuilder{
         BaseAPIRequester: BaseAPIRequester[*ALLNABOPBLMParams, ALLNABOPBLM]{

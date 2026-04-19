@@ -41,6 +41,7 @@ func (p *BRIEFParams) Encode(params *url.Values) {
 }
 
 // BRIEF is a result struct for 국회미래연구원 브리프형 심층분석 보고서.
+//
 // API : 주요 미래이슈를 분석한 내용을 토대로 국가의 미래전략을 제시합니다.
 type BRIEF struct {
     // Title : 제목
@@ -73,7 +74,11 @@ func (r *BRIEF) GetDetailUrl() string {
     return r.DetailUrl
 }
 
-// BRIEFBuilder is a builder for 국회미래연구원 브리프형 심층분석 보고서.
+// BRIEFBuilder builds requests for 국회미래연구원 브리프형 심층분석 보고서.
+// 
+// API : 주요 미래이슈를 분석한 내용을 토대로 국가의 미래전략을 제시합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type BRIEFBuilder struct {
     BaseAPIRequester[*BRIEFParams, BRIEF]
 }
@@ -102,6 +107,7 @@ func (b *BRIEFBuilder) Fetch(ctx context.Context) (Response[BRIEF], error) {
 }
 
 // FetchBRIEFBulkJson fetches data from the 국회미래연구원 브리프형 심층분석 보고서 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *BRIEFBuilder) FetchBulkJson(ctx context.Context) (Response[BRIEF], error) {
@@ -114,7 +120,11 @@ func (b *BRIEFBuilder) FetchBulkJson(ctx context.Context) (Response[BRIEF], erro
     )
 }
 
-// NewBRIEFBuilder creates a new BRIEFBuilder
+// NewBRIEFBuilder creates a new BRIEFBuilder.
+//
+// API : 주요 미래이슈를 분석한 내용을 토대로 국가의 미래전략을 제시합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewBRIEFBuilder() *BRIEFBuilder {
     return &BRIEFBuilder{
         BaseAPIRequester: BaseAPIRequester[*BRIEFParams, BRIEF]{

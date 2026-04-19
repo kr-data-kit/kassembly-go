@@ -83,6 +83,7 @@ func (p *NzgjnvnraowulzqwlParams) Encode(params *url.Values) {
 }
 
 // Nzgjnvnraowulzqwl is a result struct for 본회의 처리안건_예산안.
+//
 // API : 본회의 안건처리 결과 중 기타 예산안에 대한 처리 결과 정보를 제공합니다. 
 type Nzgjnvnraowulzqwl struct {
     // Age : 대수
@@ -227,7 +228,11 @@ func (r *Nzgjnvnraowulzqwl) GetCommitteeNm() string {
     return r.CommitteeNm
 }
 
-// NzgjnvnraowulzqwlBuilder is a builder for 본회의 처리안건_예산안.
+// NzgjnvnraowulzqwlBuilder builds requests for 본회의 처리안건_예산안.
+// 
+// API : 본회의 안건처리 결과 중 기타 예산안에 대한 처리 결과 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NzgjnvnraowulzqwlBuilder struct {
     BaseAPIRequester[*NzgjnvnraowulzqwlParams, Nzgjnvnraowulzqwl]
 }
@@ -298,6 +303,7 @@ func (b *NzgjnvnraowulzqwlBuilder) Fetch(ctx context.Context) (Response[Nzgjnvnr
 }
 
 // FetchNzgjnvnraowulzqwlBulkJson fetches data from the 본회의 처리안건_예산안 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NzgjnvnraowulzqwlBuilder) FetchBulkJson(ctx context.Context) (Response[Nzgjnvnraowulzqwl], error) {
@@ -310,7 +316,11 @@ func (b *NzgjnvnraowulzqwlBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNzgjnvnraowulzqwlBuilder creates a new NzgjnvnraowulzqwlBuilder
+// NewNzgjnvnraowulzqwlBuilder creates a new NzgjnvnraowulzqwlBuilder.
+//
+// API : 본회의 안건처리 결과 중 기타 예산안에 대한 처리 결과 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNzgjnvnraowulzqwlBuilder() *NzgjnvnraowulzqwlBuilder {
     return &NzgjnvnraowulzqwlBuilder{
         BaseAPIRequester: BaseAPIRequester[*NzgjnvnraowulzqwlParams, Nzgjnvnraowulzqwl]{

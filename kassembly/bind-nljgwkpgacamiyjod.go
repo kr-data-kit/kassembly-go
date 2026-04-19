@@ -59,6 +59,7 @@ func (p *NljgwkpgacamiyjodParams) Encode(params *url.Values) {
 }
 
 // Nljgwkpgacamiyjod is a result struct for 법제사례 연구발표.
+//
 // API : 국회사무처 법제실에서 실시한 법제사례 연구발표 자료를 제공합니다.
 type Nljgwkpgacamiyjod struct {
     // ArticleTitle : 제목
@@ -105,7 +106,11 @@ func (r *Nljgwkpgacamiyjod) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NljgwkpgacamiyjodBuilder is a builder for 법제사례 연구발표.
+// NljgwkpgacamiyjodBuilder builds requests for 법제사례 연구발표.
+// 
+// API : 국회사무처 법제실에서 실시한 법제사례 연구발표 자료를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NljgwkpgacamiyjodBuilder struct {
     BaseAPIRequester[*NljgwkpgacamiyjodParams, Nljgwkpgacamiyjod]
 }
@@ -152,6 +157,7 @@ func (b *NljgwkpgacamiyjodBuilder) Fetch(ctx context.Context) (Response[Nljgwkpg
 }
 
 // FetchNljgwkpgacamiyjodBulkJson fetches data from the 법제사례 연구발표 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NljgwkpgacamiyjodBuilder) FetchBulkJson(ctx context.Context) (Response[Nljgwkpgacamiyjod], error) {
@@ -164,7 +170,11 @@ func (b *NljgwkpgacamiyjodBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNljgwkpgacamiyjodBuilder creates a new NljgwkpgacamiyjodBuilder
+// NewNljgwkpgacamiyjodBuilder creates a new NljgwkpgacamiyjodBuilder.
+//
+// API : 국회사무처 법제실에서 실시한 법제사례 연구발표 자료를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNljgwkpgacamiyjodBuilder() *NljgwkpgacamiyjodBuilder {
     return &NljgwkpgacamiyjodBuilder{
         BaseAPIRequester: BaseAPIRequester[*NljgwkpgacamiyjodParams, Nljgwkpgacamiyjod]{

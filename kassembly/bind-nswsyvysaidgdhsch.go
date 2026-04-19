@@ -64,6 +64,7 @@ func (p *NswsyvysaidgdhschParams) Encode(params *url.Values) {
 }
 
 // Nswsyvysaidgdhsch is a result struct for 국회채용정보.
+//
 // API : 국회 지원기관별 채용공고 정보를 제공합니다. 
 type Nswsyvysaidgdhsch struct {
     // BlngInstNm : 소속기관명
@@ -103,7 +104,11 @@ func (r *Nswsyvysaidgdhsch) GetHomeUrl() string {
     return r.HomeUrl
 }
 
-// NswsyvysaidgdhschBuilder is a builder for 국회채용정보.
+// NswsyvysaidgdhschBuilder builds requests for 국회채용정보.
+// 
+// API : 국회 지원기관별 채용공고 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NswsyvysaidgdhschBuilder struct {
     BaseAPIRequester[*NswsyvysaidgdhschParams, Nswsyvysaidgdhsch]
 }
@@ -156,6 +161,7 @@ func (b *NswsyvysaidgdhschBuilder) Fetch(ctx context.Context) (Response[Nswsyvys
 }
 
 // FetchNswsyvysaidgdhschBulkJson fetches data from the 국회채용정보 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NswsyvysaidgdhschBuilder) FetchBulkJson(ctx context.Context) (Response[Nswsyvysaidgdhsch], error) {
@@ -168,7 +174,11 @@ func (b *NswsyvysaidgdhschBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNswsyvysaidgdhschBuilder creates a new NswsyvysaidgdhschBuilder
+// NewNswsyvysaidgdhschBuilder creates a new NswsyvysaidgdhschBuilder.
+//
+// API : 국회 지원기관별 채용공고 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNswsyvysaidgdhschBuilder() *NswsyvysaidgdhschBuilder {
     return &NswsyvysaidgdhschBuilder{
         BaseAPIRequester: BaseAPIRequester[*NswsyvysaidgdhschParams, Nswsyvysaidgdhsch]{

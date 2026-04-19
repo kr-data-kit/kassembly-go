@@ -47,6 +47,7 @@ func (p *ENSPEAKERSPEECHESParams) Encode(params *url.Values) {
 }
 
 // ENSPEAKERSPEECHES is a result struct for (영문)국회의장 연설문.
+//
 // API : (영문)국회의장 연설문 정보를 제공합니다.
 type ENSPEAKERSPEECHES struct {
     // SpcTtl : 연설문 제목
@@ -72,7 +73,11 @@ func (r *ENSPEAKERSPEECHES) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// ENSPEAKERSPEECHESBuilder is a builder for (영문)국회의장 연설문.
+// ENSPEAKERSPEECHESBuilder builds requests for (영문)국회의장 연설문.
+// 
+// API : (영문)국회의장 연설문 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type ENSPEAKERSPEECHESBuilder struct {
     BaseAPIRequester[*ENSPEAKERSPEECHESParams, ENSPEAKERSPEECHES]
 }
@@ -107,6 +112,7 @@ func (b *ENSPEAKERSPEECHESBuilder) Fetch(ctx context.Context) (Response[ENSPEAKE
 }
 
 // FetchENSPEAKERSPEECHESBulkJson fetches data from the (영문)국회의장 연설문 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *ENSPEAKERSPEECHESBuilder) FetchBulkJson(ctx context.Context) (Response[ENSPEAKERSPEECHES], error) {
@@ -119,7 +125,11 @@ func (b *ENSPEAKERSPEECHESBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewENSPEAKERSPEECHESBuilder creates a new ENSPEAKERSPEECHESBuilder
+// NewENSPEAKERSPEECHESBuilder creates a new ENSPEAKERSPEECHESBuilder.
+//
+// API : (영문)국회의장 연설문 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewENSPEAKERSPEECHESBuilder() *ENSPEAKERSPEECHESBuilder {
     return &ENSPEAKERSPEECHESBuilder{
         BaseAPIRequester: BaseAPIRequester[*ENSPEAKERSPEECHESParams, ENSPEAKERSPEECHES]{

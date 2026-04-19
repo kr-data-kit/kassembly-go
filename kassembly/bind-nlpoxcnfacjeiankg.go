@@ -52,6 +52,7 @@ func (p *NlpoxcnfacjeiankgParams) Encode(params *url.Values) {
 }
 
 // Nlpoxcnfacjeiankg is a result struct for 의회외교 동향과 분석.
+//
 // API : 국회입법조사처 의회외교 동향과 분석 관련 연구보고서 정보를 제공합니다. 
 type Nlpoxcnfacjeiankg struct {
     // Pdffileurl : PDF파일URL
@@ -84,7 +85,11 @@ func (r *Nlpoxcnfacjeiankg) GetInsertdt() string {
     return r.Insertdt
 }
 
-// NlpoxcnfacjeiankgBuilder is a builder for 의회외교 동향과 분석.
+// NlpoxcnfacjeiankgBuilder builds requests for 의회외교 동향과 분석.
+// 
+// API : 국회입법조사처 의회외교 동향과 분석 관련 연구보고서 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NlpoxcnfacjeiankgBuilder struct {
     BaseAPIRequester[*NlpoxcnfacjeiankgParams, Nlpoxcnfacjeiankg]
 }
@@ -125,6 +130,7 @@ func (b *NlpoxcnfacjeiankgBuilder) Fetch(ctx context.Context) (Response[Nlpoxcnf
 }
 
 // FetchNlpoxcnfacjeiankgBulkJson fetches data from the 의회외교 동향과 분석 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NlpoxcnfacjeiankgBuilder) FetchBulkJson(ctx context.Context) (Response[Nlpoxcnfacjeiankg], error) {
@@ -137,7 +143,11 @@ func (b *NlpoxcnfacjeiankgBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNlpoxcnfacjeiankgBuilder creates a new NlpoxcnfacjeiankgBuilder
+// NewNlpoxcnfacjeiankgBuilder creates a new NlpoxcnfacjeiankgBuilder.
+//
+// API : 국회입법조사처 의회외교 동향과 분석 관련 연구보고서 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNlpoxcnfacjeiankgBuilder() *NlpoxcnfacjeiankgBuilder {
     return &NlpoxcnfacjeiankgBuilder{
         BaseAPIRequester: BaseAPIRequester[*NlpoxcnfacjeiankgParams, Nlpoxcnfacjeiankg]{

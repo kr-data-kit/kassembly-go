@@ -53,6 +53,7 @@ func (p *NlugechzaowgqlopkParams) Encode(params *url.Values) {
 }
 
 // Nlugechzaowgqlopk is a result struct for NABO 경제 정책 및 동향 분석.
+//
 // API : NABO 경제 정책 및 동향 분석 입니다.
 type Nlugechzaowgqlopk struct {
     // RegDate : 발간일
@@ -85,7 +86,11 @@ func (r *Nlugechzaowgqlopk) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NlugechzaowgqlopkBuilder is a builder for NABO 경제 정책 및 동향 분석.
+// NlugechzaowgqlopkBuilder builds requests for NABO 경제 정책 및 동향 분석.
+// 
+// API : NABO 경제 정책 및 동향 분석 입니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NlugechzaowgqlopkBuilder struct {
     BaseAPIRequester[*NlugechzaowgqlopkParams, Nlugechzaowgqlopk]
 }
@@ -126,6 +131,7 @@ func (b *NlugechzaowgqlopkBuilder) Fetch(ctx context.Context) (Response[Nlugechz
 }
 
 // FetchNlugechzaowgqlopkBulkJson fetches data from the NABO 경제 정책 및 동향 분석 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NlugechzaowgqlopkBuilder) FetchBulkJson(ctx context.Context) (Response[Nlugechzaowgqlopk], error) {
@@ -138,7 +144,11 @@ func (b *NlugechzaowgqlopkBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNlugechzaowgqlopkBuilder creates a new NlugechzaowgqlopkBuilder
+// NewNlugechzaowgqlopkBuilder creates a new NlugechzaowgqlopkBuilder.
+//
+// API : NABO 경제 정책 및 동향 분석 입니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNlugechzaowgqlopkBuilder() *NlugechzaowgqlopkBuilder {
     return &NlugechzaowgqlopkBuilder{
         BaseAPIRequester: BaseAPIRequester[*NlugechzaowgqlopkParams, Nlugechzaowgqlopk]{

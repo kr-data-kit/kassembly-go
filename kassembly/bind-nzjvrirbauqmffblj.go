@@ -53,6 +53,7 @@ func (p *NzjvrirbauqmffbljParams) Encode(params *url.Values) {
 }
 
 // Nzjvrirbauqmffblj is a result struct for NABO 재정사업 평가.
+//
 // API : 국회예산정책처 재정사업 평가 입니다.
 type Nzjvrirbauqmffblj struct {
     // RegDate : 발간일
@@ -85,7 +86,11 @@ func (r *Nzjvrirbauqmffblj) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NzjvrirbauqmffbljBuilder is a builder for NABO 재정사업 평가.
+// NzjvrirbauqmffbljBuilder builds requests for NABO 재정사업 평가.
+// 
+// API : 국회예산정책처 재정사업 평가 입니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NzjvrirbauqmffbljBuilder struct {
     BaseAPIRequester[*NzjvrirbauqmffbljParams, Nzjvrirbauqmffblj]
 }
@@ -126,6 +131,7 @@ func (b *NzjvrirbauqmffbljBuilder) Fetch(ctx context.Context) (Response[Nzjvrirb
 }
 
 // FetchNzjvrirbauqmffbljBulkJson fetches data from the NABO 재정사업 평가 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NzjvrirbauqmffbljBuilder) FetchBulkJson(ctx context.Context) (Response[Nzjvrirbauqmffblj], error) {
@@ -138,7 +144,11 @@ func (b *NzjvrirbauqmffbljBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNzjvrirbauqmffbljBuilder creates a new NzjvrirbauqmffbljBuilder
+// NewNzjvrirbauqmffbljBuilder creates a new NzjvrirbauqmffbljBuilder.
+//
+// API : 국회예산정책처 재정사업 평가 입니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNzjvrirbauqmffbljBuilder() *NzjvrirbauqmffbljBuilder {
     return &NzjvrirbauqmffbljBuilder{
         BaseAPIRequester: BaseAPIRequester[*NzjvrirbauqmffbljParams, Nzjvrirbauqmffblj]{

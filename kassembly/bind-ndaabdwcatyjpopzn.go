@@ -77,6 +77,7 @@ func (p *NdaabdwcatyjpopznParams) Encode(params *url.Values) {
 }
 
 // Ndaabdwcatyjpopzn is a result struct for 수입징수현황(수입목별).
+//
 // API : 국회 수입목별 수입징수 현황 정보를 제공합니다. (13월: 연이월액 등 포함)
 type Ndaabdwcatyjpopzn struct {
     // FsclYy : 회계년도
@@ -144,7 +145,11 @@ func (r *Ndaabdwcatyjpopzn) GetRcAggrAmt() string {
     return r.RcAggrAmt
 }
 
-// NdaabdwcatyjpopznBuilder is a builder for 수입징수현황(수입목별).
+// NdaabdwcatyjpopznBuilder builds requests for 수입징수현황(수입목별).
+// 
+// API : 국회 수입목별 수입징수 현황 정보를 제공합니다. (13월: 연이월액 등 포함)
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NdaabdwcatyjpopznBuilder struct {
     BaseAPIRequester[*NdaabdwcatyjpopznParams, Ndaabdwcatyjpopzn]
 }
@@ -209,6 +214,7 @@ func (b *NdaabdwcatyjpopznBuilder) Fetch(ctx context.Context) (Response[Ndaabdwc
 }
 
 // FetchNdaabdwcatyjpopznBulkJson fetches data from the 수입징수현황(수입목별) API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NdaabdwcatyjpopznBuilder) FetchBulkJson(ctx context.Context) (Response[Ndaabdwcatyjpopzn], error) {
@@ -221,7 +227,11 @@ func (b *NdaabdwcatyjpopznBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNdaabdwcatyjpopznBuilder creates a new NdaabdwcatyjpopznBuilder
+// NewNdaabdwcatyjpopznBuilder creates a new NdaabdwcatyjpopznBuilder.
+//
+// API : 국회 수입목별 수입징수 현황 정보를 제공합니다. (13월: 연이월액 등 포함)
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNdaabdwcatyjpopznBuilder() *NdaabdwcatyjpopznBuilder {
     return &NdaabdwcatyjpopznBuilder{
         BaseAPIRequester: BaseAPIRequester[*NdaabdwcatyjpopznParams, Ndaabdwcatyjpopzn]{

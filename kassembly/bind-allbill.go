@@ -89,6 +89,7 @@ func (p *ALLBILLParams) Encode(params *url.Values) {
 }
 
 // ALLBILL is a result struct for 의안정보 통합 API (Version 1).
+//
 // API : 의안정보 통합 API의 정보를 제공합니다. - Updated Version
 type ALLBILL struct {
     // Eraco : 대수
@@ -282,7 +283,11 @@ func (r *ALLBILL) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// ALLBILLBuilder is a builder for 의안정보 통합 API (Version 1).
+// ALLBILLBuilder builds requests for 의안정보 통합 API (Version 1).
+// 
+// API : 의안정보 통합 API의 정보를 제공합니다. - Updated Version
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type ALLBILLBuilder struct {
     BaseAPIRequester[*ALLBILLParams, ALLBILL]
 }
@@ -359,6 +364,7 @@ func (b *ALLBILLBuilder) Fetch(ctx context.Context) (Response[ALLBILL], error) {
 }
 
 // FetchALLBILLBulkJson fetches data from the 의안정보 통합 API (Version 1) API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *ALLBILLBuilder) FetchBulkJson(ctx context.Context) (Response[ALLBILL], error) {
@@ -371,7 +377,11 @@ func (b *ALLBILLBuilder) FetchBulkJson(ctx context.Context) (Response[ALLBILL], 
     )
 }
 
-// NewALLBILLBuilder creates a new ALLBILLBuilder
+// NewALLBILLBuilder creates a new ALLBILLBuilder.
+//
+// API : 의안정보 통합 API의 정보를 제공합니다. - Updated Version
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewALLBILLBuilder() *ALLBILLBuilder {
     return &ALLBILLBuilder{
         BaseAPIRequester: BaseAPIRequester[*ALLBILLParams, ALLBILL]{

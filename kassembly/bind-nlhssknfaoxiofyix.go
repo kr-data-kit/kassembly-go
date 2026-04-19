@@ -52,6 +52,7 @@ func (p *NlhssknfaoxiofyixParams) Encode(params *url.Values) {
 }
 
 // Nlhssknfaoxiofyix is a result struct for 8급 공개경쟁 채용현황.
+//
 // API : 연도별 8급 채용 직류별 채용인원 및 경쟁률 정보를 제공합니다. 
 type Nlhssknfaoxiofyix struct {
     // Yr : 연도
@@ -84,7 +85,11 @@ func (r *Nlhssknfaoxiofyix) GetCmptRt() string {
     return r.CmptRt
 }
 
-// NlhssknfaoxiofyixBuilder is a builder for 8급 공개경쟁 채용현황.
+// NlhssknfaoxiofyixBuilder builds requests for 8급 공개경쟁 채용현황.
+// 
+// API : 연도별 8급 채용 직류별 채용인원 및 경쟁률 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NlhssknfaoxiofyixBuilder struct {
     BaseAPIRequester[*NlhssknfaoxiofyixParams, Nlhssknfaoxiofyix]
 }
@@ -125,6 +130,7 @@ func (b *NlhssknfaoxiofyixBuilder) Fetch(ctx context.Context) (Response[Nlhssknf
 }
 
 // FetchNlhssknfaoxiofyixBulkJson fetches data from the 8급 공개경쟁 채용현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NlhssknfaoxiofyixBuilder) FetchBulkJson(ctx context.Context) (Response[Nlhssknfaoxiofyix], error) {
@@ -137,7 +143,11 @@ func (b *NlhssknfaoxiofyixBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNlhssknfaoxiofyixBuilder creates a new NlhssknfaoxiofyixBuilder
+// NewNlhssknfaoxiofyixBuilder creates a new NlhssknfaoxiofyixBuilder.
+//
+// API : 연도별 8급 채용 직류별 채용인원 및 경쟁률 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNlhssknfaoxiofyixBuilder() *NlhssknfaoxiofyixBuilder {
     return &NlhssknfaoxiofyixBuilder{
         BaseAPIRequester: BaseAPIRequester[*NlhssknfaoxiofyixParams, Nlhssknfaoxiofyix]{

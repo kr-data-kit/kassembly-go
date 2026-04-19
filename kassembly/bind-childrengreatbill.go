@@ -47,6 +47,7 @@ func (p *CHILDRENGREATBILLParams) Encode(params *url.Values) {
 }
 
 // CHILDRENGREATBILL is a result struct for 어린이국회 우수법률안 소개.
+//
 // API : 어린이국회 우수법률안 소개의 정보를 제공합니다.
 type CHILDRENGREATBILL struct {
     // BrdiTtl : 게시물 제목
@@ -72,7 +73,11 @@ func (r *CHILDRENGREATBILL) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// CHILDRENGREATBILLBuilder is a builder for 어린이국회 우수법률안 소개.
+// CHILDRENGREATBILLBuilder builds requests for 어린이국회 우수법률안 소개.
+// 
+// API : 어린이국회 우수법률안 소개의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type CHILDRENGREATBILLBuilder struct {
     BaseAPIRequester[*CHILDRENGREATBILLParams, CHILDRENGREATBILL]
 }
@@ -107,6 +112,7 @@ func (b *CHILDRENGREATBILLBuilder) Fetch(ctx context.Context) (Response[CHILDREN
 }
 
 // FetchCHILDRENGREATBILLBulkJson fetches data from the 어린이국회 우수법률안 소개 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *CHILDRENGREATBILLBuilder) FetchBulkJson(ctx context.Context) (Response[CHILDRENGREATBILL], error) {
@@ -119,7 +125,11 @@ func (b *CHILDRENGREATBILLBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewCHILDRENGREATBILLBuilder creates a new CHILDRENGREATBILLBuilder
+// NewCHILDRENGREATBILLBuilder creates a new CHILDRENGREATBILLBuilder.
+//
+// API : 어린이국회 우수법률안 소개의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewCHILDRENGREATBILLBuilder() *CHILDRENGREATBILLBuilder {
     return &CHILDRENGREATBILLBuilder{
         BaseAPIRequester: BaseAPIRequester[*CHILDRENGREATBILLParams, CHILDRENGREATBILL]{

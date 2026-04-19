@@ -52,6 +52,7 @@ func (p *NyapimeoaczouxzhbParams) Encode(params *url.Values) {
 }
 
 // Nyapimeoaczouxzhb is a result struct for 국회입법조사처 세미나·간담회.
+//
 // API : 국회입법조사처 정치행정, 경제산업, 사회문화와 관련된 세미나 및 간담회 보고서 정보를 제공합니다. 
 type Nyapimeoaczouxzhb struct {
     // Pdffileurl : PDF파일URL
@@ -84,7 +85,11 @@ func (r *Nyapimeoaczouxzhb) GetInsertdt() string {
     return r.Insertdt
 }
 
-// NyapimeoaczouxzhbBuilder is a builder for 국회입법조사처 세미나·간담회.
+// NyapimeoaczouxzhbBuilder builds requests for 국회입법조사처 세미나·간담회.
+// 
+// API : 국회입법조사처 정치행정, 경제산업, 사회문화와 관련된 세미나 및 간담회 보고서 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NyapimeoaczouxzhbBuilder struct {
     BaseAPIRequester[*NyapimeoaczouxzhbParams, Nyapimeoaczouxzhb]
 }
@@ -125,6 +130,7 @@ func (b *NyapimeoaczouxzhbBuilder) Fetch(ctx context.Context) (Response[Nyapimeo
 }
 
 // FetchNyapimeoaczouxzhbBulkJson fetches data from the 국회입법조사처 세미나·간담회 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NyapimeoaczouxzhbBuilder) FetchBulkJson(ctx context.Context) (Response[Nyapimeoaczouxzhb], error) {
@@ -137,7 +143,11 @@ func (b *NyapimeoaczouxzhbBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNyapimeoaczouxzhbBuilder creates a new NyapimeoaczouxzhbBuilder
+// NewNyapimeoaczouxzhbBuilder creates a new NyapimeoaczouxzhbBuilder.
+//
+// API : 국회입법조사처 정치행정, 경제산업, 사회문화와 관련된 세미나 및 간담회 보고서 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNyapimeoaczouxzhbBuilder() *NyapimeoaczouxzhbBuilder {
     return &NyapimeoaczouxzhbBuilder{
         BaseAPIRequester: BaseAPIRequester[*NyapimeoaczouxzhbParams, Nyapimeoaczouxzhb]{

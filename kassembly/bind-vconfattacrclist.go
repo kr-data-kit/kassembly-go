@@ -51,6 +51,7 @@ func (p *VCONFATTACRCLISTParams) Encode(params *url.Values) {
 }
 
 // VCONFATTACRCLIST is a result struct for 시청각자료 목록.
+//
 // API : 시청각자료 목록 정보를 제공합니다.
 type VCONFATTACRCLIST struct {
     // ConfId : 회의ID
@@ -97,7 +98,11 @@ func (r *VCONFATTACRCLIST) GetDownUrl() string {
     return r.DownUrl
 }
 
-// VCONFATTACRCLISTBuilder is a builder for 시청각자료 목록.
+// VCONFATTACRCLISTBuilder builds requests for 시청각자료 목록.
+// 
+// API : 시청각자료 목록 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type VCONFATTACRCLISTBuilder struct {
     BaseAPIRequester[*VCONFATTACRCLISTParams, VCONFATTACRCLIST]
 }
@@ -138,6 +143,7 @@ func (b *VCONFATTACRCLISTBuilder) Fetch(ctx context.Context) (Response[VCONFATTA
 }
 
 // FetchVCONFATTACRCLISTBulkJson fetches data from the 시청각자료 목록 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *VCONFATTACRCLISTBuilder) FetchBulkJson(ctx context.Context) (Response[VCONFATTACRCLIST], error) {
@@ -150,7 +156,11 @@ func (b *VCONFATTACRCLISTBuilder) FetchBulkJson(ctx context.Context) (Response[V
     )
 }
 
-// NewVCONFATTACRCLISTBuilder creates a new VCONFATTACRCLISTBuilder
+// NewVCONFATTACRCLISTBuilder creates a new VCONFATTACRCLISTBuilder.
+//
+// API : 시청각자료 목록 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewVCONFATTACRCLISTBuilder() *VCONFATTACRCLISTBuilder {
     return &VCONFATTACRCLISTBuilder{
         BaseAPIRequester: BaseAPIRequester[*VCONFATTACRCLISTParams, VCONFATTACRCLIST]{

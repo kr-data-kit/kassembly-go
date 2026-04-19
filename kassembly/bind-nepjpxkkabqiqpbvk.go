@@ -53,6 +53,7 @@ func (p *NepjpxkkabqiqpbvkParams) Encode(params *url.Values) {
 }
 
 // Nepjpxkkabqiqpbvk is a result struct for 정당 및 교섭단체 의석수 현황.
+//
 // API : 정당 및 교섭단체 의석수 현황 정보를 제공합니다.
 type Nepjpxkkabqiqpbvk struct {
     // PolyGroupNm : 교섭단체
@@ -100,7 +101,11 @@ func (r *Nepjpxkkabqiqpbvk) GetN4() string {
     return r.N4
 }
 
-// NepjpxkkabqiqpbvkBuilder is a builder for 정당 및 교섭단체 의석수 현황.
+// NepjpxkkabqiqpbvkBuilder builds requests for 정당 및 교섭단체 의석수 현황.
+// 
+// API : 정당 및 교섭단체 의석수 현황 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NepjpxkkabqiqpbvkBuilder struct {
     BaseAPIRequester[*NepjpxkkabqiqpbvkParams, Nepjpxkkabqiqpbvk]
 }
@@ -141,6 +146,7 @@ func (b *NepjpxkkabqiqpbvkBuilder) Fetch(ctx context.Context) (Response[Nepjpxkk
 }
 
 // FetchNepjpxkkabqiqpbvkBulkJson fetches data from the 정당 및 교섭단체 의석수 현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NepjpxkkabqiqpbvkBuilder) FetchBulkJson(ctx context.Context) (Response[Nepjpxkkabqiqpbvk], error) {
@@ -153,7 +159,11 @@ func (b *NepjpxkkabqiqpbvkBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNepjpxkkabqiqpbvkBuilder creates a new NepjpxkkabqiqpbvkBuilder
+// NewNepjpxkkabqiqpbvkBuilder creates a new NepjpxkkabqiqpbvkBuilder.
+//
+// API : 정당 및 교섭단체 의석수 현황 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNepjpxkkabqiqpbvkBuilder() *NepjpxkkabqiqpbvkBuilder {
     return &NepjpxkkabqiqpbvkBuilder{
         BaseAPIRequester: BaseAPIRequester[*NepjpxkkabqiqpbvkParams, Nepjpxkkabqiqpbvk]{

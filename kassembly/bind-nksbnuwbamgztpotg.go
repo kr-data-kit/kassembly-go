@@ -53,6 +53,7 @@ func (p *NksbnuwbamgztpotgParams) Encode(params *url.Values) {
 }
 
 // Nksbnuwbamgztpotg is a result struct for 국회도서관 정보목록.
+//
 // API : 국회도서관이 보유ㆍ관리하는 정보에 대하여 국민이 쉽게 알 수 있도록 단위업무명, 문서제목, 담당자, 보존기간, 공개여부 등 정보목록을 분기별로 제공합니다.
 type Nksbnuwbamgztpotg struct {
     // PrdcYmNm : 생산년월
@@ -99,7 +100,11 @@ func (r *Nksbnuwbamgztpotg) GetFileId() string {
     return r.FileId
 }
 
-// NksbnuwbamgztpotgBuilder is a builder for 국회도서관 정보목록.
+// NksbnuwbamgztpotgBuilder builds requests for 국회도서관 정보목록.
+// 
+// API : 국회도서관이 보유ㆍ관리하는 정보에 대하여 국민이 쉽게 알 수 있도록 단위업무명, 문서제목, 담당자, 보존기간, 공개여부 등 정보목록을 분기별로 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NksbnuwbamgztpotgBuilder struct {
     BaseAPIRequester[*NksbnuwbamgztpotgParams, Nksbnuwbamgztpotg]
 }
@@ -140,6 +145,7 @@ func (b *NksbnuwbamgztpotgBuilder) Fetch(ctx context.Context) (Response[Nksbnuwb
 }
 
 // FetchNksbnuwbamgztpotgBulkJson fetches data from the 국회도서관 정보목록 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NksbnuwbamgztpotgBuilder) FetchBulkJson(ctx context.Context) (Response[Nksbnuwbamgztpotg], error) {
@@ -152,7 +158,11 @@ func (b *NksbnuwbamgztpotgBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNksbnuwbamgztpotgBuilder creates a new NksbnuwbamgztpotgBuilder
+// NewNksbnuwbamgztpotgBuilder creates a new NksbnuwbamgztpotgBuilder.
+//
+// API : 국회도서관이 보유ㆍ관리하는 정보에 대하여 국민이 쉽게 알 수 있도록 단위업무명, 문서제목, 담당자, 보존기간, 공개여부 등 정보목록을 분기별로 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNksbnuwbamgztpotgBuilder() *NksbnuwbamgztpotgBuilder {
     return &NksbnuwbamgztpotgBuilder{
         BaseAPIRequester: BaseAPIRequester[*NksbnuwbamgztpotgParams, Nksbnuwbamgztpotg]{

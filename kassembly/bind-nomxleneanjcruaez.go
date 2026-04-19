@@ -70,6 +70,7 @@ func (p *NomxleneanjcruaezParams) Encode(params *url.Values) {
 }
 
 // Nomxleneanjcruaez is a result struct for 전원위원회 일정.
+//
 // API : 국회 전원위원회 의사일정 정보를 제공합니다. 
 type Nomxleneanjcruaez struct {
     // UnitCd : 대수
@@ -130,7 +131,11 @@ func (r *Nomxleneanjcruaez) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NomxleneanjcruaezBuilder is a builder for 전원위원회 일정.
+// NomxleneanjcruaezBuilder builds requests for 전원위원회 일정.
+// 
+// API : 국회 전원위원회 의사일정 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NomxleneanjcruaezBuilder struct {
     BaseAPIRequester[*NomxleneanjcruaezParams, Nomxleneanjcruaez]
 }
@@ -189,6 +194,7 @@ func (b *NomxleneanjcruaezBuilder) Fetch(ctx context.Context) (Response[Nomxlene
 }
 
 // FetchNomxleneanjcruaezBulkJson fetches data from the 전원위원회 일정 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NomxleneanjcruaezBuilder) FetchBulkJson(ctx context.Context) (Response[Nomxleneanjcruaez], error) {
@@ -201,7 +207,11 @@ func (b *NomxleneanjcruaezBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNomxleneanjcruaezBuilder creates a new NomxleneanjcruaezBuilder
+// NewNomxleneanjcruaezBuilder creates a new NomxleneanjcruaezBuilder.
+//
+// API : 국회 전원위원회 의사일정 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNomxleneanjcruaezBuilder() *NomxleneanjcruaezBuilder {
     return &NomxleneanjcruaezBuilder{
         BaseAPIRequester: BaseAPIRequester[*NomxleneanjcruaezParams, Nomxleneanjcruaez]{

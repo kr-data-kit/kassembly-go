@@ -65,6 +65,7 @@ func (p *NyioaasianxlkcqxsParams) Encode(params *url.Values) {
 }
 
 // Nyioaasianxlkcqxs is a result struct for 지역현안 입법지원 토론회 개최 내역.
+//
 // API : 국회의원과 국회사무처 법제실이 지역현장에서 공동으로 개최하는 지역현안 입법지원토론회 정보를 제공합니다.
 type Nyioaasianxlkcqxs struct {
     // ArticleTitle : 제목
@@ -118,7 +119,11 @@ func (r *Nyioaasianxlkcqxs) GetEtcChar2() string {
     return r.EtcChar2
 }
 
-// NyioaasianxlkcqxsBuilder is a builder for 지역현안 입법지원 토론회 개최 내역.
+// NyioaasianxlkcqxsBuilder builds requests for 지역현안 입법지원 토론회 개최 내역.
+// 
+// API : 국회의원과 국회사무처 법제실이 지역현장에서 공동으로 개최하는 지역현안 입법지원토론회 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NyioaasianxlkcqxsBuilder struct {
     BaseAPIRequester[*NyioaasianxlkcqxsParams, Nyioaasianxlkcqxs]
 }
@@ -171,6 +176,7 @@ func (b *NyioaasianxlkcqxsBuilder) Fetch(ctx context.Context) (Response[Nyioaasi
 }
 
 // FetchNyioaasianxlkcqxsBulkJson fetches data from the 지역현안 입법지원 토론회 개최 내역 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NyioaasianxlkcqxsBuilder) FetchBulkJson(ctx context.Context) (Response[Nyioaasianxlkcqxs], error) {
@@ -183,7 +189,11 @@ func (b *NyioaasianxlkcqxsBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNyioaasianxlkcqxsBuilder creates a new NyioaasianxlkcqxsBuilder
+// NewNyioaasianxlkcqxsBuilder creates a new NyioaasianxlkcqxsBuilder.
+//
+// API : 국회의원과 국회사무처 법제실이 지역현장에서 공동으로 개최하는 지역현안 입법지원토론회 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNyioaasianxlkcqxsBuilder() *NyioaasianxlkcqxsBuilder {
     return &NyioaasianxlkcqxsBuilder{
         BaseAPIRequester: BaseAPIRequester[*NyioaasianxlkcqxsParams, Nyioaasianxlkcqxs]{

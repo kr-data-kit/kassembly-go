@@ -57,6 +57,7 @@ func (p *NwutmjsuayhwupoxcParams) Encode(params *url.Values) {
 }
 
 // Nwutmjsuayhwupoxc is a result struct for 국회채용_종합현황.
+//
 // API : 국회 채용과 관련된 년도별, 직급별 채용인원 및 경쟁률 정보를 제공합니다. 
 type Nwutmjsuayhwupoxc struct {
     // Yr : 연도
@@ -97,7 +98,11 @@ func (r *Nwutmjsuayhwupoxc) GetCmptRt() string {
     return r.CmptRt
 }
 
-// NwutmjsuayhwupoxcBuilder is a builder for 국회채용_종합현황.
+// NwutmjsuayhwupoxcBuilder builds requests for 국회채용_종합현황.
+// 
+// API : 국회 채용과 관련된 년도별, 직급별 채용인원 및 경쟁률 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NwutmjsuayhwupoxcBuilder struct {
     BaseAPIRequester[*NwutmjsuayhwupoxcParams, Nwutmjsuayhwupoxc]
 }
@@ -144,6 +149,7 @@ func (b *NwutmjsuayhwupoxcBuilder) Fetch(ctx context.Context) (Response[Nwutmjsu
 }
 
 // FetchNwutmjsuayhwupoxcBulkJson fetches data from the 국회채용_종합현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NwutmjsuayhwupoxcBuilder) FetchBulkJson(ctx context.Context) (Response[Nwutmjsuayhwupoxc], error) {
@@ -156,7 +162,11 @@ func (b *NwutmjsuayhwupoxcBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNwutmjsuayhwupoxcBuilder creates a new NwutmjsuayhwupoxcBuilder
+// NewNwutmjsuayhwupoxcBuilder creates a new NwutmjsuayhwupoxcBuilder.
+//
+// API : 국회 채용과 관련된 년도별, 직급별 채용인원 및 경쟁률 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNwutmjsuayhwupoxcBuilder() *NwutmjsuayhwupoxcBuilder {
     return &NwutmjsuayhwupoxcBuilder{
         BaseAPIRequester: BaseAPIRequester[*NwutmjsuayhwupoxcParams, Nwutmjsuayhwupoxc]{

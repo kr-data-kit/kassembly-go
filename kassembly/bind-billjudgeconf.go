@@ -47,6 +47,7 @@ func (p *BILLJUDGECONFParams) Encode(params *url.Values) {
 }
 
 // BILLJUDGECONF is a result struct for 의안 위원회심사 회의정보 조회.
+//
 // API : 의안 위원회심사 회의정보를 제공합니다.
 type BILLJUDGECONF struct {
     // Eraco : 대수
@@ -114,7 +115,11 @@ func (r *BILLJUDGECONF) GetJrcmitConfRslt() string {
     return r.JrcmitConfRslt
 }
 
-// BILLJUDGECONFBuilder is a builder for 의안 위원회심사 회의정보 조회.
+// BILLJUDGECONFBuilder builds requests for 의안 위원회심사 회의정보 조회.
+// 
+// API : 의안 위원회심사 회의정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type BILLJUDGECONFBuilder struct {
     BaseAPIRequester[*BILLJUDGECONFParams, BILLJUDGECONF]
 }
@@ -149,6 +154,7 @@ func (b *BILLJUDGECONFBuilder) Fetch(ctx context.Context) (Response[BILLJUDGECON
 }
 
 // FetchBILLJUDGECONFBulkJson fetches data from the 의안 위원회심사 회의정보 조회 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *BILLJUDGECONFBuilder) FetchBulkJson(ctx context.Context) (Response[BILLJUDGECONF], error) {
@@ -161,7 +167,11 @@ func (b *BILLJUDGECONFBuilder) FetchBulkJson(ctx context.Context) (Response[BILL
     )
 }
 
-// NewBILLJUDGECONFBuilder creates a new BILLJUDGECONFBuilder
+// NewBILLJUDGECONFBuilder creates a new BILLJUDGECONFBuilder.
+//
+// API : 의안 위원회심사 회의정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewBILLJUDGECONFBuilder() *BILLJUDGECONFBuilder {
     return &BILLJUDGECONFBuilder{
         BaseAPIRequester: BaseAPIRequester[*BILLJUDGECONFParams, BILLJUDGECONF]{

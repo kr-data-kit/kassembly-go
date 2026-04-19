@@ -88,6 +88,7 @@ func (p *NgktubbaavswhlnleParams) Encode(params *url.Values) {
 }
 
 // Ngktubbaavswhlnle is a result struct for 국회사무처 정보공개청구 처리현황 목록.
+//
 // API : 국회사무처의 정보공개 처리현황을 제공합니다.
 type Ngktubbaavswhlnle struct {
     // Yr : 년도
@@ -169,7 +170,11 @@ func (r *Ngktubbaavswhlnle) GetOpbMth() string {
     return r.OpbMth
 }
 
-// NgktubbaavswhlnleBuilder is a builder for 국회사무처 정보공개청구 처리현황 목록.
+// NgktubbaavswhlnleBuilder builds requests for 국회사무처 정보공개청구 처리현황 목록.
+// 
+// API : 국회사무처의 정보공개 처리현황을 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NgktubbaavswhlnleBuilder struct {
     BaseAPIRequester[*NgktubbaavswhlnleParams, Ngktubbaavswhlnle]
 }
@@ -246,6 +251,7 @@ func (b *NgktubbaavswhlnleBuilder) Fetch(ctx context.Context) (Response[Ngktubba
 }
 
 // FetchNgktubbaavswhlnleBulkJson fetches data from the 국회사무처 정보공개청구 처리현황 목록 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NgktubbaavswhlnleBuilder) FetchBulkJson(ctx context.Context) (Response[Ngktubbaavswhlnle], error) {
@@ -258,7 +264,11 @@ func (b *NgktubbaavswhlnleBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNgktubbaavswhlnleBuilder creates a new NgktubbaavswhlnleBuilder
+// NewNgktubbaavswhlnleBuilder creates a new NgktubbaavswhlnleBuilder.
+//
+// API : 국회사무처의 정보공개 처리현황을 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNgktubbaavswhlnleBuilder() *NgktubbaavswhlnleBuilder {
     return &NgktubbaavswhlnleBuilder{
         BaseAPIRequester: BaseAPIRequester[*NgktubbaavswhlnleParams, Ngktubbaavswhlnle]{

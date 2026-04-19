@@ -53,6 +53,7 @@ func (p *AUDITREPORTRESULTParams) Encode(params *url.Values) {
 }
 
 // AUDITREPORTRESULT is a result struct for 국정감사 결과보고서.
+//
 // API : 국정감사결과보고서의 정보를 제공합니다.
 type AUDITREPORTRESULT struct {
     // RptYr : 보고서 년도
@@ -92,7 +93,11 @@ func (r *AUDITREPORTRESULT) GetHwpDwldUrl() string {
     return r.HwpDwldUrl
 }
 
-// AUDITREPORTRESULTBuilder is a builder for 국정감사 결과보고서.
+// AUDITREPORTRESULTBuilder builds requests for 국정감사 결과보고서.
+// 
+// API : 국정감사결과보고서의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type AUDITREPORTRESULTBuilder struct {
     BaseAPIRequester[*AUDITREPORTRESULTParams, AUDITREPORTRESULT]
 }
@@ -133,6 +138,7 @@ func (b *AUDITREPORTRESULTBuilder) Fetch(ctx context.Context) (Response[AUDITREP
 }
 
 // FetchAUDITREPORTRESULTBulkJson fetches data from the 국정감사 결과보고서 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *AUDITREPORTRESULTBuilder) FetchBulkJson(ctx context.Context) (Response[AUDITREPORTRESULT], error) {
@@ -145,7 +151,11 @@ func (b *AUDITREPORTRESULTBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewAUDITREPORTRESULTBuilder creates a new AUDITREPORTRESULTBuilder
+// NewAUDITREPORTRESULTBuilder creates a new AUDITREPORTRESULTBuilder.
+//
+// API : 국정감사결과보고서의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewAUDITREPORTRESULTBuilder() *AUDITREPORTRESULTBuilder {
     return &AUDITREPORTRESULTBuilder{
         BaseAPIRequester: BaseAPIRequester[*AUDITREPORTRESULTParams, AUDITREPORTRESULT]{

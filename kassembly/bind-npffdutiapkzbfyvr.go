@@ -76,6 +76,7 @@ func (p *NpffdutiapkzbfyvrParams) Encode(params *url.Values) {
 }
 
 // Npffdutiapkzbfyvr is a result struct for 역대 국회의원 인적사항.
+//
 // API : 역대 국회의원별 소속정당, 위원회, 재선여부, 당선대수 등 인적정보를 제공합니다. 
 type Npffdutiapkzbfyvr struct {
     // MonaCd : 국회의원코드
@@ -178,7 +179,11 @@ func (r *Npffdutiapkzbfyvr) GetElectGbnNm() string {
     return r.ElectGbnNm
 }
 
-// NpffdutiapkzbfyvrBuilder is a builder for 역대 국회의원 인적사항.
+// NpffdutiapkzbfyvrBuilder builds requests for 역대 국회의원 인적사항.
+// 
+// API : 역대 국회의원별 소속정당, 위원회, 재선여부, 당선대수 등 인적정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NpffdutiapkzbfyvrBuilder struct {
     BaseAPIRequester[*NpffdutiapkzbfyvrParams, Npffdutiapkzbfyvr]
 }
@@ -243,6 +248,7 @@ func (b *NpffdutiapkzbfyvrBuilder) Fetch(ctx context.Context) (Response[Npffduti
 }
 
 // FetchNpffdutiapkzbfyvrBulkJson fetches data from the 역대 국회의원 인적사항 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NpffdutiapkzbfyvrBuilder) FetchBulkJson(ctx context.Context) (Response[Npffdutiapkzbfyvr], error) {
@@ -255,7 +261,11 @@ func (b *NpffdutiapkzbfyvrBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNpffdutiapkzbfyvrBuilder creates a new NpffdutiapkzbfyvrBuilder
+// NewNpffdutiapkzbfyvrBuilder creates a new NpffdutiapkzbfyvrBuilder.
+//
+// API : 역대 국회의원별 소속정당, 위원회, 재선여부, 당선대수 등 인적정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNpffdutiapkzbfyvrBuilder() *NpffdutiapkzbfyvrBuilder {
     return &NpffdutiapkzbfyvrBuilder{
         BaseAPIRequester: BaseAPIRequester[*NpffdutiapkzbfyvrParams, Npffdutiapkzbfyvr]{

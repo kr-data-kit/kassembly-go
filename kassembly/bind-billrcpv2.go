@@ -52,6 +52,7 @@ func (p *BILLRCPV2Params) Encode(params *url.Values) {
 }
 
 // BILLRCPV2 is a result struct for 의안 접수목록.
+//
 // API : 의안 접수목록 정보를 제공합니다.
 type BILLRCPV2 struct {
     // Eraco : 대수
@@ -147,7 +148,11 @@ func (r *BILLRCPV2) GetWthdDt() string {
     return r.WthdDt
 }
 
-// BILLRCPV2Builder is a builder for 의안 접수목록.
+// BILLRCPV2Builder builds requests for 의안 접수목록.
+// 
+// API : 의안 접수목록 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type BILLRCPV2Builder struct {
     BaseAPIRequester[*BILLRCPV2Params, BILLRCPV2]
 }
@@ -188,13 +193,18 @@ func (b *BILLRCPV2Builder) Fetch(ctx context.Context) (Response[BILLRCPV2], erro
 }
 
 // FetchBILLRCPV2BulkJson fetches data from the 의안 접수목록 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *BILLRCPV2Builder) FetchBulkJson(ctx context.Context) (Response[BILLRCPV2], error) {
     return b.BaseAPIRequester.FetchBulkJson(ctx)
 }
 
-// NewBILLRCPV2Builder creates a new BILLRCPV2Builder
+// NewBILLRCPV2Builder creates a new BILLRCPV2Builder.
+//
+// API : 의안 접수목록 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewBILLRCPV2Builder() *BILLRCPV2Builder {
     return &BILLRCPV2Builder{
         BaseAPIRequester: BaseAPIRequester[*BILLRCPV2Params, BILLRCPV2]{

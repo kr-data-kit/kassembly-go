@@ -63,6 +63,7 @@ func (p *NpeslxqbanwkimebrParams) Encode(params *url.Values) {
 }
 
 // Npeslxqbanwkimebr is a result struct for 국회의원 영상회의록(발언영상).
+//
 // API : 국회의원별 발언영상 정보를 제공합니다. 
 type Npeslxqbanwkimebr struct {
     // Ct1 : 대수
@@ -123,7 +124,11 @@ func (r *Npeslxqbanwkimebr) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NpeslxqbanwkimebrBuilder is a builder for 국회의원 영상회의록(발언영상).
+// NpeslxqbanwkimebrBuilder builds requests for 국회의원 영상회의록(발언영상).
+// 
+// API : 국회의원별 발언영상 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NpeslxqbanwkimebrBuilder struct {
     BaseAPIRequester[*NpeslxqbanwkimebrParams, Npeslxqbanwkimebr]
 }
@@ -176,6 +181,7 @@ func (b *NpeslxqbanwkimebrBuilder) Fetch(ctx context.Context) (Response[Npeslxqb
 }
 
 // FetchNpeslxqbanwkimebrBulkJson fetches data from the 국회의원 영상회의록(발언영상) API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NpeslxqbanwkimebrBuilder) FetchBulkJson(ctx context.Context) (Response[Npeslxqbanwkimebr], error) {
@@ -188,7 +194,11 @@ func (b *NpeslxqbanwkimebrBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNpeslxqbanwkimebrBuilder creates a new NpeslxqbanwkimebrBuilder
+// NewNpeslxqbanwkimebrBuilder creates a new NpeslxqbanwkimebrBuilder.
+//
+// API : 국회의원별 발언영상 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNpeslxqbanwkimebrBuilder() *NpeslxqbanwkimebrBuilder {
     return &NpeslxqbanwkimebrBuilder{
         BaseAPIRequester: BaseAPIRequester[*NpeslxqbanwkimebrParams, Npeslxqbanwkimebr]{

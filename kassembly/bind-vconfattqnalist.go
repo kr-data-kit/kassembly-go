@@ -51,6 +51,7 @@ func (p *VCONFATTQNALISTParams) Encode(params *url.Values) {
 }
 
 // VCONFATTQNALIST is a result struct for 서면질의답변서 목록.
+//
 // API : 서면질의답변서 목록 정보를 제공합니다.
 type VCONFATTQNALIST struct {
     // ConfKnd : 회의종류
@@ -118,7 +119,11 @@ func (r *VCONFATTQNALIST) GetDownUrl() string {
     return r.DownUrl
 }
 
-// VCONFATTQNALISTBuilder is a builder for 서면질의답변서 목록.
+// VCONFATTQNALISTBuilder builds requests for 서면질의답변서 목록.
+// 
+// API : 서면질의답변서 목록 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type VCONFATTQNALISTBuilder struct {
     BaseAPIRequester[*VCONFATTQNALISTParams, VCONFATTQNALIST]
 }
@@ -159,6 +164,7 @@ func (b *VCONFATTQNALISTBuilder) Fetch(ctx context.Context) (Response[VCONFATTQN
 }
 
 // FetchVCONFATTQNALISTBulkJson fetches data from the 서면질의답변서 목록 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *VCONFATTQNALISTBuilder) FetchBulkJson(ctx context.Context) (Response[VCONFATTQNALIST], error) {
@@ -171,7 +177,11 @@ func (b *VCONFATTQNALISTBuilder) FetchBulkJson(ctx context.Context) (Response[VC
     )
 }
 
-// NewVCONFATTQNALISTBuilder creates a new VCONFATTQNALISTBuilder
+// NewVCONFATTQNALISTBuilder creates a new VCONFATTQNALISTBuilder.
+//
+// API : 서면질의답변서 목록 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewVCONFATTQNALISTBuilder() *VCONFATTQNALISTBuilder {
     return &VCONFATTQNALISTBuilder{
         BaseAPIRequester: BaseAPIRequester[*VCONFATTQNALISTParams, VCONFATTQNALIST]{

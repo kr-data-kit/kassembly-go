@@ -52,6 +52,7 @@ func (p *NujvlukkawoxnwvmgParams) Encode(params *url.Values) {
 }
 
 // Nujvlukkawoxnwvmg is a result struct for 국회 보유 자산(전체).
+//
 // API : 국회 토지, 건물, 공작물, 입목죽, 무체재산과 관련된 보유 자산 정보를 제공합니다. 
 type Nujvlukkawoxnwvmg struct {
     // Are : 수량
@@ -85,7 +86,11 @@ func (r *Nujvlukkawoxnwvmg) GetDivNm() string {
     return r.DivNm
 }
 
-// NujvlukkawoxnwvmgBuilder is a builder for 국회 보유 자산(전체).
+// NujvlukkawoxnwvmgBuilder builds requests for 국회 보유 자산(전체).
+// 
+// API : 국회 토지, 건물, 공작물, 입목죽, 무체재산과 관련된 보유 자산 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NujvlukkawoxnwvmgBuilder struct {
     BaseAPIRequester[*NujvlukkawoxnwvmgParams, Nujvlukkawoxnwvmg]
 }
@@ -126,6 +131,7 @@ func (b *NujvlukkawoxnwvmgBuilder) Fetch(ctx context.Context) (Response[Nujvlukk
 }
 
 // FetchNujvlukkawoxnwvmgBulkJson fetches data from the 국회 보유 자산(전체) API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NujvlukkawoxnwvmgBuilder) FetchBulkJson(ctx context.Context) (Response[Nujvlukkawoxnwvmg], error) {
@@ -138,7 +144,11 @@ func (b *NujvlukkawoxnwvmgBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNujvlukkawoxnwvmgBuilder creates a new NujvlukkawoxnwvmgBuilder
+// NewNujvlukkawoxnwvmgBuilder creates a new NujvlukkawoxnwvmgBuilder.
+//
+// API : 국회 토지, 건물, 공작물, 입목죽, 무체재산과 관련된 보유 자산 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNujvlukkawoxnwvmgBuilder() *NujvlukkawoxnwvmgBuilder {
     return &NujvlukkawoxnwvmgBuilder{
         BaseAPIRequester: BaseAPIRequester[*NujvlukkawoxnwvmgParams, Nujvlukkawoxnwvmg]{

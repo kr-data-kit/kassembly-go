@@ -41,6 +41,7 @@ func (p *BILLSESSPRODParams) Encode(params *url.Values) {
 }
 
 // BILLSESSPROD is a result struct for 회기정보.
+//
 // API : 회기정보를 제공합니다.
 type BILLSESSPROD struct {
     // Eraco : 대수
@@ -73,7 +74,11 @@ func (r *BILLSESSPROD) GetSessEdDt() string {
     return r.SessEdDt
 }
 
-// BILLSESSPRODBuilder is a builder for 회기정보.
+// BILLSESSPRODBuilder builds requests for 회기정보.
+// 
+// API : 회기정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type BILLSESSPRODBuilder struct {
     BaseAPIRequester[*BILLSESSPRODParams, BILLSESSPROD]
 }
@@ -102,6 +107,7 @@ func (b *BILLSESSPRODBuilder) Fetch(ctx context.Context) (Response[BILLSESSPROD]
 }
 
 // FetchBILLSESSPRODBulkJson fetches data from the 회기정보 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *BILLSESSPRODBuilder) FetchBulkJson(ctx context.Context) (Response[BILLSESSPROD], error) {
@@ -114,7 +120,11 @@ func (b *BILLSESSPRODBuilder) FetchBulkJson(ctx context.Context) (Response[BILLS
     )
 }
 
-// NewBILLSESSPRODBuilder creates a new BILLSESSPRODBuilder
+// NewBILLSESSPRODBuilder creates a new BILLSESSPRODBuilder.
+//
+// API : 회기정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewBILLSESSPRODBuilder() *BILLSESSPRODBuilder {
     return &BILLSESSPRODBuilder{
         BaseAPIRequester: BaseAPIRequester[*BILLSESSPRODParams, BILLSESSPROD]{

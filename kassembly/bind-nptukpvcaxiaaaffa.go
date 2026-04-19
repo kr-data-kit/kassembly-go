@@ -59,6 +59,7 @@ func (p *NptukpvcaxiaaaffaParams) Encode(params *url.Values) {
 }
 
 // Nptukpvcaxiaaaffa is a result struct for 아트갤러리 전시 일정.
+//
 // API : 국회에서 주최하는 전시 관련 정보를 제공합니다. 
 type Nptukpvcaxiaaaffa struct {
     // ArticleTitle : 제목
@@ -91,7 +92,11 @@ func (r *Nptukpvcaxiaaaffa) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NptukpvcaxiaaaffaBuilder is a builder for 아트갤러리 전시 일정.
+// NptukpvcaxiaaaffaBuilder builds requests for 아트갤러리 전시 일정.
+// 
+// API : 국회에서 주최하는 전시 관련 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NptukpvcaxiaaaffaBuilder struct {
     BaseAPIRequester[*NptukpvcaxiaaaffaParams, Nptukpvcaxiaaaffa]
 }
@@ -138,6 +143,7 @@ func (b *NptukpvcaxiaaaffaBuilder) Fetch(ctx context.Context) (Response[Nptukpvc
 }
 
 // FetchNptukpvcaxiaaaffaBulkJson fetches data from the 아트갤러리 전시 일정 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NptukpvcaxiaaaffaBuilder) FetchBulkJson(ctx context.Context) (Response[Nptukpvcaxiaaaffa], error) {
@@ -150,7 +156,11 @@ func (b *NptukpvcaxiaaaffaBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNptukpvcaxiaaaffaBuilder creates a new NptukpvcaxiaaaffaBuilder
+// NewNptukpvcaxiaaaffaBuilder creates a new NptukpvcaxiaaaffaBuilder.
+//
+// API : 국회에서 주최하는 전시 관련 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNptukpvcaxiaaaffaBuilder() *NptukpvcaxiaaaffaBuilder {
     return &NptukpvcaxiaaaffaBuilder{
         BaseAPIRequester: BaseAPIRequester[*NptukpvcaxiaaaffaParams, Nptukpvcaxiaaaffa]{

@@ -47,6 +47,7 @@ func (p *NmkjkjpwaxfhwdnjlParams) Encode(params *url.Values) {
 }
 
 // Nmkjkjpwaxfhwdnjl is a result struct for 역대 여성 국회의원 현황.
+//
 // API : 역대 국회의 여성 국회의원의 지역구, 전국구 당선 정보를 제공합니다.
 type Nmkjkjpwaxfhwdnjl struct {
     // Eraco : 대수
@@ -100,7 +101,11 @@ func (r *Nmkjkjpwaxfhwdnjl) GetRmk() string {
     return r.Rmk
 }
 
-// NmkjkjpwaxfhwdnjlBuilder is a builder for 역대 여성 국회의원 현황.
+// NmkjkjpwaxfhwdnjlBuilder builds requests for 역대 여성 국회의원 현황.
+// 
+// API : 역대 국회의 여성 국회의원의 지역구, 전국구 당선 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NmkjkjpwaxfhwdnjlBuilder struct {
     BaseAPIRequester[*NmkjkjpwaxfhwdnjlParams, Nmkjkjpwaxfhwdnjl]
 }
@@ -135,6 +140,7 @@ func (b *NmkjkjpwaxfhwdnjlBuilder) Fetch(ctx context.Context) (Response[Nmkjkjpw
 }
 
 // FetchNmkjkjpwaxfhwdnjlBulkJson fetches data from the 역대 여성 국회의원 현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NmkjkjpwaxfhwdnjlBuilder) FetchBulkJson(ctx context.Context) (Response[Nmkjkjpwaxfhwdnjl], error) {
@@ -147,7 +153,11 @@ func (b *NmkjkjpwaxfhwdnjlBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNmkjkjpwaxfhwdnjlBuilder creates a new NmkjkjpwaxfhwdnjlBuilder
+// NewNmkjkjpwaxfhwdnjlBuilder creates a new NmkjkjpwaxfhwdnjlBuilder.
+//
+// API : 역대 국회의 여성 국회의원의 지역구, 전국구 당선 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNmkjkjpwaxfhwdnjlBuilder() *NmkjkjpwaxfhwdnjlBuilder {
     return &NmkjkjpwaxfhwdnjlBuilder{
         BaseAPIRequester: BaseAPIRequester[*NmkjkjpwaxfhwdnjlParams, Nmkjkjpwaxfhwdnjl]{

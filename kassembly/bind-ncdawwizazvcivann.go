@@ -52,6 +52,7 @@ func (p *NcdawwizazvcivannParams) Encode(params *url.Values) {
 }
 
 // Ncdawwizazvcivann is a result struct for 9급 공개경쟁 채용현황.
+//
 // API : 연도별 9급 채용 직류별 채용인원 및 경쟁률 정보를 제공합니다. 
 type Ncdawwizazvcivann struct {
     // Yr : 연도
@@ -84,7 +85,11 @@ func (r *Ncdawwizazvcivann) GetCmptRt() string {
     return r.CmptRt
 }
 
-// NcdawwizazvcivannBuilder is a builder for 9급 공개경쟁 채용현황.
+// NcdawwizazvcivannBuilder builds requests for 9급 공개경쟁 채용현황.
+// 
+// API : 연도별 9급 채용 직류별 채용인원 및 경쟁률 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NcdawwizazvcivannBuilder struct {
     BaseAPIRequester[*NcdawwizazvcivannParams, Ncdawwizazvcivann]
 }
@@ -125,6 +130,7 @@ func (b *NcdawwizazvcivannBuilder) Fetch(ctx context.Context) (Response[Ncdawwiz
 }
 
 // FetchNcdawwizazvcivannBulkJson fetches data from the 9급 공개경쟁 채용현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NcdawwizazvcivannBuilder) FetchBulkJson(ctx context.Context) (Response[Ncdawwizazvcivann], error) {
@@ -137,7 +143,11 @@ func (b *NcdawwizazvcivannBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNcdawwizazvcivannBuilder creates a new NcdawwizazvcivannBuilder
+// NewNcdawwizazvcivannBuilder creates a new NcdawwizazvcivannBuilder.
+//
+// API : 연도별 9급 채용 직류별 채용인원 및 경쟁률 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNcdawwizazvcivannBuilder() *NcdawwizazvcivannBuilder {
     return &NcdawwizazvcivannBuilder{
         BaseAPIRequester: BaseAPIRequester[*NcdawwizazvcivannParams, Ncdawwizazvcivann]{

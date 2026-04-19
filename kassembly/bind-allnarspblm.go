@@ -53,6 +53,7 @@ func (p *ALLNARSPBLMParams) Encode(params *url.Values) {
 }
 
 // ALLNARSPBLM is a result struct for 국회입법조사처 제공 자료 통합 API.
+//
 // API : 국회입법조사처 제공 자료 통합 API의 정보를 제공합니다.
 type ALLNARSPBLM struct {
     // MtrDiv : 발간자료구분
@@ -85,7 +86,11 @@ func (r *ALLNARSPBLM) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// ALLNARSPBLMBuilder is a builder for 국회입법조사처 제공 자료 통합 API.
+// ALLNARSPBLMBuilder builds requests for 국회입법조사처 제공 자료 통합 API.
+// 
+// API : 국회입법조사처 제공 자료 통합 API의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type ALLNARSPBLMBuilder struct {
     BaseAPIRequester[*ALLNARSPBLMParams, ALLNARSPBLM]
 }
@@ -126,6 +131,7 @@ func (b *ALLNARSPBLMBuilder) Fetch(ctx context.Context) (Response[ALLNARSPBLM], 
 }
 
 // FetchALLNARSPBLMBulkJson fetches data from the 국회입법조사처 제공 자료 통합 API API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *ALLNARSPBLMBuilder) FetchBulkJson(ctx context.Context) (Response[ALLNARSPBLM], error) {
@@ -138,7 +144,11 @@ func (b *ALLNARSPBLMBuilder) FetchBulkJson(ctx context.Context) (Response[ALLNAR
     )
 }
 
-// NewALLNARSPBLMBuilder creates a new ALLNARSPBLMBuilder
+// NewALLNARSPBLMBuilder creates a new ALLNARSPBLMBuilder.
+//
+// API : 국회입법조사처 제공 자료 통합 API의 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewALLNARSPBLMBuilder() *ALLNARSPBLMBuilder {
     return &ALLNARSPBLMBuilder{
         BaseAPIRequester: BaseAPIRequester[*ALLNARSPBLMParams, ALLNARSPBLM]{

@@ -89,6 +89,7 @@ func (p *NvqbafvaajdiqhehiParams) Encode(params *url.Values) {
 }
 
 // Nvqbafvaajdiqhehi is a result struct for 청원 계류현황.
+//
 // API : 의원소개청원과 국민동의청원의 계류현황 정보를 제공합니다.
 type Nvqbafvaajdiqhehi struct {
     // BillNo : 청원번호
@@ -170,7 +171,11 @@ func (r *Nvqbafvaajdiqhehi) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NvqbafvaajdiqhehiBuilder is a builder for 청원 계류현황.
+// NvqbafvaajdiqhehiBuilder builds requests for 청원 계류현황.
+// 
+// API : 의원소개청원과 국민동의청원의 계류현황 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NvqbafvaajdiqhehiBuilder struct {
     BaseAPIRequester[*NvqbafvaajdiqhehiParams, Nvqbafvaajdiqhehi]
 }
@@ -247,6 +252,7 @@ func (b *NvqbafvaajdiqhehiBuilder) Fetch(ctx context.Context) (Response[Nvqbafva
 }
 
 // FetchNvqbafvaajdiqhehiBulkJson fetches data from the 청원 계류현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NvqbafvaajdiqhehiBuilder) FetchBulkJson(ctx context.Context) (Response[Nvqbafvaajdiqhehi], error) {
@@ -259,7 +265,11 @@ func (b *NvqbafvaajdiqhehiBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNvqbafvaajdiqhehiBuilder creates a new NvqbafvaajdiqhehiBuilder
+// NewNvqbafvaajdiqhehiBuilder creates a new NvqbafvaajdiqhehiBuilder.
+//
+// API : 의원소개청원과 국민동의청원의 계류현황 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNvqbafvaajdiqhehiBuilder() *NvqbafvaajdiqhehiBuilder {
     return &NvqbafvaajdiqhehiBuilder{
         BaseAPIRequester: BaseAPIRequester[*NvqbafvaajdiqhehiParams, Nvqbafvaajdiqhehi]{

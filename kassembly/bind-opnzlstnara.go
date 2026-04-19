@@ -59,6 +59,7 @@ func (p *OPNZLSTNARAParams) Encode(params *url.Values) {
 }
 
 // OPNZLSTNARA is a result struct for 국회기록원 업무추진비 집행현황.
+//
 // API : 국회기록원 실·국장급 부서장 업무추진비 집행내역 정보를 제공합니다.
 type OPNZLSTNARA struct {
     // PrdcYmNm : 생산년월
@@ -105,7 +106,11 @@ func (r *OPNZLSTNARA) GetFileId() string {
     return r.FileId
 }
 
-// OPNZLSTNARABuilder is a builder for 국회기록원 업무추진비 집행현황.
+// OPNZLSTNARABuilder builds requests for 국회기록원 업무추진비 집행현황.
+// 
+// API : 국회기록원 실·국장급 부서장 업무추진비 집행내역 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type OPNZLSTNARABuilder struct {
     BaseAPIRequester[*OPNZLSTNARAParams, OPNZLSTNARA]
 }
@@ -152,6 +157,7 @@ func (b *OPNZLSTNARABuilder) Fetch(ctx context.Context) (Response[OPNZLSTNARA], 
 }
 
 // FetchOPNZLSTNARABulkJson fetches data from the 국회기록원 업무추진비 집행현황 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *OPNZLSTNARABuilder) FetchBulkJson(ctx context.Context) (Response[OPNZLSTNARA], error) {
@@ -164,7 +170,11 @@ func (b *OPNZLSTNARABuilder) FetchBulkJson(ctx context.Context) (Response[OPNZLS
     )
 }
 
-// NewOPNZLSTNARABuilder creates a new OPNZLSTNARABuilder
+// NewOPNZLSTNARABuilder creates a new OPNZLSTNARABuilder.
+//
+// API : 국회기록원 실·국장급 부서장 업무추진비 집행내역 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewOPNZLSTNARABuilder() *OPNZLSTNARABuilder {
     return &OPNZLSTNARABuilder{
         BaseAPIRequester: BaseAPIRequester[*OPNZLSTNARAParams, OPNZLSTNARA]{

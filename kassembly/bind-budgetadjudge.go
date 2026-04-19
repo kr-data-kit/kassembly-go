@@ -47,6 +47,7 @@ func (p *BUDGETADJUDGEParams) Encode(params *url.Values) {
 }
 
 // BUDGETADJUDGE is a result struct for 예결산 예비심사 정보 조회.
+//
 // API : 예결산 예비심사 정보를 제공합니다.
 type BUDGETADJUDGE struct {
     // Eraco : 대수
@@ -149,7 +150,11 @@ func (r *BUDGETADJUDGE) GetHwpurl2() string {
     return r.Hwpurl2
 }
 
-// BUDGETADJUDGEBuilder is a builder for 예결산 예비심사 정보 조회.
+// BUDGETADJUDGEBuilder builds requests for 예결산 예비심사 정보 조회.
+// 
+// API : 예결산 예비심사 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type BUDGETADJUDGEBuilder struct {
     BaseAPIRequester[*BUDGETADJUDGEParams, BUDGETADJUDGE]
 }
@@ -184,6 +189,7 @@ func (b *BUDGETADJUDGEBuilder) Fetch(ctx context.Context) (Response[BUDGETADJUDG
 }
 
 // FetchBUDGETADJUDGEBulkJson fetches data from the 예결산 예비심사 정보 조회 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *BUDGETADJUDGEBuilder) FetchBulkJson(ctx context.Context) (Response[BUDGETADJUDGE], error) {
@@ -196,7 +202,11 @@ func (b *BUDGETADJUDGEBuilder) FetchBulkJson(ctx context.Context) (Response[BUDG
     )
 }
 
-// NewBUDGETADJUDGEBuilder creates a new BUDGETADJUDGEBuilder
+// NewBUDGETADJUDGEBuilder creates a new BUDGETADJUDGEBuilder.
+//
+// API : 예결산 예비심사 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewBUDGETADJUDGEBuilder() *BUDGETADJUDGEBuilder {
     return &BUDGETADJUDGEBuilder{
         BaseAPIRequester: BaseAPIRequester[*BUDGETADJUDGEParams, BUDGETADJUDGE]{

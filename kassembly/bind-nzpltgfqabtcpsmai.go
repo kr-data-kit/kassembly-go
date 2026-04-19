@@ -95,6 +95,7 @@ func (p *NzpltgfqabtcpsmaiParams) Encode(params *url.Values) {
 }
 
 // Nzpltgfqabtcpsmai is a result struct for 법률안 심사 및 처리(처리의안).
+//
 // API : 법률안 심사 및 처리 결과 중 처리의안 정보를 제공합니다. 
 type Nzpltgfqabtcpsmai struct {
     // BillId : 의안ID
@@ -239,7 +240,11 @@ func (r *Nzpltgfqabtcpsmai) GetCmtProcDt() string {
     return r.CmtProcDt
 }
 
-// NzpltgfqabtcpsmaiBuilder is a builder for 법률안 심사 및 처리(처리의안).
+// NzpltgfqabtcpsmaiBuilder builds requests for 법률안 심사 및 처리(처리의안).
+// 
+// API : 법률안 심사 및 처리 결과 중 처리의안 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NzpltgfqabtcpsmaiBuilder struct {
     BaseAPIRequester[*NzpltgfqabtcpsmaiParams, Nzpltgfqabtcpsmai]
 }
@@ -322,6 +327,7 @@ func (b *NzpltgfqabtcpsmaiBuilder) Fetch(ctx context.Context) (Response[Nzpltgfq
 }
 
 // FetchNzpltgfqabtcpsmaiBulkJson fetches data from the 법률안 심사 및 처리(처리의안) API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NzpltgfqabtcpsmaiBuilder) FetchBulkJson(ctx context.Context) (Response[Nzpltgfqabtcpsmai], error) {
@@ -334,7 +340,11 @@ func (b *NzpltgfqabtcpsmaiBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNzpltgfqabtcpsmaiBuilder creates a new NzpltgfqabtcpsmaiBuilder
+// NewNzpltgfqabtcpsmaiBuilder creates a new NzpltgfqabtcpsmaiBuilder.
+//
+// API : 법률안 심사 및 처리 결과 중 처리의안 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNzpltgfqabtcpsmaiBuilder() *NzpltgfqabtcpsmaiBuilder {
     return &NzpltgfqabtcpsmaiBuilder{
         BaseAPIRequester: BaseAPIRequester[*NzpltgfqabtcpsmaiParams, Nzpltgfqabtcpsmai]{

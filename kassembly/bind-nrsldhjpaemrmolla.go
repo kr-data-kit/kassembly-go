@@ -89,6 +89,7 @@ func (p *NrsldhjpaemrmollaParams) Encode(params *url.Values) {
 }
 
 // Nrsldhjpaemrmolla is a result struct for 위원회별 일정.
+//
 // API : 국회상임위원회 및 특별위원회별 일정 정보를 제공합니다. 
 type Nrsldhjpaemrmolla struct {
     // MeetingDate : 회의일자
@@ -170,7 +171,11 @@ func (r *Nrsldhjpaemrmolla) GetAngun() string {
     return r.Angun
 }
 
-// NrsldhjpaemrmollaBuilder is a builder for 위원회별 일정.
+// NrsldhjpaemrmollaBuilder builds requests for 위원회별 일정.
+// 
+// API : 국회상임위원회 및 특별위원회별 일정 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NrsldhjpaemrmollaBuilder struct {
     BaseAPIRequester[*NrsldhjpaemrmollaParams, Nrsldhjpaemrmolla]
 }
@@ -247,6 +252,7 @@ func (b *NrsldhjpaemrmollaBuilder) Fetch(ctx context.Context) (Response[Nrsldhjp
 }
 
 // FetchNrsldhjpaemrmollaBulkJson fetches data from the 위원회별 일정 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NrsldhjpaemrmollaBuilder) FetchBulkJson(ctx context.Context) (Response[Nrsldhjpaemrmolla], error) {
@@ -259,7 +265,11 @@ func (b *NrsldhjpaemrmollaBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNrsldhjpaemrmollaBuilder creates a new NrsldhjpaemrmollaBuilder
+// NewNrsldhjpaemrmollaBuilder creates a new NrsldhjpaemrmollaBuilder.
+//
+// API : 국회상임위원회 및 특별위원회별 일정 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNrsldhjpaemrmollaBuilder() *NrsldhjpaemrmollaBuilder {
     return &NrsldhjpaemrmollaBuilder{
         BaseAPIRequester: BaseAPIRequester[*NrsldhjpaemrmollaParams, Nrsldhjpaemrmolla]{

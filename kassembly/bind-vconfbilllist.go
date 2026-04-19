@@ -51,6 +51,7 @@ func (p *VCONFBILLLISTParams) Encode(params *url.Values) {
 }
 
 // VCONFBILLLIST is a result struct for 회의별 의안목록.
+//
 // API : 회의별 의안목록 정보를 제공합니다.
 type VCONFBILLLIST struct {
     // ConfId : 회의ID
@@ -104,7 +105,11 @@ func (r *VCONFBILLLIST) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// VCONFBILLLISTBuilder is a builder for 회의별 의안목록.
+// VCONFBILLLISTBuilder builds requests for 회의별 의안목록.
+// 
+// API : 회의별 의안목록 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type VCONFBILLLISTBuilder struct {
     BaseAPIRequester[*VCONFBILLLISTParams, VCONFBILLLIST]
 }
@@ -145,6 +150,7 @@ func (b *VCONFBILLLISTBuilder) Fetch(ctx context.Context) (Response[VCONFBILLLIS
 }
 
 // FetchVCONFBILLLISTBulkJson fetches data from the 회의별 의안목록 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *VCONFBILLLISTBuilder) FetchBulkJson(ctx context.Context) (Response[VCONFBILLLIST], error) {
@@ -157,7 +163,11 @@ func (b *VCONFBILLLISTBuilder) FetchBulkJson(ctx context.Context) (Response[VCON
     )
 }
 
-// NewVCONFBILLLISTBuilder creates a new VCONFBILLLISTBuilder
+// NewVCONFBILLLISTBuilder creates a new VCONFBILLLISTBuilder.
+//
+// API : 회의별 의안목록 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewVCONFBILLLISTBuilder() *VCONFBILLLISTBuilder {
     return &VCONFBILLLISTBuilder{
         BaseAPIRequester: BaseAPIRequester[*VCONFBILLLISTParams, VCONFBILLLIST]{

@@ -47,6 +47,7 @@ func (p *CLAWLEGIParams) Encode(params *url.Values) {
 }
 
 // CLAWLEGI is a result struct for 최근 헌재결정과 개정대상 법률.
+//
 // API : 최근 헌재결정과 개정대상 법률의 정보를 조회합니다.
 type CLAWLEGI struct {
     // RevLawSituTtll : 개정대상법률현황제목
@@ -72,7 +73,11 @@ func (r *CLAWLEGI) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// CLAWLEGIBuilder is a builder for 최근 헌재결정과 개정대상 법률.
+// CLAWLEGIBuilder builds requests for 최근 헌재결정과 개정대상 법률.
+// 
+// API : 최근 헌재결정과 개정대상 법률의 정보를 조회합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type CLAWLEGIBuilder struct {
     BaseAPIRequester[*CLAWLEGIParams, CLAWLEGI]
 }
@@ -107,6 +112,7 @@ func (b *CLAWLEGIBuilder) Fetch(ctx context.Context) (Response[CLAWLEGI], error)
 }
 
 // FetchCLAWLEGIBulkJson fetches data from the 최근 헌재결정과 개정대상 법률 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *CLAWLEGIBuilder) FetchBulkJson(ctx context.Context) (Response[CLAWLEGI], error) {
@@ -119,7 +125,11 @@ func (b *CLAWLEGIBuilder) FetchBulkJson(ctx context.Context) (Response[CLAWLEGI]
     )
 }
 
-// NewCLAWLEGIBuilder creates a new CLAWLEGIBuilder
+// NewCLAWLEGIBuilder creates a new CLAWLEGIBuilder.
+//
+// API : 최근 헌재결정과 개정대상 법률의 정보를 조회합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewCLAWLEGIBuilder() *CLAWLEGIBuilder {
     return &CLAWLEGIBuilder{
         BaseAPIRequester: BaseAPIRequester[*CLAWLEGIParams, CLAWLEGI]{

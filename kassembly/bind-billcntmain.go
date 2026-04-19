@@ -47,6 +47,7 @@ func (p *BILLCNTMAINParams) Encode(params *url.Values) {
 }
 
 // BILLCNTMAIN is a result struct for 처리 의안통계(총괄).
+//
 // API : 처리 의안통계(총괄) 정보를 제공합니다.
 type BILLCNTMAIN struct {
     // BilDivNm : 의안구분명
@@ -86,7 +87,11 @@ func (r *BILLCNTMAIN) GetRsvtCnt() string {
     return r.RsvtCnt
 }
 
-// BILLCNTMAINBuilder is a builder for 처리 의안통계(총괄).
+// BILLCNTMAINBuilder builds requests for 처리 의안통계(총괄).
+// 
+// API : 처리 의안통계(총괄) 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type BILLCNTMAINBuilder struct {
     BaseAPIRequester[*BILLCNTMAINParams, BILLCNTMAIN]
 }
@@ -121,6 +126,7 @@ func (b *BILLCNTMAINBuilder) Fetch(ctx context.Context) (Response[BILLCNTMAIN], 
 }
 
 // FetchBILLCNTMAINBulkJson fetches data from the 처리 의안통계(총괄) API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *BILLCNTMAINBuilder) FetchBulkJson(ctx context.Context) (Response[BILLCNTMAIN], error) {
@@ -133,7 +139,11 @@ func (b *BILLCNTMAINBuilder) FetchBulkJson(ctx context.Context) (Response[BILLCN
     )
 }
 
-// NewBILLCNTMAINBuilder creates a new BILLCNTMAINBuilder
+// NewBILLCNTMAINBuilder creates a new BILLCNTMAINBuilder.
+//
+// API : 처리 의안통계(총괄) 정보를 제공합니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewBILLCNTMAINBuilder() *BILLCNTMAINBuilder {
     return &BILLCNTMAINBuilder{
         BaseAPIRequester: BaseAPIRequester[*BILLCNTMAINParams, BILLCNTMAIN]{

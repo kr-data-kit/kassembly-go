@@ -59,6 +59,7 @@ func (p *NrbcmchtaaqktsbjfParams) Encode(params *url.Values) {
 }
 
 // Nrbcmchtaaqktsbjf is a result struct for 예산정책연구.
+//
 // API : NABO 예산정책연구 는 예산 · 결산 · 기금 분석, 경제 및 조세 · 재정정책 분석, 주요 재정사업 평가 등과 관련한 이론 및 정책 논문을 발굴 · 게재하고 있으며, 2018년 10월 한국연구재단 등재학술지로 선정되었습니다.
 type Nrbcmchtaaqktsbjf struct {
     // RegDate : 발간일
@@ -91,7 +92,11 @@ func (r *Nrbcmchtaaqktsbjf) GetLinkUrl() string {
     return r.LinkUrl
 }
 
-// NrbcmchtaaqktsbjfBuilder is a builder for 예산정책연구.
+// NrbcmchtaaqktsbjfBuilder builds requests for 예산정책연구.
+// 
+// API : NABO 예산정책연구 는 예산 · 결산 · 기금 분석, 경제 및 조세 · 재정정책 분석, 주요 재정사업 평가 등과 관련한 이론 및 정책 논문을 발굴 · 게재하고 있으며, 2018년 10월 한국연구재단 등재학술지로 선정되었습니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NrbcmchtaaqktsbjfBuilder struct {
     BaseAPIRequester[*NrbcmchtaaqktsbjfParams, Nrbcmchtaaqktsbjf]
 }
@@ -138,6 +143,7 @@ func (b *NrbcmchtaaqktsbjfBuilder) Fetch(ctx context.Context) (Response[Nrbcmcht
 }
 
 // FetchNrbcmchtaaqktsbjfBulkJson fetches data from the 예산정책연구 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NrbcmchtaaqktsbjfBuilder) FetchBulkJson(ctx context.Context) (Response[Nrbcmchtaaqktsbjf], error) {
@@ -150,7 +156,11 @@ func (b *NrbcmchtaaqktsbjfBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNrbcmchtaaqktsbjfBuilder creates a new NrbcmchtaaqktsbjfBuilder
+// NewNrbcmchtaaqktsbjfBuilder creates a new NrbcmchtaaqktsbjfBuilder.
+//
+// API : NABO 예산정책연구 는 예산 · 결산 · 기금 분석, 경제 및 조세 · 재정정책 분석, 주요 재정사업 평가 등과 관련한 이론 및 정책 논문을 발굴 · 게재하고 있으며, 2018년 10월 한국연구재단 등재학술지로 선정되었습니다.
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNrbcmchtaaqktsbjfBuilder() *NrbcmchtaaqktsbjfBuilder {
     return &NrbcmchtaaqktsbjfBuilder{
         BaseAPIRequester: BaseAPIRequester[*NrbcmchtaaqktsbjfParams, Nrbcmchtaaqktsbjf]{

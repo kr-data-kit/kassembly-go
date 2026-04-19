@@ -51,6 +51,7 @@ func (p *NepfnxudavtvchtluParams) Encode(params *url.Values) {
 }
 
 // Nepfnxudavtvchtlu is a result struct for 국회뉴스ON_보좌진 이야기.
+//
 // API : 바르고 공정한 국회소식인 국회뉴스ON의 "보좌진 이야기" 와 관련된 뉴스 정보를 제공합니다. 
 type Nepfnxudavtvchtlu struct {
     // VTitle : 제목
@@ -90,7 +91,11 @@ func (r *Nepfnxudavtvchtlu) GetVBody() string {
     return r.VBody
 }
 
-// NepfnxudavtvchtluBuilder is a builder for 국회뉴스ON_보좌진 이야기.
+// NepfnxudavtvchtluBuilder builds requests for 국회뉴스ON_보좌진 이야기.
+// 
+// API : 바르고 공정한 국회소식인 국회뉴스ON의 "보좌진 이야기" 와 관련된 뉴스 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 type NepfnxudavtvchtluBuilder struct {
     BaseAPIRequester[*NepfnxudavtvchtluParams, Nepfnxudavtvchtlu]
 }
@@ -131,6 +136,7 @@ func (b *NepfnxudavtvchtluBuilder) Fetch(ctx context.Context) (Response[Nepfnxud
 }
 
 // FetchNepfnxudavtvchtluBulkJson fetches data from the 국회뉴스ON_보좌진 이야기 API using the bulk JSON endpoint.
+//
 // Note: While this function can handle datasets of 10,000 items or more, processing such large volumes may impose significant load on the server or runtime.
 // Avoid frequent use on very large datasets to prevent performance and stability issues.
 func (b *NepfnxudavtvchtluBuilder) FetchBulkJson(ctx context.Context) (Response[Nepfnxudavtvchtlu], error) {
@@ -143,7 +149,11 @@ func (b *NepfnxudavtvchtluBuilder) FetchBulkJson(ctx context.Context) (Response[
     )
 }
 
-// NewNepfnxudavtvchtluBuilder creates a new NepfnxudavtvchtluBuilder
+// NewNepfnxudavtvchtluBuilder creates a new NepfnxudavtvchtluBuilder.
+//
+// API : 바르고 공정한 국회소식인 국회뉴스ON의 "보좌진 이야기" 와 관련된 뉴스 정보를 제공합니다. 
+//
+// CCL : 공공누리 - 공공저작물 자유이용허락 : 출처표시
 func (c *Client) NewNepfnxudavtvchtluBuilder() *NepfnxudavtvchtluBuilder {
     return &NepfnxudavtvchtluBuilder{
         BaseAPIRequester: BaseAPIRequester[*NepfnxudavtvchtluParams, Nepfnxudavtvchtlu]{
