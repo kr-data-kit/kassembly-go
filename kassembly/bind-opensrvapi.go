@@ -81,10 +81,10 @@ type OPENSRVAPI struct {
     SrvUrl string `json:"SRV_URL" db:"srv_url"`
     // CclNm : 이용허락조건
     CclNm string `json:"CCL_NM" db:"ccl_nm"`
-    // LoadNm : 공개주기
-    LoadNm string `json:"LOAD_NM" db:"load_nm"`
     // LoadCont : 공개시기
     LoadCont string `json:"LOAD_CONT" db:"load_cont"`
+    // LoadNm : 공개주기
+    LoadNm string `json:"LOAD_NM" db:"load_nm"`
 }
 
 // GetInfId returns the "공공데이터ID" value.
@@ -142,14 +142,14 @@ func (r *OPENSRVAPI) GetCclNm() string {
     return r.CclNm
 }
 
-// GetLoadNm returns the "공개주기" value.
-func (r *OPENSRVAPI) GetLoadNm() string {
-    return r.LoadNm
-}
-
 // GetLoadCont returns the "공개시기" value.
 func (r *OPENSRVAPI) GetLoadCont() string {
     return r.LoadCont
+}
+
+// GetLoadNm returns the "공개주기" value.
+func (r *OPENSRVAPI) GetLoadNm() string {
+    return r.LoadNm
 }
 
 // OPENSRVAPIBuilder builds requests for OPEN API 전체 현황.

@@ -160,6 +160,10 @@ type ALLBILLV2 struct {
     HwpUrl1 string `json:"HWP_URL1" db:"hwp_url1"`
     // HwpUrl2 : 체계자구검토보고서
     HwpUrl2 string `json:"HWP_URL2" db:"hwp_url2"`
+    // PdfUrl1 : 검토보고서, 심사보고서
+    PdfUrl1 string `json:"PDF_URL1" db:"pdf_url1"`
+    // PdfUrl2 : 체계자구검토보고서
+    PdfUrl2 string `json:"PDF_URL2" db:"pdf_url2"`
 }
 
 // GetEraco returns the "대수" value.
@@ -315,6 +319,16 @@ func (r *ALLBILLV2) GetHwpUrl1() string {
 // GetHwpUrl2 returns the "체계자구검토보고서" value.
 func (r *ALLBILLV2) GetHwpUrl2() string {
     return r.HwpUrl2
+}
+
+// GetPdfUrl1 returns the "검토보고서, 심사보고서" value.
+func (r *ALLBILLV2) GetPdfUrl1() string {
+    return r.PdfUrl1
+}
+
+// GetPdfUrl2 returns the "체계자구검토보고서" value.
+func (r *ALLBILLV2) GetPdfUrl2() string {
+    return r.PdfUrl2
 }
 
 // ALLBILLV2Builder builds requests for 의안정보 통합 API.

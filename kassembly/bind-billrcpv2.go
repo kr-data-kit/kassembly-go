@@ -81,6 +81,10 @@ type BILLRCPV2 struct {
     PpsrNm string `json:"PPSR_NM" db:"ppsr_nm"`
     // WthdDt : 철회일자
     WthdDt string `json:"WTHD_DT" db:"wthd_dt"`
+    // BookPdfurl : 의안원문 PDF파일 경로
+    BookPdfurl string `json:"BOOK_PDFURL" db:"book_pdfurl"`
+    // CostPdfurl : 비용추계서 PDF파일 경로
+    CostPdfurl string `json:"COST_PDFURL" db:"cost_pdfurl"`
 }
 
 // GetEraco returns the "대수" value.
@@ -146,6 +150,16 @@ func (r *BILLRCPV2) GetPpsrNm() string {
 // GetWthdDt returns the "철회일자" value.
 func (r *BILLRCPV2) GetWthdDt() string {
     return r.WthdDt
+}
+
+// GetBookPdfurl returns the "의안원문 PDF파일 경로" value.
+func (r *BILLRCPV2) GetBookPdfurl() string {
+    return r.BookPdfurl
+}
+
+// GetCostPdfurl returns the "비용추계서 PDF파일 경로" value.
+func (r *BILLRCPV2) GetCostPdfurl() string {
+    return r.CostPdfurl
 }
 
 // BILLRCPV2Builder builds requests for 의안 접수목록.
